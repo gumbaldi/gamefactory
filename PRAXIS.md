@@ -1,102 +1,115 @@
-# Vom Entwurf zum Spielobjekt
+# From draft to game object
 
-[Übersicht](README.md) · [Werkzeugkatalog](WERKZEUGE.md)
+[Overview](README.md) · [Tool catalog](WERKZEUGE.md)
 
-## Empfohlener erster Versuch
+## Recommended first attempt
 
-1. **Spielansicht festlegen.** Ein häufig sichtbares Objekt wählen. Größe,
-   Kameradistanz, Hintergrund und wichtigste Erkennungsmerkmale festhalten.
-2. **Form testen.** Mit einfachen Körpern beginnen. Bleibt die Silhouette im
-   kleinen Bild verständlich? Erst danach Details ausarbeiten.
-3. **Entwürfe vergleichen.** Bei gleicher Perspektive jeweils nur Form, Farbe
-   oder Material ändern. Für Modellvorlagen neutrale Beleuchtung und gleich
-   große Ansichten von vorn, hinten und der Seite anfordern.
-4. **Quelle und Export trennen.** Bearbeitbare Dateien erhalten. Bei 3D zunächst
-   GLB erproben. Maßstab, Ausrichtung, Ursprung, UVs und Flächennormalen prüfen.
-   Eine markante Kante und ein asymmetrisches Detail machen Importfehler sichtbar.
-5. **Material prüfen.** Grundfarbe ohne eingebrannte Schatten anlegen.
-   Rauheit steuert die Breite der Glanzlichter, Metallanteil das Materialverhalten.
-   Normalenkarten liefern kleine Oberflächendetails. Die Außenkontur braucht Geometrie.
-   Kachelbare Texturen mindestens als 3 × 3 Wiederholung ansehen.
-6. **Im Spiel abnehmen.** Aus der üblichen Entfernung und in Bewegung prüfen.
-   Quellen und Nutzungsrechte im Spielrepo festhalten. Den Export aus der Quelle
-   wiederholen, damit spätere Änderungen keine Handarbeit am Export erfordern.
+1. **Define the view in the game.** Choose an object that is often visible. Record
+   its size, camera distance, background and most important identifying features.
+2. **Test the shape.** Start with simple bodies. Does the silhouette stay
+   understandable in the small image? Only then work out the details.
+3. **Compare drafts.** With the same perspective, change only the shape, color or
+   material each time. For model templates, request neutral lighting and equally
+   sized views from the front, back and side.
+4. **Separate source and export.** Keep editable files. For 3D, try GLB first.
+   Check scale, orientation, origin, UVs and face normals. A distinctive edge and
+   an asymmetric detail make import errors visible.
+5. **Check the material.** Create the base color without baked-in shadows.
+   Roughness controls the width of the highlights, metallic amount controls the
+   material behavior. Normal maps provide small surface details. The outer
+   contour needs geometry. View tileable textures at least as a 3 × 3 repetition.
+6. **Accept it in the game.** Check it from the usual distance and in motion.
+   Record sources and usage rights in the game repository. Repeat the export from
+   the source so that later changes do not require manual work on the export.
 
-## Erprobt – Grafikänderungen vergleichen
+## Tested – comparing graphics changes
 
-Mit Godot 4.7.2 unter Linux und im Chromium-Webexport ließ sich eine identische
-Eingabefolge bis zum gleichen Simulationszustand wiederholen. Feste Kamerapunkte
-lieferten vergleichbare Bilder. Der Ablauf eignet sich für Vorher-Nachher-Vergleiche.
+With Godot 4.7.2 under Linux and in the Chromium web export, an identical input
+sequence could be repeated up to the same simulation state. Fixed camera points
+produced comparable images. The procedure suits before-and-after comparisons.
 
-- Pro Plattform Auflösung, Renderer, Szene und Eingabefolge konstant halten.
-- Je Durchlauf eine Änderung aktivieren. Bilder am gleichen Simulationstakt sichern.
-- Bildzeiten ohne Aufnahmepausen messen. Stichprobengröße, Mittelwert und
-  95. Perzentil protokollieren. Bei knappen Unterschieden Läufe wiederholen.
-- Spielzustand getrennt vergleichen. Gleiche Endpositionen belegen keine Bildqualität.
-- Software-Rendering kennzeichnen. Daraus lässt sich keine GPU-Leistung ableiten.
+- Keep resolution, renderer, scene and input sequence constant per platform.
+- Activate one change per run. Save the images at the same simulation tick.
+- Measure frame times without pauses for recording. Log sample size, mean and
+  95th percentile. Repeat runs when differences are small.
+- Compare the game state separately. Identical end positions prove nothing about
+  image quality.
+- Label software rendering. No GPU performance can be derived from it.
 
-## Erfahrungen festhalten
+## Recording experience
 
-- **Aufgabe und Vergleich** – Was sollte besser werden, welche Alternative gab es?
-- **Umgebung** – Datum, Versionen, Plattform, Renderer und relevante Hardware.
-- **Wiederholung** – Eingabe, Schritte, Einstellungen und erwartetes Ergebnis.
-- **Befund** – Was funktionierte, was scheiterte, wie viel Nacharbeit blieb?
-- **Empfehlung** – Für welchen Einsatz lohnt sich das Verfahren und wo endet die Aussage?
+- **Task and comparison** – What should get better, and which alternative existed?
+- **Environment** – Date, versions, platform, renderer and relevant hardware.
+- **Repetition** – Input, steps, settings and expected result.
+- **Finding** – What worked, what failed, how much rework remained?
+- **Recommendation** – For which use is the procedure worthwhile, and where does
+  the statement end?
 
-## Grafikwerkzeuge unter WSL2 am 20.12.2026
+## Graphics tools under WSL2 on 2026-12-20
 
-AlmaLinux 9, x86_64, WSLg und Godot 4.7.2. Für grafische Befehle bei fehlender
-Anzeigevariable `export DISPLAY=:0` verwenden. Die Tests liefen außerhalb des Spiels.
+AlmaLinux 9, x86_64, WSLg and Godot 4.7.2. For graphical commands with a missing
+display variable, use `export DISPLAY=:0`. The tests ran outside the game.
 
-- **Blender 4.5.18 LTS** aus dem Linux-Archiv. Mit
-  `blender -b --factory-startup --python-exit-code 1 -P test.py` zwei verschieden
-  hohe Zylinder per Python erzeugt und mit `bpy.ops.export_scene.gltf(filepath='probe.glb')`
-  ausgegeben. Godots GLTFDocument lud beide Objekte. Animationen sind offen.
-- **Material Maker 1.8** aus dem Linux-Archiv. Mit
+- **Blender 4.5.18 LTS** from the Linux archive. With
+  `blender -b --factory-startup --python-exit-code 1 -P test.py`, two cylinders of
+  different heights were created via Python and exported with
+  `bpy.ops.export_scene.gltf(filepath='probe.glb')`. Godot's GLTFDocument loaded
+  both objects. Animations remain open.
+- **Material Maker 1.8** from the Linux archive. With
   `material-maker --export-material --target Godot -o "$PWD/out/" "$PWD/examples/improved_brick.ptex"`
-  das mitgelieferte Beispiel in einen vorhandenen Ordner exportiert. In einem
-  separaten Godot-Projekt nach `godot --headless --editor --import` die TRES-Datei
-  geladen und Albedo, Normalen, Höhe und ORM als Texturen geprüft. Das Beispiel
-  dient nur zum Werkzeugtest.
-- **ImageMagick 7.1.2-31** aus einer eigenen Micromamba-Umgebung mit conda-forge.
-  `magick montage *.png -tile 2x2 -geometry 200x200+2+2 preview.png` erzeugte aus
-  vier Karten eine Übersicht mit 408 × 408 Pixeln.
-- **Krita 5.3.5** als Benutzer-Flatpak von Flathub.
-  `krita --export --export-filename="$PWD/out.png" "$PWD/preview.png"` und
-  `magick compare -metric RMSE preview.png out.png null:` ergaben einen Pixelfehler
-  von null. Krita warnte beim Beenden vor verbliebenen Bildkacheln im Speicher.
-  Ebenenbearbeitung und interaktives Malen bleiben offen.
+  the bundled example was exported into an existing folder. In a separate Godot
+  project, after `godot --headless --editor --import`, the TRES file was loaded and
+  albedo, normals, height and ORM were checked as textures. The example serves only
+  as a tool test.
+- **ImageMagick 7.1.2-31** from its own Micromamba environment with conda-forge.
+  `magick montage *.png -tile 2x2 -geometry 200x200+2+2 preview.png` produced an
+  overview of four maps with 408 × 408 pixels.
+- **Krita 5.3.5** as a user Flatpak from Flathub.
+  `krita --export --export-filename="$PWD/out.png" "$PWD/preview.png"` and
+  `magick compare -metric RMSE preview.png out.png null:` gave a pixel error of
+  zero. Krita warned on exit about image tiles still in memory. Layer editing and
+  interactive painting remain open.
 
-Die AppImages von Krita 5.3.5 und 5.2.11 sowie ImageMagick 7.1.2-38 verlangten
-GLIBC_2.35. Die isolierten Alternativen funktionierten ohne Austausch der Systembibliotheken.
+The AppImages of Krita 5.3.5 and 5.2.11 and ImageMagick 7.1.2-38 required
+GLIBC_2.35. The isolated alternatives worked without replacing system libraries.
 
-**Grenze bei Material Maker 1.8** – Zwei Exporte lieferten pixelgleiche Karten.
-Bei einem davon endete der Prozess erst durch das Zeitlimit nach 35 Sekunden.
-Ein weiterer Versuch brach mit Exit-Code 139 ohne Ausgabe ab. Für unbeaufsichtigte
-Stapelverarbeitung vorerst ungeeignet. Immer in einen leeren Ordner exportieren,
-Prozessstatus prüfen und Dateien separat in Godot laden.
+**Limit with Material Maker 1.8** – Two exports produced pixel-identical maps. In
+one case the process ended only through the time limit after 35 seconds. Another
+attempt aborted with exit code 139 and no output. Unsuitable for unattended batch
+processing for now. Always export into an empty folder, check the process status
+and load the files separately in Godot.
 
-## Deutsche Sprachproben
+## German speech samples
 
-- **Aufgabe und Vergleich** – Eine eigene Figur zuerst frei beschreiben, anschließend
-  mehrere Sätze mit derselben synthetischen Aufnahme als Referenz erzeugen.
-- **Umgebung** – 20.12.2026, Linux unter WSL, Ryzen 7 9700X, Python 3.11,
+- **Task and comparison** – Describe your own character freely first, then generate
+  several sentences with the same synthetic recording as reference.
+- **Environment** – 2026-12-20, Linux under WSL, Ryzen 7 9700X, Python 3.11,
   qwen-tts 0.1.1, PyTorch 2.16.0 CPU, Godot 4.7.2.
-- **Wiederholung** – Mit Qwen3-TTS 12Hz 1.7B VoiceDesign eine kurze deutsche Zeile
-  mit Pointe erzeugen. Zwei Kandidaten auf einer lokalen Seite direkt vergleichen.
-  Favoriten als WAV mit passendem Transkript an das Base-Modell derselben Reihe
-  übergeben. Für Rufe eine eigene expressive Referenz testen. In Godot das Laden
-  und einmalige Abspielen der Clips prüfen.
-- **Befund** – Lokale Erzeugung und Wiedergabe funktionierten. Kürzere Sprechpausen
-  und abschnittsweise Tempoänderungen mit FFmpeg atempo erlaubten direkte Vergleiche
-  bei gleicher Tonhöhe. Ausgeschriebenes Lachen klang teils künstlich. Whisper Base
-  verwechselte Wörter, die Whisper Medium korrekt erkannte.
-- **Empfehlung** – Für vorproduzierte kurze Reaktionen geeignet. Transkription prüft
-  nur die Wortfolge. Ausdruck, Rollenklang und Verständlichkeit im Spiel getrennt
-  beurteilen. Echtzeitfähigkeit wurde nicht geprüft.
+- **Repetition** – With Qwen3-TTS 12Hz 1.7B VoiceDesign, generate a short German
+  line with a punchline. Compare two candidates directly on a local page. Pass the
+  favorites as WAV with a matching transcript to the Base model of the same series.
+  For shouts, test a separate expressive reference. In Godot, check loading and
+  one-time playback of the clips.
+- **Finding** – Local generation and playback worked. Shorter speech pauses and
+  section-wise tempo changes with FFmpeg atempo allowed direct comparisons at the
+  same pitch. Spelled-out laughter sounded partly artificial. Whisper Base confused
+  words that Whisper Medium recognized correctly.
+- **Recommendation** – Suitable for pre-produced short reactions. Transcription
+  checks only the word sequence. Judge expression, role sound and intelligibility
+  in the game separately. Real-time capability was not tested.
 
-## WebGL-Ladepausen von der Spielgeschwindigkeit unterscheiden
+## Separate WebGL loading pauses from game speed
 
-- **Prüfstand** – Godot 4.7.2, Chrome mit SwiftShader und Windows-Chrome mit ANGLE/D3D11 auf einer RX 580. Den aktiven WebGL-Renderer und die tatsächliche Canvasgröße im laufenden Spiel auslesen.
-- **Wiederholung** – Dieselbe Szene im frischen Browserprofil und nach erneutem Laden messen. Beim Levelwechsel den Auslöser, den größten Abstand zwischen zwei Browserbildern und das erste Simulationsbild getrennt erfassen. Beim ersten Schuss den Munitionsverbrauch mitprotokollieren.
-- **Befund** – Mehrere Materialkanäle eines GLB können auf dasselbe Bild zeigen. Bei einer nachträglichen Mipmap-Erzeugung löste jedes unbedachte `get_image()` eine synchrone GPU-Rücklese aus. Wiederverwendung je Textur senkte die Zahl der Zugriffe. Ein verbleibender Stillstand beim ersten Zeichnen hatte eine andere Ursache. Gestaffelte Zeichenbilder hinter der Ladefläche verkürzten die größte Pause, konnten aber die Zeit bis zur Spielbereitschaft verlängern.
+- **Test bench** – Godot 4.7.2, Chrome with SwiftShader and Windows Chrome with
+  ANGLE/D3D11 on an RX 580. Read out the active WebGL renderer and the actual canvas
+  size in the running game.
+- **Repetition** – Measure the same scene in a fresh browser profile and after
+  reloading. On a level change, record the trigger, the largest gap between two
+  browser frames and the first simulation frame separately. On the first shot, also
+  log the ammunition consumption.
+- **Finding** – Several material channels of a GLB can point to the same image.
+  When mipmaps were generated afterwards, every careless `get_image()` triggered a
+  synchronous GPU readback. Reusing the data per texture reduced the number of
+  accesses. A remaining stall on the first draw had a different cause. Staggered
+  draw frames behind the loading screen shortened the largest pause but could
+  extend the time until the game was ready.

@@ -3,9 +3,9 @@ type: Knowledge Concept
 scope: shared
 learner_id: null
 topic_id: null
-title: MCP und Reverse Engineering
-description: Das kleinste Werkzeug wählen, das die offene Frage beantwortet.
-language: de
+title: MCP and reverse engineering
+description: Choose the smallest tool that answers the open question.
+language: en
 status: draft
 tags: [mcp, renderdoc, debugging, reverse-engineering]
 sources:
@@ -25,32 +25,32 @@ last_reviewed: null
 freshness: fast-moving
 ---
 
-# MCP und Reverse Engineering
+# MCP and reverse engineering
 
-[Übersicht](../index.md) · Das kleinste Werkzeug wählen, das die offene Frage beantwortet.
+[Overview](../index.md) · Choose the smallest tool that answers the open question.
 
-## Wann lohnt ein Server?
+## When is a server worthwhile?
 
-Ein Skill beschreibt die Arbeitsschritte. Ein CLI-Befehl kann sie wiederholen. MCP gibt einem Agenten Zugriff auf Werkzeuge und laufende Anwendungen. Für reproduzierbare Exporte zuerst Skripte verwenden. Für Fragen zum aktuellen Editorzustand lohnt ein MCP-Test.
+A skill describes the work steps. A CLI command can repeat them. MCP gives an agent access to tools and running applications. For reproducible exports, use scripts first. For questions about the current state of the editor, an MCP test is worthwhile.
 
-| Frage | Kandidat | Erster Nachweis |
+| Question | Candidate | First evidence |
 |---|---|---|
-| Startet die richtige Szene? | [Coding-Solo Godot MCP](https://github.com/Coding-Solo/godot-mcp) | Projekt starten, absichtliche Fehlermeldung im Testprojekt wiederfinden, stoppen |
-| Was sieht der Spieler? | [slangwald für Godot 4.6](https://github.com/slangwald/godot-mcp) | Button betätigen, Laufzeitbaum und Screenshot vor und nach vergleichen |
-| Welche Objekte liegen im Blender-Editor? | [MCP for Blender](https://github.com/ahujasid/blender-mcp) | Auswahl und Abmessungen mit dem Editor vergleichen. Serienexport anschließend als bpy-Skript sichern. |
-| Funktioniert der Webexport? | [Playwright MCP](https://github.com/microsoft/playwright-mcp) | Menü bedienen, danach dieselbe Folge als festen Browser-Test speichern. Für WebGL-Canvas zusätzlich Spielzustand und Bild ausgeben. |
-| Welcher Renderpass verändert die Farbe? | [RenderDoc MCP](https://github.com/jexerdai/RenderDoc-MCP) | Bekannte Aufnahme öffnen und Bindings eines Draw Calls mit der Oberfläche vergleichen. Python- und RenderDoc-Version abgleichen. |
+| Does it start the right scene? | [Coding-Solo Godot MCP](https://github.com/Coding-Solo/godot-mcp) | Start the project, find a deliberate error message in the test project, stop |
+| What does the player see? | [slangwald for Godot 4.6](https://github.com/slangwald/godot-mcp) | Press a button, compare the runtime tree and screenshot before and after |
+| Which objects are in the Blender editor? | [MCP for Blender](https://github.com/ahujasid/blender-mcp) | Compare selection and dimensions with the editor. Afterwards, save the batch export as a bpy script. |
+| Does the web export work? | [Playwright MCP](https://github.com/microsoft/playwright-mcp) | Operate the menu, then save the same sequence as a fixed browser test. For a WebGL canvas, also output game state and image. |
+| Which render pass changes the color? | [RenderDoc MCP](https://github.com/jexerdai/RenderDoc-MCP) | Open a known capture and compare the bindings of a draw call with the interface. Match the Python and RenderDoc versions. |
 
-[Godot-Anwender berichten](https://www.reddit.com/r/godot/comments/1q463ok/9_tools_9k_tokens_a_minimalist_observationfocused/) sowohl von erfolgreichem Claude-Einsatz als auch von Einrichtungsproblemen. Die Berichte beziehen sich auf das dort vorgestellte Projekt. Keine Übertragung auf die einzelnen Server in der Tabelle. Für Codex und Claude getrennt prüfen, ob Tool-Erkennung, Aufruf und Ergebnis funktionieren.
+[Godot users report](https://www.reddit.com/r/godot/comments/1q463ok/9_tools_9k_tokens_a_minimalist_observationfocused/) both successful Claude use and setup problems. The reports refer to the project presented there, not to the individual servers in the table. For Codex and Claude, check separately whether tool discovery, invocation and results work.
 
-## Analyse eigener oder freigegebener Spiele
+## Analysis of own or shared games
 
-1. **Verhalten rekonstruieren.** Beispiel Sprunggefühl. Bei konstanter Bildrate Eingabeframe, Absprung, Scheitelpunkt und Landung markieren. Frames durch Bilder pro Sekunde teilen. Kurzes und langes Drücken jeweils fünfmal vergleichen. Daraus eine eigene Sollkurve ableiten. Die Messung verrät keine interne Implementierung.
-2. **Asset untersuchen.** Bei verlorenem Unity-Quellprojekt [AssetRipper](https://github.com/AssetRipper/AssetRipper) an einer Kopie des eigenen Builds testen. Ein Mesh und seine Materialzuweisung gegen bekannte Originale vergleichen. Exportierte Daten können Editorinformationen verlieren. Für GLB zuerst [Format und Texturen prüfen](grafik.md).
-3. **Grafikfehler eingrenzen.** Mit [RenderDoc](https://github.com/baldurk/renderdoc) einen fehlerhaften Frame einer unterstützten eigenen Anwendung aufnehmen. Den betroffenen Pixel bis zum zeichnenden Aufruf verfolgen. Eingabetextur, Shader, Tiefentest und Ausgabe mit einem guten Frame vergleichen. Ist schon die Eingabe falsch, beim Import weitersuchen. Für Laufzeitkosten anschließend ohne Capture messen.
+1. **Reconstruct behavior.** Example: jump feel. At a constant frame rate, mark the input frame, takeoff, apex and landing. Divide frames by frames per second. Compare short and long presses five times each. Derive your own target curve from this. The measurement reveals no internal implementation.
+2. **Examine assets.** If the Unity source project is lost, test [AssetRipper](https://github.com/AssetRipper/AssetRipper) on a copy of your own build. Compare a mesh and its material assignment against known originals. Exported data can lose editor information. For GLB, first [check format and textures](grafik.md).
+3. **Narrow down graphics errors.** Use [RenderDoc](https://github.com/baldurk/renderdoc) to capture a faulty frame of a supported application of your own. Trace the affected pixel to the drawing call. Compare the input texture, shader, depth test and output with a good frame. If the input is already wrong, continue the search at import. For runtime costs, measure afterwards without a capture.
 
-## Betrieb
+## Operation
 
-Vor Installation Quelle und Abhängigkeiten lesen, Version fixieren, isolierte Projektkopie ohne Schlüssel verwenden. Lokale Verbindung bevorzugen. Schreibzugriff, beliebige Python-Ausführung und externe Dienste gesondert beurteilen. Ein Prompt allein begrenzt keine Rechte. Bei unerwarteten Änderungen abbrechen und Diff prüfen. Keine fremden Assets übernehmen oder Schutzmechanismen umgehen.
+Before installation, read the source and dependencies, fix the version and use an isolated project copy without keys. Prefer a local connection. Assess write access, arbitrary Python execution and external services separately. A prompt alone does not limit rights. On unexpected changes, abort and check the diff. Do not adopt foreign assets or circumvent protection mechanisms.
 
-Behalten, wenn der Server in zwei frischen Sitzungen dieselbe Diagnose schneller als das Skript liefert. Einrichtung, Kontextverbrauch, Fehlversuche und manuelle Korrekturen mitzählen. [Engine-Auswahl](engines.md)
+Keep the server if it delivers the same diagnosis faster than the script in two fresh sessions. Count setup, context consumption, failed attempts and manual corrections. [Engine selection](engines.md)

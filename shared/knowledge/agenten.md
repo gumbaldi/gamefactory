@@ -3,9 +3,9 @@ type: Knowledge Concept
 scope: shared
 learner_id: null
 topic_id: null
-title: Features und Design über Sitzungen erhalten
-description: Jede wichtige Vorgabe bekommt ein Beispiel und eine Prüfung.
-language: de
+title: Keep features and design across sessions
+description: Every important rule gets an example and a check.
+language: en
 status: draft
 tags: [codex, claude, skills, regression]
 sources:
@@ -22,67 +22,67 @@ last_reviewed: null
 freshness: fast-moving
 ---
 
-# Features und Design über Sitzungen erhalten
+# Keep features and design across sessions
 
-[Übersicht](../index.md) · Jede wichtige Vorgabe bekommt ein Beispiel und eine Prüfung.
+[Overview](../index.md) · Every important rule gets an example and a check.
 
-## Einmal im Spielrepo anlegen
+## Set up once in the game repository
 
-| Datei | Inhalt und Zuständigkeit |
+| File | Content and responsibility |
 |---|---|
-| GAME.md | Zielgruppe, Spielschleife, drei unverzichtbare Eigenschaften, bewusste Grenzen und offene Entscheidungen |
-| STYLE.md | Eigene freigegebene Bilder aus Spielperspektive, Gegenbeispiel mit Begründung, Maßstab, Palette, Licht, Kamerawerte, Klangbeispiele und Mischprioritäten |
-| features/F01.md | Verhalten, Ausnahmen, Testfälle, Szenenpfad und Abnahmestand je Funktion |
-| assets/credits.csv | Datei, Quelle, Urheber, Lizenz und Version, Abrufdatum, Änderungen, Freigabe und erforderlicher Credit |
-| PROGRESS.md | Aktueller spielbarer Stand, offene Fehler, nächster konkreter Test. Begründungen wichtiger Änderungen bei der jeweiligen Vorgabe behalten. |
+| GAME.md | Target audience, core loop, three indispensable qualities, deliberate limits and open decisions |
+| STYLE.md | Approved images of your own from the game's perspective, a counterexample with its reason, scale, palette, light, camera values, sound examples and mixing priorities |
+| features/F01.md | Behavior, exceptions, test cases, scene path and acceptance status per feature |
+| assets/credits.csv | File, source, author, license and version, retrieval date, changes, approval and required credit |
+| PROGRESS.md | Current playable state, open bugs, next concrete test. Keep the reasons for important changes next to the respective rule. |
 
-[Codex liest AGENTS.md](https://developers.openai.com/codex/guides/agents-md/). Für [Claude Code](https://code.claude.com/docs/en/memory) in CLAUDE.md die Zeile `@AGENTS.md` einsetzen. Dadurch steht die gemeinsame Anleitung nur einmal im Repo. In einer frischen Sitzung beide Agenten die relevanten Regeln und den Testbefehl nennen lassen.
+[Codex reads AGENTS.md](https://developers.openai.com/codex/guides/agents-md/). For [Claude Code](https://code.claude.com/docs/en/memory), put the line `@AGENTS.md` into CLAUDE.md. This way the shared instructions exist only once in the repository. In a fresh session, have both agents name the relevant rules and the test command.
 
-### Kopiervorlage für AGENTS.md
+### Template for AGENTS.md
 
 ```md
-Lies GAME.md und PROGRESS.md, dann nur die betroffene Featuredatei.
-Bei sichtbaren oder hörbaren Änderungen lies STYLE.md und öffne die Referenzen.
-Nenne vor dem Editieren die betroffenen IDs und was unverändert bleiben muss.
-Arbeite an einer spielbaren Änderung. Erhalte bestehende lokale Arbeit.
-Führe die hier hinterlegten Projektbefehle für Import, Tests und Zielbuild aus.
-Vergleiche bei gleichem Seed, Eingabeverlauf, Kamerapunkt und Audiopegel.
-Ändere genehmigte Sollwerte und Referenzen nur bei expliziter Designentscheidung.
-Melde Abweichungen und ungetestete Plattformen. Aktualisiere PROGRESS.md.
+Read GAME.md and PROGRESS.md, then only the affected feature file.
+For visible or audible changes, read STYLE.md and open the references.
+Before editing, name the affected IDs and what must remain unchanged.
+Work on a playable change. Preserve existing local work.
+Run the project commands recorded here for import, tests and the target build.
+Compare with the same seed, input sequence, camera point and audio level.
+Change approved target values and references only with an explicit design decision.
+Report deviations and untested platforms. Update PROGRESS.md.
 ```
 
-Unter der Vorlage die tatsächlich erprobten Befehle aus dem Projekt ergänzen. [Godot-Startbeispiel](engines.md). Automatisierbare Bedingungen in CI prüfen, damit sie auch dann gelten, wenn ein Agent eine Anweisung übersieht.
+Below the template, add the commands that have actually been tested in the project. [Godot starting example](engines.md). Check automatable conditions in CI so they still apply when an agent overlooks an instruction.
 
-## Beispiel F01 – verschlossene Tür
+## Example F01 – locked door
 
-- **Regel** Ohne Schlüssel bleibt die Kollision aktiv. Pro Tastendruck ertönt ein kurzes Klacken. Mit Schlüssel öffnet die Tür einmal. Nach Laden bleibt sie offen.
-- **Stil** Griff aus drei Metern im Gegenlicht erkennbar. Kein schwebender Marker. Das Klacken darf den parallel laufenden Dialog nicht verdecken.
-- **Automatisch** Ohne Schlüssel drücken und halten, Anzahl der Soundereignisse und Kollision prüfen. Schlüssel aufnehmen, zweimal drücken, speichern und laden. Türzustand und Durchgang prüfen.
-- **Grafisch und akustisch** Gleiche Auflösung, Kamera, Licht und Lautstärke verwenden. Vorher und nachher nebeneinander ansehen, Dialog mit und ohne Klacken hören. Ereigniszähler belegen keine Verständlichkeit.
-- **Änderung** Bei neuer Farbpalette alle betroffenen Referenzen auflisten. Abweichung erklären und alte Referenz bis zur Freigabe behalten. Bei Fehler zuerst den Testfall sichern, dann reparieren.
+- **Rule** Without a key, the collision stays active. Each key press plays a short click. With the key, the door opens once. After loading, it stays open.
+- **Style** The handle is recognizable from three meters away in backlight. No floating marker. The click must not cover the dialogue that runs in parallel.
+- **Automatic** Without a key, press and hold, then check the number of sound events and the collision. Pick up the key, press twice, save and load. Check the door state and the passage.
+- **Graphic and acoustic** Use the same resolution, camera, light and volume. View before and after side by side, and listen to the dialogue with and without the click. Event counters prove nothing about intelligibility.
+- **Change** With a new color palette, list all affected references. Explain the deviation and keep the old reference until it is approved. For a bug, first secure the test case, then repair it.
 
-## Wiederverwendbare Skills
+## Reusable skills
 
-Nach [Agent-Skills-Spezifikation](https://agentskills.io/specification) als Ordner mit SKILL.md anlegen. Beispiele für die Struktur liefern [OpenAI](https://github.com/openai/skills) und [Anthropic](https://github.com/anthropics/skills). Fremde Skripte und Lizenzen vor Übernahme prüfen. Folgende Namen sind eigene Vorschläge.
+Create each skill as a folder with a SKILL.md, following the [Agent Skills specification](https://agentskills.io/specification). Examples of the structure are provided by [OpenAI](https://github.com/openai/skills) and [Anthropic](https://github.com/anthropics/skills). Check foreign scripts and licenses before adopting them. The following names are our own suggestions.
 
-| Skill | Auslöser | Ergebnis |
+| Skill | Trigger | Result |
 |---|---|---|
-| asset-check | GLB oder Textur geändert | [Importbericht](grafik.md), Maße, Materialprüfung, drei Kamerabilder |
-| audio-check | Neue Stimme, Musik oder Effekt | [Hörtest](audio.md), Loopgrenzen, Rechte und offene Abweichungen |
-| feature-check | Spielverhalten geändert | Soll-Ist-Tabelle je ID, Testausgabe und manuelle Restprüfung |
+| asset-check | GLB or texture changed | [Import report](grafik.md), dimensions, material check, three camera images |
+| audio-check | New voice, music or effect | [Listening test](audio.md), loop boundaries, rights and open deviations |
+| feature-check | Gameplay behavior changed | Target-versus-actual table per ID, test output and the remaining manual check |
 
-### Beispiel für feature-check/SKILL.md
+### Example feature-check/SKILL.md
 
 ```md
 ---
 name: feature-check
-description: Prüft nach Gameplay-Änderungen die betroffenen Features gegen die freigegebenen Regeln.
+description: Checks the affected features against the approved rules after gameplay changes.
 ---
-1. Ordne den Git-Diff den Feature-IDs zu. Nenne unklare Zuordnungen.
-2. Lies die Sollwerte und führe die zugehörigen Projektprüfungen aus.
-3. Spiele Erfolgsfall, Fehlerfall und Laden erneut durch, soweit anwendbar.
-4. Berichte je ID Soll, Ist, Beleg und bestanden, fehlgeschlagen oder offen.
-5. Belasse Sollwerte und Referenzdateien unverändert.
+1. Map the Git diff to feature IDs. Name unclear assignments.
+2. Read the target values and run the associated project checks.
+3. Replay the success case, the failure case and loading again, where applicable.
+4. Report per ID: target, actual, evidence, and passed, failed or open.
+5. Leave target values and reference files unchanged.
 ```
 
-Bei fehlender Laufzeitsicht gezielt [MCP](analyse.md) ergänzen. Erste spielbare Szene vollständig abnehmen, bevor der Agent zehn Varianten erzeugt.
+Where runtime visibility is missing, add [MCP](analyse.md) selectively. Fully accept the first playable scene before the agent generates ten variants.

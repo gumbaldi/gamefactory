@@ -1,15 +1,15 @@
-# HUD und Menüs entwerfen
+# Design HUD and menus
 
-Vorschlag für eine Vorschau im echten Bildausschnitt. Zeige die wichtigsten Informationen über einer ruhigen und einer unruhigen Spielszene. Beschreibe, was zuerst auffallen muss, welche Handlung folgt und was bis zur Interaktion warten kann.
+Proposal for a preview in the real screen section. Show the most important information over a calm and a busy game scene. Describe what must catch attention first, which action follows, and what can wait until interaction.
 
-| Situation | Entwurf und Gegenprobe |
+| Situation | Draft and counter-check |
 |---|---|
-| Gefahr während des Spiels | Warnung neben der relevanten Anzeige platzieren. Bleiben Ziel, Gegner und Fluchtweg sichtbar? |
-| Menü mit mehreren Zuständen | Fokus, Auswahl, Sperre und laufende Aktion getrennt darstellen. Kann der Fokus auf einer anderen Option liegen als die aktuelle Auswahl? |
-| Andere Eingabegeräte | Aktive Belegung anzeigen. Fokusfolge, Zurück, Touch-Flächen und verdeckende Finger bei den unterstützten Eingabearten prüfen. |
-| Wenig Platz | Kleinste Zielansicht, breite Zahlen, lange Übersetzung und vergrößerte Schrift kombinieren. Prüfen, ob Werte und Einheiten zusammenbleiben. |
-| Bewegung und Farbe | Animation anhalten und Farbe entziehen. Bleiben Warnung, Fortschritt und Verfügbarkeit durch Text oder Form unterscheidbar? |
+| Danger during play | Place the warning next to the relevant display. Remain the target, enemy and escape route visible? |
+| Menu with several states | Show focus, selection, lock and running action separately. Can the focus sit on a different option than the current selection? |
+| Other input devices | Show the active binding. Check focus order, back, touch areas and fingers covering content for the supported input types. |
+| Little space | Combine the smallest target view, wide numbers, a long translation and an enlarged font. Check that values and units stay together. |
+| Motion and color | Pause the animation and remove the color. Do warning, progress and availability remain distinguishable through text or shape? |
 
-Beispiel für einen Heiltrank mit Bestand null. Das Symbol bleibt zur Orientierung sichtbar, die Zahl bleibt lesbar, der Fokusrahmen bleibt unabhängig von der Sperrmarkierung. Beim Aufheben eines Tranks wechselt die Verfügbarkeit ohne Layoutsprung. Prüfe auch den Rückweg nach Verbrauch.
+Example: a healing potion with a stock of zero. The symbol stays visible for orientation, the number remains legible, and the focus frame stays independent of the lock marker. When a potion is picked up, the availability changes without a layout jump. Also check the way back after use.
 
-Erst die nötigen [Grafikbausteine](ui-assets.md) ableiten, wenn diese Zustände bekannt sind.
+Derive the necessary [graphic components](ui-assets.md) only once these states are known.

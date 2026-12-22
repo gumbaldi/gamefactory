@@ -1,17 +1,17 @@
-# Visuelle Identität entwickeln
+# Develop a visual identity
 
-Vorschlag für den Projektstart und größere Stiländerungen. Die [Styleguide-Vorlage](../../templates/STYLEGUIDE.md) im Spielrepo ausfüllen. Entwurf, freigegebene Referenz und Aufnahme aus dem Spiel getrennt kennzeichnen.
+Proposal for the project start and for larger style changes. Fill in the [styleguide template](../../templates/STYLEGUIDE.md) in the game repository. Mark drafts, approved references and captures from the game separately.
 
-## Vom Spielgefühl zur sichtbaren Regel
+## From the play feeling to the visible rule
 
-Beginne mit einer Entscheidung unter realen Bedingungen. Muss der Spieler bei schneller Fahrt einen Ausgang erkennen, zeige denselben Straßenabschnitt einmal mit markanter Torsilhouette und einmal mit beleuchteter Fahrspur. Halte Kamera, Verkehr und Geschwindigkeit gleich. Prüfe, wann die Abzweigung erkennbar wird und ob die Markierung auch bei Regen funktioniert.
+Begin with a decision under real conditions. If the player must recognize an exit at high speed, show the same road section once with a distinctive gate silhouette and once with an illuminated lane. Keep camera, traffic and speed constant. Check when the turn becomes recognizable and whether the marking also works in rain.
 
-Leite aus der gewählten Variante eine wiederverwendbare Regel ab. Etwa „Offene Ausfahrten haben eine durchgehende Bodenspur. Reklame endet oberhalb der Fahrbahn.“ Halte ein Gegenbeispiel fest, etwa ein Werbestreifen, der in eine Sackgasse weist. Ergänze eine Ausnahme nur mit erkennbarem Zweck.
+Derive a reusable rule from the chosen variant, for example: "Open exits have a continuous floor lane. Advertising ends above the roadway." Record a counterexample, such as an advertising strip that points into a dead end. Add an exception only with a recognizable purpose.
 
-## Eine Serie vorbereiten
+## Prepare a series
 
-- Wähle ein typisches und ein schwieriges Motiv. Vergleiche zuerst ein Muster mit der Referenz unter gleichem Licht, Blickwinkel und Maßstab.
-- Prüfe Silhouette in der Ferne, Material und Konturen in der Nähe sowie Lesbarkeit in Bewegung. Lege fest, welche Merkmale alle Varianten teilen und welche sich unterscheiden dürfen.
-- Zeige die Vorschau bei offener Richtung vor der Serienproduktion. Übertrage bestätigte Entscheidungen in die Projektvorlage. Vergleiche die erste integrierte Variante erneut mit dem Entwurf.
+- Choose one typical and one difficult motif. First compare one pattern with the reference under the same light, viewing angle and scale.
+- Check the silhouette at a distance, the material and contours up close, and legibility in motion. Define which features all variants share and which may differ.
+- Show the preview while the direction is still open, before series production. Transfer confirmed decisions into the project template. Compare the first integrated variant again with the draft.
 
-Vertiefungen für [UI](ui-design.md), [3D-Modelle](grafik.md) und [Designkritik](../../skills/game-improve/references/design.md).
+Deeper guides: [UI](ui-design.md), [3D models](grafik.md) and [design critique](../../skills/game-improve/references/design.md).

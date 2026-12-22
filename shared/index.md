@@ -2,34 +2,35 @@
 type: Shared Learning Library
 ---
 
-# Spieleentwicklung mit freien Werkzeugen
+# Game development with free tools
 
-[Gamefactory](../README.md) · [Werkzeugkatalog](../WERKZEUGE.md) · [Praxisergebnisse](../PRAXIS.md)
+[Gamefactory](../README.md) · [Tool catalog](../WERKZEUGE.md) · [Practice results](../PRAXIS.md)
 
-| Frage | Einstieg | Erste Wahl |
+| Question | Entry point | First choice |
 |---|---|---|
-| Welche Engine passt zum Spiel? | [Engine-Vergleich](knowledge/engines.md) | Godot 4 und GDScript für 3D, Phaser für kleine 2D-Webspiele |
-| Wie bleiben Features und Stil erhalten? | [Projektvorlage und Skill](knowledge/agenten.md) | Gemeinsame Regeln, Referenzszene und Regressionstests |
-| Wie entsteht ein einheitlicher Spielstil? | [Art Direction](knowledge/design.md) und [Styleguide](../templates/STYLEGUIDE.md) | Muster im Spielkontext vergleichen |
-| Wie entstehen HUD und Menüs? | [UI-Design](knowledge/ui-design.md) und [UI-Grafiken](knowledge/ui-assets.md) | Zustände vor den Einzelgrafiken planen |
-| Wie entstehen Modelle und Materialien? | [3D und Texturen](knowledge/grafik.md) | Blender, Krita, Ucupaint, GLB |
-| Wie klingt das Spiel eigenständig? | [Musik, SFX und Sprache](knowledge/audio.md) | LMMS, eigene Aufnahmen, Audacity, lokale Sprachproben |
-| Wie kann der Agent laufende Spiele untersuchen? | [MCP und Reverse Engineering](knowledge/analyse.md) | Erst CLI und Messdaten, dann gezielte Editor- oder Frame-Analyse |
+| Which engine fits the game? | [Engine comparison](knowledge/engines.md) | Godot 4 and GDScript for 3D, Phaser for small 2D web games |
+| How do features and style stay consistent? | [Project template and skill](knowledge/agenten.md) | Shared rules, reference scene and regression tests |
+| How does a consistent game style emerge? | [Art direction](knowledge/design.md) and [styleguide](../templates/STYLEGUIDE.md) | Compare patterns in the game context |
+| How are HUD and menus created? | [UI design](knowledge/ui-design.md) and [UI graphics](knowledge/ui-assets.md) | Plan the states before the individual graphics |
+| How are models and materials created? | [3D and textures](knowledge/grafik.md) | Blender, Krita, Ucupaint, GLB |
+| How does the game get a distinct sound? | [Music, SFX and speech](knowledge/audio.md) | LMMS, own recordings, Audacity, local speech samples |
+| How can the agent examine running games? | [MCP and reverse engineering](knowledge/analyse.md) | First CLI and measurement data, then targeted editor or frame analysis |
 
-## Recherche und Pflege
+## Research and maintenance
 
-Stand 21.12.2026. Auswahl für kleine Projekte mit möglichst geringen laufenden Kosten.
-Quelloffene lokale Werkzeuge haben Vorrang. Kosten für Hardware, Modelle und
-Agentenzugänge separat betrachten. Kostenlose Nutzung, offene Software und
-Veröffentlichungsrechte an Inhalten getrennt bewerten.
+As of 2026-12-21. Selection for small projects with the lowest possible ongoing
+costs. Open-source local tools take priority. Costs for hardware, models and agent
+access are considered separately. Free use, open software and publication rights
+for content are assessed separately.
 
-Gezielte Auswahl aus Projektdokumentation, Repositories, Modellkarten und
-Reddit-Diskussionen von 2026. Die verlinkten Diskussionen zeigen einzelne
-Arbeitsweisen und Gegenbeispiele. Sie erlauben keine Aussage über Marktanteile.
-Projektangaben belegen angebotene Funktionen. Eigene Versuche sind im
-Praxisleitfaden gesondert dokumentiert. Die neuen Seiten sind Rechercheentwürfe.
+The selection is based on project documentation, repositories, model cards and
+Reddit discussions from 2026. The linked discussions show individual ways of
+working and counterexamples. They allow no statement about market shares. Project
+information proves the functions offered. Our own experiments are documented
+separately in the practice guide. The new pages are research drafts.
 
-Nach dem [University-Modell](https://github.com/gumbaldi/university/blob/main/SETUP.md)
-die passende Wissensseite samt Quellen aktualisieren. Vor Installation Versionsstand,
-Wartung und Lizenz erneut prüfen. Erst nach fachlicher Prüfung den Prüfstatus ändern.
-Persönliche Fortschritte und konkrete Projektentscheidungen bleiben außerhalb dieser Bibliothek.
+Following the [University model](https://github.com/gumbaldi/university/blob/main/SETUP.md),
+update the matching knowledge page and its sources. Before installation, check the
+version status, maintenance and license again. Change the review status only after
+a professional review. Personal progress and concrete project decisions stay
+outside this library.

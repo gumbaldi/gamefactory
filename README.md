@@ -1,101 +1,101 @@
 # Gamefactory
 
-[Wissensbibliothek](shared/index.md) · [Projektstart mit Codex und Claude](shared/knowledge/agenten.md)
+[Knowledge library](shared/index.md) · [Getting started with Codex and Claude](shared/knowledge/agenten.md)
 
-Projektübergreifendes Handbuch für die Spieleentwicklung. Wer eine Aufgabe lösen will,
-findet im [Werkzeugkatalog](WERKZEUGE.md) eine erste Wahl, Alternativen und einen
-kleinen Eignungstest. Der [Praxisleitfaden](PRAXIS.md) beschreibt den Weg vom
-Entwurf bis zur Prüfung im Spiel.
+Cross-project handbook for game development. If you want to solve a task, the
+[tool catalog](WERKZEUGE.md) offers a first choice, alternatives and a small
+suitability test. The [practice guide](PRAXIS.md) describes the path from the
+draft to the check in the game.
 
-## Was gehört wohin?
+## What belongs where?
 
-- **Hier** sammeln wir übertragbare Verfahren, Werkzeugvergleiche, wiederholbare
-  Prüfungen und bekannte Grenzen. Auch ein gescheiterter Versuch kann Zeit sparen.
-- **Im Spielrepo** bleiben Stil, Figuren, Assets, Lizenzeinträge, konkrete Pfade,
-  lokale Installationsstände, Aufgaben, Messdaten und Entscheidungen.
-- Andere Projekte können in ihrer Arbeitsanleitung auf dieses Repo verweisen.
-  Bei benachbarten Checkouts liegt der Einstieg unter `../gamefactory/README.md`.
-  Die Vorgaben des jeweiligen Spiels haben Vorrang.
+- **Here** we collect reusable methods, tool comparisons, repeatable checks and
+  known limits. Even a failed attempt can save time.
+- **In the game repository** stay the style, characters, assets, license entries,
+  concrete paths, local installation states, tasks, measurement data and decisions.
+- Other projects can refer to this repository in their working instructions.
+  With neighboring checkouts, the entry point is `../gamefactory/README.md`.
+  The rules of the respective game take precedence.
 
-## Wie belastbar ist eine Empfehlung?
+## How reliable is a recommendation?
 
-**Erprobt** bedeutet, dass der beschriebene Einsatz in einem Spielprojekt
-funktioniert hat. Das sagt nichts über andere Plattformen oder Versionen aus.
-**Vorschlag** bezeichnet eine begründete Werkzeugwahl mit offenem Praxistest.
-**Kandidat** bedeutet, dass selbst die Eignung für den eigenen Betrieb offen ist.
+**Tested** means that the described use has worked in a game project. This says
+nothing about other platforms or versions. **Proposal** denotes a reasoned tool
+choice with an open practical test. **Candidate** means that even the suitability
+for your own setup is still open.
 
-Eine Installation allein ist kein Praxistest. Bei neuen Erkenntnissen den passenden
-Eintrag aktualisieren und die [Vorlage](PRAXIS.md#erfahrungen-festhalten) verwenden.
+An installation alone is not a practical test. When you have new findings, update
+the matching entry and use the [template](PRAXIS.md#recording-experience).
 
-## Spielekritik und Benchmark
+## Game criticism and benchmark
 
-[game-critic](skills/game-critic/SKILL.md) führt eine [Redaktion mit zehn Perspektiven](skills/game-critic/references/editorial.md). Grafik, Audio und Spielgefühl bekommen eigene Prüfungen. Die Rezension erklärt, was das Spiel auszeichnet, wo es seine Ziele verfehlt und welcher Versuch sich zuerst lohnt. Der [Benchmark](skills/game-critic/references/benchmark.md) vergleicht passende Rubriken unter gleichen Bedingungen. [Lektüre und Quellen](skills/game-critic/references/reading.md)
+[game-critic](skills/game-critic/SKILL.md) runs an [editorial team with ten perspectives](skills/game-critic/references/editorial.md). Graphics, audio and game feel get their own checks. The review explains what the game does well, where it misses its goals and which attempt is worth trying first. The [benchmark](skills/game-critic/references/benchmark.md) compares suitable rubrics under the same conditions. [Reading and sources](skills/game-critic/references/reading.md)
 
 - `$game-critic Review the opening. What should we preserve and what should we change first?`
 - `$game-critic Benchmark the first round and save the record to reviews/start.json in the game repository.`
 - `$game-critic Repeat the benchmark from reviews/start.json. Explain gains, regressions and open questions.`
 
-## Ein Studio zusammenstellen
+## Assemble a studio
 
-[game-factory](skills/game-factory/SKILL.md) arbeitet als Game Director und leitender Game Designer. Er wählt für die Aufgabe Spezialisten aus, verteilt die Arbeit und prüft das Zusammenspiel. Er übernimmt auch das Projektmanagement. Sieben Fachrollen stehen zur Auswahl, von Game Design über Story, Grafik, UI/UX, Audio und Programmierung bis zu Test und Analyse. Die [Teambeispiele](skills/game-factory/references/examples.md) zeigen auch die Mehrfachbesetzung einer Rolle.
+[game-factory](skills/game-factory/SKILL.md) works as Game Director and lead game designer. For the task, it selects specialists, distributes the work and checks how the parts fit together. It also handles project management. Seven specialist roles are available, from game design through story, graphics, UI/UX, audio and programming to testing and analysis. The [team examples](skills/game-factory/references/examples.md) also show how to staff one role more than once.
 
 - `$game-factory Plan a small team for the first playable prototype. Planning only.`
 - `$game-factory Build the workshop. Assign separate 3D artists to machinery and hand tools. Test both together in the game.`
 
-Die [Zusammenarbeit](skills/game-factory/references/team.md) regelt direkte Nachrichten, fachliche Freigaben und die Übernahme von Ergebnissen. Für die Spezialisten gibt es [Werkzeuganleitungen](skills/game-factory/references/tools.md) und eine [Blender-Werkstatt](skills/game-factory/references/blender.md). Grafik und UI/UX verwenden für Gestaltungsaufträge den verfügbaren Skill game-design-visual.
+The [collaboration rules](skills/game-factory/references/team.md) cover direct messages, specialist approvals and the adoption of results. For the specialists there are [tool guides](skills/game-factory/references/tools.md) and a [Blender workshop](skills/game-factory/references/blender.md). For design tasks, graphics and UI/UX use the available skill game-design-visual.
 
-### Wiederverwendbare Stimmen
+### Reusable voices
 
-Der [Stimmkatalog](skills/game-voice-production/references/voice-catalog.md) dokumentiert Modelle, Einstellungen, Regieanweisungen und Hörbewertungen getrennt von privaten Aufnahmen.
+The [voice catalog](skills/game-voice-production/references/voice-catalog.md) documents models, settings, direction notes and listening ratings, kept separate from private recordings.
 
-[game-voice-production](skills/game-voice-production/SKILL.md) macht die Stimmprobe zum Ausgangspunkt für neue Dialoge. Die private [Stimmbibliothek](skills/game-voice-production/references/library.md) enthält nur Profile, mit denen der Generator bereits einen neuen Satz erzeugt hat. Modellstand, Eingaben und Einstellungen reisen beim Export mit. Die [Qwen-Werkstatt](skills/game-voice-production/references/voice-design.md) erklärt, wie man Stimmklang und Spielweise getrennt prüft.
+[game-voice-production](skills/game-voice-production/SKILL.md) makes the voice sample the starting point for new dialogue. The private [voice library](skills/game-voice-production/references/library.md) contains only profiles that the generator has already used to create a new line. Model version, inputs and settings travel with the export. The [Qwen workshop](skills/game-voice-production/references/voice-design.md) explains how to check voice timbre and delivery separately.
 
 - `$game-voice-production Compare two authorized profiles on the same new line and keep the original voices unchanged.`
 
-### Projektdokumentation und technische Prüfungen
+### Project documentation and technical checks
 
-Die Skills lesen bei Bedarf zwei optionale Seiten im jeweiligen Spielrepo. `.gamefactory/README.md` zeigt Menschen den Spielweg und das erwartete Ergebnis. `.gamefactory/agents.md` führt Agenten zu den zuständigen Modulen, lokalen Regeln und Prüfungen. Die [Dokumentationsregeln](skills/game-factory/references/documentation.md) beschreiben, wann die Seiten aktualisiert werden.
+The skills read two optional pages in the respective game repository when needed. `.gamefactory/README.md` shows people the path through the game and the expected result. `.gamefactory/agents.md` guides agents to the responsible modules, local rules and checks. The [documentation rules](skills/game-factory/references/documentation.md) describe when the pages are updated.
 
-| Fragestellung | Anleitung |
+| Question | Guide |
 |---|---|
-| Wie bleibt eine Entscheidung nach dem Zusammenführen zweier Erzählwege spürbar? | [Dramaturgie, Figurenentwicklung und verzweigte Geschichten](skills/game-factory/references/story.md) |
-| Was passiert bei Controller-Ausfall, Sprachwechsel oder stummem Ton? | [Bedienung, Barrierefreiheit und Lokalisierung](skills/game-factory/references/interaction.md) |
-| Wie prüfen wir zufällig erzeugte Level und langfristige Belohnungen? | [Levelaufbau, Fortschritt und Spielökonomie](skills/game-factory/references/progression.md) |
-| Warum stockt die Verfolgung nach einem Raumwechsel oder dem Laden eines Spielstands? | [Gegnerverhalten, Physik und Spielstände](skills/game-factory/references/agents-and-saves.md) |
-| Wie finden wir Sackgassen und erkennen festgefahrene Testläufe? | [Wegprüfung, Testbots und Langzeittests](skills/game-factory/references/playtesting.md) |
-| Warum reagieren Kamera und Spielfigur unterschiedlich? | [Engine-Programmierung](skills/game-factory/references/engine.md) |
-| Wann sehen zwei Spieler denselben Stand? | [Netzwerk und Multiplayer](skills/game-factory/references/network.md) |
-| Wo entstehen Aussetzer und wie messen wir sie? | [Performance und Messwerkzeug](skills/game-factory/references/performance.md) |
-| Wie prüfen wir Figuren und Oberflächen in Bewegung? | [Figuren, Animation und Materialien](skills/game-factory/references/characters.md) |
-| Wie beurteilen wir Stimmen, Musik und Mischung? | [Audioproduktion](skills/game-factory/references/audio-production.md) |
-| Welche Aussage trägt welcher Test? | [Spieltests und Abnahme](skills/game-factory/references/testing.md) |
+| How does a decision stay noticeable after two story paths merge? | [Drama, character development and branching stories](skills/game-factory/references/story.md) |
+| What happens on controller loss, a language switch or muted sound? | [Controls, accessibility and localization](skills/game-factory/references/interaction.md) |
+| How do we test randomly generated levels and long-term rewards? | [Level layout, progression and game economy](skills/game-factory/references/progression.md) |
+| Why does the chase stall after a room change or after loading a save? | [Enemy behavior, physics and saves](skills/game-factory/references/agents-and-saves.md) |
+| How do we find dead ends and recognize stuck test runs? | [Route checks, test bots and long-running tests](skills/game-factory/references/playtesting.md) |
+| Why do the camera and the player character react differently? | [Engine programming](skills/game-factory/references/engine.md) |
+| When do two players see the same state? | [Networking and multiplayer](skills/game-factory/references/network.md) |
+| Where do stutters occur and how do we measure them? | [Performance and measurement tools](skills/game-factory/references/performance.md) |
+| How do we check characters and surfaces in motion? | [Characters, animation and materials](skills/game-factory/references/characters.md) |
+| How do we judge voices, music and the mix? | [Audio production](skills/game-factory/references/audio-production.md) |
+| Which statement does which test support? | [Playtests and acceptance](skills/game-factory/references/testing.md) |
 
-## Bestehendes Spiel verbessern
+## Improve an existing game
 
-Den [Skill game-improve](skills/game-improve/SKILL.md) im Spielprojekt aufrufen.
-Er nutzt [Spieltests](skills/game-improve/references/playtests.md) für Gameplay,
-Bedienung, Grafik, Ton, Performance und gespeicherten Fortschritt.
-Zur Gesamtprüfung gehören außerdem [Game Design](skills/game-improve/references/game-design.md),
-[Story und Questlogik](skills/game-improve/references/story.md),
-[Schwierigkeitsgrade](skills/game-improve/references/balance.md) sowie
-[Spielwelt und Grafikfehler](skills/game-improve/references/world.md).
+Call the [game-improve skill](skills/game-improve/SKILL.md) in the game project.
+It uses [playtests](skills/game-improve/references/playtests.md) for gameplay,
+controls, graphics, sound, performance and saved progress.
+The overall review also includes [game design](skills/game-improve/references/game-design.md),
+[story and quest logic](skills/game-improve/references/story.md),
+[difficulty levels](skills/game-improve/references/balance.md) and
+[game world and graphics defects](skills/game-improve/references/world.md).
 
 - `$game-improve Review the opening and prioritize the biggest issues. Report only.`
 - `$game-improve Improve enemy readability in the first level. Preserve the style and difficulty. Compare before and after.`
 
-Für Stiltreue und UI gibt es die [visuelle Prüfung](skills/game-improve/references/design.md).
+For style consistency and UI, see the [visual review](skills/game-improve/references/design.md).
 
-## Spiel visuell gestalten
+## Give the game a visual style
 
-[game-design-visual](skills/game-design-visual/SKILL.md) begleitet Entwurf und Umsetzung. Die [Styleguide-Vorlage](templates/STYLEGUIDE.md) gehört ausgefüllt ins Spielrepo.
+[game-design-visual](skills/game-design-visual/SKILL.md) supports design and implementation. The [styleguide template](templates/STYLEGUIDE.md) belongs in the game repository, filled in.
 
 - `$game-design-visual Design two HUD alternatives for the same combat scene. Show only the preview first.`
 - `$game-design-visual Implement the approved menu and test focus and disabled options.`
 
-## Lokale Einrichtung
+## Local setup
 
-Alle Skills sind auf Englisch geschrieben und antworten in deiner Sprache. Für die Nutzung in anderen Repos auf demselben Rechner die gewünschten Ordner einmal vom Gamefactory-Repo aus verlinken.
-Bestehende Verknüpfungen vorher prüfen.
+All skills are written in English and reply in your language. To use them in other repositories on the same machine, link the desired folders once from the Gamefactory repository.
+Check existing links beforehand.
 
 ```bash
 mkdir -p ~/.codex/skills

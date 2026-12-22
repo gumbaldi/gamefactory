@@ -1,55 +1,55 @@
-# Werkzeugkatalog
+# Tool catalog
 
-[Übersicht](README.md) · [Praxisleitfaden](PRAXIS.md)
+[Overview](README.md) · [Practice guide](PRAXIS.md)
 
-Die erste Wahl richtet sich nach dem Ergebnis, das im Spiel gebraucht wird.
-Die Tabellen sind keine gemeinsame Installationsliste.
+The first choice depends on the result the game needs.
+The tables are not a shared installation list.
 
-## 3D und Darstellung
+## 3D and rendering
 
-| Aufgabe | Erste Wahl | Stand und Prüfung |
+| Task | First choice | Status and check |
 |---|---|---|
-| Spielbare Szene, Beleuchtung, Shader und Import | Godot 4 | Erprobt für 3D-Szenen unter Linux und im Browser. Den konkreten Import separat testen. |
-| Einfache geometrische Platzhalter oder viele Varianten | GDScript mit Godot-Primitiven oder SurfaceTool | Erprobt. Maße und Silhouette aus Spielentfernung prüfen. Bei aufwendigen Formen zu Blender wechseln. |
-| Ausgearbeitete Modelle, UVs, Skelett und Animation | Blender | Vorschlag. Ein Modell als GLB exportieren und Größe, Drehpunkt, Materialien und gegebenenfalls Animation in der Engine prüfen. |
-| Wiederkehrende Bauteile, Varianten und Vorschauen | Blender mit Python (bpy) | GLB-Export erprobt. Zwei Varianten ohne Bedienung der Oberfläche erzeugen, erneut exportieren und die Ergebnisse vergleichen. |
+| Playable scene, lighting, shaders and import | Godot 4 | Tested for 3D scenes under Linux and in the browser. Test the specific import separately. |
+| Simple geometric placeholders or many variants | GDScript with Godot primitives or SurfaceTool | Tested. Check dimensions and silhouette at play distance. For elaborate shapes, switch to Blender. |
+| Detailed models, UVs, skeleton and animation | Blender | Proposal. Export one model as GLB and check size, pivot, materials and, if applicable, animation in the engine. |
+| Recurring parts, variants and previews | Blender with Python (bpy) | GLB export tested. Generate two variants without operating the interface, export again and compare the results. |
 
-## Bilder und Oberflächen
+## Images and surfaces
 
-| Aufgabe | Erste Wahl | Stand und Prüfung |
+| Task | First choice | Status and check |
 |---|---|---|
-| Malerei, Konzeptbilder überarbeiten, Texturdetails | Krita | PNG-Export erprobt. Ebenen erhalten und den PNG-Export in Spielgröße beurteilen. |
-| Logos, Symbole, Schilder und HUD | Inkscape | Vorschlag. SVG als Quelle behalten und Lesbarkeit bei kleinster Anzeigegröße prüfen. |
-| Masken, Freistellen und Korrekturen an Rasterbildern | GIMP | Vorschlag. Transparente Kanten vor hellem und dunklem Grund prüfen. Nur ergänzen, wenn der vorhandene Editor nicht ausreicht. |
-| Wiederholbare, kachelbare PBR-Materialien | Material Maker | Godot-Export instabil. Farb-, Normalen- und Rauheitskarten auf einer großen Fläche unter bewegtem Licht prüfen. |
-| Viele Bilder skalieren, konvertieren und zu Vergleichstafeln zusammenstellen | ImageMagick | Vergleichstafel erprobt. In separaten Ausgabeordner schreiben und Maße, Alpha und Farberhalt stichprobenartig prüfen. |
+| Painting, reworking concept art, texture details | Krita | PNG export tested. Keep layers and assess the PNG export at game size. |
+| Logos, icons, signs and HUD | Inkscape | Proposal. Keep the SVG as source and check legibility at the smallest display size. |
+| Masks, cutouts and corrections to raster images | GIMP | Proposal. Check transparent edges on light and dark backgrounds. Add it only if the existing editor is not sufficient. |
+| Repeatable, tileable PBR materials | Material Maker | Godot export unstable. Check color, normal and roughness maps on a large surface under moving light. |
+| Scale many images, convert them and assemble comparison sheets | ImageMagick | Comparison sheet tested. Write to a separate output folder and spot-check dimensions, alpha and color fidelity. |
 
-## Generative Werkzeuge
+## Generative tools
 
-| Aufgabe | Werkzeug | Stand und Prüfung |
+| Task | Tool | Status and check |
 |---|---|---|
-| Stilrichtungen, Farbvarianten und Modellvorlagen | Bildgenerierung in ChatGPT | Vorschlag. Gleichen Bildaufbau vorgeben, Varianten vergleichen und Widersprüche zwischen Ansichten korrigieren. |
-| Lokale Bildvarianten mit wiederholbaren Arbeitsschritten | ComfyUI | Kandidat. Hardware und Modellrechte prüfen, dann Workflow, Modellversion und Startwert sichern und erneut ausführen. |
-| Grobe 3D-Form aus einem Einzelbild | TripoSR | Kandidat. Rückseite und Zeit bis zum bereinigten Modell prüfen. |
-| Alternative 3D-Entwürfe aus Bildvorlagen | Hunyuan3D und TRELLIS | Kandidaten. Dieselbe Vorlage verwenden und Geometrie, Oberflächen, Speicherbedarf und Nacharbeit je Modellversion vergleichen. |
+| Style directions, color variants and model templates | Image generation in ChatGPT | Proposal. Specify the same image composition, compare variants and correct contradictions between views. |
+| Local image variants with repeatable work steps | ComfyUI | Candidate. Check hardware and model rights, then save and rerun the workflow, model version and seed. |
+| Rough 3D shape from a single image | TripoSR | Candidate. Check the back side and the time until a cleaned model. |
+| Alternative 3D drafts from image references | Hunyuan3D and TRELLIS | Candidates. Use the same reference and compare geometry, surfaces, memory requirements and rework per model version. |
 
-Vor der Auswahl eines lokalen Modells Betriebssystem, GPU, Grafikspeicher und
-Nutzungsbedingungen für Software, Modellgewichte und Ergebnisse getrennt prüfen.
-Für den Vergleich zählt die Zeit bis zum brauchbaren Spielobjekt einschließlich
-Korrekturen, UVs, Material und Export. Bei einfachen Formen direktes Modellieren
-als Vergleich einbeziehen.
+Before choosing a local model, check the operating system, GPU, graphics memory and
+terms of use for the software, model weights and outputs separately. For the
+comparison, what counts is the time until a usable game object, including
+corrections, UVs, material and export. For simple shapes, include direct modeling
+as a comparison.
 
-## Tests und Auslieferung
+## Tests and delivery
 
-| Aufgabe | Werkzeug | Stand und Prüfung |
+| Task | Tool | Status and check |
 |---|---|---|
-| Spiellogik reproduzierbar prüfen | Godot im Headless-Modus | Erprobt für automatisierte Tests. Für Bildqualität zusätzlich grafisch starten. |
-| Webexport lokal bereitstellen | Python 3 mit http.server | Erprobt für einfache statische Tests auf Loopback. Für besondere Header oder HTTPS den Zielbetrieb nachstellen. |
-| Browser steuern, Bilder und Messdaten aufzeichnen | Node.js mit Playwright und Chromium | Erprobt für feste Kamerapunkte und Eingabefolgen. Browser und tatsächlichen Renderer protokollieren. |
-| Lokale Auslieferung mit HTTPS und definierten Headern prüfen | nginx | Erprobt für Webtests. Antworten und Start im frischen Browserprofil kontrollieren. |
+| Check game logic reproducibly | Godot in headless mode | Tested for automated tests. For image quality, also start the game graphically. |
+| Serve a web export locally | Python 3 with http.server | Tested for simple static tests on loopback. For special headers or HTTPS, reproduce the target setup. |
+| Control a browser, record images and measurement data | Node.js with Playwright and Chromium | Tested for fixed camera points and input sequences. Log the browser and the actual renderer. |
+| Check local delivery with HTTPS and defined headers | nginx | Tested for web tests. Check responses and startup in a fresh browser profile. |
 
-## Sprachproben
+## Speech samples
 
-| Aufgabe | Erste Wahl | Stand und Prüfung |
+| Task | First choice | Status and check |
 |---|---|---|
-| Eigene deutsche Figurenstimme entwerfen | Qwen3-TTS VoiceDesign und Base | Lokal auf CPU für kurze [Hörproben](PRAXIS.md#deutsche-sprachproben) erprobt. Ausdruck und Stimmkontinuität nach Gehör prüfen. |
+| Design your own German character voice | Qwen3-TTS VoiceDesign and Base | Tested locally on CPU for short [listening samples](PRAXIS.md#german-speech-samples). Judge expression and voice consistency by ear. |

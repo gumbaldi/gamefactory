@@ -1,30 +1,30 @@
-# Visueller Stil von [Spiel]
+# Visual style of [Game]
 
-Stand und Freigabe [Entwurf oder bestätigt, Datum, Geltungsbereich]
+Status and approval [draft or confirmed, date, scope]
 
-## Leitidee
+## Core idea
 
-- Gewünschtes Spielgefühl und zentrale Spielerentscheidung [Szene]
-- Wiedererkennbare Merkmale [Form, Epoche, Material, Licht]
-- Referenzbilder [Pfad, verbindliche Merkmale, erlaubte Abweichungen]
-- Gegenbeispiele [was vermeiden und warum]
+- Intended play feel and central player decision [scene]
+- Recognizable features [shape, era, material, light]
+- Reference images [path, binding features, permitted deviations]
+- Counterexamples [what to avoid and why]
 
-## Gestaltungsregeln
+## Style rules
 
-| Bereich | Konkrete Vorgabe | Referenz oder Gegenprobe |
+| Area | Concrete rule | Reference or counter-check |
 |---|---|---|
-| Farben und Bedeutung | | |
-| Typografie, Größen und Sprachen | | |
-| Symbole, Konturen und Abstände | | |
-| HUD, Fokus, Auswahl und Sperre | | |
-| Figuren, Architektur und Requisiten | | |
-| Kamera, Maßstab und Detailgrad | | |
-| Bewegung, Übergänge und Effekte | | |
+| Colors and meaning | | |
+| Typography, sizes and languages | | |
+| Symbols, outlines and spacing | | |
+| HUD, focus, selection and lock | | |
+| Characters, architecture and props | | |
+| Camera, scale and level of detail | | |
+| Motion, transitions and effects | | |
 
-## Vergleich im Spiel
+## Comparison in the game
 
-- Zielgeräte, Auflösungen und Eingabewege [Auswahl]
-- Referenzszene [Spielstand, Kamera, Licht, Aktion]
-- Schwieriger Fall [z. B. Gegenlicht oder viele Gegner]
-- Vergleich [Entwurf, Aufnahme, beobachtbares Erfolgskriterium]
-- Offene Entscheidungen und bestätigte Ausnahmen [Grund und Geltungsbereich]
+- Target devices, resolutions and input methods [selection]
+- Reference scene [game state, camera, light, action]
+- Difficult case [e.g. backlight or many enemies]
+- Comparison [draft, capture, observable success criterion]
+- Open decisions and confirmed exceptions [reason and scope]
