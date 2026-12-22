@@ -1,0 +1,22 @@
+# Python caches and test output
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local voice runtime and model weights (never shared)
+runtime/
+voices/
+*.safetensors
+*.ckpt
+
+# Generated audio and private recordings
+*.wav
+*.mp3
+*.ogg
+
+# Local feedback notes, not part of the shared skills
+feedback/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
