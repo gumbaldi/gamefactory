@@ -3,9 +3,9 @@ type: Knowledge Concept
 scope: shared
 learner_id: null
 topic_id: null
-title: Musik, Effekte und Sprache
-description: Kurze Hörtests im Spiel machen die Auswahl vergleichbar.
-language: de
+title: Music, effects and speech
+description: Short listening tests in the game make the choice comparable.
+language: en
 status: draft
 tags: [musik, sfx, tts, audio]
 sources:
@@ -30,36 +30,36 @@ last_reviewed: null
 freshness: fast-moving
 ---
 
-# Musik, Effekte und Sprache
+# Music, effects and speech
 
-[Übersicht](../index.md) · Kurze Hörtests im Spiel machen die Auswahl vergleichbar.
+[Overview](../index.md) · Short listening tests in the game make the choice comparable.
 
-## Musik
+## Music
 
-**Kostenlos und quelloffen starten** mit [LMMS](https://github.com/LMMS/lmms) für Beats, Piano-Roll und Arrangement. Für Notensatz und mehrstimmige Partituren [MuseScore Studio](https://github.com/musescore/MuseScore), für eigene Synthesizerklänge [Surge XT](https://github.com/surge-synthesizer/surge) bei passendem Pluginformat. Für viele aufgenommene Spuren und komplexes Routing [Ardour](https://github.com/Ardour/ardour) prüfen. Freier Quellcode garantiert keinen kostenlosen fertigen Download. Bei striktem Nullbudget die Paketquelle vorab prüfen.
+**Start free and open source** with [LMMS](https://github.com/LMMS/lmms) for beats, piano roll and arrangement. For notation and multi-part scores, [MuseScore Studio](https://github.com/musescore/MuseScore); for your own synthesizer sounds, [Surge XT](https://github.com/surge-synthesizer/surge) if the plugin format fits. For many recorded tracks and complex routing, check [Ardour](https://github.com/Ardour/ardour). Free source code does not guarantee a free ready-made download. With a strict zero budget, check the package source in advance.
 
-**Beispiel für adaptive Musik.** Bei 120 BPM im 4/4-Takt dauern acht Takte 16 Sekunden. Erst Bass und Fläche schreiben, dann eine separat schaltbare Schlagzeugspur. Beide ab demselben Takt mit identischer Länge exportieren, inklusive anfänglicher Stille. Hallfahne über den Loopanfang legen. Beide synchron starten, im Kampf die Schlagzeuglautstärke über einen Takt anheben. Zehn Schleifen und drei schnelle Zustandswechsel auf Klicks und Versatz abhören.
+**Example of adaptive music.** At 120 BPM in 4/4 time, eight bars last 16 seconds. First write bass and pads, then a separately switchable drum track. Export both from the same bar with identical length, including the initial silence. Lay the reverb tail over the loop start. Start both in sync; in combat, raise the drum volume over one bar. Listen to ten loops and three fast state changes for clicks and offsets.
 
-**Generierung als Versuch.** [ACE-Step 1.5](https://github.com/ACE-Step/ACE-Step-1.5) lokal für Varianten testen, Rechenzeit und Rechte je Checkpoint festhalten. Ausgewählten Entwurf in editierbare Abschnitte zerlegen. [MusicGen Small](https://huggingface.co/facebook/musicgen-small) trägt CC BY-NC 4.0 für die Gewichte und fällt für eine kommerziell ausgerichtete Standardpipeline aus. Auch bei einer freien DAW Samples und Soundfonts separat prüfen. Im [GameDev-Thread vom Januar 2026](https://www.reddit.com/r/gamedev/comments/1qrynn4/game_sounds_and_music/) stehen LMMS-Erfahrungen neben Sorgen um Rechte bei Streams. Ein Forenbericht belegt keinen konkreten Rechtekonflikt.
+**Generation as an experiment.** Test [ACE-Step 1.5](https://github.com/ACE-Step/ACE-Step-1.5) locally for variants and record computing time and rights per checkpoint. Split the selected draft into editable sections. [MusicGen Small](https://huggingface.co/facebook/musicgen-small) carries CC BY-NC 4.0 for its weights and is ruled out for a commercially oriented standard pipeline. Even with a free DAW, check samples and soundfonts separately. The [GameDev thread from January 2026](https://www.reddit.com/r/gamedev/comments/1qrynn4/game_sounds_and_music/) contains LMMS experiences alongside concerns about rights for streams. A forum report does not prove a concrete rights conflict.
 
-## Effekte
+## Effects
 
-Der [Dezember-Thread zu Sounddesign](https://www.reddit.com/r/GameDevelopment/comments/1yc6ij4/help_finding_a_tool_for_creating_sound_effects/) empfiehlt unter anderem Handyaufnahmen und Audacity. Das ist besonders nützlich, wenn das Spiel eigene Geräusche braucht.
+The [December thread on sound design](https://www.reddit.com/r/GameDevelopment/comments/1yc6ij4/help_finding_a_tool_for_creating_sound_effects/) recommends, among other things, phone recordings and Audacity. This is especially useful when the game needs its own sounds.
 
-- **Mechanische Tür** mit dem Handy drei getrennte Quellen aufnehmen. Ein Schlüsselbund liefert das Einrasten, ein Schrank die Bewegung, ein Buch den Anschlag. In [Audacity](https://www.audacityteam.org/) schneiden, tiefe Störgeräusche reduzieren, kurze Fades setzen. Bewegung und Anschlag getrennt an Animationsereignisse binden, damit eine unterbrochene Tür keinen Schlag auslöst.
-- **Schritte** je Oberfläche vier Varianten aufnehmen, Lautstärke angleichen und direkte Wiederholung vermeiden. Bei zehn schnellen Schritten auf Überlagerung prüfen.
-- **Retro-UI** in [jsfxr](https://sfxr.me/) drei verwandte Klänge für Fokus, Bestätigung und Fehler bauen. Parameter neben WAV sichern. Bei gedrückter Taste Wiederholungen begrenzen.
+- **Mechanical door.** Record three separate sources with a phone. A key ring provides the latch, a cabinet the movement, a book the impact. Cut in [Audacity](https://www.audacityteam.org/), reduce low background noise, set short fades. Bind movement and impact separately to animation events, so that an interrupted door does not trigger an impact.
+- **Footsteps.** Record four variants per surface, match the loudness and avoid direct repetition. With ten quick steps, check for overlap.
+- **Retro UI.** Build three related sounds for focus, confirmation and error in [jsfxr](https://sfxr.me/). Save the parameters next to the WAV. Limit repetitions while a key is held.
 
-## Deutsche Sprache
+## German speech
 
-| Bedarf | Weg | Prüfung |
+| Need | Route | Check |
 |---|---|---|
-| Schauspiel und Timing | Eigene oder freigegebene Aufnahme, Audacity | Konstanter Mikrofonabstand, Raumton, zwei Takes je Zeile |
-| Viele Platzhalter | [Piper](https://github.com/OHF-Voice/piper1-gpl) lokal, deutsche Stimme auswählen | Lizenz der konkreten Stimme im Modellblatt, Aussprache von Zahlen und Eigennamen |
-| Entworfene Figurenstimme | [Qwen3-TTS VoiceDesign](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign), danach Base mit eigener freigegebener Referenz | [Lokale Kurzproben](../../PRAXIS.md) belegen CPU-Betrieb. Lange Dialoge und Konsistenz offen. |
+| Acting and timing | Own or approved recording, Audacity | Constant microphone distance, room tone, two takes per line |
+| Many placeholders | [Piper](https://github.com/OHF-Voice/piper1-gpl) locally, choose a German voice | License of the specific voice in the model card, pronunciation of numbers and proper names |
+| Designed character voice | [Qwen3-TTS VoiceDesign](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign), then Base with an own approved reference | [Local short samples](../../PRAXIS.md) prove CPU operation. Long dialogues and consistency remain open. |
 
-Vergleichssatz „Öffne Tür zwölf. Jetzt!“ leise, neutral und hektisch produzieren. Nach einer längeren Passage denselben Satz wiederholen. Blind auf Sprecherwechsel, verschluckte Endungen und Emotion hören. Audio vorab rendern. Je Zeile ID, Sprache, Textversion, Stimme, Freigabe und Untertitel speichern.
+Produce the comparison sentence „Öffne Tür zwölf. Jetzt!“ (“Open door twelve. Now!”) quietly, neutrally and hectically. After a longer passage, repeat the same sentence. Listen blind for speaker changes, swallowed endings and emotion. Render the audio in advance. For each line, save ID, language, text version, voice, approval and subtitle.
 
-## Mischung und Lieferung
+## Mixing and delivery
 
-Verlustfreie Master behalten. Für [Godot](https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_audio_samples.html) kurze häufige Effekte zuerst als WAV und lange Musik als Ogg Vorbis vergleichen. Räumliche Einzelquellen zunächst mono. Musik, Sprache, Effekte und UI auf getrennte Busse legen. Sprache bei laufender Musik und mehreren Treffern auf Kopfhörer und kleinen Lautsprechern testen. Bei verdeckten Worten Musik während der Sprache sanft absenken. Spitzen am Master, Loopgrenzen und Decoderlast auf dem Zielgerät prüfen. Die [Abnahme](agenten.md) enthält dafür einen wiederholbaren Ablauf.
+Keep lossless masters. For [Godot](https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_audio_samples.html), first compare short, frequent effects as WAV and long music as Ogg Vorbis. Keep spatial single sources mono at first. Place music, speech, effects and UI on separate buses. Test speech over running music with several hits on headphones and small speakers. When words are obscured, lower the music gently during speech. Check peaks at the master, loop boundaries and decoder load on the target device. The [acceptance check](agenten.md) contains a repeatable procedure for this.

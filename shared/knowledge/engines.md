@@ -3,9 +3,9 @@ type: Knowledge Concept
 scope: shared
 learner_id: null
 topic_id: null
-title: Engines für Codex und Claude
-description: Entscheidend ist der Weg von einer Änderung bis zum überprüfbaren Spiel.
-language: de
+title: Engines for Codex and Claude
+description: What matters is the path from a change to a verifiable game.
+language: en
 status: draft
 tags: [godot, unity, unreal, bevy, phaser]
 sources:
@@ -26,25 +26,25 @@ last_reviewed: null
 freshness: fast-moving
 ---
 
-# Engines für Codex und Claude
+# Engines for Codex and Claude
 
-[Übersicht](../index.md) · Entscheidend ist der Weg von einer Änderung bis zum überprüfbaren Spiel.
+[Overview](../index.md) · What matters is the path from a change to a verifiable game.
 
-## Entscheidung nach Spieltyp
+## Decision by game type
 
-| Engine | Kostenmodell | Gute Wahl für | Aufwand mit Agenten |
+| Engine | Cost model | Good choice for | Effort with agents |
 |---|---|---|---|
-| [Godot 4](https://github.com/godotengine/godot) + GDScript | MIT | Standard für kleine Teams, 2D und 3D | Skripte und Textszenen im Diff, CLI für Import und Test. Ressourcenverweise nach Editorimport prüfen. |
-| [Phaser](https://github.com/phaserjs/phaser) + TypeScript | MIT | Schnelle 2D-Browserspiele | Kleine Änderung direkt im Browser prüfen. Canvas braucht explizite Zustandsausgabe für genaue Tests. |
-| [Bevy](https://github.com/bevyengine/bevy) + Rust | MIT oder Apache-2.0 | Codezentrierte Simulationen | Typprüfung und Systemtests helfen beim Umbau. Kompilierzeit und eigene Editorwerkzeuge einkalkulieren. |
-| [Unity Personal](https://unity.com/products/unity-personal) + C# | Proprietär, kostenlos bei erfüllten Bedingungen | Vorhandene Unity-Inhalte, C#-Teams | [Unity MCP](https://github.com/CoplayDev/unity-mcp) für Editoraktionen testen. Prefabs und Referenzen über Editorwerkzeuge validieren. |
-| [Unreal Engine](https://www.unrealengine.com/en-US/license) | Proprietär, mögliche Umsatzbeteiligung | Anspruchsvolle 3D-Produktion mit passender Hardware | Regeln in C++ und Daten halten, Blueprint- und Materialänderungen im Editor mit Bildern abnehmen. |
+| [Godot 4](https://github.com/godotengine/godot) + GDScript | MIT | Standard for small teams, 2D and 3D | Scripts and text scenes in the diff, CLI for import and test. Check resource references after the editor import. |
+| [Phaser](https://github.com/phaserjs/phaser) + TypeScript | MIT | Fast 2D browser games | Check small changes directly in the browser. A canvas needs explicit state output for precise tests. |
+| [Bevy](https://github.com/bevyengine/bevy) + Rust | MIT or Apache-2.0 | Code-centered simulations | Type checking and system tests help with refactoring. Factor in compile times and your own editor tools. |
+| [Unity Personal](https://unity.com/products/unity-personal) + C# | Proprietary, free when the conditions are met | Existing Unity content, C# teams | Test [Unity MCP](https://github.com/CoplayDev/unity-mcp) for editor actions. Validate prefabs and references with editor tools. |
+| [Unreal Engine](https://www.unrealengine.com/en-US/license) | Proprietary, possible revenue share | Demanding 3D production with suitable hardware | Keep rules in C++ and data. Check Blueprint and material changes in the editor with images. |
 
-Die Priorität folgt aus Kosten, lesbaren Änderungen und Testbarkeit. Es gibt hier keinen kontrollierten Leistungsvergleich der Modelle. Ein [Unity-Thread vom Mai 2026](https://www.reddit.com/r/Unity3D/comments/1tdex9f/has_anyone_actually_been_using_unity_ai_curious/) beschreibt MCP zusammen mit projektspezifischen Anleitungen. Das spricht für einen Pilotversuch bei bestehendem Unity-Projekt. Vor Veröffentlichung aktuelle Lizenzbedingungen nochmals prüfen.
+The priority follows from cost, readable changes and testability. There is no controlled performance comparison of the models here. A [Unity thread from May 2026](https://www.reddit.com/r/Unity3D/comments/1tdex9f/has_anyone_actually_been_using_unity_ai_curious/) describes MCP together with project-specific instructions. That argues for a pilot test with an existing Unity project. Before publication, check the current license terms again.
 
-## Godot als Ausgangspunkt
+## Godot as starting point
 
-Engine-Version festhalten. Aus dem Projektordner mit installiertem Editor starten. [CLI-Referenz](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html) mit der lokalen Version abgleichen.
+Record the engine version. Start from the project folder with the editor installed. Match the [CLI reference](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html) with the local version.
 
 ```sh
 godot --version
@@ -52,8 +52,8 @@ godot --headless --path . --import
 godot --headless --path . --quit-after 120
 ```
 
-Der zweite Lauf prüft nur den Start über einige Frames. Auch Fehlerausgabe auswerten. Für echte Assertions z. B. [GdUnit4](https://github.com/godot-gdunit-labs/gdUnit4) passend zur Engine auswählen. Für Licht, Eingabe, Klang und Performance zusätzlich einen grafischen Zielbuild starten.
+The second run only checks the start over a few frames. Also evaluate the error output. For real assertions, choose a framework that matches the engine, e.g. [GdUnit4](https://github.com/godot-gdunit-labs/gdUnit4). For light, input, sound and performance, additionally start a graphical target build.
 
-## Gleicher Versuch für zwei Favoriten
+## Same experiment for two favorites
 
-Eine Tür mit Schlüssel, Sound und gespeichertem Zustand bauen. Anschließend den Schlüsselort ändern und in einer frischen Sitzung eine zweite Tür hinzufügen. Gleiche Vorgaben, Hardware, Zeitgrenze und Referenzbilder verwenden. Je Agent und Engine Zeit bis zum ersten spielbaren Build, manuelle Editorgriffe, fehlerhafte Referenzen und verlorene Anforderungen zählen. Nur Kandidaten mit funktionierendem Zielbuild und bestandener [Abnahme](agenten.md) vergleichen. Bei Gleichstand die einfachere Installation wählen.
+Build a door with a key, sound and saved state. Then change the key's location and, in a fresh session, add a second door. Use the same requirements, hardware, time limit and reference images. For each agent and engine, count the time to the first playable build, manual editor interventions, faulty references and lost requirements. Compare only candidates with a working target build and a passed [acceptance check](agenten.md). In a tie, choose the simpler installation.
