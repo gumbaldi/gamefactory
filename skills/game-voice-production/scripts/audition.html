@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src data:; img-src data:">
+<title>Gamefactory · Voice profiles</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1320px;padding:24px;color:#152f34;background:#f4f4ef;font:16px/1.45 system-ui,sans-serif}
+header,.row,.tools,.slots,.chips{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row{justify-content:space-between}h1{font-size:clamp(28px,5vw,46px);margin:0;letter-spacing:-.05em}h2{font-size:19px;margin:6px 0}
+small,.meta{font-size:13px;color:#496567}b.brand{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:#087963}
+button,a,input,select,textarea{font:inherit;border:1px solid #c3cfca;border-radius:9px;padding:8px 11px;background:white;color:inherit;max-width:100%}
+button,a{cursor:pointer;text-decoration:none;font-size:14px;font-weight:600}button:hover,a:hover{border-color:#007864;background:#defff2}
+button[aria-pressed=true],button.dark{background:#11594f;color:white}button:disabled{opacity:.55;cursor:default}
+.tools{margin:22px 0 14px;align-items:flex-end}.tools label{flex:1;min-width:145px;font-size:12px;font-weight:bold}.tools label:first-child{flex:2;min-width:min(100%,290px)}
+.tools select,.tools input{width:100%;margin-top:5px;font-size:14px;font-weight:400}
+.slots{background:#173a3e;color:white;padding:13px;border-radius:15px;position:sticky;top:6px;z-index:2}
+.slot{flex:1;display:flex;gap:10px;align-items:center;min-width:0}.slot div{overflow-wrap:anywhere;flex:1}.slot small{display:block;color:#b1d5ce}.slot button{color:#143b36;background:#abefd2;border:none}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(345px,100%),1fr));gap:14px}
+article{background:white;border:1px solid #dfe5df;border-radius:16px;padding:17px;min-width:0;overflow-wrap:anywhere}
+article.playing{outline:2px solid #08876c}article p{margin:10px 0;font-size:15px;min-height:44px}
+audio{width:100%;height:38px;margin:2px 0 10px}.badge{background:#eef3ed;color:#365b52;font-size:12px;font-weight:650;padding:4px 8px;border-radius:6px}
+.badge.active{background:#baf3dd;color:#144638}.chips{gap:6px}.chips button,.chips a{padding:7px 10px}
+summary{cursor:pointer;font-size:14px;margin-top:12px}pre{font:13px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+textarea{width:100%;margin-top:9px;font-size:14px}.stats{margin:15px 0}.notice{font-size:13px;color:#456364}
+@media(max-width:680px){body{padding:12px}.slots{gap:6px;position:static}.slot{min-width:100%;font-size:14px}.tools{margin-top:12px}}
+</style>
+<header><div><b class="brand">Gamefactory &nbsp; / &nbsp; Casting</b><h1>Voice profiles</h1></div>
+<div class="chips"><button id="stars" aria-pressed="false">★ Favorites</button><button id="save" class="dark">Export reviews</button></div></header>
+<p class="notice">Compare voices with A and B. Give the profile name or ID and a new line to $game-voice-production. Download Profile for use with a matching local generator. The file contains private voice references. Export favorites and notes to update the library.</p>
+<div class="tools">
+<label>Model &amp; revision<select id="model"></select></label>
+<label>Collection<select id="origin"></select></label>
+<label>Voice control<select id="status"></select></label>
+<label>Find a voice<input type="search" id="search" placeholder="Name, words, direction…"></label>
+<button id="reset">Reset</button>
+</div>
+<section class="slots" aria-label="Compare takes"><div class="slot" id="A"></div><div class="slot" id="B"></div><button id="stop" type="button" style="color:#173a3e">Stop</button></section>
+<div class="row stats"><strong id="count" aria-live="polite"></strong><small id="msg">Tested = new speech generated · Listening approval pending</small></div>
+<main id="grid"></main>
+<script type="application/json" id="data">__TAKES__</script>
+<script>
+const $=id=>document.getElementById(id)
+const data=JSON.parse($('data').textContent)
+const key=t=>'gf-voice:'+t.id
+const model=t=>t.meta.model+' · '+t.meta.revision
+const concise=t=>t.meta.model.split('/').pop().replace('Qwen3-TTS-12Hz-','')+' · '+(t.meta.revision.length>20?t.meta.revision.slice(0,18)+'…':t.meta.revision)
+const slots={A:null,B:null}
+let playing=null, favorites=false
+function element(tag,parent,text,cls=''){
+ const e=document.createElement(tag);e.className=cls;if(text!==undefined)e.textContent=text;parent.append(e);return e
+}
+function button(parent,text,fn){const b=element('button',parent,text);b.onclick=fn;return b}
+function persist(t){try{localStorage.setItem(key(t),JSON.stringify({favorite:t.favorite,notes:t.notes}))}catch{$('msg').textContent='Storage unavailable. Export before closing.'}}
+function stop(){if(playing){playing.pause();playing.currentTime=0;playing=null}}
+function play(t){
+ stop()
+ const a=new Audio('data:audio/wav;base64,'+t.wav)
+ playing=a;a.onended=()=>{if(playing===a)playing=null}
+ a.play().catch(()=>{$('msg').textContent='Playback failed. Try the WAV download.'})
+}
+function showSlot(name,t){
+ slots[name]=t;const box=$(name);box.replaceChildren()
+ const b=button(box,'▶ '+name,()=>play(t));b.disabled=!t
+ const info=element('div',box,t?t.meta.profile:'Choose take '+name)
+ if(t){
+ element('small',info,concise(t)+' · '+t.meta.status+' · '+t.meta.text)
+ button(box,'×',()=>{stop();showSlot(name,null)}).setAttribute('aria-label','Clear '+name)
+ }
+}
+for(const t of data){
+ try{
+ const saved=JSON.parse(localStorage.getItem(key(t)))
+ if(saved&&typeof saved.favorite==='boolean'&&typeof saved.notes==='string'){t.favorite=saved.favorite;t.notes=saved.notes}
+ }catch{}
+}
+const filters={model,origin:t=>t.meta.origin,status:t=>t.meta.identity?'Split identity and delivery':'Single reference'}
+for(const [id,get] of Object.entries(filters)){
+ const select=$(id);select.add(new Option('All',''))
+ for(const value of [...new Set(data.map(get))].sort()) select.add(new Option(value,value))
+ select.onchange=draw
+}
+function card(t){
+ const m=t.meta, el=element('article',$('grid')),row=element('div',el,undefined,'row')
+ element('small',row,m.origin)
+ element('span',row,'Render tested','badge active')
+ element('h2',el,m.profile)
+ element('div',el,concise(t)+' · '+m.language+' · '+m.duration.toFixed(2)+' s','meta').title=model(t)
+ element('small',el,'ID '+m.recipe_id+' · '+filters.status(t))
+ if(m.direction)element('div',el,m.direction,'meta').style.marginTop='10px'
+ element('p',el,m.text).lang=m.language==='German'?'de':''
+ const a=element('audio',el);a.controls=true;a.preload='none';a.src='data:audio/wav;base64,'+t.wav
+ a.onplay=()=>{if(playing!==a)stop();playing=a;el.classList.add('playing')}
+ a.onpause=()=>el.classList.remove('playing')
+ const bar=element('div',el,undefined,'chips')
+ for(const slot of ['A','B'])button(bar,'+ '+slot,()=>showSlot(slot,t))
+ const star=button(bar,t.favorite?'★ Saved':'☆ Save',()=>{
+  t.favorite=!t.favorite;persist(t);star.textContent=t.favorite?'★ Saved':'☆ Save'
+  star.setAttribute('aria-pressed',String(t.favorite));if(favorites)draw()
+ })
+ star.setAttribute('aria-pressed',String(t.favorite))
+ button(bar,'↓ Profile',()=>{
+  const save=document.createElement('a')
+  save.href=URL.createObjectURL(new Blob([t.bundle],{type:'application/json'}))
+  save.download=m.profile.replace(/[^a-z0-9_-]+/gi,'_')+'-'+m.recipe_id+'.json';save.click()
+  setTimeout(()=>URL.revokeObjectURL(save.href),1000)
+ }).className='dark'
+ const link=element('a',bar,'Demo WAV');link.href=a.src;link.download=t.id+'.wav'
+ const info=element('details',el);element('summary',info,'Generate a line · model & provenance')
+ element('pre',info,'~/.codex/skills/game-voice-production/scripts/speak --profile '+m.recipe_id+' --text "YOUR LINE" --output line.wav --authorized-reference')
+ element('small',info,'Use only with permission · '+m.usage)
+ element('pre',info,JSON.stringify({id:t.id,...m,sha256:t.sha256},null,2))
+ const notes=element('textarea',el);notes.rows=1;notes.placeholder='Casting notes…';notes.value=t.notes
+ notes.setAttribute('aria-label','Notes for '+m.profile)
+ notes.oninput=()=>{t.notes=notes.value;persist(t)}
+}
+function draw(){
+ stop();$('grid').replaceChildren()
+ const query=$('search').value.toLowerCase().trim()
+ const list=data.filter(t=>(!favorites||t.favorite)&&Object.entries(filters).every(([id,get])=>!$(id).value||get(t)===$(id).value)
+ &&JSON.stringify([t.id,t.meta,t.notes]).toLowerCase().includes(query))
+ $('count').textContent=list.length+' of '+data.length+' profiles'
+ for(const t of list)card(t)
+ if(!list.length)element('p',$('grid'),'No matching profiles. Try Reset.')
+ $('stars').setAttribute('aria-pressed',String(favorites))
+}
+$('stop').onclick=stop
+$('stars').onclick=()=>{favorites=!favorites;draw()}
+$('search').oninput=draw
+$('reset').onclick=()=>{for(const id of [...Object.keys(filters),'search'])$(id).value='';favorites=false;draw()}
+$('save').onclick=()=>{
+ const items=data.map(({id,favorite,notes})=>({id,favorite,notes}))
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(items,null,2)],{type:'application/json'}))
+ link.download='casting-reviews.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+showSlot('A',null);showSlot('B',null);draw()
+</script>
+</html>

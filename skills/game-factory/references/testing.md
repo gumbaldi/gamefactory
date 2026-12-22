@@ -1,0 +1,48 @@
+# Automated playtests and specialist acceptance
+
+Choose the smallest test layer that can observe the claim, then verify the affected player action in its actual environment. Follow project rules about builds, profiles, checkouts, ports and service usage. Keep historical benchmarks separate from new results.
+
+## Build a reproducible case
+
+For route coverage, unattended play and repeated sessions, choose a [model or bot](playtesting.md) and check a known failure before scaling up.
+
+Write the starting scene, mode, fixture or seed, inputs, time basis, expected state, player-visible outcome and negative case. Use disposable profiles. For a known defect, show that the test detects the old failure or an isolated counterexample. Keep the approved baseline unchanged during diagnosis. Never change a timeout or golden image merely to obtain a pass.
+
+| Layer | What to exercise | What it can establish |
+|---|---|---|
+| Pure simulation | Replay input edges, fixed steps, collisions and resource consumption | Rule invariants and repeatability on the tested runtime |
+| Protocol and room | Round-trip a fixture, reconnect, repeat an action, reject conflicting requests | State agreement, ownership and recovery |
+| Engine integration | Load through the real importer, start, switch scenes, reload and quit | Resource and lifecycle behavior on that build |
+| Presented game | Navigate from the normal entry and trigger the action through player controls | Actual rendered states and behavior of covered inputs |
+| Human session | Give a neutral task and observe a fresh participant before prompting | Evidence about comprehension, enjoyment or perceived fairness for that sample |
+
+## Godot
+
+- Use the repository runner. Confirm the engine version and whether project import is needed in a disposable copy. The [command line](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html) supports a headless script with arguments after the separator. Example with project-provided placeholders, `godot --headless --path GAME_ROOT -s TEST_RUNNER -- CASE_FILTER`.
+- Check exit status, discovered cases, failures, skipped cases and engine errors. A zero exit with no selected tests is inconclusive. Record the tick of the first divergent state in a deterministic replay. Run the relevant broader suite after a focused pass.
+- For visual acceptance, use the actual renderer, camera and exported target. Capture a quiet view, movement and the busiest relevant state. Compare an ordinary start with any direct scene launch. Headless checks cannot certify lighting, visual stutter or audible mix.
+
+## TypeScript, Node and browsers
+
+- Use the pinned runtime and project loader for typechecking and the [Node test runner](https://nodejs.org/download/release/latest-v24.x/docs/api/test.html). Verify fixture selection, actual case count and cleanup of open timers and servers. Use an explicit simulation clock for deterministic logic and actual time for performance.
+- Use [Playwright browser contexts](https://playwright.dev/docs/browser-contexts) for separate client identities. Follow the real lobby and readiness path. Record which participant creates the room and which hosts simulation. Wait for state transitions with [retrying assertions](https://playwright.dev/docs/test-assertions), then check both outcomes. A fixed sleep hides races. Bound waits and collect the last observed state on failure.
+- For a canvas UI, assert meaningful state and inspect the presented canvas. Check input focus, pixel ratio and actual renderer backend. Metadata can claim an action is available even when it is occluded. Capture console errors, a screenshot and a scoped local trace on failure. See [tool practice](tools.md#testing-and-analysis).
+- Close only the resources started for this test. Test a second visit to expose persistent state. For multiplayer run the [fault matrix](network.md) within scope. For performance use the [measurement guide](performance.md) separately from heavily instrumented runs.
+
+## Evidence required before claiming specialist proficiency
+
+Use existing project tasks or small isolated exercises. Scope the conclusion to the observed tool, task and environment. Record a failure as well as a success when available. Do not assign a skill level based on reading a manual.
+
+| Specialty | Minimum useful demonstration |
+|---|---|
+| Engine | One input replay at two rendering rates plus a transition proving one authoritative outcome |
+| Network | Two independent clients, an acknowledged action and a recovery case under controlled delay |
+| Performance | A reproducible bottleneck, matched before/after samples and preserved behavior and quality |
+| Art | A rigged or mechanical asset with close and distant views, a motion test, reimport and target scene |
+| Audio | A short directed sequence with an interruption and an in-game listening check |
+| Game Design | Compare two strategies with matched resources and playtime. Replay an unintended advantage or a difficult recovery in the game. |
+| Story | Play an early and a late reveal through a shared scene. Skip and restore at the decision. Verify the later consequence of each choice exactly once. |
+| UI/UX | Complete a task with one input device, interrupt it and recover focus. Check the hardest supported locale and repeat a timed cue with one channel removed. |
+| Testing and Analysis | Demonstrate a known failure and a passing control, preserve the shortest reproducible trace and state what the test cannot establish. |
+
+Store actual results with the project. State which cases were planned, executed, blocked or left for human acceptance. For review-only tasks deliver evidence in the response.

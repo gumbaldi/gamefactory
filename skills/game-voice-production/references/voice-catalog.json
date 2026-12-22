@@ -1,0 +1,215 @@
+{
+  "generators": {
+    "qwen-base-1.7b-v1": {
+      "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+      "revision": "sha256:005ca805e2abff2644776a0b74aa1aaf7494c7ca2807718fe8adfc88ee5f1076",
+      "method": "qwen-base-icl-v1",
+      "runtime": {
+        "attention": "sdpa",
+        "device": "cpu",
+        "dtype": "bfloat16",
+        "numpy": "2.4.6",
+        "python": "3.11.13",
+        "qwen_tts": "0.1.1",
+        "soundfile": "0.14.0",
+        "threads": 3,
+        "torch": "2.16.0+cpu",
+        "transformers": "4.57.3"
+      }
+    }
+  },
+  "presets": {
+    "de-call": {
+      "generator": "qwen-base-1.7b-v1",
+      "language": "German",
+      "seed": 1977,
+      "settings": {
+        "do_sample": true,
+        "max_new_tokens": 160,
+        "non_streaming_mode": false,
+        "repetition_penalty": 1.05,
+        "subtalker_dosample": true,
+        "subtalker_temperature": 0.9,
+        "subtalker_top_k": 50,
+        "subtalker_top_p": 1.0,
+        "temperature": 0.9,
+        "top_k": 50,
+        "top_p": 1.0
+      }
+    },
+    "de-long-call": {
+      "generator": "qwen-base-1.7b-v1",
+      "language": "German",
+      "seed": 48312,
+      "settings": {
+        "do_sample": true,
+        "max_new_tokens": 185,
+        "non_streaming_mode": false,
+        "repetition_penalty": 1.05,
+        "subtalker_dosample": true,
+        "subtalker_temperature": 0.9,
+        "subtalker_top_k": 50,
+        "subtalker_top_p": 1.0,
+        "temperature": 0.9,
+        "top_k": 50,
+        "top_p": 1.0
+      }
+    }
+  },
+  "trials": [
+    {
+      "id": "de-01",
+      "preset": "de-call",
+      "target": "Older, rough voice with emphatic projection",
+      "reference_model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+      "design_prompt": null,
+      "design_revision": null,
+      "design_seed": null,
+      "design_settings": null,
+      "successful_renders": 1,
+      "observed_traits": null,
+      "rating": null,
+      "lessons": null
+    },
+    {
+      "id": "de-02",
+      "preset": "de-call",
+      "target": "Smoky low alto with clipped commands",
+      "reference_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "design_prompt": "A mature German woman, 42, resonant low female alto. Very distinct natural adult female voice with smoky texture. Firm, unimpressed, clipped consonants and decisive endings. Short sharp orders. Native German, close dry mic, natural acting in a fight, no narration.",
+      "design_revision": null,
+      "design_seed": null,
+      "design_settings": null,
+      "successful_renders": 1,
+      "observed_traits": null,
+      "rating": null,
+      "lessons": null
+    },
+    {
+      "id": "de-03",
+      "preset": "de-call",
+      "target": "Controlled middle register rising to an urgent command",
+      "reference_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "design_prompt": "German woman, 33. Assertive female middle register. A composed, controlled first phrase, then a short urgent command to start running. Quick, punchy, clear and loud. Native German, close dry mic, natural acting in a fight, no narration.",
+      "design_revision": null,
+      "design_seed": null,
+      "design_settings": null,
+      "successful_renders": 1,
+      "observed_traits": null,
+      "rating": null,
+      "lessons": null
+    },
+    {
+      "id": "de-04",
+      "preset": "de-call",
+      "target": "Hoarse, breathless male panic with a pitch jump",
+      "reference_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "design_prompt": "Adult male, 32, hoarse and out of breath, cornered and screaming for his life. Sharp pitch jump on ACH, explosive panicked finish. Breathless rapid delivery. Native German, real combat, urgent calls, no narration, clean dry mic, no effects.",
+      "design_revision": null,
+      "design_seed": null,
+      "design_settings": null,
+      "successful_renders": 1,
+      "observed_traits": null,
+      "rating": null,
+      "lessons": null
+    },
+    {
+      "id": "de-05",
+      "preset": "de-call",
+      "target": "Bright, precise soprano with dry wit",
+      "reference_model": null,
+      "design_prompt": null,
+      "design_revision": null,
+      "design_seed": null,
+      "design_settings": null,
+      "successful_renders": 1,
+      "observed_traits": null,
+      "rating": null,
+      "lessons": null
+    },
+    {
+      "id": "de-06",
+      "preset": "de-call",
+      "target": "Elderly gravelly bass with a breathless, urgent delivery",
+      "reference_model": null,
+      "design_prompt": null,
+      "design_revision": null,
+      "design_seed": null,
+      "design_settings": null,
+      "successful_renders": 1,
+      "observed_traits": null,
+      "rating": null,
+      "lessons": null
+    },
+    {
+      "id": "de-07",
+      "preset": "de-call",
+      "target": "Young, urgent and breathless voice",
+      "reference_model": null,
+      "design_prompt": null,
+      "design_revision": null,
+      "design_seed": null,
+      "design_settings": null,
+      "successful_renders": 2,
+      "observed_traits": null,
+      "rating": null,
+      "lessons": null
+    },
+    {
+      "id": "de-08",
+      "preset": "de-call",
+      "target": "Bright, lively young female voice",
+      "reference_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "design_prompt": "Young woman, lively and bright, native German",
+      "design_revision": null,
+      "design_seed": null,
+      "design_settings": null,
+      "successful_renders": 1,
+      "observed_traits": null,
+      "rating": null,
+      "lessons": null
+    },
+    {
+      "id": "de-09",
+      "preset": "de-call",
+      "target": "Bright, excited young male voice",
+      "reference_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "design_prompt": "Young male, bright, excited German fan",
+      "design_revision": null,
+      "design_seed": null,
+      "design_settings": null,
+      "successful_renders": 2,
+      "observed_traits": null,
+      "rating": null,
+      "lessons": null
+    },
+    {
+      "id": "de-10",
+      "preset": "de-call",
+      "target": "Warm, smoky mature female voice",
+      "reference_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "design_prompt": "Mature German woman with warm, smoky voice",
+      "design_revision": null,
+      "design_seed": null,
+      "design_settings": null,
+      "successful_renders": 1,
+      "observed_traits": null,
+      "rating": null,
+      "lessons": null
+    },
+    {
+      "id": "de-11",
+      "preset": "de-long-call",
+      "target": "Rough, lively mature male voice with impatient wit and loud delivery",
+      "reference_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "design_prompt": null,
+      "design_revision": null,
+      "design_seed": null,
+      "design_settings": null,
+      "successful_renders": 1,
+      "observed_traits": null,
+      "rating": null,
+      "lessons": null
+    }
+  ]
+}

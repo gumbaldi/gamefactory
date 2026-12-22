@@ -1,0 +1,79 @@
+# Private voice library
+
+For reusable settings and listening findings, see the [shared voice catalog](voice-catalog.md).
+
+Run examples from the skill folder. Keep working files in a private directory. The default root is `~/.local/share/gamefactory/voices`. Set `GAMEFACTORY_VOICES` to select another library. Catalog operations need Python 3.10+ and SQLite. Synthesis also needs the local Qwen runtime.
+
+## Choose a profile
+
+```sh
+voices=${GAMEFACTORY_VOICES:-"$HOME/.local/share/gamefactory/voices"}
+work=$(mktemp -d)
+python3 scripts/library.py list
+python3 scripts/library.py page
+```
+
+Open `audition.html` in the private root. Filter by model revision, collection or reference type. Put two profiles in A and B. Compare the same sentence at matched listening levels. Use **Profile** to download a standalone JSON recipe with embedded conditioning audio. **Demo WAV** saves the listening example. The page itself contains every exported reference. Protect it like the database. Keep both out of public hosting and source control.
+
+Browser notes and stars are local to the page and browser. Export reviews before moving or regenerating the page. Import the exported JSON with `python3 scripts/library.py review /path/to/casting-reviews.json` and rebuild the page. This replaces reviews for the included demo IDs. A star is a shortlist preference. Record production approval in the project's own process.
+
+## Generate new words
+
+```sh
+scripts/speak --profile "Night dispatcher A" --text "The road is clear." \
+  --output "$work/clear.wav" --authorized-reference
+scripts/speak --bundle /path/to/profile.json --text "Stay in your car." \
+  --output "$work/stay.wav" --authorized-reference
+```
+
+Use an exact ID for ambiguous names. Add `--check` to verify the recipe, checkpoint, dependency versions and input hashes without loading the engine or speaking. A normal render writes only the requested new WAV. Save the profile ID, input text, any pronunciation edits, measured duration and mix changes with the delivery record. Bundle rendering uses an in-memory database and works without the source library.
+
+The Linux launcher expects `runtime/python/bin/python` and `runtime/base` under the private root. Override with `GAMEFACTORY_TTS_PYTHON` and `GAMEFACTORY_TTS_BASE`. For other platforms run the equivalent `python scripts/profiles.py /path/to/Base` with the same options. Use trusted local Qwen weights, including speech_tokenizer, and a compatible [qwen-tts installation](https://github.com/QwenLM/Qwen3-TTS#quickstart). The tested adapter uses qwen-tts 0.1.1 on CPU with bfloat16, SDPA and three threads. Match the exact versions in each recipe. Use a writable NUMBA_CACHE_DIR if the runtime is read-only. No model weights or Python packages travel in a profile. Hashes detect accidental changes and do not authenticate the creator.
+
+## Add a voice
+
+1. Audition original candidates in a compatible VoiceDesign runtime. Set `TTS_PYTHON` to its Python executable and `DESIGN` to its VoiceDesign directory. The [example jobs](auditions.json) hold text and seed fixed. Inspect with `--check` first, then render. Keep the printed take IDs.
+
+```sh
+"$TTS_PYTHON" scripts/qwen_cast.py "$DESIGN" references/auditions.json --check
+"$TTS_PYTHON" scripts/qwen_cast.py "$DESIGN" references/auditions.json
+python3 scripts/library.py inputs
+python3 scripts/library.py export TAKE_ID "$work/candidate"
+```
+
+2. Alternatively, import an authorized clean mono PCM16 reference. Save the following array as a private `manifest.json` beside its WAV. Specify the actual source and verified revision when available. Mark gaps in historical provenance explicitly. These fields describe the input. The subsequent qualification step measures the generator used for all future lines.
+
+```json
+[{
+  "file": "anchor.wav", "origin": "Studio", "profile": "Night dispatcher A",
+  "model": "Original studio recording", "revision": "session-01",
+  "language": "English", "text": "Stop, the bridge is open! Give me ten seconds.",
+  "usage": "Authorized for internal synthesis trials only", "status": "Reference"
+}]
+```
+
+Run `python3 scripts/library.py import /path/to/manifest.json`. Check the words the speaker actually said and use the returned take ID. A candidate may have an imperfect transcript even if the script looks correct.
+
+3. Save a private recipe array as `$work/recipes.json`. Replace TAKE_ID with the selected input. Set `usage` within the permissions for all sources. Optional `identity` takes a second ID for the experimental split described in the [workshop](voice-design.md). The direction is descriptive metadata for the actor. Base receives the audio, transcript, target language, new text and settings.
+
+```json
+[{
+  "name": "Night dispatcher A", "origin": "Studio", "language": "English",
+  "reference": "TAKE_ID", "transcript": "Stop, the bridge is open! Give me ten seconds.",
+  "direction": "Dry low alto. Warn a driver, then reassure them.",
+  "seed": 7362, "settings": {"max_new_tokens": 160},
+  "usage": "Authorized for internal synthesis trials only"
+}]
+```
+
+4. Use new text common to the comparison. A successful render registers a profile and one demo. Repeating an identical recipe skips it. Generate other lines using the ID.
+
+```sh
+scripts/speak --qualify "$work/recipes.json" --text "Wait for the green light." --check
+scripts/speak --qualify "$work/recipes.json" --text "Wait for the green light." --authorized-reference
+python3 scripts/library.py page
+```
+
+## Versioning
+
+A profile ID covers the recipe, adapter version, audio hashes, local checkpoint fingerprint and runtime fields. The checkpoint digest covers the configuration, text vocabulary and weights in the model and speech tokenizer folders. The ID excludes the demo line. Preserve the pristine inputs. Use the same input IDs and a fresh qualification run for any intentional model, seed, language, cue or settings change. Compare old and new on held-out lines before switching. Back up the database, model files and runtime separately. A fixed seed reduces variation. Different hardware or software can still change output.

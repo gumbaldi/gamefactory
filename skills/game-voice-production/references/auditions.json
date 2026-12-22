@@ -1,0 +1,20 @@
+[
+  {
+    "origin": "Studio",
+    "profile": "Night dispatcher A",
+    "language": "English",
+    "text": "Stop, the bridge is open! Give me ten seconds.",
+    "direction": "English-speaking woman in her forties. Low clear alto with a dry edge. Warn a driver through an open window, then reassure them in a quieter, measured voice. One brief pause between sentences. Dry voice only.",
+    "seed": 7362,
+    "usage": "Original synthetic audition for internal comparison"
+  },
+  {
+    "origin": "Studio",
+    "profile": "Night dispatcher B",
+    "language": "English",
+    "text": "Stop, the bridge is open! Give me ten seconds.",
+    "direction": "English-speaking woman in her forties. Low clear alto with a dry edge. Warn a driver through an open window, then keep the urgency through the last syllable. One brief pause between sentences. Dry voice only.",
+    "seed": 7362,
+    "usage": "Original synthetic audition for internal comparison"
+  }
+]

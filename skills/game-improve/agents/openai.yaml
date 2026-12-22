@@ -1,0 +1,4 @@
+interface:
+  display_name: "Improve a Game"
+  short_description: "Review gameplay, prioritize improvements and test changes"
+  default_prompt: "Use $game-improve to review this game and recommend the most effective improvements without changing the project."

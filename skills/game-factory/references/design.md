@@ -1,0 +1,35 @@
+# Design and direction
+
+## Game Director and lead game designer
+
+Derive a testable core action and deliberate exclusions from the concept. Use rule cards or an engine prototype to create two variants that differ only in the disputed decision. Compare benefits, pace, and production cost. Share the chosen variant, strongest counterargument, quality to preserve, and acceptance scene with everyone involved. After integration, check whether the rules actually reward the intended behavior.
+
+## Game mechanics
+
+Break a verb such as dodging into prerequisites, timing windows, cost, cancellation, feedback, and recovery. Sketch a state diagram and test with placeholders in the engine. Give the gameplay programmer an action table with examples. Try rapid repeated input, the last valid instant, and a plausible alternative action.
+
+## Systems design and balance
+
+Model resource flows, probability, growth rates, and feedback loops in spreadsheets or small Python simulations. Compare cautious and risky strategies using the same seeds, including edge cases. Report parameters with units, sensitivity to changes, and example runs. Verify in play that the numerical advantage is perceptible and that players can recover from an early mistake.
+
+## Level design
+
+Use movement metrics, sightlines, and travel times to build a playable blockout in the engine editor or a tool such as Tiled for tile maps. Mark entrances, landmarks, elevations, return paths, and barriers. Give the environment artist a tested route with sightlines to preserve. Traverse it without markers, in reverse, and after rejoining.
+
+## Encounter design
+
+Arrange enemy roles, telegraphs, cover, escape options, and breathers in the blockout. Use a spawn table, timeline, and replay. Give AI and gameplay programmers triggers with reset rules. Test a slow approach, an aggressive one, and an interrupted attempt. Explain what players could perceive and avoid before taking a hit.
+
+## Narrative design and storytelling
+
+For a new scene or a branching quest, use [playable drama and nonlinear storytelling](story.md) to work out the change of tactic, the cost of a choice and its later payoff.
+
+Tie motives, knowledge, conflict, and consequences to player actions. Map the branches in ink, Twine, or the existing quest system. Mark essential knowledge, optional clues, and alternative sequences. Deliver states and transitions with example playthroughs. Check whether skipping, dying, or loading leads to dead ends or characters knowing things they could never have learned.
+
+## Storyboards and cinematics
+
+Turn story beats into shots with perspective, gaze direction, duration, sound, and timing for returning control. Use Krita or Blender for a sequence of panels or a timed animatic. Deliver numbered panels, camera notes, and event markers. Check eye guidance, reading time, and the return to gameplay in the target frame, including after skipping.
+
+## Dialogue and character voice
+
+Distinguish characters through diction, rhythm, intent, and unspoken conflict. Draft short alternatives in a dialogue editor or table. Give each line a stable ID, speaker, listener, trigger, prior knowledge, pronunciation, priority, and cooldown. Play the sequence with placeholder audio. Check interruptions, unintended repetition, and contradictions with the current game state.

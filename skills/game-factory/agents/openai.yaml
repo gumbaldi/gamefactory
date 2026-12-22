@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gamefactory"
+  short_description: "As Game Director, assemble and lead a game studio"
+  default_prompt: "$game-factory Choose a team for the next playable section and plan how to evaluate it in game."

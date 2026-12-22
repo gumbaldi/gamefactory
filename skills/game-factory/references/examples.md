@@ -1,0 +1,33 @@
+# Staffing examples for fictional games
+
+## A short sorting game
+
+The last free slot should force a deliberate choice. The Game Director builds a small rules prototype alone and tests whether saving that slot is worthwhile. If the first misplaced item remains puzzling, a UI/UX agent independently reviews the interaction and handles the subsequent correction. An unaided first playthrough with people remains a separate check.
+
+## Several agents in the same Art role
+
+A small research vessel needs an exterior deck with a working winch and a recognizable lifebuoy. The Game Director first defines camera distance, scale, interaction point, and walkable area on the blockout, then supplies a shared material sample and reference view.
+
+| Agent | Role and specialty | Owned area | Acceptance criteria |
+|---|---|---|---|
+| model_winch | Art, 3D modeling, mechanical parts | art/winch/ | Crank turns about the correct axis and the handle is within reach |
+| model_buoy | Art, 3D modeling, props | art/buoy/ | Silhouette remains recognizable in the bracket |
+| model_deck | Art, 3D modeling, modular construction | art/deck/ | Modules meet without gaps and leave room to move |
+| material_salt | Art, materials, painted metal | art/metal/ | Tiling is inconspicuous and the handle remains visible in grazing light |
+| integration | Game Director, technical art | Import rules and shared scene | All exports fit together without manual scaling |
+
+The three modelers work independently using the same role guide and placeholder material. Only the integration owner replaces it centrally. With two free slots, start with the deck and winch, then assign the buoy and material. Check whether the crank remains recognizable when approaching and backing away. If the mechanism is the only uncertainty, a winch sample and the Game Director are enough.
+
+## A cooperative music puzzle
+
+Two players must sustain notes with staggered starts. The Game Director and Audio agent set the rhythm and timing tolerance. Programming and Audio receive the same timestamped event sequence. The Programming agent specializing in networking determines who confirms input. Audio designs the local attack and the shared resolution. Testing and Analysis then checks both perspectives under latency. A correct server result alone cannot show whether players understand how their actions fit together. Omit the networking task for a local-only version.
+
+## Background and further reading
+
+The seven specialist roles are a Gamefactory selection for small AI teams. The guides preserve the underlying professional specialties. Tool examples are suggestions. Install only what the project needs.
+
+- [ScreenSkills, games career map](https://www.screenskills.com/media/4379/games-a2-current-inclusivity-web.pdf) and [technical artist profile](https://www.screenskills.com/job-profiles/browse/games/technical-art/technical-artist/) help separate art, production tools, and runtime programming when staffing a team.
+- [The Level Design Book, Blockout](https://book.leveldesignbook.com/process/blockout) explains testing playable spaces before dressing them. [inkle's interactive fiction tutorial](https://www.inklestudios.com/ink/web-tutorial/) shows how to try out branching sequences.
+- [Voice Acting Club, directing a live session](https://voiceactingclub.com/livesession/) describes voice tests and alternate takes. [Audiokinetic, Wwise Project Adventure](https://www.audiokinetic.com/download/documents/WwiseProjectAdventure_en.pdf#page=168) illustrates musical transitions. Try the same principle in the existing mixer.
+- [Glenn Fiedler, Snapshot Interpolation](https://gafferongames.com/post/snapshot_interpolation/) explains the trade-off between buffering and delay. Test remote motion and local responsiveness separately.
+- [IGDA, Best Practices for Game Localization](https://igda.org/resources-archive/best-practices-for-game-localization/), [Game Accessibility Guidelines](https://gameaccessibilityguidelines.com/basic/), and [Games User Research](https://gamesuserresearch.com/choose-the-right-playtest-method/) support work on accessibility, language context, and meaningful testing.

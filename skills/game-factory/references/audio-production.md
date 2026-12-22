@@ -1,0 +1,48 @@
+# Audio production, performance and integration
+
+Start with the exact scene, duration window, player decision and competing sounds. Consult [Audio tool practice](tools.md#audio) for LMMS, Audacity and Godot operations. Keep original sessions and lossless masters separate from runtime assets.
+
+## Voice direction and Qwen3-TTS
+
+For a casting or dialogue assignment, use game-voice-production when available. Identify the generator and profile before recording. Verify a new line with the exact checkpoint, reference inputs and settings. Give Story the text and pronunciation decisions, and the Game Director a playable comparison with profile IDs and any listening checks still open. Keep personal library paths out of game documentation.
+
+1. Create a voice sheet per character. Record desired age impression, register, texture, accent, rhythm, default energy, emotional range, articulation and contrasts with the rest of the cast. Use an original voice or an authorized reference. Record provenance, approved uses and any transfer restrictions. Never treat a public recording as permission.
+2. Direct an action toward a listener. For example, “warn your partner across a noisy room before the gate shuts” gives a playable intention. Mark the stressed word, breath, pace, intended final syllable and time window. Distinguish intensity from playback gain. Compare equal-loudness takes and listen for a natural finish.
+3. Check installed model, language, dependency revision, available memory and expected latency. With [VoiceDesign](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign), use the local workflow for an original short voice sample. Change one aspect of the direction per variation. Choose a clean approved reference only after hearing contrasting lines. Avoid a full batch until the anchor is accepted.
+4. With authorized audio and [Base](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base), use the [project API examples](https://github.com/QwenLM/Qwen3-TTS) matching the installed version. For transcript-conditioned synthesis, match `ref_text` exactly to `ref_audio`. Check the returned sample rate. Compare embedding-only generation separately if used. Keep voice ID, reference revision, normalized line, model revision, language and synthesis settings in the cache identity. Never put private recordings or actual secrets in the shared skill.
+5. Produce a small evaluation set with a short reaction, quiet explanation, urgent call, difficult proper name and interrupted sentence. Randomize comparable takes for listening. Check omissions, added words, pronunciation, identity drift, strained sibilants, onset and ending. Evaluate after encoding and under gameplay noise. Mark synthetic takes and separate timing validation from artistic approval.
+6. For runtime synthesis measure queue, synthesis, delivery and playback start separately. Define behavior for a late line, cancelled scene and missing service. Verify that a stale response cannot interrupt the current speaker. Test simultaneous requests, repeated text from different characters, offline behavior and subtitle timing. For mouth animation check visible closures and prominent vowels against the actual audio, including playback speed changes and interruption.
+
+## Music and effects
+
+- Compose a compact motif that leaves frequency and rhythmic space for interaction cues. Develop intensity through harmony, register, instrumentation, rhythm and silence. Test whether a stripped arrangement is still recognizable. Identify the point where a repeated cue becomes distracting.
+- For vertical mixing align stems to the same grid and export length. For horizontal transitions mark entry, exit, bridge, tail and emergency cut. Exercise slow and rapid alternation, victory during danger, pause, restart and silence. Check phase and balance in mono before final stereo placement.
+- For effects, match the transient to the impact frame, body to mass and tail to space. Compare near and distant perspectives. Use a small controlled variant pool and inspect the extreme combinations. Bound simultaneous voices. A critical warning must remain identifiable over a dense burst of ordinary impacts.
+- Compare the loudest overlap at fixed levels, then test independent volume controls, dialogue ducking and recovery. Check peak clipping, summing, fatigue, repeated starts and silent gaps after interruption. Document target levels in the project's chosen units. Avoid universal loudness targets for every asset.
+
+## Arrange a motif around a warning
+
+Sketch a two-bar phrase in 4/4. Try three short attacks on beats one, two and the offbeat after two, then a sustained answer in the second bar. Preserve the opening rhythm while changing the last interval for uncertainty or resolution. For danger, shorten the bass pattern and add a counter-rhythm in the gaps. Mute each layer in turn. Keep a change only if it clarifies the state without obscuring a cue.
+
+At 120 quarter notes per minute, two bars last four seconds. At 48 kHz that is 192,000 sample frames before any separate tail. Compare the loop seam, a late transition request and a rapid reversal. Schedule musical changes on the chosen subdivision when delay is acceptable. A time-critical warning starts with the event. Test it against every strong accent and the transition itself.
+
+## Separate spatial loss from masking
+
+Use one listener pose, fixed source distance and a repeated action. Record the isolated warning, music and master output. Cross wall present or absent with score on or off. Keep the listener, source, gains and cue timing fixed across the four runs.
+
+| First failing case | Inspect | Change one thing |
+|---|---|---|
+| Open space, music off | Source, listener, attenuation curve, voice limit and bus routing | Solo the source and sweep distance |
+| Wall only | Occlusion rule, filter, portal state and reflected sound | Bypass the obstruction treatment, then walk through the doorway and back |
+| Music only | Competing attacks, register and sustained energy | Remove one instrument, leave a rhythmic gap or move its register |
+| Both together | Remaining cue bandwidth and worst overlap | Compare a short music reduction with a clearer transient at matched playback levels |
+
+Distance falloff and obstruction are separate decisions. For [Godot spatial sound](https://docs.godotengine.org/en/4.5/classes/class_audiostreamplayer3d.html), check source scale, attenuation and listener orientation before tuning a project-specific wall effect. Rotate in place to check direction. Cross a room boundary slowly and rapidly to catch abrupt reverb or filter changes.
+
+If using a [sidechain compressor](https://docs.godotengine.org/en/4.5/classes/class_audioeffectcompressor.html), put it on the bus to be reduced and use the priority cue as the detector. Tune attack against the first audible warning and release against the next phrase. Compare bypassed and processed takes. Check for pumping, stacked gain reductions, clipping and a mix left quiet after cancellation. Verify warning identity and direction before the last successful response in stereo and mono. Coordinate [visual alternatives](interaction.md#match-the-information-and-time-to-act) for information lost in the downmix.
+
+## Browser playback
+
+Use a user gesture to unlock playback where required, check [AudioContext state and resume](https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/resume) and handle failure visibly. Cache decoded buffers when appropriate. Create a fresh [AudioBufferSourceNode](https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode) for each play. Route through named gain stages. Schedule short gain ramps to avoid clicks, stop superseded sources, and ignore old end callbacks using the playback identity. Exercise tab suspension and return, rapid speaker changes and device changes. See [Web Audio best practices](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Best_practices).
+
+Deliver a cue sheet with trigger, line or cue ID, priority, interruption rule, source revision, runtime format, duration and evidence. Provide an in-context listening sample when authorized. Without listening access leave tone, intelligibility and musical quality explicitly open.

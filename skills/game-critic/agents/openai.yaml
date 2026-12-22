@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Critic"
+  short_description: "Review games and compare builds against their goals"
+  default_prompt: "$game-critic Review the current build against the game's goals and create a repeatable benchmark."

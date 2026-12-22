@@ -1,0 +1,15 @@
+# Review visual design
+
+Open an approved reference and the matching in-game view. Compare at the same target size, camera position and lighting. If no reference exists, use recurring features across several views as a provisional standard. Account for intentional exceptions such as a rival faction or an alarm state.
+
+| Question | Follow-up test |
+|---|---|
+| What catches the eye first? | Show a short clip in motion. Can players distinguish danger, available actions and decoration in time? Temporarily tone down only the competing element. |
+| What makes this game recognizable? | Cover the title and logo. Compare shape language, typography, materials and lighting in several views with the style reference. Identify exactly which feature is missing. |
+| Does meaning stay consistent? | Follow an icon from the menu into the HUD. Compare function, shape, colors and disabled, active and selected states. Repeat in grayscale. |
+| Is the level of detail right? | Inspect characters and props at gameplay distance. Compare silhouettes, surfaces and outlines with neighboring objects. Look for shimmering in motion. |
+| Does the typography work? | Test the longest strings, changing numbers, special characters and remapped keys at the smallest supported display size. |
+| Where does implementation diverge? | Place the design and capture side by side. Compare spacing, cropping, contrast, layers and obscured actions. Distinguish necessary aspect ratio adaptations from defects. |
+| Are variants redundant? | Trace similar assets to the components using them. Check when they load, how they scale and which states they represent before merging them. |
+
+A generic-looking interface alone does not establish a usability defect. Describe the specific confusion. For instance, a new border might resemble the established selection marker and make two options appear active. After correction, check that the real focus indicator still stands out.

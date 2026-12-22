@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Voice Production"
+  short_description: "Design, audition and catalog model-specific game voices"
+  default_prompt: "$game-voice-production Design and compare original voices for this scene using the local voice library."
