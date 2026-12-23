@@ -1,6 +1,6 @@
 # Tool practice by role
 
-Use the section for the assigned work. Match the project's toolchain, versions and target platform. Check that the chosen tool can actually run and that its output can be opened or heard. A linked manual is a reference, never evidence of a local installation. Use a disposable sample first. Preserve sources, import settings and the command or editor steps that reproduced the result. Name the limitation when a step needs a human or an unavailable tool.
+Which tool to choose for a task: [Free tools](free-tools.md). Use the section for the assigned work. Match the project's toolchain, versions and target platform. Check that the chosen tool can actually run and that its output can be opened or heard. A linked manual is a reference, never evidence of a local installation. Use a disposable sample first. Preserve sources, import settings and the command or editor steps that reproduced the result. Name the limitation when a step needs a human or an unavailable tool.
 
 ## Outside guides
 
@@ -189,6 +189,8 @@ Export synchronized stems with the same start, length and sample rate. For a ste
 
 Trace each sound through its [bus](https://docs.godotengine.org/en/stable/tutorials/audio/audio_buses.html) to Master and meter the loudest overlap. Give ducking a defined recovery path. Trigger interruption, pause, reload and rapid repeat. Verify that gain returns correctly, critical cues stay audible and the player's volume choices persist. Check [stream and playback behavior](https://docs.godotengine.org/en/stable/tutorials/audio/audio_streams.html) after actual import.
 
+For delivery, first compare short, frequent effects as WAV and long music as Ogg Vorbis ([importing audio](https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_audio_samples.html), read 2026-12-21). Keep single sources placed in the world mono at first. Put music, speech, effects and interface sounds on separate buses (mixer channels). Test speech over running music with several hits, on headphones and small speakers. Check master peaks, loop boundaries and decoding load on the target device.
+
 ## Programming
 
 - Hit feedback: [Godot simulation, animation and rendering](#godot-simulation-animation-and-rendering); deeper: `game-feel` [outside guide](#outside-guides).
@@ -210,6 +212,8 @@ Use the [profiler](https://docs.godotengine.org/en/stable/tutorials/scripting/de
 Use the project's transport. In [Godot multiplayer](https://docs.godotengine.org/en/stable/tutorials/networking/high_level_multiplayer.html), identify authority, peer, node path, transfer mode and channel per event. Separate discrete decisions from disposable movement snapshots. Trace one action from input sequence through server acceptance to both displayed outcomes. Simulate delay and jitter in an isolated test. Compare correction distance, displayed delay, duplicates and final state. Test reconnect during a contested action and verify that the action is applied once.
 
 ## Testing and Analysis
+
+To give an agent access to a running editor or game, or to trace a wrong pixel in a captured frame: [Examine a running game](analysis.md).
 
 ### Playwright for browser games
 

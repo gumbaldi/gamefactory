@@ -1,9 +1,9 @@
 # Gamefactory
 
-[Knowledge library](shared/index.md) · [Getting started with Codex and Claude](shared/knowledge/agents.md)
+[Free tools](skills/game-factory/references/free-tools.md) · [Keep features across sessions](skills/game-factory/references/feature-rules.md)
 
 Cross-project handbook for game development. If you want to solve a task, the
-[tool catalog](TOOLS.md) offers a first choice, alternatives and a small
+[tool catalog](skills/game-factory/references/free-tools.md) offers a first choice, alternatives and a small
 suitability test. The art guide describes the path
 [from draft to game object](skills/game-factory/references/art.md#from-draft-to-game-object).
 
@@ -19,8 +19,8 @@ suitability test. The art guide describes the path
 
 ## How reliable is a recommendation?
 
-**Tested** means that the described use has worked in a game project. This says
-nothing about other platforms or versions. **Proposal** denotes a reasoned tool
+**Tested** means that the described use has worked in our own trials or in a game
+project. This says nothing about other platforms or versions. **Proposal** denotes a reasoned tool
 choice with an open practical test. **Candidate** means that even the suitability
 for your own setup is still open.
 
@@ -70,6 +70,13 @@ The skills read two optional pages in the respective game repository when needed
 
 | Question | Guide |
 |---|---|
+| Which engine fits the game? | [Choose an engine](skills/game-factory/references/engine-choice.md) |
+| How do features and style stay consistent across sessions? | [Keep features and design](skills/game-factory/references/feature-rules.md) |
+| How does a consistent game style emerge? | [Style guide and template](skills/game-factory/references/style-guide.md) |
+| How are HUD and menus created? | [HUD, menus and UI graphics](skills/game-factory/references/ui-design.md) |
+| How are models and materials created? | [From draft to game object](skills/game-factory/references/art.md#from-draft-to-game-object) and [free tools](skills/game-factory/references/free-tools.md#3d-models-and-scenes) |
+| How does the game get a distinct sound? | [Music, effects and speech tools](skills/game-factory/references/free-tools.md#music-and-sound) and [audio production](skills/game-factory/references/audio-production.md) |
+| How can an agent examine a running game? | [Examine a running game](skills/game-factory/references/analysis.md) |
 | How does a decision stay noticeable after two story paths merge? | [Drama, character development and branching stories](skills/game-factory/references/story.md) |
 | What happens on controller loss, a language switch or muted sound? | [Controls, accessibility and localization](skills/game-factory/references/interaction.md) |
 | How do we shape a level, a track, a fight area or a strategy map, unstick a puzzle chain, keep a game interesting over hours, and what does a genre or a mix of genres need first? | [Design library: short blocks by problem](skills/game-factory/references/design-library/index.md) |
@@ -128,7 +135,7 @@ python3 tools/setup.py where sfx-skill                   # folder and variables 
 
 ## Improve an existing game or give it a style
 
-Both are part of game-factory. See [Improve an existing game](skills/game-factory/references/improve.md) and [Design game visuals](skills/game-factory/references/visual.md). The [styleguide template](templates/STYLEGUIDE.md) belongs in the game repository, filled in.
+Both are part of game-factory. See [Improve an existing game](skills/game-factory/references/improve.md) and [Design game visuals](skills/game-factory/references/visual.md). The [style guide template](skills/game-factory/references/style-guide.md#template) belongs in the game repository, filled in.
 
 - `$game-factory Review the opening and prioritize the biggest issues. Report only.`
 - `$game-factory Improve enemy readability in the first level. Preserve the style and difficulty. Compare before and after.`

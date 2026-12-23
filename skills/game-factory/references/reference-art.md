@@ -35,7 +35,7 @@ If the game's `.gamefactory/settings.md` names a source, use that one when it is
 2. Another installed agent or program that the user has agreed to use.
 3. Pictures from the user.
 
-Ask for consent before you use another subscription or paid service. When another agent only passes a finished prompt to an image generator, give it no further tasks. Set its cheapest suitable model and low effort explicitly. Do not rely on its defaults. Model names change, so pick from the installed version: the cheapest model that can call the image tool.
+If the task asks only for pictures, stop after the views. Before an order at an outside service, check its scope, which data you hand over and what it costs. If the status of an order is unclear, look it up by its order ID before you order again, or you may pay twice. Ask for consent before you use another subscription or paid service. When another agent only passes a finished prompt to an image generator, give it no further tasks. Set its cheapest suitable model and low effort explicitly. Do not rely on its defaults. Model names change, so pick from the installed version: the cheapest model that can call the image tool.
 
 To let another agent or program make a picture:
 

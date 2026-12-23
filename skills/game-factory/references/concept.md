@@ -58,7 +58,7 @@ Give every point a state: **decided**, **open until** a named milestone, or **no
 | 9 Accessibility and languages | Which barriers are removed, which languages, how are texts stored? | Excluded players, texts fixed in pictures or code | [interaction](interaction.md) |
 | **Technology** | | | |
 | 10 Devices and input | Which devices and controls, which is the weakest? | Controls redesigned late | [interaction](interaction.md) |
-| 11 Engine and pipeline | Does the engine fit, and how does content get from tool to game? | Work that cannot be imported or repeated | [engine](engine.md) |
+| 11 Engine and pipeline | Does the engine fit, and how does content get from tool to game? | Work that cannot be imported or repeated | [engine choice](engine-choice.md), [engine](engine.md) |
 | 12 Performance budgets | What are the limits, and where is there room to spare? | Stutter, long loading, or unused room | [budgets](budgets.md) |
 | 13 Saves | What is kept, when, and what happens after an update? | Lost progress | [saves](agents-and-saves.md#restore-a-consistent-world) |
 | 14 Online | Does anything go over a network? Who decides the state, who pays the server? | A rebuild of the simulation | [network](network.md) |

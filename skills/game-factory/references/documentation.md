@@ -83,6 +83,8 @@ The game's `AGENTS.md` (or the instruction file it already uses) stays the only 
 
 > Only if a Gamefactory skill (`game-*`) is active: project details and settings for it are in `.gamefactory/`. Otherwise do not read that folder.
 
+For a template of the rules in that file, a worked feature example and checks as small skills, see [Keep features and design across sessions](feature-rules.md).
+
 ## Keep project profiles portable
 
 - Write all `.gamefactory/` pages for someone with a fresh clone of the game. The one exception is `review-decisions.md`, the user's private [answers to a review](improve.md#work-from-a-review), which Git ignores; never link to it. Use repository-relative links to versioned files, directories and skills in that same repository. Follow the planning, implementation and acceptance process that the repository documents.
@@ -115,7 +117,7 @@ For the undo example, record which transition commits the turn, where the previo
 
 ## Record experience
 
-Write down a trial, also a failed one, when somebody will need it again. Keep it with the game; a result that helps every game belongs in the handbook or skill.
+Write down a trial, also a failed one, when somebody will need it again. Keep it with the game; a result that helps every game belongs in the Gamefactory skill.
 
 - **Task and comparison:** what should get better, and which alternative existed?
 - **Environment:** date, versions, platform, renderer and relevant hardware.
