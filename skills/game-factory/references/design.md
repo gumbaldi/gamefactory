@@ -14,7 +14,7 @@ Model resource flows, probability, growth rates, and feedback loops in spreadshe
 
 ## Level design
 
-Use movement metrics, sightlines, and travel times to build a playable blockout in the engine editor or a tool such as Tiled for tile maps. Mark entrances, landmarks, elevations, return paths, and barriers. Give the environment artist a tested route with sightlines to preserve. Traverse it without markers, in reverse, and after rejoining. The [stored level guide](tools.md#game-design) adds jump measurement, pacing and soft-lock checks.
+Use movement metrics, sightlines, and travel times to build a playable blockout in the engine editor or a tool such as Tiled for tile maps. Mark entrances, landmarks, elevations, return paths, and barriers. Give the environment artist a tested route with sightlines to preserve. Traverse it without markers, in reverse, and after rejoining. The [stored level guide](tools.md#game-design) adds jump measurement, pacing and soft-lock checks. For the shape of a space, fights, reused places and free exploration, pick blocks from the [design library](design-library/index.md).
 
 Check large areas for emptiness. A decision is a moment that changes what the player does: a choice of route, a threat, a find or a new target in view. Walk the critical path at normal speed and write down the time of each decision. Report the longest time between two decisions and where it happens. Take the limit from a stretch of this game that plays well. Fill, shorten or cut anything longer. Then draw the walked routes on the map. Floor that no route enters needs a reason to visit, or it can go.
 

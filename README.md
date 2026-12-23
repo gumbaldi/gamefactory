@@ -60,6 +60,7 @@ The skills read two optional pages in the respective game repository when needed
 |---|---|
 | How does a decision stay noticeable after two story paths merge? | [Drama, character development and branching stories](skills/game-factory/references/story.md) |
 | What happens on controller loss, a language switch or muted sound? | [Controls, accessibility and localization](skills/game-factory/references/interaction.md) |
+| How do we shape a level, a fight area or a place to explore? | [Design library: short blocks by problem](skills/game-factory/references/design-library/index.md) |
 | How do we test randomly generated levels and long-term rewards? | [Level layout, progression and game economy](skills/game-factory/references/progression.md) |
 | Why does the chase stall after a room change or after loading a save? | [Enemy behavior, physics and saves](skills/game-factory/references/agents-and-saves.md) |
 | How do we find dead ends and recognize stuck test runs? | [Route checks, test bots and long-running tests](skills/game-factory/references/playtesting.md) |

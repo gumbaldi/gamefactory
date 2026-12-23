@@ -231,3 +231,19 @@ much slower than the two script tools.
   it draws nothing. `DISPLAY=none`, which the setup prints for this tool, avoids the wait.
 - **An assembler older than the processor** could not build `ace-step` with processor-specific
   instructions. The portable build (`GGML_NATIVE=OFF`) works and is probably slower.
+
+## Design blocks compared blind (2026-12-23)
+
+Two briefs, a street fight for a shooter and a detective game without fights, were each solved twice by fresh agents with the same model, effort and prompt. Only one of each pair had the first six blocks of the [design library](skills/game-factory/references/design-library/index.md). Briefs and criteria were fixed before the blocks were written, and their author did not see them. Two judges with a stronger model saw the pairs unmarked, in opposite order.
+
+| Brief | With blocks | Without |
+|---|---|---|
+| Street fight (both judges, of 48) | 39 | 36 |
+| Snowed-in station (both judges, of 48) | 42 | 40 |
+
+- Both judges preferred the plan with blocks in both pairs, each time narrowly (55 to 65 % sure).
+- The clearest gain was the use of the space: areas were crossed again with a changed meaning. Both station plans had equally clear orientation.
+- The blocks did not help with figures. The street plan with blocks had a runner arriving within two seconds where it promised time to aim. The index now asks for recalculation.
+- Each agent opened three or four of the six blocks, the fitting ones, and used about as many tokens as without.
+
+Limits: one run per side, agents judged on paper, nobody played either map.
