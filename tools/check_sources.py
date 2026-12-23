@@ -2,7 +2,7 @@
 
 Reads only. Taking over a change is a separate, deliberate step, see docs/sources.md.
 Exit code 0: every source was checked and stored copies are unchanged. New upstream
-commits are news, not an error. 1: a stored copy differs. 2: a source was not checked.
+commits are news, not an error. Sources with status "linked" are only listed, not checked. 1: a stored copy differs. 2: a source was not checked.
 """
 import argparse
 import hashlib
@@ -114,6 +114,8 @@ def main():
     failed = differs = False
     for source in sources:
         if args.ids and source["id"] not in args.ids:
+            continue
+        if source.get("status") == "linked":  # only a link to it: nothing to compare
             continue
         missing = [field for field in FIELDS if field not in source]
         if missing:

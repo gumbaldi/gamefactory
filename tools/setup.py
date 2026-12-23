@@ -488,6 +488,14 @@ def built_for(root, record):
                 return "3." + match.group(1)
 
 
+def needed_minor(tool, root, record):
+    """The Python minor version the next run must use. A tool that only is copied, without packages
+    or build steps, is tied to none."""
+    if record and (tool.get("pip") or tool.get("steps")
+                   or tool["variants"].get(record["variant"], {}).get("steps")):
+        return built_for(root, record)
+
+
 def conda_environment(tool, lock, target, cache, env):
     pin = tool["micromamba"].get(this_platform())
     binary = cache / ("micromamba-" + pin["sha256"][:12])
@@ -894,7 +902,7 @@ def cmd_install(args, tools, config, update=False):
     if this_platform() not in tool.get("platforms", [this_platform()]):
         raise Refused("%s is only set up for %s so far" % (tool["name"], " and ".join(tool["platforms"])))
     add = added(tool, variant, record, getattr(args, "add", None))
-    minor = built_for(root, record) if record else None
+    minor = needed_minor(tool, root, record)
     python, version = find_python(tool, args.python, minor, config["python"].get(tool["name"]))
     whole = complete(root, record)
     if whole and (record["variant"], record.get("add", [])) == (variant, add):
@@ -1090,7 +1098,7 @@ def cmd_where(args, tools, config):
     else:
         print("code: %s (read README.md there)" % code)
     try:
-        print("python: %s" % find_python(tool, None, built_for(root, record), config["python"].get(tool["name"]))[0])
+        print("python: %s" % find_python(tool, None, needed_minor(tool, root, record), config["python"].get(tool["name"]))[0])
     except Refused as error:
         print("python: %s" % error)
     if record["env"]:

@@ -42,3 +42,5 @@ Exit code 0 means that every source was checked. News are not an error. 1 means 
 | `adapted` | Ideas are part of our own guides or scripts. |
 | `setup` | A tool that the setup installs on request. |
 | `planned` | A source that was read but is not used yet. |
+| `noted` | A guide that is read at its source; news are checked. |
+| `linked` | A tool or reference that our pages only link to. Recorded with its license, not checked for news. |

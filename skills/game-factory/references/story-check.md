@@ -53,6 +53,13 @@ For each important person ask:
 
 Check that every clue is used, every announced task is kept, and the main character does something difficult at the decisive moment instead of watching it. Compare picture, text and task: names, faces, times of day, who is alive at the end. Check that the player has a reason to go to the next place, not only a marker.
 
+Four further questions come from a single project so far; treat a hit as a hint to check, not as a defect:
+
+- **World logic.** Absurd is fine, but do creatures and objects follow their own rules and what the player expects of them? A warning sign for zombies who cannot read does not.
+- **Planted before use.** Has every tool, place or goal needed later been seen earlier, so that the player can think of it?
+- **No loose asides.** Is there a number, name or side remark that the player cannot place? Cut it.
+- **Twist kept.** Earlier scenes may look odd, but does one of them already state what the late reveal is about?
+
 Prefer the smallest repair in this order: say the missing sentence earlier, give an existing object or person the job, remove a detour, and only then add something new.
 
 ## 5. Report

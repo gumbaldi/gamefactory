@@ -11,7 +11,7 @@ So what the project needs without them stays outside, in its usual place: code, 
 ## Use one set of facts
 
 1. Read the game's local instructions and existing documentation index. Open `.gamefactory/project.md` and `.gamefactory/settings.md` when present (older games: `README.md` and `agents.md` in the same folder). Then read the [state page and index](#find-what-the-task-needs), and follow only the links the task needs. If an old profile conflicts with the active code, report the discrepancy. Confirm intended behavior from accepted requirements before changing anything.
-2. Keep both files short. `project.md` is the technical map: responsible modules, sources and checks. `settings.md` holds choices for the skills only, such as the image source, where pictures are stored, or [which model and effort](team.md#choose-model-and-effort) each kind of task gets. The user's words and the game's own instructions outrank it. Write no credentials or personal paths into it. For a new project with an authorized documentation task, create missing profiles only when they help. Where a maintained page already answers a question, link to it. Do not copy issue queues, decisions, test histories or installation catalogs into profiles. [Vision, concept and roadmap](concept.md), with the decisions and the later list, stay where the game keeps its plans, otherwise in `.gamefactory/`. Profile and index link to them.
+2. Keep both files short. `project.md` is the technical map: responsible modules, sources and checks. `settings.md` holds choices for the skills only, such as the languages of the game's text, the image source, where pictures are stored, or [which model and effort](team.md#choose-model-and-effort) each kind of task gets. The user's words and the game's own instructions outrank it. Write no credentials or personal paths into it. For a new project with an authorized documentation task, create missing profiles only when they help. Where a maintained page already answers a question, link to it. Do not copy issue queues, decisions, test histories or installation catalogs into profiles. [Vision, concept and roadmap](concept.md), with the decisions and the later list, stay where the game keeps its plans, otherwise in `.gamefactory/`. Profile and index link to them.
 3. Choose one writer for each shared page. The agent making a change supplies its evidence and suggested documentation. A relevant specialist checks technical claims, the Game Director checks the player-facing explanation and closes any unresolved decisions. Use [the team rules](team.md) for additional work. Keep ordinary coordination messages ephemeral.
 
 ## Put large files in the storage place
@@ -130,6 +130,8 @@ Write down a trial, also a failed one, when somebody will need it again. Keep it
 - **Repetition:** input, steps, settings and expected result.
 - **Finding:** what worked, what failed, how much rework remained?
 - **Recommendation:** for which use is it worthwhile, and where does the statement end?
+
+One incident is not yet a rule: note what was observed apart from what you assume, and turn it into a rule for every game only after it has shown up again or was checked on purpose.
 
 For example: "Recommendation: export materials by script only into an empty folder; tried twice on one Linux computer, not on Windows."
 
