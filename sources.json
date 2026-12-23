@@ -58,9 +58,12 @@
         "skills"
       ],
       "stored": [],
-      "status": "planned",
+      "status": "adapted",
       "use": "Asset brief, checks per modeling phase, comparison of a render with its reference picture.",
-      "used_in": []
+      "used_in": [
+        "skills/game-factory/scripts/render_views.py",
+        "skills/game-factory/scripts/compare_views.py"
+      ]
     },
     {
       "id": "blender-modeler",
