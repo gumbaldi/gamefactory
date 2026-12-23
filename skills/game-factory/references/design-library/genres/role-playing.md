@@ -2,7 +2,7 @@
 
 **Carried by:** Shaping a character or group whose growth changes what they can do.
 
-**Start with:** [Unlocks](../unlocks.md), [Power against challenge](../power-curve.md), [Goals near and far](../goal-horizons.md). People: [Inhabitants who remember](../remembering-people.md). Stats and quests: the [stored role-playing guide](../index.md#covered-elsewhere).
+**Start with:** [Unlocks](../unlocks.md), [Power against challenge](../power-curve.md), [Goals near and far](../goal-horizons.md). People: [Inhabitants who remember](../remembering-people.md). Stats and quests: the [outside role-playing guide](../index.md#covered-elsewhere).
 
 **Usually without:** Frame-exact input, equal sides. Some need no levels or loot.
 

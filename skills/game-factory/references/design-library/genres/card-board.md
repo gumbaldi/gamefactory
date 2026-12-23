@@ -2,7 +2,7 @@
 
 **Carried by:** Choosing under limits, with open or hidden information, by rules players can hold in mind.
 
-**Start with:** [The first minutes](../first-minutes.md). Added cards or pieces: [Unlocks](../unlocks.md). Solo: [Computer opponent](../computer-opponent.md). Zones, effects and shuffling: the [stored card guide](../index.md#covered-elsewhere).
+**Start with:** [The first minutes](../first-minutes.md). Added cards or pieces: [Unlocks](../unlocks.md). Solo: [Computer opponent](../computer-opponent.md). Zones, effects and shuffling: the [outside card guide](../index.md#covered-elsewhere).
 
 **Usually without:** Movement feel, camera work, reflexes.
 

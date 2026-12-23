@@ -1,6 +1,6 @@
 # Audio production, performance and integration
 
-Start with the exact scene, duration window, player decision and competing sounds. Consult [Audio tool practice](tools.md#audio) for LMMS, Audacity and Godot operations, and for the [stored mix guide](tools.md#stored-outside-guides) and its rules. Keep original sessions and lossless masters separate from runtime assets.
+Start with the exact scene, duration window, player decision and competing sounds. Consult [Audio tool practice](tools.md#audio) for LMMS, Audacity and Godot operations. The `audio-design` [outside guide](tools.md#outside-guides) goes deeper. Keep original sessions and lossless masters separate from runtime assets.
 
 ## Voice direction and Qwen3-TTS
 

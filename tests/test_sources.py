@@ -118,11 +118,9 @@ class RegisterTests(unittest.TestCase):
                 if source["stored"]:
                     self.assertIn("LICENSE", {s["upstream"] for s in source["stored"]})
 
-    def test_every_stored_folder_is_registered(self):
-        registered = [ROOT / item["local"] for s in self.sources for item in s["stored"]]
-        for path in (ROOT / "third_party").rglob("*"):
-            if path.is_file():
-                self.assertTrue(any(path == r or r in path.parents for r in registered), path)
+    def test_outside_projects_are_not_copied(self):
+        self.assertEqual([s["id"] for s in self.sources if s["stored"]], [])
+        self.assertFalse((ROOT / "third_party").exists())
 
 
 if __name__ == "__main__":

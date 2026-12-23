@@ -2,7 +2,7 @@
 
 **Problem:** Explanations are skipped, and a later puzzle needs a rule nobody noticed.
 
-**Use when:** Puzzles have rules of their own. For one movement in a level: the [stored level guide](index.md#covered-elsewhere).
+**Use when:** Puzzles have rules of their own. For one movement in a level: the [outside level guide](index.md#covered-elsewhere).
 
 **How:** One row per puzzle.
 

@@ -44,7 +44,7 @@ Short blocks for design problems, any genre and engine. Find your problem and re
 
 ## Characters the game controls
 
-To build them: `third_party/awesome-gamedev-agent-skills/skills/disciplines/game-ai/SKILL.md` (model, senses, paths) and `third_party/awesome-gamedev-agent-skills/skills/disciplines/ai-behavior-trees-utility-ai/SKILL.md` (trees, scores), after their [rules](../tools.md#stored-outside-guides). Faults: [Explain a pursuit](../agents-and-saves.md#explain-a-pursuit). A language model as a character's brain is a separate subject (cost, delay, safety).
+To build them: [Game AI and navigation](../engineering.md#game-ai-and-navigation); deeper: the [outside guides](../tools.md#outside-guides) `game-ai` (model, senses, paths) and `ai-behavior-trees-utility-ai` (trees, scores). Faults: [Explain a pursuit](../agents-and-saves.md#explain-a-pursuit). A language model as a character's brain is a separate subject (cost, delay, safety).
 
 - Characters feel stupid, or a bigger decision system is tempting: [Simplest model that looks clever](simplest-model.md)
 - Attacks or moves come out of nowhere: [Readable intention](readable-intention.md)
@@ -104,20 +104,20 @@ For a whole game or a mix of genres: what carries it, first blocks, a cheap firs
 
 ## Covered elsewhere
 
-`third_party/` paths are stored guides: read their [rules](../tools.md#stored-outside-guides) first.
+Our page comes first. "Deeper" names an [outside guide](../tools.md#outside-guides): read the rules there before you use or offer one.
 
-- Movement measurements, blockout, teaching a mechanic, gating, soft locks, landmarks, tension curve: `third_party/awesome-gamedev-agent-skills/skills/disciplines/level-design/SKILL.md`
-- Jump feel, forgiveness windows, gap sizes, wall jumps: `third_party/awesome-gamedev-agent-skills/skills/genres/platformer/SKILL.md`
-- Shot model, time to kill, recoil, spread: `third_party/awesome-gamedev-agent-skills/skills/genres/fps-shooter/SKILL.md`
-- Fixed step, jitter, objects passing through walls: `third_party/awesome-gamedev-agent-skills/skills/disciplines/physics-tuning/SKILL.md`
-- Character stats, damage formulas, level curves, loot, quests: `third_party/awesome-gamedev-agent-skills/skills/genres/rpg/SKILL.md`
-- Run seeds, floor checks, turn order, field of view, run and profile saves: `third_party/awesome-gamedev-agent-skills/skills/genres/roguelike/SKILL.md`
-- Needs, recipes, spoilage, building, raid pacing: `third_party/awesome-gamedev-agent-skills/skills/genres/survival-crafting/SKILL.md`
-- Tower defense paths, wave curves, targeting, gold: `third_party/awesome-gamedev-agent-skills/skills/genres/tower-defense/SKILL.md`
-- Card zones, effect order, shuffling, deck odds: `third_party/awesome-gamedev-agent-skills/skills/genres/card-game/SKILL.md`
-- Match, push, slide and merge boards, logic grids, undo, solvers: `third_party/awesome-gamedev-agent-skills/skills/genres/puzzle/SKILL.md`
-- Visual novel routes, saves, backlog, skip, reachable endings: `third_party/awesome-gamedev-agent-skills/skills/genres/visual-novel/SKILL.md`
-- Map and terrain algorithms, seeds, drop tables: `third_party/awesome-gamedev-agent-skills/skills/disciplines/procedural-gen/SKILL.md`
+- Movement measurements, blockout, teaching a mechanic, gating, soft locks, landmarks, tension curve: [Level design](../design.md#level-design); deeper: `level-design`
+- Jump feel, forgiveness windows, gap sizes, wall jumps: [platformer card](genres/platformer.md), [Game mechanics](../design.md#game-mechanics); deeper: `platformer`
+- Shot model, time to kill, recoil, spread: [shooter card](genres/shooter.md), [Game mechanics](../design.md#game-mechanics); deeper: `fps-shooter`
+- Fixed step, jitter, objects passing through walls: [Godot simulation](../tools.md#godot-simulation-animation-and-rendering); deeper: `physics-tuning`
+- Character stats, damage formulas, level curves, loot, quests: [role-playing card](genres/role-playing.md), [progression](../progression.md); deeper: `rpg`
+- Run seeds, floor checks, turn order, field of view, run and profile saves: [roguelike card](genres/roguelike.md), [saved worlds](../agents-and-saves.md); deeper: `roguelike`
+- Needs, recipes, spoilage, building, raid pacing: [survival card](genres/survival-horror.md), [progression](../progression.md); deeper: `survival-crafting`
+- Tower defense paths, wave curves, targeting, gold: [tower defense card](genres/tower-defense.md); deeper: `tower-defense`
+- Card zones, effect order, shuffling, deck odds: [card and board card](genres/card-board.md); deeper: `card-game`
+- Match, push, slide and merge boards, logic grids, undo, solvers: [puzzle card](genres/puzzle.md); deeper: `puzzle`
+- Visual novel routes, saves, backlog, skip, reachable endings: [narrative card](genres/narrative.md), [Playable drama](../story.md); deeper: `visual-novel`
+- Map and terrain algorithms, seeds, drop tables: [Levels from parts](assembled-content.md), [procedural levels](../progression.md); deeper: `procedural-gen`
 - Characters, scenes, branching, whether a story is understood: [Playable drama](../story.md), [story check](../story-check.md)
 - Jokes that fall flat, allusions: [Humor and allusions](../story.md#humor-and-allusions)
 - Sight lines, return paths, empty areas, time between decisions: [Level design](../design.md#level-design)

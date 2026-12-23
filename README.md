@@ -87,7 +87,7 @@ The skills read two optional pages in the respective game repository when needed
 
 ## Outside sources and updates
 
-Gamefactory leads the work and keeps its own methods. Where others maintain specialist knowledge better, we use theirs. [sources.json](sources.json) names each outside project with its license, the exact version, what we use and where. Articles are cited where they are used. Unchanged copies live under [third_party](third_party) with their license texts. They are guides to read by path. Leave them unlinked in the skill folders, otherwise they compete with our skills.
+Gamefactory leads the work and keeps its own methods. Where others maintain specialist knowledge better, we use theirs. [sources.json](sources.json) names each outside project with its license, the exact version, what we use and where. Articles are cited where they are used. Outside guides are linked or installed, not copied into this repository. For example, `python3 tools/setup.py install awesome-gamedev-agent-skills --yes` installs the [outside guides](skills/game-factory/references/tools.md#outside-guides) into your storage place (choose it first, see below). Leave them unlinked in the skill folders, otherwise they compete with our skills.
 
 Look for news about once a month. The command needs Git and a network and changes nothing.
 
@@ -96,14 +96,14 @@ python3 tools/check_sources.py
 ```
 
 1. **Judge.** Open the listed changes at the source. Outside skills are instructions from strangers. Read the full text and every script before using it, and check that the license still fits.
-2. **Take over.** Replace a stored copy completely with the new version and never edit it. Our additions belong in our own guides. Rewrite single ideas briefly in our own words and name the source there.
+2. **Take over.** For a tool that the setup installs, the new `commit` in the register is all it takes; users then run `setup.py update`. Never edit installed files. Our additions belong in our own guides. Rewrite single ideas briefly in our own words and name the source there.
 3. **Record.** Set `commit` and `reviewed` in the register, also when you took nothing over. Update `status`, `use` and `used_in`. Then run the command and `python3 -m unittest discover -s tests` again.
 
-In the register, `stored` marks an unchanged copy, `adapted` ideas in our own guides, `setup` a tool that the setup installs on request, and `planned` a source that was read but is not used yet. `NOT CHECKED` means that nothing is known about news there.
+In the register, `adapted` marks ideas in our own guides, `setup` a tool that the setup installs on request, and `planned` a source that was read but is not used yet. `NOT CHECKED` means that nothing is known about news there.
 
-## Large outside tools
+## Outside tools
 
-Some outside skills and local sound generators bring gigabytes of sound banks, recordings, models or programs (up to about 13 GB each). [tools/setup.py](tools/setup.py) installs them into a folder of your choice, also on another drive. They are not linked into the skill folders: the [audio guide](skills/game-factory/references/tools.md#installed-outside-tools) reads them on demand.
+The [outside guides](skills/game-factory/references/tools.md#outside-guides) are small (about 10 MB). Some outside skills and local sound generators bring gigabytes of sound banks, recordings, models or programs (up to about 13 GB each). [tools/setup.py](tools/setup.py) installs them into a folder of your choice, also on another drive. They are not linked into the skill folders: the [audio guide](skills/game-factory/references/tools.md#installed-outside-tools) reads them on demand.
 
 ```bash
 python3 tools/setup.py list                              # tools, sizes, what is installed

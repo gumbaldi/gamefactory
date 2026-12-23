@@ -11,7 +11,7 @@
 3. Show what it already decides: a spoken line, a glance, a pause before acting.
 4. Let the space help: marked cover, routes and posts make movement look planned.
 5. Add one rule or state.
-6. Only then change the model, using the [stored guide](../tools.md#stored-outside-guides)'s table.
+6. Only then change the model ([game AI](../engineering.md#game-ai-and-navigation); the `game-ai` [outside guide](../tools.md#outside-guides) has a table of models).
 
 *Player sees:* reasons, never the model.
 
