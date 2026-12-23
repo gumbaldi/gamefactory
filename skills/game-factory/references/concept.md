@@ -69,6 +69,7 @@ Give every point a state: **decided**, **open until** a named milestone, or **no
 | 18 Rights | May we use every asset, font, name and service this way? | Removal or no release | [release](production.md#asset-management-and-release) |
 | 19 Release and support | Where does it appear, under which rules, who fixes it afterwards? | Rejected or abandoned release | [release](production.md#asset-management-and-release) |
 | 20 Time, money, tokens | How much of each is there, and what happens when it runs out? | Work stops halfway | [producer](production.md#producer-and-project-management) |
+| 21 Operation and security | Where does it run, who patches it and how fast, how does it come back after a failure? No server part: not needed, but engine and libraries still get fixes. | Open holes, lost data, a game nobody can update | [operations](operations.md) |
 
 ## Check the points in pairs
 
@@ -81,6 +82,7 @@ Each point can look fine alone. Check at least these pairs and write down every 
 - Session length against goals and save points (5, 2, 13).
 - Story against languages, sound and content amount (4, 9, 7, 15).
 - Devices and input against core loop and UI (10, 1, 8).
+- Operation against online, saves, support and budget: every server part must be paid and patched (21, 14, 13, 19, 20).
 
 ## Riskiest assumptions
 

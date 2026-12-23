@@ -49,6 +49,7 @@ You decide: <...>
 | 18 Rights | |
 | 19 Release and support | |
 | 20 Time, money, tokens | |
+| 21 Operation and security | |
 
 Conflicts: <pair → choice>
 

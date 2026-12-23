@@ -24,7 +24,7 @@ Two players must sustain notes with staggered starts. The Game Director and Audi
 
 ## Background and further reading
 
-The seven specialist roles are a Gamefactory selection for small AI teams. The guides preserve the underlying professional specialties. Tool examples are suggestions. Install only what the project needs.
+The eight specialist roles are a Gamefactory selection for small AI teams. The guides preserve the underlying professional specialties. Tool examples are suggestions. Install only what the project needs.
 
 - [ScreenSkills, games career map](https://www.screenskills.com/media/4379/games-a2-current-inclusivity-web.pdf) and [technical artist profile](https://www.screenskills.com/job-profiles/browse/games/technical-art/technical-artist/) help separate art, production tools, and runtime programming when staffing a team.
 - [The Level Design Book, Blockout](https://book.leveldesignbook.com/process/blockout) explains testing playable spaces before dressing them. [inkle's interactive fiction tutorial](https://www.inklestudios.com/ink/web-tutorial/) shows how to try out branching sequences.
