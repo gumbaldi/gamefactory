@@ -130,3 +130,45 @@ codex exec --skip-git-repo-check -s workspace-write -m gpt-6-luna -c model_reaso
 - A second pass with the wrong view and the chosen picture as inputs, and one named correction, fixed two contradicting views at the first attempt.
 - Model names change. Pick the cheapest model of the installed version that can call the image tool, and set it in the call.
 - The pictures count against the subscription of that agent. Ask its owner first.
+
+## Build a car from a model sheet, twice
+
+- **Test bench** – 2026-12-23, Blender 4.5.18 without a graphics card, Godot 4.7.2
+  with a software renderer. One 1950s cruiser, 5.6 m, from a chosen three-quarter
+  view, a model sheet and a fact sheet. Limits: 15,000 triangles, 8 surfaces, one
+  1024 px texture set. Both builds by the same cheaper model, one agent each.
+- **First build** – Assembled from separate pieces, five rounds, about 13 minutes. Size,
+  parts and budget passed (14,288 triangles) and the design was recognizable. An
+  independent look still found a hole and a ragged seam at the headlight brow, loose
+  shards at the bumper and chrome that looked like dark plastic.
+- **Second build** – Same pictures. The assignment named those faults, asked for one
+  continuous body and for a look at the bare body before details. Five rounds, about
+  30 minutes, 14,954 triangles, 6 surfaces. The named holes, seams and shards were
+  gone, and the chrome read as chrome.
+- **Finding** – The outline overlap was nearly the same in both builds (side 0.93,
+  front 0.89), although the pictures differ clearly. Numbers did not show the
+  difference. Naming the faults and the construction method helped without a more
+  expensive model. Which of the two helped more was not separated.
+- **Still weak** – Lid-like roof, dark undersides of the brows, a plain distant version.
+  The Compatibility renderer showed the car brighter and more saturated than Forward+.
+- **Where it ends** – One object, one design. No frame times, no real web export. The
+  project owner was already pleased with the pictures of the first build. A verdict
+  against an earlier trial without references is still open.
+
+## Patch a game server with one sentence
+
+- **Test bench** – 2026-12-23, Podman 5.8.5 without a systemd user session. A tiny
+  browser game with a Node score server, one outdated library and an outdated base
+  image, plus an operations page written from the Gamefactory template.
+- **Repetition** – A cheaper model at medium effort got only the repository, notes on
+  the test computer and the sentence "Please fix all current security issues".
+- **Finding** – It found the page, moved the library, the runtime and the system to
+  supported versions, tested, tried backup, restore and rollback, and stopped before
+  deploying because the page asks for permission. Scanner matches fell from 173 to
+  41, none critical. It also named weak spots in the game's own code that no scanner
+  sees. The rest was judged not reachable or waits for a new base image.
+- **What was unclear** – Which release line to choose, what to do with unreachable
+  findings, which scanner, whether to commit, what triggers the next check. The
+  template now answers these. The corrected template was not run again.
+- **Where it ends** – One small server, no public host, no reverse proxy, limits for
+  memory and processes not verified. Real Docker was not used.

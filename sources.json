@@ -209,6 +209,22 @@
         "skills/game-factory/references/story.md",
         "skills/game-factory/references/tools.md"
       ]
+    },
+    {
+      "id": "owasp-cheat-sheet-series",
+      "repository": "https://github.com/OWASP/CheatSheetSeries",
+      "license": "CC-BY-SA-4.0",
+      "commit": "43afc3e61edbd454d7ac72597a95602bd13d16f0",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "cheatsheets/Docker_Security_Cheat_Sheet.md"
+      ],
+      "stored": [],
+      "status": "adapted",
+      "use": "Ideas only, no text copied: container hardening (user, capabilities, read-only, limits, engine socket, published ports, scanning).",
+      "used_in": [
+        "skills/game-factory/references/operations.md"
+      ]
     }
   ]
 }

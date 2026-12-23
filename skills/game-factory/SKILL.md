@@ -1,6 +1,6 @@
 ---
 name: game-factory
-description: Assemble and lead a game studio as Game Director. Use for staffing, assigning multiple specialists to the same role, dividing work, direct collaboration, specialist approvals, prototyping, cross-disciplinary production with subagents through in-game acceptance, to start a new game or plan a large rework with vision, concept and roadmap, also to make a new 3D model for a game from reference pictures. For standalone reviews use game-critic.
+description: Assemble and lead a game studio as Game Director. Use for staffing, assigning multiple specialists to the same role, dividing work, direct collaboration, specialist approvals, prototyping, cross-disciplinary production with subagents through in-game acceptance, to start a new game or plan a large rework with vision, concept and roadmap, also to make a new 3D model for a game from reference pictures, and to plan deployment, maintenance and security of a game that runs on a server. For standalone reviews use game-critic.
 ---
 
 # Lead Gamefactory
@@ -17,7 +17,7 @@ Read the concept, current plans, changes, style references, and relevant tests. 
 
 ## 2. Choose the team
 
-Start alone as Game Director. Handle project management, priorities, and integration. Consult the producer and release sections of [Production and testing](references/production.md) as needed. For each distinct task, choose one of seven specialist roles. The linked sections describe areas of expertise within those roles. Read only the sections you need.
+Start alone as Game Director. Handle project management, priorities, and integration. Consult the producer and release sections of [Production and testing](references/production.md) as needed. For each distinct task, choose one of eight specialist roles. The linked sections describe areas of expertise within those roles. Read only the sections you need.
 
 | Specialist role | When does a separate agent help? | Relevant expertise |
 |---|---|---|
@@ -27,6 +27,7 @@ Start alone as Game Director. Handle project management, priorities, and integra
 | UI/UX | An interaction needs to work from the first cue through the final action. | [Controller focus, rebinding, accessibility and localization](references/interaction.md), [HUD](references/experience.md), [input and UI code](references/engineering.md) |
 | Audio | A sequence of sounds, score, voice sample, or mix has a specific listening goal. | [Music, sound effects, voice direction, voice acting, audio programming](references/experience.md), [stored mix guide](references/tools.md#audio) |
 | Programming | A technical change has a clear interface and can be tested in isolation. | [Core systems, gameplay, rendering, networking, servers, tools, builds](references/engineering.md), [enemy AI, navigation, physics and save migration](references/agents-and-saves.md), [stored hit feedback and shooter guides](references/tools.md#programming) |
+| IT operations | The game offers something over a network: at the concept and before each release. A small project does it as a step, not as an extra agent. | [Deployment, maintenance and security](references/operations.md), [operations page](references/operations-template.md) |
 | Testing and Analysis | An independent check, measurement, or player study could change the acceptance decision. | [QA, user research, performance, operational data](references/production.md), [route checks, playtest bots and long sessions](references/playtesting.md) |
 
 **Before delegating**
@@ -39,7 +40,7 @@ Briefly state each agent's assignment, dependencies, deliverable, write access, 
 
 ## 3. Prepare the specialists and their collaboration
 
-- Select the relevant section of [Tools for the seven roles](references/tools.md) for each assignment. For modeling, materials, rigging, and export, also use the [Blender workshop](references/blender.md). Before a new 3D model or a change to one, choose the path in [Reference pictures and handover](references/reference-art.md#choose-the-path). Give specialists precise paths and sections. Have them try the method on a small sample and justify a specialist decision using the result.
+- Select the relevant section of [Tools by role](references/tools.md) for each assignment. For modeling, materials, rigging, and export, also use the [Blender workshop](references/blender.md). Before a new 3D model or a change to one, choose the path in [Reference pictures and handover](references/reference-art.md#choose-the-path). Give specialists precise paths and sections. Have them try the method on a small sample and justify a specialist decision using the result.
 - For visual design and production, explicitly instruct Art and UI/UX to read and apply game-design-visual when available. Use game-improve for targeted improvements and game-critic for independent criticism. Resolve paths from installed skills or neighboring skill folders. Follow project-specific rules and skills. If an optional skill is missing, use the relevant specialist sections and report the gap. A specialist skill grants no additional scope or permissions.
 - When multiple agents participate, read [Studio collaboration](references/team.md) and share it with everyone involved. Provide addresses and limits on delegated approval authority before communication begins. Exchange questions and results directly. Before accepting work outside an existing assignment, obtain an explicit decision from the authorized specialist or Game Director.
 
@@ -58,6 +59,7 @@ Use only the relevant sections. Paths that start with `third_party/` are [stored
 | New 3D object, or a change to one: designs, model sheet, fact sheet, modeler, reviewer | [Reference pictures and handover for 3D objects](references/reference-art.md) |
 | Flat-looking Godot 3D scene | [Light a flat-looking Godot scene](references/art.md#light-a-flat-looking-godot-scene) |
 | Engine architecture, GDScript, TypeScript, Godot web exports, Three.js and WebGPU | [Engine programming](references/engine.md) |
+| Server or web deployment, containers, hardening, security patches, backup and rollback | [Deployment, maintenance and security](references/operations.md) |
 | Prediction, authoritative state, WebSocket, WebRTC, recovery | [Network and multiplayer](references/network.md) |
 | Frame pacing, server ticks, shader warm-up, GPU and browser profiling | [Performance and timing analysis](references/performance.md); for profilers and fixes in Godot, Unity or Unreal also `third_party/awesome-gamedev-agent-skills/skills/disciplines/performance-optimization/SKILL.md` |
 | Character sculpting, generated models, retargeting, facial rigs, VFX, PBR and shaders | [Characters and surfaces](references/characters.md) |
@@ -70,13 +72,14 @@ For cross-disciplinary work, launch subagents for the selected independent assig
 
 > You are [ID, role, specialty]. Read and apply [specialist sections, tool guidance, skill paths, local rules]. Follow [path to team.md, addresses, mandates, approval limits]. The project: [one or two sentences on project and state]. Read [exact pages or sections]; this task also touches [neighbours and why]; look further in [index, or whom to ask]. Your scope is [mode, player goal, scene, exclusions]. Start from [inputs, revision, dependencies]. Deliver [specific result, format, recipient]. Edit only [paths in assigned checkout, or read-only]. Coordinate [dimensions, events, states, references]. Keep within [for content: performance limits per asset class, copies visible at once, measured or guessed]. Use [available tools]. Check [normal case, edge case, quality to preserve]. Report locations, changes, evidence, remaining risks, required interface changes and proposed documentation updates for players and maintainers, and which information was missing or superfluous. Do not recruit other agents. Observe [time and cost limits].
 
+- Start each agent with a [model and effort that fit the task](references/team.md#choose-model-and-effort), not with whatever the default is.
 - Agree on units, axes, filenames, events, ownership, and a small sample handoff before parallel production. Follow stricter project rules for branches, separate checkouts, ports, assets, and approvals. Work sequentially when adequate isolation is unavailable. Preserve others' work.
 - Assign exactly one writer to each shared file, scene, export, registry, or protocol. Others supply separate sources or proposals. Start independent tasks together and dependent tasks after verifying their inputs. Work in stages when slots are limited. Wait for required results and use available time for your own integration checks.
 - Verify tools, permissions, versions, and the import path before use. Tools in the role guides are options. Prefer working project workflows. If a capability is missing, deliver a verifiable intermediate result and name the gap. Never invent renders, recordings, or tests. For a new visual direction, evaluate one sample in context and follow project approval rules before producing a series.
 
 ## 5. Integrate and decide
 
-Evaluate each contribution against the agreed sample. Resolve conflicts in favor of the player goal, such as a clear warning taking precedence over a spectacular effect. When uncertain, vary only the disputed factor. Return unsuccessful contributions with a specific discrepancy to correct. Integrate the work yourself or assign one owner. Check the combined result from a clean import through the actual player action and a neighboring case. For new content, also [compare the heaviest scene and the first appearance](references/budgets.md#carry-the-budget-into-the-work). Arrange independent verification for sensitive changes when possible.
+Evaluate each contribution against the agreed sample. Resolve conflicts in favor of the player goal, such as a clear warning taking precedence over a spectacular effect. When uncertain, vary only the disputed factor. Return unsuccessful contributions with a specific discrepancy to correct. Integrate the work yourself or assign one owner. Check the combined result from a clean import through the actual player action and a neighboring case. For new content, also [compare the heaviest scene and the first appearance](references/budgets.md#carry-the-budget-into-the-work). Arrange independent verification for sensitive changes when possible. A game that runs on a server gets the [IT operations review](references/operations.md#review-before-release) before release.
 
 For changes affecting supported behavior or workflows, update the relevant player instructions and reproducible technical notes within the authorized scope. Check the links and label unrun examples. For read-only tasks return the notes directly. Report the effect in play, team contributions, decisions, tests, limitations, and next acceptance check. Distinguish concept, produced asset, integration, and confirmation in the target build. Publish or engage external contributors only when authorized.
 
