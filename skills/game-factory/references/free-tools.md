@@ -12,6 +12,8 @@ The research dates from 2026-12-21 and uses project pages, repositories, model d
 | Proposal | A reasoned choice that still needs a practical test. |
 | Candidate | Even whether it suits your own setup is still open. |
 
+An installation alone is not a practical test. When you have new findings in the Gamefactory repository, update the matching row and follow [Record experience](documentation.md#record-experience).
+
 ## 3D models and scenes
 
 | Task | First choice | Status and check |

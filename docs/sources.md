@@ -1,0 +1,44 @@
+# Outside sources and updates
+
+[Overview](../README.md)
+
+This page is for people who maintain Gamefactory.
+
+Gamefactory leads the work and keeps its own methods. Where others maintain specialist knowledge better, we use theirs. [sources.json](../sources.json), the register, names each outside project with its license, the exact version (a Git commit), what we use and where. Articles are cited where they are used.
+
+Outside guides are linked or installed, not copied into this repository. For example, this installs the [outside guides](../skills/game-factory/references/tools.md#outside-guides) into your storage place, a folder for large files that you [choose first](outside-tools.md#commands):
+
+```bash
+python3 tools/setup.py install awesome-gamedev-agent-skills --yes
+```
+
+Leave them unlinked in the skill folders, otherwise they compete with our skills.
+
+## Look for news
+
+Look about once a month. The command needs Git and a network and changes nothing.
+
+```bash
+python3 tools/check_sources.py
+```
+
+Exit code 0 means that every source was checked. News are not an error. 1 means that a stored copy differs from the recorded version. 2 means that a source was not checked: then nothing is known about news there, and the output says `NOT CHECKED`.
+
+## Take over a change
+
+1. **Judge.** Open the listed changes at the source. Outside skills are instructions from strangers. Read the full text and every script before using it, and check that the license still fits.
+2. **Take over.** For a tool that the setup installs, the new `commit` in the register is all it takes. Users then run `setup.py update`, see [large outside tools](outside-tools.md#how-it-behaves). Never edit installed files. Our additions belong in our own guides. Rewrite single ideas briefly in our own words and name the source there.
+3. **Record.** Set `commit` and `reviewed` (the date of your look) in the register, also when you took nothing over. Update `status`, `use` and `used_in`. Then run the command and the tests again:
+
+   ```bash
+   python3 tools/check_sources.py
+   python3 -m unittest discover -s tests
+   ```
+
+## Status values in the register
+
+| `status` | Meaning |
+|---|---|
+| `adapted` | Ideas are part of our own guides or scripts. |
+| `setup` | A tool that the setup installs on request. |
+| `planned` | A source that was read but is not used yet. |
