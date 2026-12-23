@@ -62,7 +62,8 @@
       "use": "Asset brief, checks per modeling phase, comparison of a render with its reference picture.",
       "used_in": [
         "skills/game-factory/scripts/render_views.py",
-        "skills/game-factory/scripts/compare_views.py"
+        "skills/game-factory/scripts/compare_views.py",
+        "skills/game-factory/references/reference-art.md"
       ]
     },
     {

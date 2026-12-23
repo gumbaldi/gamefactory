@@ -60,7 +60,7 @@ Use a [file layer](https://docs.krita.org/en/reference_manual/layers_and_masks/f
 - Hit feedback: `third_party/awesome-gamedev-agent-skills/skills/disciplines/game-feel/SKILL.md` with [Visual effects](art.md#visual-effects).
 - Flat-looking Godot scene: [lighting order](art.md#light-a-flat-looking-godot-scene).
 
-For modeling, materials, animation and glTF handoff, use the [Blender workshop](blender.md). For concept work and UI, apply game-design-visual when available.
+For modeling, materials, animation and glTF handoff, use the [Blender workshop](blender.md). For designs, model sheets and the handover to the modeler, use [Reference pictures and handover](reference-art.md). For concept work and UI, apply game-design-visual when available.
 
 ### Krita for textures and sprites
 

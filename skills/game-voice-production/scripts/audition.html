@@ -107,7 +107,7 @@ function card(t){
  }).className='dark'
  const link=element('a',bar,'Demo WAV');link.href=a.src;link.download=t.id+'.wav'
  const info=element('details',el);element('summary',info,'Generate a line · model & provenance')
- element('pre',info,'~/.codex/skills/game-voice-production/scripts/speak --profile '+m.recipe_id+' --text "YOUR LINE" --output line.wav --authorized-reference')
+ element('pre',info,'# run from the game-voice-production skill folder\nscripts/speak --profile '+m.recipe_id+' --text "YOUR LINE" --output line.wav --authorized-reference')
  element('small',info,'Use only with permission · '+m.usage)
  element('pre',info,JSON.stringify({id:t.id,...m,sha256:t.sha256},null,2))
  const notes=element('textarea',el);notes.rows=1;notes.placeholder='Casting notes…';notes.value=t.notes

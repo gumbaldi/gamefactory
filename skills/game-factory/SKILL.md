@@ -1,6 +1,6 @@
 ---
 name: game-factory
-description: Assemble and lead a game studio as Game Director. Use for staffing, assigning multiple specialists to the same role, dividing work, direct collaboration, specialist approvals, prototyping, and cross-disciplinary production with subagents through in-game acceptance. For standalone reviews use game-critic.
+description: Assemble and lead a game studio as Game Director. Use for staffing, assigning multiple specialists to the same role, dividing work, direct collaboration, specialist approvals, prototyping, and cross-disciplinary production with subagents through in-game acceptance, also to make a new 3D model for a game from reference pictures. For standalone reviews use game-critic.
 ---
 
 # Lead Gamefactory
@@ -21,7 +21,7 @@ Start alone as Game Director. Handle project management, priorities, and integra
 |---|---|---|
 | Game Design | A rule, level, or encounter needs a testable alternative. | [Mechanics, balance, levels, encounters](references/design.md), [procedural levels, progression and economies](references/progression.md), [stored level and shooter guides](references/tools.md#game-design) |
 | Story | Characters, story paths, or scenes need a dedicated draft. | [Character arcs, reversals, branching and story state](references/story.md), [storyboards and dialogue](references/design.md), [voice context](references/experience.md) |
-| Art | A visual concept, asset, or technical import can be evaluated independently. | [Art direction, 2D, 3D, textures, environments, rigging, animation, lighting, VFX, technical art](references/art.md), [stored hit feedback guide](references/tools.md#art) |
+| Art | A visual concept, asset, or technical import can be evaluated independently. | [Art direction, 2D, 3D, textures, environments, rigging, animation, lighting, VFX, technical art](references/art.md), [stored hit feedback guide](references/tools.md#art), [reference pictures and handover for 3D objects](references/reference-art.md) |
 | UI/UX | An interaction needs to work from the first cue through the final action. | [Controller focus, rebinding, accessibility and localization](references/interaction.md), [HUD](references/experience.md), [input and UI code](references/engineering.md) |
 | Audio | A sequence of sounds, score, voice sample, or mix has a specific listening goal. | [Music, sound effects, voice direction, voice acting, audio programming](references/experience.md), [stored mix guide](references/tools.md#audio) |
 | Programming | A technical change has a clear interface and can be tested in isolation. | [Core systems, gameplay, rendering, networking, servers, tools, builds](references/engineering.md), [enemy AI, navigation, physics and save migration](references/agents-and-saves.md), [stored hit feedback and shooter guides](references/tools.md#programming) |
@@ -37,7 +37,7 @@ Briefly state each agent's assignment, dependencies, deliverable, write access, 
 
 ## 3. Prepare the specialists and their collaboration
 
-- Select the relevant section of [Tools for the seven roles](references/tools.md) for each assignment. For modeling, materials, rigging, and export, also use the [Blender workshop](references/blender.md). Give specialists precise paths and sections. Have them try the method on a small sample and justify a specialist decision using the result.
+- Select the relevant section of [Tools for the seven roles](references/tools.md) for each assignment. For modeling, materials, rigging, and export, also use the [Blender workshop](references/blender.md). Before a new 3D model or a change to one, choose the path in [Reference pictures and handover](references/reference-art.md#choose-the-path). Give specialists precise paths and sections. Have them try the method on a small sample and justify a specialist decision using the result.
 - For visual design and production, explicitly instruct Art and UI/UX to read and apply game-design-visual when available. Use game-improve for targeted improvements and game-critic for independent criticism. Resolve paths from installed skills or neighboring skill folders. Follow project-specific rules and skills. If an optional skill is missing, use the relevant specialist sections and report the gap. A specialist skill grants no additional scope or permissions.
 - When multiple agents participate, read [Studio collaboration](references/team.md) and share it with everyone involved. Provide addresses and limits on delegated approval authority before communication begins. Exchange questions and results directly. Before accepting work outside an existing assignment, obtain an explicit decision from the authorized specialist or Game Director.
 
@@ -51,6 +51,7 @@ Use only the relevant sections. Paths that start with `third_party/` are [stored
 | Hit feedback: shake, hit-stop, flash, knockback | `third_party/awesome-gamedev-agent-skills/skills/disciplines/game-feel/SKILL.md` with [Visual effects](references/art.md#visual-effects) (Art) or [Godot simulation, animation and rendering](references/tools.md#godot-simulation-animation-and-rendering) (Programming) |
 | Shooter weapon: shot model, time to kill, recoil, spread | `third_party/awesome-gamedev-agent-skills/skills/genres/fps-shooter/SKILL.md` with [Game mechanics](references/design.md#game-mechanics) and [Encounter design](references/design.md#encounter-design) |
 | Level layout, pacing, gating, empty areas | `third_party/awesome-gamedev-agent-skills/skills/disciplines/level-design/SKILL.md` with [Level design](references/design.md#level-design) |
+| New 3D object, or a change to one: designs, model sheet, fact sheet, modeler, reviewer | [Reference pictures and handover for 3D objects](references/reference-art.md) |
 | Flat-looking Godot 3D scene | [Light a flat-looking Godot scene](references/art.md#light-a-flat-looking-godot-scene) |
 | Engine architecture, GDScript, TypeScript, Godot web exports, Three.js and WebGPU | [Engine programming](references/engine.md) |
 | Prediction, authoritative state, WebSocket, WebRTC, recovery | [Network and multiplayer](references/network.md) |

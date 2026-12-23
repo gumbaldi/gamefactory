@@ -8,7 +8,7 @@ Translate readability and the intended emotion into rules for shape language, co
 
 ## Concept art
 
-Explore silhouette, proportion, function, and material transitions in small monochrome sketches. Develop the chosen direction from several views in Krita or Blender. Give the modeler a scale reference, joint locations, views of hidden surfaces, and open questions about form. Confirm that the construction is consistent across views.
+Explore silhouette, proportion, function, and material transitions in small monochrome sketches. Develop the chosen direction from several views in Krita or Blender. Before an important object is modeled, follow [Reference pictures and handover for 3D objects](reference-art.md): designs, the user's choice, model sheet and fact sheet.
 
 ## 2D art and sprites
 
@@ -16,7 +16,7 @@ Define outlines, palette, pixel grid, animation phases, and layers in Krita or L
 
 ## 3D modeling
 
-Give each agent a specialty such as characters, vehicles, or props. Block out volumes in Blender, refine the silhouette, then develop topology, UVs, and appropriate levels of detail. Coordinate deformation zones with the rigger for characters and grip points and collision for props. Deliver an editable scene and the project format, such as GLB. Verify axes, scale, pivot, rear view, and silhouette after reimport.
+Give each agent a specialty such as characters, vehicles, or props. For a new object or a change, first [choose the path](reference-art.md#choose-the-path). Block out volumes in Blender, refine the silhouette, then develop topology, UVs, and appropriate levels of detail. Coordinate deformation zones with the rigger for characters and grip points and collision for props. Deliver an editable scene and the project format, such as GLB. Verify axes, scale, pivot, rear view, and silhouette after reimport.
 
 ## Textures and materials
 
