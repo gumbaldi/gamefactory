@@ -18,7 +18,9 @@
         "skills/genres/roguelike",
         "skills/genres/survival-crafting",
         "skills/genres/card-game",
-        "skills/genres/tower-defense"
+        "skills/genres/tower-defense",
+        "skills/genres/puzzle",
+        "skills/genres/visual-novel"
       ],
       "stored": [
         {
@@ -88,10 +90,18 @@
         {
           "upstream": "skills/genres/tower-defense",
           "local": "third_party/awesome-gamedev-agent-skills/skills/genres/tower-defense"
+        },
+        {
+          "upstream": "skills/genres/puzzle",
+          "local": "third_party/awesome-gamedev-agent-skills/skills/genres/puzzle"
+        },
+        {
+          "upstream": "skills/genres/visual-novel",
+          "local": "third_party/awesome-gamedev-agent-skills/skills/genres/visual-novel"
         }
       ],
       "status": "stored",
-      "use": "Specialist guides for sound mixing, hit feedback, level design, performance work, shooters, platformer movement, physics tuning, character AI and five genres (role-playing, roguelike, survival and crafting, card games, tower defense), kept unchanged. Ideas from game-docs and prototype-fast (one short design document, one round of questions, keep and stop signals before a test) are rewritten in the concept guide. The other skills are watched for ideas only.",
+      "use": "Specialist guides for sound mixing, hit feedback, level design, performance work, shooters, platformer movement, physics tuning, character AI, generated maps and seven genres (role-playing, roguelike, survival and crafting, card games, tower defense, puzzle, visual novel), kept unchanged. Ideas from game-docs and prototype-fast (one short design document, one round of questions, keep and stop signals before a test) are rewritten in the concept guide. dialogue-systems was read and left out: written branches are covered by our story guides, and its graph check misses a choice list that the conditions empty. The other skills are watched for ideas only.",
       "used_in": [
         "skills/game-factory/SKILL.md",
         "skills/game-factory/references/tools.md",
@@ -101,7 +111,8 @@
         "skills/game-factory/references/concept.md",
         "skills/game-factory/references/engineering.md",
         "skills/game-factory/references/design-library/index.md",
-        "skills/game-factory/references/design-library/crises.md"
+        "skills/game-factory/references/design-library/crises.md",
+        "skills/game-factory/references/design-library/assembled-content.md"
       ]
     },
     {

@@ -32,6 +32,18 @@ Short building blocks for design problems, for any genre and engine. Find your p
 - [Open leads](open-leads.md): free order, progress through what the player finds out.
 - [Routines to learn](routines.md): people or events follow a timetable that the player can learn and use.
 
+## Puzzles, secrets and rhythm
+
+A game needs only what it does: a falling-block puzzle has no clues, chains or traces.
+
+- [Chart of what depends on what](puzzle-chain.md): players get stuck with one thing left to try, or can no longer finish.
+- [Fair clues and hints](fair-hints.md): players stuck on a puzzle call the answer unfair or look it up.
+- [A puzzle that teaches its rule](rule-lessons.md): rules are explained in text, missed or never combined.
+- [A past told by traces](traces.md): tell a place's past without text.
+- [The moment a secret comes out](reveal.md): a discovery in a level passes unnoticed.
+- [Input on the beat](beat-timing.md): hits in time are judged wrong.
+- [A chart that follows the music](beat-chart.md): notes feel random or come without warning.
+
 ## Characters the game controls
 
 Enemies, companions, inhabitants and computer opponents. A game without them (a falling-block puzzle, for example) needs none of this. To build them: the stored guides `third_party/awesome-gamedev-agent-skills/skills/disciplines/game-ai/SKILL.md` (model, senses, paths) and `third_party/awesome-gamedev-agent-skills/skills/disciplines/ai-behavior-trees-utility-ai/SKILL.md` (trees, scores), after their [rules](../tools.md#stored-outside-guides); faults: [Explain a pursuit](../agents-and-saves.md#explain-a-pursuit). A language model as a character's brain is a separate subject with its own cost, delay and safety questions.
@@ -111,6 +123,10 @@ Only for a whole game or a mixture of genres: what carries the genre, which bloc
 - [Survival, crafting and horror](genres/survival-horror.md)
 - [Casual, idle and party](genres/casual-party.md)
 - [Card and board](genres/card-board.md)
+- [Puzzle](genres/puzzle.md)
+- [Adventure, detective and escape room](genres/adventure-detective.md)
+- [Narrative and visual novel](genres/narrative.md)
+- [Rhythm](genres/rhythm.md)
 - [Multiplayer, across genres](genres/multiplayer.md): competitive or cooperative play in any genre.
 
 ## Covered elsewhere
@@ -126,10 +142,12 @@ Read the [rules for stored guides](../tools.md#stored-outside-guides) before usi
 - Needs, recipes, spoilage, building and raid pacing: the stored guide `third_party/awesome-gamedev-agent-skills/skills/genres/survival-crafting/SKILL.md`.
 - Tower defense paths, wave curves, targeting modes and gold: the stored guide `third_party/awesome-gamedev-agent-skills/skills/genres/tower-defense/SKILL.md`.
 - Card zones, effect order, shuffling and deck odds: the stored guide `third_party/awesome-gamedev-agent-skills/skills/genres/card-game/SKILL.md`.
+- Match, push, slide and merge boards, logic grids, undo, solvers: the stored guide `third_party/awesome-gamedev-agent-skills/skills/genres/puzzle/SKILL.md`.
+- Visual novel routes, saves, backlog, skip, reachable endings: the stored guide `third_party/awesome-gamedev-agent-skills/skills/genres/visual-novel/SKILL.md`.
+- Characters, scenes, branching and whether a story is understood: [Playable drama](../story.md) and the [story check](../story-check.md).
 - Sight lines, return paths, empty areas, time between decisions: [Level design](../design.md#level-design).
 - Telegraphs, escape options, breathers, spawn tables and reset rules: [Encounter design](../design.md#encounter-design).
 - Lag, prediction and reconnect: [Network and multiplayer](../network.md).
 - Generated routes, progression across sessions, economy: [Procedural levels, progression and economies](../progression.md).
 - Map and terrain algorithms, seeds and drop tables: the stored guide `third_party/awesome-gamedev-agent-skills/skills/disciplines/procedural-gen/SKILL.md`.
-- Written branches and saved story state: [Playable drama](../story.md); whether a story holds together: [Story check](../story-check.md).
 - Believable places: [World and graphics](../../../game-improve/references/world.md). Difficulty: [Difficulty modes and fairness](../../../game-improve/references/balance.md).

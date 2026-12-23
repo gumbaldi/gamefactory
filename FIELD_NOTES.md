@@ -275,3 +275,7 @@ Playing a required beat as soon as it fits, then the most specific piece, left 3
 A planted contradiction was found only with the claim written apart from the condition, and a repeatable filler hid a dead end from a check for an empty pool.
 Without a longest build the strong player's cycle stalled in 149 of 200 runs; without a longest fade one enemy left alive stopped all new threats in every run.
 Limits: facts and timing only, simple scripted players, nobody played it, so whether it is fun is open.
+
+## Puzzle chart checked on paper (2026-12-23)
+
+An invented chain of eleven steps with one planted dead end and one planted linear stretch, played through every order by a throwaway script. Counting how few steps are open at once was useless: in some order every step is at times the only one. Asking what a player stuck on a step can still solve found the stretch and passed the sound variant, but only after pickups and optional steps were left out. The [block](skills/game-factory/references/design-library/puzzle-chain.md) has that rule. Limits: the chart's maker planted the faults, which steps count as a mere pickup is judgment, and nobody played it.
