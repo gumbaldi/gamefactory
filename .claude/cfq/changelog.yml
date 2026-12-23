@@ -1,3 +1,29 @@
+- batchNumber: 3
+  batch: 003-2026-12-23-overhaul
+  branch: cfq/003-2026-12-23-overhaul
+  base: 0195894d8
+  started: 2026-12-23
+  status: done
+  finished: 2026-12-23
+  phases:
+    - phase: "01-a-game-review-that-leads-to-decisions-m"
+      status: "green"
+      summary: "Turn game-critic reviews into decisions"
+    - phase: "02-outside-guides-on-request-instead-of-copies-m"
+      status: "green"
+      summary: "Install outside guides on request instead of copying them"
+    - phase: "03-private-notes-out-public-evidence-in-s"
+      status: "green"
+      summary: "Stop tracking private field notes, publish the blind comparisons"
+    - phase: "04-one-knowledge-store-m"
+      status: "green"
+      summary: "Fold the knowledge library into the game-factory skill"
+    - phase: "05-a-readme-that-explains-itself-m"
+      status: "green"
+      summary: "Write a README for newcomers"
+    - phase: "06-fixes-from-the-final-review-s"
+      status: "green"
+      summary: "Fix the findings of the final review"
 - batchNumber: 2
   batch: 002-2026-12-23-design-library
   branch: cfq/002-design-library
