@@ -4,6 +4,15 @@
 
 Coordinate schedules, effort, and dependencies. Creative decisions stay with the Game Director. Break the playable section into verifiable handoffs. Use the existing board or a simple dependency table. Identify the critical path, owners, cost drivers, and one stage that could be cut. For a new project or a large rework, first derive the milestones from [vision and concept](concept.md). Before starting parallel work, confirm that each task has the inputs it needs.
 
+## Long computations
+
+Renders, generated sound or pictures, baking and similar runs must not hold up the project.
+
+- Before a series make one piece, measure it on this machine and multiply. If the sum is out of proportion to the benefit, take a faster tool, lower the settings or make fewer pieces.
+- Tell the user the estimate and the load on the machine before a run of more than a few minutes. Ask first if it exceeds the limit in the project settings, or about an hour if none is set.
+- Run it in the background and go on with work that does not need its result or the same processor and memory. Never run two heavy computations against each other.
+- Set an end time or a number of attempts beforehand. When it is reached, stop your run and deliver with what is there.
+
 ## Games user research
 
 Separate questions about behavior, motivation, and preference. Design a neutral task that avoids giving away the solution, an observation sheet, and open-ended follow-up questions. Use only approved data and recordings. Report observations, alternative explanations, and sample limitations. Without real participants, deliver a study plan. Never invent participants or recruit without authorization.

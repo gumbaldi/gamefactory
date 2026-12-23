@@ -26,7 +26,7 @@ Some outside skills need gigabytes of programs and recordings, so they are not s
 | A sound effect from a text description, where no recording or recipe fits | `moss-sound` |
 | A whole track or song from a text description: mood drafts, radio songs. Its notes cannot be edited and it is not made to loop | `ace-step` |
 
-The two generators run on the processor, are slower, and need more memory than the script tools. Try the script tools first.
+The two generators run on the processor, are much slower, and need more memory than the script tools. The script tools are the normal way. Use a generator as an exception, for a single special sound or piece that they demonstrably cannot make, and follow the rule for [long computations](production.md#long-computations).
 
 1. Run `python3 tools/setup.py where <tool>`. It prints the folder of the skill, the Python to use and the environment variables to set. Then read the `SKILL.md` there and follow it for this assignment.
 2. Not installed: say what the tool would add and how large it is (`python3 tools/setup.py list`), and offer it. Say that installing can take several minutes, longer for large sets, and can run in the background. Never install, update, move or remove it without the user's consent. Without it, go on with the means at hand and name the gap.
