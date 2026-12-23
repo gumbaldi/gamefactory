@@ -1,0 +1,125 @@
+{
+  "sources": [
+    {
+      "id": "awesome-gamedev-agent-skills",
+      "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "license": "Apache-2.0",
+      "commit": "2edd54a2af7234030770e862b155057df79988be",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "CHANGELOG.md",
+        "skills/disciplines",
+        "skills/genres/fps-shooter",
+        "skills/godot"
+      ],
+      "stored": [
+        {
+          "upstream": "LICENSE",
+          "local": "third_party/awesome-gamedev-agent-skills/LICENSE"
+        },
+        {
+          "upstream": "NOTICE",
+          "local": "third_party/awesome-gamedev-agent-skills/NOTICE"
+        },
+        {
+          "upstream": "skills/disciplines/audio-design",
+          "local": "third_party/awesome-gamedev-agent-skills/skills/disciplines/audio-design"
+        },
+        {
+          "upstream": "skills/disciplines/game-feel",
+          "local": "third_party/awesome-gamedev-agent-skills/skills/disciplines/game-feel"
+        },
+        {
+          "upstream": "skills/disciplines/level-design",
+          "local": "third_party/awesome-gamedev-agent-skills/skills/disciplines/level-design"
+        },
+        {
+          "upstream": "skills/genres/fps-shooter",
+          "local": "third_party/awesome-gamedev-agent-skills/skills/genres/fps-shooter"
+        }
+      ],
+      "status": "stored",
+      "use": "Specialist guides for sound mixing, hit feedback, level design and shooters, kept unchanged. The other skills are watched for ideas only.",
+      "used_in": []
+    },
+    {
+      "id": "blender-game-skills",
+      "repository": "https://github.com/majidmanzarpour/blender-game-skills",
+      "license": "MIT",
+      "commit": "f5a1a73aad4a75911185df76dcafd60b1a506c6d",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "skills"
+      ],
+      "stored": [],
+      "status": "planned",
+      "use": "Asset brief, checks per modeling phase, comparison of a render with its reference picture.",
+      "used_in": []
+    },
+    {
+      "id": "blender-modeler",
+      "repository": "https://github.com/calebrisc/blender-modeler",
+      "license": "MIT",
+      "commit": "c8f245982108e2627972768d4311cbe172b58137",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "SKILL.md",
+        "references",
+        "scripts"
+      ],
+      "stored": [],
+      "status": "planned",
+      "use": "Measuring floating parts and gaps. Editing the build script instead of regenerating it.",
+      "used_in": []
+    },
+    {
+      "id": "godot-skill-quality",
+      "repository": "https://github.com/laurentvv/godot-skill-quality",
+      "license": "MIT",
+      "commit": "2d5837e199f3dbb9019382f254abc106010db5c3",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "skills"
+      ],
+      "stored": [],
+      "status": "planned",
+      "use": "Order of steps for outdoor lighting in Godot. Small project, so every step needs our own test.",
+      "used_in": []
+    },
+    {
+      "id": "qwen3-tts",
+      "repository": "https://github.com/QwenLM/Qwen3-TTS",
+      "license": "Apache-2.0",
+      "commit": "022e286b98fbec7e1e916cb940cdf532cd9f488e",
+      "reviewed": null,
+      "watch": [
+        "README.md",
+        "examples"
+      ],
+      "stored": [],
+      "status": "adapted",
+      "use": "Voice design and synthesis workflow. The commit is the state at registration, the guides were written earlier.",
+      "used_in": [
+        "skills/game-factory/references/audio-production.md",
+        "skills/game-voice-production/references/voice-design.md"
+      ]
+    },
+    {
+      "id": "ink",
+      "repository": "https://github.com/inkle/ink",
+      "license": "MIT",
+      "commit": "4011b8c0a01828c61dd2331613c1038a3a5f294b",
+      "reviewed": null,
+      "watch": [
+        "Documentation"
+      ],
+      "stored": [],
+      "status": "adapted",
+      "use": "Branching dialogue and saved story state. The commit is the state at registration, the guides were written earlier.",
+      "used_in": [
+        "skills/game-factory/references/story.md",
+        "skills/game-factory/references/tools.md"
+      ]
+    }
+  ]
+}
