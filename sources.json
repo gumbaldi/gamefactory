@@ -74,6 +74,23 @@
       ]
     },
     {
+      "id": "open-knowledge-format",
+      "repository": "https://github.com/open-knowledge-format/open-knowledge-format",
+      "license": "Apache-2.0",
+      "commit": "dfef2d1572aba0f9a1b7d305f6cf02836b62cce1",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "SPEC.md"
+      ],
+      "stored": [],
+      "status": "adapted",
+      "use": "Ideas only: plain Markdown pages, type and description in the header, index.md. Compatible with versions 0.2 and 0.3, where only type is required.",
+      "used_in": [
+        "skills/game-factory/references/documentation.md",
+        "skills/game-factory/references/knowledge-template.md"
+      ]
+    },
+    {
       "id": "blender-game-skills",
       "repository": "https://github.com/majidmanzarpour/blender-game-skills",
       "license": "MIT",

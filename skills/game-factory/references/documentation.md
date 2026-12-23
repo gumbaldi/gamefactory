@@ -4,10 +4,67 @@ Keep skill files and their examples in English. Use the project's documentation 
 
 ## Use one set of facts
 
-1. Read the game's local instructions and existing documentation index. Open `.gamefactory/project.md` and `.gamefactory/settings.md` when present (older games: `README.md` and `agents.md` in the same folder). Follow the relevant links to current plans, contracts, style guides and source. If an old profile conflicts with the active code, report the discrepancy. Confirm intended behavior from accepted requirements before changing anything.
-2. Keep both files short. `project.md` is the technical map: responsible modules, sources and checks. `settings.md` holds choices for the skills only, such as the image source or where pictures are stored. The user's words and the game's own instructions outrank it. Write no credentials or personal paths into it. For a new project with an authorized documentation task, create missing profiles only when they help. Where a maintained page already answers a question, link to it. Do not copy issue queues, architecture decisions, test histories or installation catalogs into profiles. [Vision, concept and roadmap](concept.md) belong where the game keeps its plans; the profile only links to them.
+1. Read the game's local instructions and existing documentation index. Open `.gamefactory/project.md` and `.gamefactory/settings.md` when present (older games: `README.md` and `agents.md` in the same folder). Then read the [state page and index](#find-what-the-task-needs), and follow only the links the task needs. If an old profile conflicts with the active code, report the discrepancy. Confirm intended behavior from accepted requirements before changing anything.
+2. Keep both files short. `project.md` is the technical map: responsible modules, sources and checks. `settings.md` holds choices for the skills only, such as the image source or where pictures are stored. The user's words and the game's own instructions outrank it. Write no credentials or personal paths into it. For a new project with an authorized documentation task, create missing profiles only when they help. Where a maintained page already answers a question, link to it. Do not copy issue queues, decisions, test histories or installation catalogs into profiles. [Vision, concept and roadmap](concept.md), with the decisions and the later list, belong where the game keeps its plans. Profile and index only link to them.
 3. Choose one writer for each shared page. The agent making a change supplies its evidence and suggested documentation. A relevant specialist checks technical claims, the Game Director checks the player-facing explanation and closes any unresolved decisions. Use [the team rules](team.md) for additional work. Keep ordinary coordination messages ephemeral.
-4. Trigger an update when a supported workflow, control, requirement, build command, interface, data format, performance target, dependency or decision changes. Correct the canonical page first. Update the profile only if its guidance or links changed. For a local refactor with no change in behavior, a test and concise completion note often suffice.
+
+## Find what the task needs
+
+Knowledge lives in plain Markdown pages in the game repository. Keep the folders, names and documents the project has: link them, do not rewrite them. Without a form of its own, use `docs/` and the [page templates](knowledge-template.md). There are three layers:
+
+1. **State page** (`state.md`): what the game is, where it stands, what is next, what is blocked. At most about 300 words. Replace old text; never append.
+2. **Index** (`index.md`): one line per page with what it holds and when to read it. An index or README that already does this stays the index.
+3. **Detail pages:** one per thing of the game (character, place, weapon, system) or topic (style, sound, controls).
+
+Each fact is in one place; other pages link to it. What is true for one thing only is on the page of that thing. A topic page holds what applies to all of them; give it headings too, so that a brief can name one part.
+
+### The page of a thing
+
+Use short sections with the same names on every such page: Purpose, Look, Movement, Behavior, Sound, Story, Files, Affects, Open. Keep only those that apply. A specialist reads the sections the brief names, not the whole page.
+
+**Affects** lists the neighbours in both directions: what this thing changes and what changes it. Each line links a section and says why. Add the line on both pages. Example on a character page: a link to its own Sound section with "the shout in the fall; its length sets how long the mouth stays open". The animator now finds the voice clip, its length and its timing without reading the sound pages. Put the numbers in that section, not in the Affects line.
+
+A header of three lines helps to pick pages: `type` (what the page is about), `title`, and `description` (one line that says when to read it). Nothing more is required. The index has none. A project with its own form keeps it.
+
+### Hand knowledge to a specialist
+
+The Game Director looks up the task in the index, follows the Affects lines and puts into [the assignment](../SKILL.md#4-assign-specialists):
+
+- one or two sentences on the project and its state,
+- the exact pages or sections,
+- the neighbours that matter for this task, with the reason,
+- the parts of topic pages whose rules apply (style for a visible asset, sound for audio), because Affects lines do not lead there,
+- where to look further or whom to ask.
+
+Point to a fact instead of copying it into the brief. Do not hand over the whole plan or "read all documents". The specialist reports what was missing and what was superfluous; correct the page, the Affects line or the next brief.
+
+### After a task
+
+A change is not complete while it makes a page wrong. That includes a changed workflow, control, requirement, build command, interface, data format, performance target, dependency or decision.
+
+- Correct the one page that holds the fact. Update the state page when the state changed, and the index when a page appeared, moved or changed its purpose.
+- An answer that took real effort to find and will be needed again goes into its page.
+- History stays in version control; decisions with their reason stay in one list. No session diaries or test protocols in state page or index.
+
+For a local refactor with no change in behavior, a test and a short completion note often suffice.
+
+### Grow only when needed
+
+Create a page when a second task needs the knowledge, not in advance. A tiny project keeps state, index and details as headings in one file. Split it above about 800 words: first the state page, then each thing that specialists are sent to. Split the index into one per folder when it passes 800 words.
+
+### Check the health
+
+At a milestone, or when a brief named a wrong page, run the script of this skill from the game root:
+
+```sh
+python3 path/to/game-factory/scripts/check_docs.py docs/index.md
+```
+
+It lists dead links and anchors, pages that no chain of links from the index reaches, an overlong state page or index, and missing descriptions. Exit code 0 means nothing found, 6 findings, 2 nothing could be checked. `--help` shows the limits and the options. It only reads. It cannot tell whether a page is true: compare the pages a task touched with the game, and look for two pages that say different things.
+
+### Where the ideas come from
+
+Index first, one maintained page per thing and a regular health check follow Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f). Plain Markdown, `type` and `description` in the header and an `index.md` follow the [Open Knowledge Format](https://github.com/open-knowledge-format/open-knowledge-format). Left out, because they cost work that a game team does not get back: a separate layer of raw sources and a `log.md` (files and version control already do this), the fields for trust and attestation (git shows who changed what, and tests show what works), search tools (an index is enough at this size) and a separate documentation agent (the one who changes a fact knows it best).
 
 ## One entry point in the game
 

@@ -54,7 +54,7 @@ The [voice catalog](skills/game-voice-production/references/voice-catalog.md) do
 
 ### Project documentation and technical checks
 
-The skills read two optional pages in the respective game repository when needed. `.gamefactory/project.md` leads to the responsible modules, local rules and checks. `.gamefactory/settings.md` holds the game's own settings for the skills, such as which image generation to use. The game's `AGENTS.md` stays the only entry point and needs one short hint to the folder. The [documentation rules](skills/game-factory/references/documentation.md) describe when the pages are updated.
+The skills read two optional pages in the respective game repository when needed. `.gamefactory/project.md` leads to the responsible modules, local rules and checks. `.gamefactory/settings.md` holds the game's own settings for the skills, such as which image generation to use. The game's `AGENTS.md` stays the only entry point and needs one short hint to the folder. The [documentation rules](skills/game-factory/references/documentation.md) describe when the pages are updated. They also describe how project knowledge is kept in a short state page, an index and one page per thing, so that each specialist reads only what the task needs, and `check_docs.py` finds dead links and pages nobody reaches.
 
 | Question | Guide |
 |---|---|
