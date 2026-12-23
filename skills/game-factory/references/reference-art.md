@@ -29,7 +29,7 @@ If the user or project already has an approved design, start at step 3.
 
 ## Get the pictures
 
-Take the first source that works:
+If the game's `.gamefactory/settings.md` names a source, use that one when it is available here. Otherwise take the first that works:
 
 1. An image tool of the running agent.
 2. Another installed agent or program that the user has agreed to use.

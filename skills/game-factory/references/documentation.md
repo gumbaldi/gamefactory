@@ -4,14 +4,20 @@ Keep skill files and their examples in English. Use the project's documentation 
 
 ## Use one set of facts
 
-1. Read the game's local instructions and existing documentation index. Open `.gamefactory/README.md` and `.gamefactory/agents.md` when present. Follow the relevant links to current plans, contracts, style guides and source. If an old profile conflicts with the active code, report the discrepancy. Confirm intended behavior from accepted requirements before changing anything.
-2. Keep the two profile files short. Use the first as a human entry point and the second as a technical map. For a new project with an authorized documentation task, create missing profiles only when they help. Where a maintained page already answers a question, link to it. Do not copy issue queues, architecture decisions, test histories or installation catalogs into profiles.
+1. Read the game's local instructions and existing documentation index. Open `.gamefactory/project.md` and `.gamefactory/settings.md` when present (older games: `README.md` and `agents.md` in the same folder). Follow the relevant links to current plans, contracts, style guides and source. If an old profile conflicts with the active code, report the discrepancy. Confirm intended behavior from accepted requirements before changing anything.
+2. Keep both files short. `project.md` is the technical map: responsible modules, sources and checks. `settings.md` holds choices for the skills only, such as the image source or where pictures are stored. The user's words and the game's own instructions outrank it. Write no credentials or personal paths into it. For a new project with an authorized documentation task, create missing profiles only when they help. Where a maintained page already answers a question, link to it. Do not copy issue queues, architecture decisions, test histories or installation catalogs into profiles.
 3. Choose one writer for each shared page. The agent making a change supplies its evidence and suggested documentation. A relevant specialist checks technical claims, the Game Director checks the player-facing explanation and closes any unresolved decisions. Use [the team rules](team.md) for additional work. Keep ordinary coordination messages ephemeral.
 4. Trigger an update when a supported workflow, control, requirement, build command, interface, data format, performance target, dependency or decision changes. Correct the canonical page first. Update the profile only if its guidance or links changed. For a local refactor with no change in behavior, a test and concise completion note often suffice.
 
+## One entry point in the game
+
+The game's `AGENTS.md` (or the instruction file it already uses) stays the only entry point. People may work on the game without these skills, so never make them a requirement there and keep every rule that all contributors need in that file. Add one short hint, in the project's language:
+
+> Only if a Gamefactory skill (`game-*`) is active: project details and settings for it are in `.gamefactory/`. Otherwise do not read that folder.
+
 ## Keep project profiles portable
 
-- Write both `.gamefactory/` pages for someone with a fresh clone of the game. Use repository-relative links to versioned files, directories and skills in that same repository. Follow the planning, implementation and acceptance process that the repository documents.
+- Write all `.gamefactory/` pages for someone with a fresh clone of the game. Use repository-relative links to versioned files, directories and skills in that same repository. Follow the planning, implementation and acceptance process that the repository documents.
 - Omit personal paths, sibling checkouts, user-installed skills, local-only phase plans, ignored files and private orchestration instructions. This applies to prose, examples and prerequisites as well as links. A local helper may assist the current session without becoming a project dependency. Describe the reproducible action using the project's own instructions.
 - Check every destination against the intended Git tree, including exact casing and any symlink chain. For a committed target, run `git ls-tree HEAD -- path/from/repository/root` from the game root. Inspect newly added files in the staged tree before committing. A file existing on disk alone proves nothing about availability to other contributors.
 - If the required information exists only outside the repository, point to the closest tracked source and state the unresolved decision. When authorized, document the necessary project-specific facts in the canonical project document. Never copy private paths or require another contributor to install a personal workflow.

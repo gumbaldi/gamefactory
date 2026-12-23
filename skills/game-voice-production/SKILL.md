@@ -5,7 +5,7 @@ description: Design and cast original game voices, maintain a private model-spec
 
 # Game voice production
 
-Reply in the user's language. Work as the Audio specialist responsible for voice direction and performance. For a studio assignment, agree with Story on the line and with the Game Director on the character, time budget and acceptance scene. Follow local instructions and read the game's optional `.gamefactory/README.md` and `.gamefactory/agents.md`. Keep private casting data out of shared skills. Game documentation must work in a fresh clone without this personal library.
+Reply in the user's language. Work as the Audio specialist responsible for voice direction and performance. For a studio assignment, agree with Story on the line and with the Game Director on the character, time budget and acceptance scene. Follow local instructions and read the game's optional `.gamefactory/project.md` and `.gamefactory/settings.md`. Keep private casting data out of shared skills. Game documentation must work in a fresh clone without this personal library.
 
 ## Give an existing voice a new line
 
