@@ -113,6 +113,18 @@ Make the next action reproducible without the conversation. Record only the fiel
 
 For the undo example, record which transition commits the turn, where the previous tray and score are restored, and which test asserts undo after commit leaves both unchanged. If shared play is possible, state who authorizes undo and what another player sees.
 
+## Record experience
+
+Write down a trial, also a failed one, when somebody will need it again. Keep it with the game; a result that helps every game belongs in the handbook or skill.
+
+- **Task and comparison:** what should get better, and which alternative existed?
+- **Environment:** date, versions, platform, renderer and relevant hardware.
+- **Repetition:** input, steps, settings and expected result.
+- **Finding:** what worked, what failed, how much rework remained?
+- **Recommendation:** for which use is it worthwhile, and where does the statement end?
+
+For example: "Recommendation: export materials by script only into an empty folder; tried twice on one Linux computer, not on Windows."
+
 ## Acceptance
 
 Read the human steps from a fresh starting point. Check links, spelling of commands, paths and labels against the actual checkout. Run appropriate examples when safe. Mark unexecuted commands explicitly. Keep credentials, identifying player data, private recordings, local cache paths and raw chat transcripts out of shared docs. Distinguish measurements from goals and hypotheses. Each changed claim should have a source, a check or an explicit uncertainty.

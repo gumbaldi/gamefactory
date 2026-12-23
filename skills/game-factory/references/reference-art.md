@@ -35,7 +35,13 @@ If the game's `.gamefactory/settings.md` names a source, use that one when it is
 2. Another installed agent or program that the user has agreed to use.
 3. Pictures from the user.
 
-Ask for consent before you use another subscription or paid service. When another agent only passes a finished prompt to an image generator, give it no further tasks. Set its cheapest suitable model and low effort explicitly. Do not rely on its defaults. A tested example call is in `FIELD_NOTES.md` of the Gamefactory repository (two levels above the resolved skill folder), heading "Generate pictures through another agent". This guide also works without it.
+Ask for consent before you use another subscription or paid service. When another agent only passes a finished prompt to an image generator, give it no further tasks. Set its cheapest suitable model and low effort explicitly. Do not rely on its defaults. Model names change, so pick from the installed version: the cheapest model that can call the image tool.
+
+To let another agent or program make a picture:
+
+1. Write the finished prompt yourself. Order it to generate exactly one image with its image tool from that prompt, unchanged, and not to copy, move or print any file or image data. Pass style and reference pictures as inputs.
+2. Fetch the picture yourself from the place where that program stores it; its output usually names the run. A successful exit code does not prove that the picture exists, so open the file. Do not let a small model copy it: it may try to pass the image data through a command line and fail although the picture is finished.
+3. Judge the picture yourself. For a wrong view, run it again with that view and the chosen picture as inputs and name one correction.
 
 Store every prompt, style picture and result in the game repository. Record origin and rights of each picture where that repository keeps its licenses.
 
@@ -68,7 +74,7 @@ The artist and the modeler are separate assignments.
 
 - **The modeler receives** the chosen three-quarter view, the model sheet, the fact sheet, the job file, the export target and the paths to write. The modeler must look at the pictures, not only read the text.
 - **The modeler returns, each round,** comparison pictures, the numbers from both scripts and the open conflicts.
-- **The reviewer** did not build the model. This look is required for an important object: a model can pass every script and still show holes, ragged seams and loose-looking parts. The reviewer looks at the chosen view, the sheet, the fact sheet and the in-game pictures, and names each deviation by its visible place, such as "rear wheel arch, left side: flat instead of round".
+- **The reviewer** did not build the model. This look is required for an important object: a model can pass every script and still show holes, ragged seams and loose-looking parts. The reviewer looks at the chosen view, the sheet, the fact sheet and the in-game pictures, and names each deviation by its visible place, such as "rear wheel arch, left side: flat instead of round". When a build fails, write these places and the construction method to use into the next assignment before you choose a stronger model.
 
 With only one agent, do the same steps one after the other and say in the report that no independent check took place.
 

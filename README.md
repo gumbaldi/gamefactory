@@ -4,8 +4,8 @@
 
 Cross-project handbook for game development. If you want to solve a task, the
 [tool catalog](TOOLS.md) offers a first choice, alternatives and a small
-suitability test. The [practice guide](FIELD_NOTES.md) describes the path from the
-draft to the check in the game.
+suitability test. The art guide describes the path
+[from draft to game object](skills/game-factory/references/art.md#from-draft-to-game-object).
 
 ## What belongs where?
 
@@ -25,7 +25,7 @@ choice with an open practical test. **Candidate** means that even the suitabilit
 for your own setup is still open.
 
 An installation alone is not a practical test. When you have new findings, update
-the matching entry and use the [template](FIELD_NOTES.md#recording-experience).
+the matching entry and use the [form for recording experience](skills/game-factory/references/documentation.md#record-experience).
 
 ## Game criticism and benchmark
 
@@ -52,7 +52,7 @@ The skills name no models, only the *cheapest*, *middle* and *strongest* class o
 | Milestones with an agreed concept | Sonnet, medium | Sol, medium | middle class, medium effort |
 | New concept, large rework | Sonnet, high, plus one check by Opus, medium | Sol, high, plus one check by Astra, low to medium | middle class, high effort, plus one check by the strongest |
 
-The strongest class does not need to run the whole session; single hard questions go to it. On a small subscription this matters most, because the Game Director runs longest. The Game Director compares its own level with the task at the start. If it is clearly too high or too low, it says so and asks once whether to go on anyway. It chooses the model and effort of each team member by task. What was compared: [field notes](FIELD_NOTES.md#tested--level-of-the-game-director). OpenAI's classes follow its [model guide](https://learn.chatgpt.com/docs/model-selection) (read 2026-12-23).
+The strongest class does not need to run the whole session; single hard questions go to it. On a small subscription this matters most, because the Game Director runs longest. The Game Director compares its own level with the task at the start. If it is clearly too high or too low, it says so and asks once whether to go on anyway. It chooses the model and effort of each team member by task. What was compared, with limits: [evidence](docs/evidence.md). OpenAI's classes follow its [model guide](https://learn.chatgpt.com/docs/model-selection) (read 2026-12-23).
 
 The [collaboration rules](skills/game-factory/references/team.md) cover direct messages, decisions of the Game Director, costs and the adoption of results. For the specialists there are [tool guides](skills/game-factory/references/tools.md) and a [Blender workshop](skills/game-factory/references/blender.md). For design tasks, graphics and UI/UX use [visual design](skills/game-factory/references/visual.md).
 

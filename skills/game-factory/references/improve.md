@@ -56,4 +56,4 @@ For each improvement you implement, follow these steps.
 
 Lead with the most important effect on players. For each finding, give the location and trigger, evidence, reason for priority, action and acceptance criterion. Distinguish observation, suspected cause and preference. For implementation work, include changed files, before and after results, tests run and any outstanding device checks or human assessments. If no defect has solid support, say so and name the largest gap in the evidence.
 
-Keep project evidence with the game. If the Gamefactory handbook is available, consult `FIELD_NOTES.md` or the relevant files in `shared/knowledge/{graphics,audio,analysis,agents}.md` as needed. The handbook root is two levels above the resolved skill directory.
+Keep project evidence with the game. If the Gamefactory handbook is available, consult the relevant files in `shared/knowledge/{graphics,audio,analysis,agents}.md` as needed. The handbook root is two levels above the resolved skill directory.

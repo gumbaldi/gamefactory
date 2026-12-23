@@ -4,7 +4,7 @@ type: Shared Learning Library
 
 # Game development with free tools
 
-[Gamefactory](../README.md) · [Tool catalog](../TOOLS.md) · [Practice results](../FIELD_NOTES.md)
+[Gamefactory](../README.md) · [Tool catalog](../TOOLS.md) · [Evidence](../docs/evidence.md)
 
 | Question | Entry point | First choice |
 |---|---|---|
@@ -26,8 +26,8 @@ for content are assessed separately.
 The selection is based on project documentation, repositories, model cards and
 Reddit discussions from 2026. The linked discussions show individual ways of
 working and counterexamples. They allow no statement about market shares. Project
-information proves the functions offered. Our own experiments are documented
-separately in the practice guide. The new pages are research drafts.
+information proves the functions offered. Our own comparisons are summarized
+on the [evidence page](../docs/evidence.md). The new pages are research drafts.
 
 Following the [University model](https://github.com/gumbaldi/university/blob/main/SETUP.md),
 update the matching knowledge page and its sources. Before installation, check the

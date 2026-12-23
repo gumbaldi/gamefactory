@@ -56,7 +56,7 @@ The [December thread on sound design](https://www.reddit.com/r/GameDevelopment/c
 |---|---|---|
 | Acting and timing | Own or approved recording, Audacity | Constant microphone distance, room tone, two takes per line |
 | Many placeholders | [Piper](https://github.com/OHF-Voice/piper1-gpl) locally, choose a German voice | License of the specific voice in the model card, pronunciation of numbers and proper names |
-| Designed character voice | [Qwen3-TTS VoiceDesign](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign), then Base with an own approved reference | [Local short samples](../../FIELD_NOTES.md) prove CPU operation. Long dialogues and consistency remain open. |
+| Designed character voice | [Qwen3-TTS VoiceDesign](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign), then Base with an own approved reference | Short local samples prove CPU operation. Long dialogues and consistency remain open. |
 
 Produce the comparison sentence „Öffne Tür zwölf. Jetzt!“ (“Open door twelve. Now!”) quietly, neutrally and hectically. After a longer passage, repeat the same sentence. Listen blind for speaker changes, swallowed endings and emotion. Render the audio in advance. For each line, save ID, language, text version, voice, approval and subtitle.
 

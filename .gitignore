@@ -17,6 +17,9 @@ voices/
 # Local feedback notes, not part of the shared skills
 feedback/
 
+# Tested commands and run records of one local setup
+FIELD_NOTES.md
+
 # OS and editor files
 .DS_Store
 Thumbs.db

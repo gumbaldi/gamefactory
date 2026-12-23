@@ -42,7 +42,7 @@ freshness: fast-moving
 | Tileable wall, floor | [Material Maker](https://www.materialmaker.org/) for procedural maps | For a realistic target, first search [Poly Haven](https://polyhaven.com/license). CC0 applies to the assets; check the website and API separately. |
 | Early playable scene | [Kenney](https://kenney.nl/support) for matching CC0 game assets | With a deviating style, mark them as placeholders and replace them before visual approval. |
 
-In the [Godot thread from July 2026](https://www.reddit.com/r/godot/comments/1ul0a6z/what_program_do_you_use_for_texturing/), developers name both Ucupaint and Material Maker. They solve different problems. A scratch on a door handle needs a fixed position. Plaster across twenty meters of wall needs seamless repetition. For automated exports, the [local hang with Material Maker 1.8](../../FIELD_NOTES.md) outweighs the recommendation in the thread.
+In the [Godot thread from July 2026](https://www.reddit.com/r/godot/comments/1ul0a6z/what_program_do_you_use_for_texturing/), developers name both Ucupaint and Material Maker. They solve different problems. A scratch on a door handle needs a fixed position. Plaster across twenty meters of wall needs seamless repetition. For automated exports, a hang and a crash that we saw in exports with Material Maker 1.8 outweigh the recommendation in the thread.
 
 ## Example – a rusty fuse box
 
