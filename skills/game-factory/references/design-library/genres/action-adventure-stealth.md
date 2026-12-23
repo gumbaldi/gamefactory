@@ -2,7 +2,7 @@
 
 **Carried by:** Reaching goals through places that allow more than one answer. In stealth, reading what watchers know and will do next.
 
-**Start with:** [Connection map](../connection-map.md), [Returning to a place](../returning-to-a-place.md). Stealth: [Routines to learn](../routines.md), [Range and sight](../range-and-sight.md). Progress through discovery: [Open leads](../open-leads.md).
+**Start with:** [Connection map](../connection-map.md), [Returning to a place](../returning-to-a-place.md). Stealth: [Alarm and calm again](../alarm-levels.md), [Routines to learn](../routines.md), [Range and sight](../range-and-sight.md). Progress through discovery: [Open leads](../open-leads.md).
 
 **Usually without:** Equal sides, lap times, frame-exact input.
 

@@ -2,7 +2,7 @@
 
 **Carried by:** Distance, timing and reading the opponent.
 
-**Start with:** [Reach, timing and edges](../reach-and-edges.md). Brawlers with groups: [Fight positions](../fight-positions.md), [Range and sight](../range-and-sight.md).
+**Start with:** [Reach, timing and edges](../reach-and-edges.md). Brawlers with groups: [Taking turns](../taking-turns.md), [Fight positions](../fight-positions.md), [Range and sight](../range-and-sight.md).
 
 **Usually without:** Large maps, navigation, loot.
 

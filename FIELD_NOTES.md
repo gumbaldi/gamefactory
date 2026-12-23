@@ -247,3 +247,11 @@ Two briefs, a street fight for a shooter and a detective game without fights, we
 - Each agent opened three or four of the six blocks, the fitting ones, and used about as many tokens as without.
 
 Limits: one run per side, agents judged on paper, nobody played either map.
+
+## Taking turns, tried as a simulation (2026-12-23)
+
+A throwaway script: five attackers, two attack speeds, one minute, 20 seeds, invented numbers. Capping the attackers at two
+did not help enough: about 45 pairs of hits per fight still landed closer together than a dodge allows. Spacing the moments of
+impact removed them. With a slower dodge, slow attacks then got four turns for each quick one until nobody could overtake
+the longest-waiting attacker. The [block](skills/game-factory/references/design-library/taking-turns.md) has both rules.
+Limits: timing only, no positions, a player who never fails to dodge, and nobody played it, so whether it is fun is open.

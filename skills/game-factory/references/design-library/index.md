@@ -32,6 +32,18 @@ Short building blocks for design problems, for any genre and engine. Find your p
 - [Open leads](open-leads.md): free order, progress through what the player finds out.
 - [Routines to learn](routines.md): people or events follow a timetable that the player can learn and use.
 
+## Characters the game controls
+
+Enemies, companions, inhabitants and computer opponents. A game without them (a falling-block puzzle, for example) needs none of this. To build them: the stored guides `third_party/awesome-gamedev-agent-skills/skills/disciplines/game-ai/SKILL.md` (model, senses, paths) and `third_party/awesome-gamedev-agent-skills/skills/disciplines/ai-behavior-trees-utility-ai/SKILL.md` (trees, scores), after their [rules](../tools.md#stored-outside-guides); faults: [Explain a pursuit](../agents-and-saves.md#explain-a-pursuit). A language model as a character's brain is a separate subject with its own cost, delay and safety questions.
+
+- [Simplest model that looks clever](simplest-model.md): characters or enemies feel stupid, or a bigger decision system is tempting.
+- [Readable intention](readable-intention.md): attacks or moves come out of nowhere and feel unfair.
+- [Taking turns in a group](taking-turns.md): a group strikes all at once, or waits politely.
+- [Alarm and calm again](alarm-levels.md): characters flip between blind and all-knowing.
+- [Companions that help](companions.md): the companion is annoying, in the way or useless.
+- [Inhabitants who remember](remembering-people.md): people ignore what the player did.
+- [Computer opponent](computer-opponent.md): the opponent in a strategy, card or racing game plays aimlessly or seems to cheat.
+
 ## Genre cards
 
 Only for a whole game or a mixture of genres: what carries the genre, which blocks come first, a cheap first test. A single task skips them.
