@@ -44,6 +44,22 @@ Enemies, companions, inhabitants and computer opponents. A game without them (a 
 - [Inhabitants who remember](remembering-people.md): people ignore what the player did.
 - [Computer opponent](computer-opponent.md): the opponent in a strategy, card or racing game plays aimlessly or seems to cheat.
 
+## Progress over hours
+
+What makes the next hour different. A short or purely skill-based game may need none of this group or the next.
+
+- [Goals near and far](goal-horizons.md): the middle drags, or there is no reason to go on.
+- [Unlocks that open decisions](unlocks.md): new things feel like bigger numbers, or stay unused.
+- [Power against challenge](power-curve.md): late fights turn trivial or into a slog.
+- [Currency that gets spent](currency-sinks.md): nobody spends the currency, or nothing is affordable.
+
+## Starting, failing and playing again
+
+- [The first minutes](first-minutes.md): newcomers read, wait or leave before playing.
+- [Getting going again](after-failure.md): failure repeats known stretches, spirals or means nothing.
+- [What a run leaves behind](between-runs.md): runs blur, or carried strength replaces skill.
+- [A reason to play again](replay.md): nothing is left after one time through.
+
 ## Genre cards
 
 Only for a whole game or a mixture of genres: what carries the genre, which blocks come first, a cheap first test. A single task skips them.
@@ -55,6 +71,11 @@ Only for a whole game or a mixture of genres: what carries the genre, which bloc
 - [Racing and driving](genres/racing-driving.md)
 - [Flight and space](genres/flight-space.md)
 - [Sports and physics](genres/sports-physics.md)
+- [Role-playing](genres/role-playing.md)
+- [Roguelike and run-based](genres/roguelike.md)
+- [Survival, crafting and horror](genres/survival-horror.md)
+- [Casual, idle and party](genres/casual-party.md)
+- [Card and board](genres/card-board.md)
 - [Multiplayer, across genres](genres/multiplayer.md): competitive or cooperative play in any genre.
 
 ## Covered elsewhere
@@ -65,6 +86,10 @@ Read the [rules for stored guides](../tools.md#stored-outside-guides) before usi
 - Jump feel, forgiveness windows, gap sizes, wall jumps: the stored guide `third_party/awesome-gamedev-agent-skills/skills/genres/platformer/SKILL.md`.
 - Shot model, time to kill, recoil, spread: the stored guide `third_party/awesome-gamedev-agent-skills/skills/genres/fps-shooter/SKILL.md`.
 - Fixed step, jitter, objects passing through walls: the stored guide `third_party/awesome-gamedev-agent-skills/skills/disciplines/physics-tuning/SKILL.md`.
+- Character stats, damage formulas, level curves, loot and quests: the stored guide `third_party/awesome-gamedev-agent-skills/skills/genres/rpg/SKILL.md`.
+- Run seeds, floor checks, turn order, field of view, run and profile saves: the stored guide `third_party/awesome-gamedev-agent-skills/skills/genres/roguelike/SKILL.md`.
+- Needs, recipes, spoilage, building and raid pacing: the stored guide `third_party/awesome-gamedev-agent-skills/skills/genres/survival-crafting/SKILL.md`.
+- Card zones, effect order, shuffling and deck odds: the stored guide `third_party/awesome-gamedev-agent-skills/skills/genres/card-game/SKILL.md`.
 - Sight lines, return paths, empty areas, time between decisions: [Level design](../design.md#level-design).
 - Telegraphs, escape options, breathers, spawn tables and reset rules: [Encounter design](../design.md#encounter-design).
 - Lag, prediction and reconnect: [Network and multiplayer](../network.md).

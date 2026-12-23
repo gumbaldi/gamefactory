@@ -255,3 +255,7 @@ did not help enough: about 45 pairs of hits per fight still landed closer togeth
 impact removed them. With a slower dodge, slow attacks then got four turns for each quick one until nobody could overtake
 the longest-waiting attacker. The [block](skills/game-factory/references/design-library/taking-turns.md) has both rules.
 Limits: timing only, no positions, a player who never fails to dodge, and nobody played it, so whether it is fun is open.
+
+## Economy and power checks, tried as calculations (2026-12-23)
+
+A throwaway script, 2000 seeded runs of 30 steps, invented numbers. Prices that grew slower than income looked fine for a player who skips optional content; a thorough player could buy everything at 79 % of the visits in the last third. With compounding damage bonuses the typical build stayed in its range and only the strongest 5 % left it. So the [currency](skills/game-factory/references/design-library/currency-sinks.md) and [power](skills/game-factory/references/design-library/power-curve.md) blocks ask for both extremes and each stage. Limits: the variants were built to differ, buying was greedy and nobody played.
