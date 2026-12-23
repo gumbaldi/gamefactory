@@ -21,4 +21,4 @@
 
 **Fails when:** The value sits at its limit: the base tuning is wrong.
 
-**Source:** [Hunicke and Chapman](https://users.cs.northwestern.edu/~hunicke/pubs/Hamlet.pdf) (trends; unseen changes disturb less); [Ernest Adams](https://gamedeveloper.com/design/the-designer-s-notebook-difficulty-modes-and-dynamic-difficulty-adjustment) (faked weakness, a switch; he would keep the method secret). Both read 2026-12-23.
+**Source:** [Hunicke and Chapman](https://users.cs.northwestern.edu/~hunicke/pubs/Hamlet.pdf) (trends; unseen changes disturb less); [Ernest Adams](https://gamedeveloper.com/design/the-designer-s-notebook-difficulty-modes-and-dynamic-difficulty-adjustment) (faked weakness, a switch; he would keep the method secret). Both read 2026-12-23. Table and check: own reasoning, untested.

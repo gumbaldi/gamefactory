@@ -14,7 +14,7 @@
 - Swap who leads between tasks.
 - Say what happens when a partner is missing, late or struggling: a stand-in, a slower way, rejoining.
 
-**Check in play:** Remove one player: fail if the task still completes, only slower. Fail if a row leaves someone with nothing to do, or one player can direct every move.
+**Check in play:** Remove one player without the missing-partner rule: fail if the task still completes. With it: fail if the other is stuck. Fail if a row leaves someone with nothing to do, or one player can direct every move.
 
 **Fails when:** Every step needs perfect timing with a stranger.
 

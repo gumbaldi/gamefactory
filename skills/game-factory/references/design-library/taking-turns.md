@@ -14,7 +14,7 @@
 
 *Player sees:* who is dangerous now, and room to strike back.
 
-**Check in play:** Log one fight. Fail if two hits are closer than the recovery, a warning is shorter than reaction, a member hardly gets a turn, or room to strike stays shut longer than you set.
+**Check in play:** Log one fight. Fail if two hits are closer than the recovery, a warning is shorter than reaction plus the answer, a member hardly gets a turn, or room to strike stays shut longer than you set.
 
 **Fails when:** The order becomes a rhythm to memorize, or waiting looks like politeness.
 

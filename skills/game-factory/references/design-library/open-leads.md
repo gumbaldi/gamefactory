@@ -18,4 +18,4 @@
 
 **Fails when:** Clues repeat each other, or guessing replaces concluding.
 
-**Source:** [The Alexandrian, Inverting the Three Clue Rule](https://thealexandrian.net/wordpress/7985/roleplaying-games/node-based-scenario-design-part-3-inverting-the-three-clue-rule) (redundant clues, several leads); [The Level Design Book, Circulation](https://book.leveldesignbook.com/process/layout/flow/circulation) (investigation dwells in a familiar space; CC BY-NC-SA 4.0), both read 2026-12-23.
+**Source:** [The Alexandrian, Inverting the Three Clue Rule](https://thealexandrian.net/wordpress/7985/roleplaying-games/node-based-scenario-design-part-3-inverting-the-three-clue-rule) (redundant clues, several leads); [The Level Design Book, Circulation](https://book.leveldesignbook.com/process/layout/flow/circulation) (investigation dwells in a familiar space; CC BY-NC-SA 4.0), both read 2026-12-23. Table and check: own reasoning, untested.

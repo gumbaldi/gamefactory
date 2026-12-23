@@ -30,7 +30,7 @@ Record what already works and why it matters. Ground design criticism in an obse
 
 For a full review, cover every applicable area. For targeted requests, go directly to the relevant checks.
 
-- [Story and quest logic](references/story.md) for contradictions, character knowledge and alternative paths. When players cannot follow the story, use the story check in `../game-factory/references/story-check.md` if available.
+- [Story and quest logic](references/story.md) for contradictions, character knowledge and alternative paths. When players cannot follow the story or miss its tone, use the story check in `../game-factory/references/story-check.md` if available.
 - [Difficulty modes](references/balance.md) for mode comparisons, learning curves, fairness and the costs of defeat.
 - [World and graphics](references/world.md) for believable details, environmental reactions and visual troubleshooting in the running game.
 - [Visual design](references/design.md) for style consistency, UI, iconography and comparison with approved concepts.

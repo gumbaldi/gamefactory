@@ -62,7 +62,7 @@ Write for someone who knows neither code nor plans. Judge honestly, praise what 
 1. The core in one sentence, and whether the player learns it in time.
 2. Per station: what the player sees and does, what was meant, what they probably understand, with a verdict: clear, half clear, unclear. Show the pictures if there are any.
 3. The core facts with the places that carry them, the broken links of the chain, and the worst gaps with their location. Each gets the smallest repair, with the exact line where a line is missing.
-4. Whether the intended tone comes across, with the scenes where it breaks.
+4. Whether the intended tone comes across, with the scenes where it breaks. For comic scenes use [Humor and allusions](story.md#humor-and-allusions).
 5. The story in about six sentences as it would run after the repairs.
 6. What you did not play, hear or test, and the decisions left to the owner.
 

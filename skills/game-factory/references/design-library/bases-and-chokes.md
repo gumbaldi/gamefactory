@@ -11,7 +11,7 @@
 
 - Choose each difference between players, and offset it elsewhere.
 - A further base is riskier: later help or a shorter enemy march.
-- Offer narrows where few hold many and open ground where numbers count.
+- Offer narrow passages, where few can hold off many, and open ground, where numbers count.
 - Leave a second, longer way to the enemy.
 
 **Check in play:** On paper, fail if the enemy reaches a first base before its owner, or a few units can close the only way for good. In test matches, a site nobody takes or one place with nearly every fight needs a reason.

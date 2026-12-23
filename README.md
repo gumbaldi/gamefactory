@@ -75,7 +75,7 @@ The skills read two optional pages in the respective game repository when needed
 
 ## Outside sources and updates
 
-Gamefactory leads the work and keeps its own methods. Where others maintain specialist knowledge better, we use theirs. [sources.json](sources.json) names each outside source with its license, the exact version, what we use and where. Unchanged copies live under [third_party](third_party) with their license texts. They are guides to read by path. Leave them unlinked in the skill folders, otherwise they compete with our skills.
+Gamefactory leads the work and keeps its own methods. Where others maintain specialist knowledge better, we use theirs. [sources.json](sources.json) names each outside project with its license, the exact version, what we use and where. Articles are cited where they are used. Unchanged copies live under [third_party](third_party) with their license texts. They are guides to read by path. Leave them unlinked in the skill folders, otherwise they compete with our skills.
 
 Look for news about once a month. The command needs Git and a network and changes nothing.
 

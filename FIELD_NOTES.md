@@ -272,7 +272,7 @@ the variants less and moved with the amount of chance. Limits: fixed behavior in
 
 Two throwaway scripts, invented content and numbers: 11 story pieces over 2,000 seeds, a pressure director over 200 seeds and four scripted players.
 Playing a required beat as soon as it fits, then the most specific piece, left 3 orders and 5 pieces never played; letting the beat wait gave all pieces and 62 orders, 232 with a random pick.
-A planted contradiction was found only with the claim written apart from the condition, and a repeatable filler hid a dead end from a check for an empty pool.
+A planted contradiction was found only with the claim written apart from the condition, and a filler that may repeat at will hid a dead end from a check for an empty pool; one that may not repeat at once only delayed the finding.
 Without a longest build the strong player's cycle stalled in 149 of 200 runs; without a longest fade one enemy left alive stopped all new threats in every run.
 Limits: facts and timing only, simple scripted players, nobody played it, so whether it is fun is open.
 

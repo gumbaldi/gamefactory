@@ -23,4 +23,4 @@
 
 **Fails when:** Rules so tight that one result remains, or slots that fill into nonsense.
 
-**Source:** [Darius Kazemi on Spelunky](http://tinysubversions.com/spelunkyGen/) (path first; no promise off it); [Smith and others](https://homes.cs.washington.edu/~zoran/answer-set-level-design.pdf) (name guarantees, then enforce them), both read 2026-12-23.
+**Source:** [Darius Kazemi on Spelunky](http://tinysubversions.com/spelunkyGen/) (path first; no promise off it); [Smith and others](https://homes.cs.washington.edu/~zoran/answer-set-level-design.pdf) (name guarantees, then enforce them), both read 2026-12-23. Table and check: own reasoning, untested.
