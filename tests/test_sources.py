@@ -54,6 +54,13 @@ class UpdateCheckTests(unittest.TestCase):
     def test_unchanged_source(self):
         self.assertIn("no news", self.run_check(0))
 
+    def test_incomplete_entry_does_not_stop_the_others(self):
+        broken = self.source(id="broken")
+        del broken["stored"]
+        output = self.run_check(2, broken, self.source())
+        self.assertIn("missing in the register: stored", output)
+        self.assertIn("no news", output)
+
     def test_lists_only_news_in_watched_paths(self):
         self.commit("guide/SKILL.md", "second")
         self.commit("other/notes.md", "noise")

@@ -15,6 +15,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SHOWN = 15
+FIELDS = ("repository", "commit", "reviewed", "watch", "stored")
 
 
 class NotChecked(Exception):
@@ -113,6 +114,11 @@ def main():
     failed = differs = False
     for source in sources:
         if args.ids and source["id"] not in args.ids:
+            continue
+        missing = [field for field in FIELDS if field not in source]
+        if missing:
+            failed = True
+            print("%s\n  NOT CHECKED: missing in the register: %s" % (source["id"], ", ".join(missing)))
             continue
         print("%s (%s, last look %s)" % (source["id"], source["commit"][:10],
                                          source["reviewed"] or "never"))

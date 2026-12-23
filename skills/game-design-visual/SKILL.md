@@ -7,7 +7,7 @@ description: Design and implement visuals for games. Use for art direction, styl
 
 Reply in the user's language. Work in the target game. Read local instructions and check the working tree. Keep advice, concepts and previews within the requested scope. Change the game only when asked to implement. If a design already exists, start at the relevant step.
 
-Read the target game’s `.gamefactory/project.md` and `.gamefactory/settings.md` when present. Follow local rules and verify the actual entry point, mode and current build against the project sources. Where the project has a state page and index, start there and read only the pages the task needs.
+Read the target game’s `.gamefactory/project.md` and `.gamefactory/settings.md` (older games: `README.md` and `agents.md` there) when present. Follow local rules and verify the actual entry point, mode and current build against the project sources. Where the project has a state page and index, start there and read only the pages the task needs.
 
 1. **Study the references.** Open the chosen reference and relevant approved views. Check the actual scene, target devices, input methods, existing components and source files. Flag missing evidence and distinguish required constraints from your assumptions.
 2. **Define the look.** Identify the most important player decision, the intended mood and recognizable features such as silhouette, materials, type and the role of color. If the style is open, show distinct treatments of the same scene. A style also sets the performance cost: choose it for the target device, using `../game-factory/references/budgets.md` if available. For a style guide, document counterexamples and permitted exceptions as well.

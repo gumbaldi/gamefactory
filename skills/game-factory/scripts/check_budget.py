@@ -44,7 +44,8 @@ PICTURE_LIMITS = ("texture_side", "texture_memory_bytes", "file_bytes")
 PICTURES = (".png", ".jpg", ".jpeg", ".webp")
 # Asset formats this script cannot read. Skipping them in a folder would look like a pass.
 UNREADABLE = (".gltf", ".fbx", ".obj", ".blend", ".dae", ".tga", ".bmp", ".dds", ".ktx", ".ktx2",
-              ".basis", ".exr", ".hdr", ".psd", ".tif", ".tiff", ".gif", ".svg")
+              ".basis", ".exr", ".hdr", ".psd", ".tif", ".tiff", ".gif", ".svg",
+              ".usd", ".usdz", ".stl", ".ply", ".astc", ".pvr")
 # Required extensions that leave the counts in the JSON readable.
 KNOWN_EXTENSIONS = ("KHR_materials_", "KHR_texture_", "KHR_lights_punctual", "KHR_mesh_quantization",
                     "KHR_animation_pointer", "EXT_texture_webp", "EXT_texture_avif",
@@ -343,6 +344,9 @@ def find_files(paths, problems):
         if path.is_dir():
             inside = [p for p in sorted(path.rglob("*"))
                       if p.is_file() and p.suffix.lower() in (".glb",) + PICTURES + UNREADABLE]
+            # Not followed, because links can form loops; silence would look like a pass.
+            problems += ["%s: linked folder is not searched, name it as a path of its own" % p
+                         for p in sorted(path.rglob("*")) if p.is_symlink() and p.is_dir()]
             if not inside:
                 problems.append("%s: no model or picture file found" % name)
         elif path.is_file():

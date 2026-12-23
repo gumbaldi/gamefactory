@@ -224,6 +224,12 @@ class BudgetTests(unittest.TestCase):
         self.file("kit/scene.gltf", b"{}")
         self.assertIn("cannot be checked", self.run_check(2, self.root / "kit"))
 
+    def test_linked_folder_is_not_silently_skipped(self):
+        self.file("shared/big.png", png(4096, 4))
+        self.file("assets/small.png", png(4, 4))
+        (self.root / "assets/linked").symlink_to(self.root / "shared", target_is_directory=True)
+        self.assertIn("linked folder is not searched", self.run_check(2, self.root / "assets"))
+
     def test_unreadable_and_truncated_models(self):
         good = glb(model())
         for data in (b"", b"not a model at all, just text", good[:-5], good[:14]):

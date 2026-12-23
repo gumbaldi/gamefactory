@@ -74,6 +74,22 @@
       ]
     },
     {
+      "id": "karpathy-llm-wiki",
+      "repository": "https://gist.github.com/442a6bf555914893e9891c11519de94f.git",
+      "license": "none stated",
+      "commit": "ac46de1ad27f92b28ac95459c782c07f6b8c964a",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "llm-wiki.md"
+      ],
+      "stored": [],
+      "status": "adapted",
+      "use": "Ideas only, no text copied: read the index first, keep one maintained page per thing, check the pages regularly.",
+      "used_in": [
+        "skills/game-factory/references/documentation.md"
+      ]
+    },
+    {
       "id": "open-knowledge-format",
       "repository": "https://github.com/open-knowledge-format/open-knowledge-format",
       "license": "Apache-2.0",

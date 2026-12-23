@@ -7,7 +7,7 @@ description: Analyze and improve existing games. Use for focused game design rev
 
 Reply in the user's language. Work in the specified game repository or the current game project. If several games are plausible and the context leaves the target unclear, clarify which game to use. The handbook itself contains no game project.
 
-Read the target game’s `.gamefactory/project.md` and `.gamefactory/settings.md` when present. Follow local rules and verify the actual entry point, mode and current build against the project sources. Where the project has a state page and index, start there and read only the pages the task needs.
+Read the target game’s `.gamefactory/project.md` and `.gamefactory/settings.md` (older games: `README.md` and `agents.md` there) when present. Follow local rules and verify the actual entry point, mode and current build against the project sources. Where the project has a state page and index, start there and read only the pages the task needs.
 
 ## Set the scope
 

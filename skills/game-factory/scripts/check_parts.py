@@ -59,7 +59,7 @@ def main(argv):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("model")
     parser.add_argument("--job", help="job file; supplies size, forward and separate_parts")
-    parser.add_argument("--forward", help="+X, -X, +Y or -Y; overrides the job file")
+    parser.add_argument("--forward", help="+X, -X, +Y or -Y; overrides the job file; write --forward=-Y")
     parser.add_argument("--gap", type=float, default=0.001, help="largest gap that still touches, metres")
     parser.add_argument("--tolerance", type=float, default=2, help="allowed size deviation, percent")
     parser.add_argument("--blender", default="blender")
