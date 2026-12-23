@@ -19,12 +19,12 @@ Start alone as Game Director. Handle project management, priorities, and integra
 
 | Specialist role | When does a separate agent help? | Relevant expertise |
 |---|---|---|
-| Game Design | A rule, level, or encounter needs a testable alternative. | [Mechanics, balance, levels, encounters](references/design.md), [procedural levels, progression and economies](references/progression.md) |
+| Game Design | A rule, level, or encounter needs a testable alternative. | [Mechanics, balance, levels, encounters](references/design.md), [procedural levels, progression and economies](references/progression.md), [stored level and shooter guides](references/tools.md#game-design) |
 | Story | Characters, story paths, or scenes need a dedicated draft. | [Character arcs, reversals, branching and story state](references/story.md), [storyboards and dialogue](references/design.md), [voice context](references/experience.md) |
-| Art | A visual concept, asset, or technical import can be evaluated independently. | [Art direction, 2D, 3D, textures, environments, rigging, animation, lighting, VFX, technical art](references/art.md) |
+| Art | A visual concept, asset, or technical import can be evaluated independently. | [Art direction, 2D, 3D, textures, environments, rigging, animation, lighting, VFX, technical art](references/art.md), [stored hit feedback guide](references/tools.md#art) |
 | UI/UX | An interaction needs to work from the first cue through the final action. | [Controller focus, rebinding, accessibility and localization](references/interaction.md), [HUD](references/experience.md), [input and UI code](references/engineering.md) |
-| Audio | A sequence of sounds, score, voice sample, or mix has a specific listening goal. | [Music, sound effects, voice direction, voice acting, audio programming](references/experience.md) |
-| Programming | A technical change has a clear interface and can be tested in isolation. | [Core systems, gameplay, rendering, networking, servers, tools, builds](references/engineering.md), [enemy AI, navigation, physics and save migration](references/agents-and-saves.md) |
+| Audio | A sequence of sounds, score, voice sample, or mix has a specific listening goal. | [Music, sound effects, voice direction, voice acting, audio programming](references/experience.md), [stored mix guide](references/tools.md#audio) |
+| Programming | A technical change has a clear interface and can be tested in isolation. | [Core systems, gameplay, rendering, networking, servers, tools, builds](references/engineering.md), [enemy AI, navigation, physics and save migration](references/agents-and-saves.md), [stored hit feedback and shooter guides](references/tools.md#programming) |
 | Testing and Analysis | An independent check, measurement, or player study could change the acceptance decision. | [QA, user research, performance, operational data](references/production.md), [route checks, playtest bots and long sessions](references/playtesting.md) |
 
 **Before delegating**
@@ -43,10 +43,15 @@ Briefly state each agent's assignment, dependencies, deliverable, write access, 
 
 ### Select a technical guide by risk
 
-Use only the relevant sections. For each specialist define an observable demonstration. Use the actual project tests and state which skills remain unverified.
+Use only the relevant sections. Paths that start with `third_party/` are [stored outside guides](references/tools.md#stored-outside-guides): read the rules there first. For each specialist define an observable demonstration. Use the actual project tests and state which skills remain unverified.
 
 | Need | Read |
 |---|---|
+| Mix, buses, ducking, loudness, adaptive music | `third_party/awesome-gamedev-agent-skills/skills/disciplines/audio-design/SKILL.md` with [Godot for the mix](references/tools.md#godot-for-the-mix) and [Audio production](references/audio-production.md) |
+| Hit feedback: shake, hit-stop, flash, knockback | `third_party/awesome-gamedev-agent-skills/skills/disciplines/game-feel/SKILL.md` with [Visual effects](references/art.md#visual-effects) (Art) or [Godot simulation, animation and rendering](references/tools.md#godot-simulation-animation-and-rendering) (Programming) |
+| Shooter weapon: shot model, time to kill, recoil, spread | `third_party/awesome-gamedev-agent-skills/skills/genres/fps-shooter/SKILL.md` with [Game mechanics](references/design.md#game-mechanics) and [Encounter design](references/design.md#encounter-design) |
+| Level layout, pacing, gating, empty areas | `third_party/awesome-gamedev-agent-skills/skills/disciplines/level-design/SKILL.md` with [Level design](references/design.md#level-design) |
+| Flat-looking Godot 3D scene | [Light a flat-looking Godot scene](references/art.md#light-a-flat-looking-godot-scene) |
 | Engine architecture, GDScript, TypeScript, Godot web exports, Three.js and WebGPU | [Engine programming](references/engine.md) |
 | Prediction, authoritative state, WebSocket, WebRTC, recovery | [Network and multiplayer](references/network.md) |
 | Frame pacing, server ticks, shader warm-up, GPU and browser profiling | [Performance and timing analysis](references/performance.md) |

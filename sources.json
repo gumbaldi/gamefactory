@@ -40,7 +40,13 @@
       ],
       "status": "stored",
       "use": "Specialist guides for sound mixing, hit feedback, level design and shooters, kept unchanged. The other skills are watched for ideas only.",
-      "used_in": []
+      "used_in": [
+        "skills/game-factory/SKILL.md",
+        "skills/game-factory/references/tools.md",
+        "skills/game-factory/references/design.md",
+        "skills/game-factory/references/experience.md",
+        "skills/game-factory/references/audio-production.md"
+      ]
     },
     {
       "id": "blender-game-skills",
@@ -82,9 +88,11 @@
         "skills"
       ],
       "stored": [],
-      "status": "planned",
+      "status": "adapted",
       "use": "Order of steps for outdoor lighting in Godot. Small project, so every step needs our own test.",
-      "used_in": []
+      "used_in": [
+        "skills/game-factory/references/art.md"
+      ]
     },
     {
       "id": "qwen3-tts",
