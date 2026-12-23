@@ -259,3 +259,11 @@ Limits: timing only, no positions, a player who never fails to dodge, and nobody
 ## Economy and power checks, tried as calculations (2026-12-23)
 
 A throwaway script, 2000 seeded runs of 30 steps, invented numbers. Prices that grew slower than income looked fine for a player who skips optional content; a thorough player could buy everything at 79 % of the visits in the last third. With compounding damage bonuses the typical build stayed in its range and only the strongest 5 % left it. So the [currency](skills/game-factory/references/design-library/currency-sinks.md) and [power](skills/game-factory/references/design-library/power-curve.md) blocks ask for both extremes and each stage. Limits: the variants were built to differ, buying was greedy and nobody played.
+
+## A runaway lead, tried as a calculation (2026-12-23)
+
+A throwaway script: two equal sides, 40 steps, 4000 seeded matches per variant, invented numbers. The winner of the first
+fight won about 87 % of matches when gains compounded, 68 % with brakes and 53 % with a strong bonus for the side behind.
+The braked variant still ran 16 more steps after one side led by half and then almost never lost, so the
+[block](skills/game-factory/references/design-library/runaway-lead.md) also asks for an ending. A 10 % head start separated
+the variants less and moved with the amount of chance. Limits: fixed behavior instead of players, no map, nobody played.

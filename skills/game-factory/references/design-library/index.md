@@ -44,6 +44,19 @@ Enemies, companions, inhabitants and computer opponents. A game without them (a 
 - [Inhabitants who remember](remembering-people.md): people ignore what the player did.
 - [Computer opponent](computer-opponent.md): the opponent in a strategy, card or racing game plays aimlessly or seems to cheat.
 
+## Strategy, towers and building
+
+Strategy, tactics, tower defense, city, factory and management games. A game without an opponent or without failure skips what does not apply.
+
+- [Bases, chokes and open ground](bases-and-chokes.md): a strategy or tactics map where one start is better or one spot decides everything.
+- [Scouting and hidden information](scouting.md): players lose to what they could not know, or nothing is hidden.
+- [A lead that can still be caught](runaway-lead.md): the first advantage decides, or a settled match drags on.
+- [Production chains and bottlenecks](production-chain.md): more of the same solves everything, or a stall has no visible cause.
+- [Placement that matters](placement.md): buildings or towers go anywhere, or one layout is always copied.
+- [Systems the player can trace](traceable-systems.md): something goes wrong and the player cannot tell why.
+- [Crises that can be prepared for](crises.md): a running system gets dull, or disaster comes from nowhere.
+- [Decisions as the empire grows](decision-load.md): turns or minutes fill up with chores.
+
 ## Progress over hours
 
 What makes the next hour different. A short or purely skill-based game may need none of this group or the next.
@@ -69,6 +82,10 @@ Only for a whole game or a mixture of genres: what carries the genre, which bloc
 - [Platformer](genres/platformer.md)
 - [Fighting and brawler](genres/fighting-brawler.md)
 - [Racing and driving](genres/racing-driving.md)
+- [Real-time strategy](genres/real-time-strategy.md)
+- [Turn-based strategy, 4X and tactics](genres/turn-based-strategy.md)
+- [Tower defense](genres/tower-defense.md)
+- [City, factory and management](genres/builder-management.md)
 - [Flight and space](genres/flight-space.md)
 - [Sports and physics](genres/sports-physics.md)
 - [Role-playing](genres/role-playing.md)
@@ -89,6 +106,7 @@ Read the [rules for stored guides](../tools.md#stored-outside-guides) before usi
 - Character stats, damage formulas, level curves, loot and quests: the stored guide `third_party/awesome-gamedev-agent-skills/skills/genres/rpg/SKILL.md`.
 - Run seeds, floor checks, turn order, field of view, run and profile saves: the stored guide `third_party/awesome-gamedev-agent-skills/skills/genres/roguelike/SKILL.md`.
 - Needs, recipes, spoilage, building and raid pacing: the stored guide `third_party/awesome-gamedev-agent-skills/skills/genres/survival-crafting/SKILL.md`.
+- Tower defense paths, wave curves, targeting modes and gold: the stored guide `third_party/awesome-gamedev-agent-skills/skills/genres/tower-defense/SKILL.md`.
 - Card zones, effect order, shuffling and deck odds: the stored guide `third_party/awesome-gamedev-agent-skills/skills/genres/card-game/SKILL.md`.
 - Sight lines, return paths, empty areas, time between decisions: [Level design](../design.md#level-design).
 - Telegraphs, escape options, breathers, spawn tables and reset rules: [Encounter design](../design.md#encounter-design).

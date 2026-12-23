@@ -4,16 +4,17 @@ Use the section for the assigned work. Match the project's toolchain, versions a
 
 ## Stored outside guides
 
-The Gamefactory repository keeps unchanged copies of thirteen guides from another project. Their paths start at the repository root. The root is two levels above the resolved skill directory (the real folder behind the installed link). If `third_party/` is missing there, use our sections and report the gap.
+The Gamefactory repository keeps unchanged copies of fourteen guides from another project. Their paths start at the repository root. The root is two levels above the resolved skill directory (the real folder behind the installed link). If `third_party/` is missing there, use our sections and report the gap.
 
 Read the outside guide together with the section of ours named beside it in your role below.
 
 - The game project's own rules come first, before our guides and the outside ones.
 - A loudness target applies to the whole mix, for example a few minutes of play. Do not set each sound file to that number.
 - Hit-stop is a short freeze when a hit lands. If a server or a fixed rate drives the simulation, freeze only what is displayed. Do not change the game's time scale.
-- The outside guides name more skills, for example `godot-audio`, `game-ui-ux`, `godot-2d-movement`, `procedural-gen`, `camera-systems` or `unity-navmesh`. Apart from `audio-design`, `game-feel`, `level-design`, `performance-optimization`, `physics-tuning`, `fps-shooter`, `platformer`, `rpg`, `roguelike`, `survival-crafting`, `card-game`, `game-ai` and `ai-behavior-trees-utility-ai`, they are **not included**. Do not search for them.
+- The outside guides name more skills, for example `godot-audio`, `game-ui-ux`, `godot-2d-movement`, `procedural-gen`, `camera-systems` or `unity-navmesh`. Apart from `audio-design`, `game-feel`, `level-design`, `performance-optimization`, `physics-tuning`, `fps-shooter`, `platformer`, `rpg`, `roguelike`, `survival-crafting`, `card-game`, `tower-defense`, `game-ai` and `ai-behavior-trees-utility-ai`, they are **not included**. Do not search for them.
 - The two AI guides (`game-ai`, `ai-behavior-trees-utility-ai`) give structure and code, not behavior that plays well: their example attack hits without warning. Use the [blocks](design-library/index.md#characters-the-game-controls) for that. Before copying code: take random numbers from the game's seeded generator, move characters every physics tick even if they decide less often, do not repeat their softmax choice every tick (it keeps no commitment), and add the hearing sensor to the group that sounds are sent to.
 - The four genre guides (`rpg`, `roguelike`, `survival-crafting`, `card-game`) give data shapes, code and tests. Their pacing, price and probability numbers are starting guesses. Two traps: read the role-playing reference's push and pop of modifiers as add and remove by source, not as a stack; the survival reference's example hunger rate empties in about 100 seconds, so size rates from the game's day length instead.
+- The tower defense guide brings a wave checker. It models one tower type and no range, slow or splash. Read its whole table, not the first error: its example "growth 1.25 walls by wave 2" misses there by only one percent, because only whole towers can be bought; with more starting gold the first wall comes at wave 8 (calculated 2026-12-23).
 - The asset and time limits in the performance guide are its authors' guesses. Set the game's own limits with [Performance budgets](budgets.md).
 - If `ffmpeg` or another tool that a guide uses is missing, name the gap. Do not report a measurement that you did not take.
 
@@ -73,7 +74,7 @@ Here `python3.12` stands for that Python, and `$SFX` and `$MUSIC` for the two sk
 - Level: `third_party/awesome-gamedev-agent-skills/skills/disciplines/level-design/SKILL.md` with [Level design](design.md#level-design).
 - Shooter weapon or fight: `third_party/awesome-gamedev-agent-skills/skills/genres/fps-shooter/SKILL.md` with [Game mechanics](design.md#game-mechanics) and [Encounter design](design.md#encounter-design).
 - Platformer jump and movement feel: `third_party/awesome-gamedev-agent-skills/skills/genres/platformer/SKILL.md` with [Game mechanics](design.md#game-mechanics).
-- Character growth, stats and quests: `third_party/awesome-gamedev-agent-skills/skills/genres/rpg/SKILL.md`; runs and seeds: `third_party/awesome-gamedev-agent-skills/skills/genres/roguelike/SKILL.md`; needs and crafting: `third_party/awesome-gamedev-agent-skills/skills/genres/survival-crafting/SKILL.md`; cards: `third_party/awesome-gamedev-agent-skills/skills/genres/card-game/SKILL.md`. With [progression](progression.md) and the [design blocks](design-library/index.md#progress-over-hours).
+- Character growth, stats and quests: `third_party/awesome-gamedev-agent-skills/skills/genres/rpg/SKILL.md`; runs and seeds: `third_party/awesome-gamedev-agent-skills/skills/genres/roguelike/SKILL.md`; needs and crafting: `third_party/awesome-gamedev-agent-skills/skills/genres/survival-crafting/SKILL.md`; cards: `third_party/awesome-gamedev-agent-skills/skills/genres/card-game/SKILL.md`; tower defense paths, waves, targeting and gold: `third_party/awesome-gamedev-agent-skills/skills/genres/tower-defense/SKILL.md`. With [progression](progression.md) and the [design blocks](design-library/index.md#progress-over-hours).
 
 ### Godot CSG for layout and encounter timing
 
