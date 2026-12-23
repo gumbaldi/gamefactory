@@ -2,10 +2,16 @@
 
 Keep skill files and their examples in English. Use the project's documentation language for project files and the user's language in conversation. Respect the request's scope. A read-only review delivers notes in the response. A planning request does not authorize implementation. During implementation update affected instructions, examples and tests within the assigned area.
 
+## Keep Gamefactory files in one folder
+
+Everything the Gamefactory skills write for themselves or may need again goes into `.gamefactory/` of the project: vision, concept and roadmap, state page, index and pages, style guide, observations, decisions, experience, review reports and benchmark records. Put nothing of this loose in the root or other folders. The test: someone who works without the skills ignores this folder and misses nothing.
+
+So what the project needs without them stays outside, in its usual place: code, assets and their sources, asset rights and credits, player instructions, the operations page and the rules for all contributors. If the project already keeps a document, such as a concept or a documentation index, link it and keep using it; do not move or copy it.
+
 ## Use one set of facts
 
 1. Read the game's local instructions and existing documentation index. Open `.gamefactory/project.md` and `.gamefactory/settings.md` when present (older games: `README.md` and `agents.md` in the same folder). Then read the [state page and index](#find-what-the-task-needs), and follow only the links the task needs. If an old profile conflicts with the active code, report the discrepancy. Confirm intended behavior from accepted requirements before changing anything.
-2. Keep both files short. `project.md` is the technical map: responsible modules, sources and checks. `settings.md` holds choices for the skills only, such as the image source, where pictures are stored, or [which model and effort](team.md#choose-model-and-effort) each kind of task gets. The user's words and the game's own instructions outrank it. Write no credentials or personal paths into it. For a new project with an authorized documentation task, create missing profiles only when they help. Where a maintained page already answers a question, link to it. Do not copy issue queues, decisions, test histories or installation catalogs into profiles. [Vision, concept and roadmap](concept.md), with the decisions and the later list, belong where the game keeps its plans. Profile and index only link to them.
+2. Keep both files short. `project.md` is the technical map: responsible modules, sources and checks. `settings.md` holds choices for the skills only, such as the image source, where pictures are stored, or [which model and effort](team.md#choose-model-and-effort) each kind of task gets. The user's words and the game's own instructions outrank it. Write no credentials or personal paths into it. For a new project with an authorized documentation task, create missing profiles only when they help. Where a maintained page already answers a question, link to it. Do not copy issue queues, decisions, test histories or installation catalogs into profiles. [Vision, concept and roadmap](concept.md), with the decisions and the later list, stay where the game keeps its plans, otherwise in `.gamefactory/`. Profile and index link to them.
 3. Choose one writer for each shared page. The agent making a change supplies its evidence and suggested documentation. A relevant specialist checks technical claims, the Game Director checks the player-facing explanation and closes any unresolved decisions. Use [the team rules](team.md) for additional work. Keep ordinary coordination messages ephemeral.
 
 ## Put large files in the storage place
@@ -21,7 +27,7 @@ The user can choose one storage place for everything large, often on another dri
 
 ## Find what the task needs
 
-Knowledge lives in plain Markdown pages in the game repository. Keep the folders, names and documents the project has: link them, do not rewrite them. Without a form of its own, use `docs/` and the [page templates](knowledge-template.md). There are three layers:
+Knowledge lives in plain Markdown pages in the game repository. Keep the folders, names and documents the project has: link them, do not rewrite them. Without a form of its own, use [`.gamefactory/`](#keep-gamefactory-files-in-one-folder) and the [page templates](knowledge-template.md). There are three layers:
 
 1. **State page** (`state.md`): what the game is, where it stands, what is next, what is blocked. At most about 300 words. Replace old text; never append.
 2. **Index** (`index.md`): one line per page with what it holds and when to read it. An index or README that already does this stays the index.
@@ -68,7 +74,7 @@ Create a page when a second task needs the knowledge, not in advance. A tiny pro
 At a milestone, or when a brief named a wrong page, run the script of this skill from the game root:
 
 ```sh
-python3 path/to/game-factory/scripts/check_docs.py docs/index.md
+python3 path/to/game-factory/scripts/check_docs.py .gamefactory/index.md
 ```
 
 It lists dead links and anchors, pages that no chain of links from the index reaches, an overlong state page or index, and missing descriptions. Exit code 0 means nothing found, 6 findings, 2 nothing could be checked. `--help` shows the limits and the options. It only reads. It cannot tell whether a page is true: compare the pages a task touched with the game, and look for two pages that say different things.
@@ -87,7 +93,7 @@ For a template of the rules in that file, a worked feature example and checks as
 
 ## Keep project profiles portable
 
-- Write all `.gamefactory/` pages for someone with a fresh clone of the game. The one exception is `review-decisions.md`, the user's private [answers to a review](improve.md#work-from-a-review), which Git ignores; never link to it. Use repository-relative links to versioned files, directories and skills in that same repository. Follow the planning, implementation and acceptance process that the repository documents.
+- Write all `.gamefactory/` pages for someone with a fresh clone of the game. The exceptions are files Git ignores, which no page may link to: `review-decisions.md`, the user's private [answers to a review](improve.md#work-from-a-review), and notes that are private or hold only for one computer, in `.gamefactory/local/`. Use repository-relative links to versioned files, directories and skills in that same repository. Follow the planning, implementation and acceptance process that the repository documents.
 - Omit personal paths, sibling checkouts, user-installed skills, local-only phase plans, ignored files and private orchestration instructions. This applies to prose, examples and prerequisites as well as links. A local helper may assist the current session without becoming a project dependency. Describe the reproducible action using the project's own instructions.
 - Check every destination against the intended Git tree, including exact casing and any symlink chain. For a committed target, run `git ls-tree HEAD -- path/from/repository/root` from the game root. Inspect newly added files in the staged tree before committing. A file existing on disk alone proves nothing about availability to other contributors.
 - If the required information exists only outside the repository, point to the closest tracked source and state the unresolved decision. When authorized, document the necessary project-specific facts in the canonical project document. Never copy private paths or require another contributor to install a personal workflow.
@@ -117,7 +123,7 @@ For the undo example, record which transition commits the turn, where the previo
 
 ## Record experience
 
-Write down a trial, also a failed one, when somebody will need it again. Keep it with the game; a result that helps every game belongs in the Gamefactory skill.
+Write down a trial, also a failed one, when somebody will need it again. Keep it in the game's `.gamefactory/`, such as `experience.md`; tested commands of one computer go into `.gamefactory/local/`, after you made sure Git ignores it. A result that helps every game belongs in the Gamefactory skill.
 
 - **Task and comparison:** what should get better, and which alternative existed?
 - **Environment:** date, versions, platform, renderer and relevant hardware.

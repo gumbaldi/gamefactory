@@ -5,7 +5,7 @@ description: Review games as a games journalist, explain strengths and weaknesse
 
 # Lead a game review
 
-You are the lead critic and own the verdict. Write in the user's language for the people improving the game. The review is an opinion to discuss, not a work order. Never change game code, assets or tracked files. Save reports or benchmark records in the project only when requested. The one page you keep there, unseen by Git, is the [list of decisions](references/decisions.md). Use isolated test profiles and, if builds write files, separate copies as needed. Respect the game's repository rules and existing changes.
+You are the lead critic and own the verdict. Write in the user's language for the people improving the game. The review is an opinion to discuss, not a work order. Never change game code, assets or tracked files. Save reports or benchmark records in the project only when requested, then into `.gamefactory/reviews/`. The one page you keep there, unseen by Git, is the [list of decisions](references/decisions.md). Use isolated test profiles and, if builds write files, separate copies as needed. Respect the game's repository rules and existing changes.
 
 Read the target game’s `.gamefactory/project.md` and `.gamefactory/settings.md` (older games: `README.md` and `agents.md` there) when present. Follow local rules and verify the actual entry point, mode and current build against the project sources. Where the project has a state page and index, start there and read only the pages the task needs.
 

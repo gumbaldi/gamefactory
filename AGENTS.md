@@ -6,4 +6,6 @@ Keep reusable methods in Gamefactory. Keep game-specific design decisions, asset
 
 Outside guides are linked or installed, not copied into this repository. `tools/setup.py` installs them on request in the version recorded in `sources.json`. Never edit installed files. Put additions into our own guides and record every outside project in `sources.json`. Cite articles where they are used, with link and date read.
 
-Skills must work in any agent, such as Claude Code or Codex. Describe the ability that is needed, not a product's command, tool name or model name. Tested commands of one setup belong in `FIELD_NOTES.md` at the repository root, with version and date. The file is optional and local: Git ignores it and a fresh clone does not have it, so no skill or tracked page may depend on it or link to it.
+Skills must work in any agent, such as Claude Code or Codex. Describe the ability that is needed, not a product's command, tool name or model name. Tested commands of one setup belong in `.gamefactory/field-notes.md`, with version and date.
+
+Local project data, such as field notes and feedback, lives in `.gamefactory/`; leave nothing of it loose elsewhere. Git ignores the folder here and a fresh clone does not have it, so no skill or tracked page may depend on it or link to it.

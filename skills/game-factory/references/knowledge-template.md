@@ -2,7 +2,7 @@
 
 Use these only where the project has no form of its own; [the documentation rules](documentation.md#find-what-the-task-needs) say when. Write in the project's documentation language. Delete sections that do not apply and the text in angle brackets.
 
-## State page: `docs/state.md`
+## State page: `.gamefactory/state.md`
 
 ```markdown
 ---
@@ -22,7 +22,7 @@ description: Read first, to know where the project stands.
 More: [index](<path of the index>) · [concept, roadmap, decisions, later list](<path of the concept>)
 ```
 
-## Index: `docs/index.md`
+## Index: `.gamefactory/index.md`
 
 ```markdown
 # Pages

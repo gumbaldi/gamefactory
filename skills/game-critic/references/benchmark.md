@@ -69,6 +69,6 @@ Use one JSON object per run. The record is for machines and later comparison, th
 }
 ```
 
-Save to the game repository only on request. Otherwise use a file outside it and tell the user where it is. Reuse the exact profile, including category names, for the next run. Collect fresh findings before looking at old scores. If the profile changes, start a new series or retest the earlier build under the new conditions.
+Save to the game repository only on request, then into `.gamefactory/reviews/`. Otherwise use a file outside it and tell the user where it is. Reuse the exact profile, including category names, for the next run. Collect fresh findings before looking at old scores. If the profile changes, start a new series or retest the earlier build under the new conditions.
 
 From the skill directory run `python3 scripts/compare.py new.json` to validate a record or `python3 scripts/compare.py old.json new.json` to compare two. It prints per category whether the points increased, decreased or stayed unchanged, or “no comparison” if one run left it open. The script checks structure and profile equality. Verify that the tests actually ran under matching conditions. Explain each change with the scene, raw data, uncertainty, and side effects. An unchanged score can still hide important details. For mixed results, identify each gain and loss separately.
