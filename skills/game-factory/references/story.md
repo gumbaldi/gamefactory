@@ -66,3 +66,15 @@ Nonsense is welcome when it follows rules the player can learn. Go through the j
 An allusion must work for players who do not recognize it: the scene has its own purpose and its own joke. Those who do recognize it get a bonus. A story that follows a list of references instead of a cause needs [its chain tested](story-check.md#4-test-the-chain). Use own names and designs; how close they may come to the original is the owner's decision and can be a legal question. Do not remove a tribute without asking the owner.
 
 **Writing jokes as an agent.** Language models tend to repeat familiar jokes and to explain convincingly why a weak one is funny ([study of an older model, 2023](https://aclanthology.org/2023.wassa-1.29)). So start from the contradiction in the person or situation, not from a pun. Write several clearly different versions, drop the first obvious ones, read them aloud in the scene, keep one or none. Few good jokes beat a constant stream. Never report that something *is* funny; say why it could work and who still has to laugh.
+
+## Write the words
+
+Read these before writing text a player sees or hears. They are outside skills: open the linked source, read its current text and licence, and do not copy it into a repository. If one is installed as a skill, load it instead. Install one only with the user's consent. This guide and the game project's rules come first.
+
+- **Spoken and written.** Put spoken words where the speaker is seen or heard: a balloon or a subtitle with a name. Keep captions for place, time and narration. Check that each picture shows what its words claim.
+- **Comedy.** [Comedy craft](https://github.com/danjdewhurst/story-skills/blob/main/skills/genre-craft/references/comedy.md): escalation by complication, planted reversals, running gags that change. Timing within a sentence: [line editing](https://github.com/danjdewhurst/story-skills/blob/main/skills/line-editing/SKILL.md). Written for prose books; skip its command-line bookkeeping.
+- **Comic pages.** [comic-builder](https://github.com/MgtyQUINN/comic-builder): page rhythm and word limits per balloon and page. Use its script step; its picture production has its own rules.
+- **Game text.** [Game narrative craft](https://github.com/LocalGore/Game-Narrative-Skills/blob/main/plugin/skills/game-narrative-craft/SKILL.md): space per text surface, repeated lines, one voice per character. It states no licence, so only read and link it.
+- **Sounding human, required.** Before the user sees player-facing text, run an edit pass in its language: German with [humanizer-de](https://github.com/marmbiz/humanizer-de), English with [humanizer](https://github.com/blader/humanizer). Meaning, names, facts and jokes stay as they are; read dialogue aloud afterwards. No pass possible: say so with the handover.
+
+No outside skill for writing stories in German was found on 2026-12-23. Write German text directly in German and apply the structure guides above.

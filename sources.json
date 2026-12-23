@@ -425,6 +425,88 @@
         "skills/game-factory/references/tools.md",
         "skills/game-factory/references/audio-production.md"
       ]
+    },
+    {
+      "id": "humanizer-de",
+      "repository": "https://github.com/marmbiz/humanizer-de",
+      "license": "MIT",
+      "commit": "0d6f4f9e93ae6475eb4a7a7b3b2da8687ff12158",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "SKILL.md"
+      ],
+      "stored": [],
+      "status": "noted",
+      "use": "German edit pass against signs of AI writing.",
+      "used_in": [
+        "skills/game-factory/references/story.md"
+      ]
+    },
+    {
+      "id": "humanizer",
+      "repository": "https://github.com/blader/humanizer",
+      "license": "MIT",
+      "commit": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "SKILL.md"
+      ],
+      "stored": [],
+      "status": "noted",
+      "use": "English edit pass against signs of AI writing, for a later English version.",
+      "used_in": [
+        "skills/game-factory/references/story.md"
+      ]
+    },
+    {
+      "id": "story-skills",
+      "repository": "https://github.com/danjdewhurst/story-skills",
+      "license": "MIT",
+      "commit": "b00bc6f2400308919d63e2b311d17371b1100a04",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "skills/genre-craft/references/comedy.md",
+        "skills/line-editing"
+      ],
+      "stored": [],
+      "status": "noted",
+      "use": "Comedy structure and sentence timing for authors.",
+      "used_in": [
+        "skills/game-factory/references/story.md"
+      ]
+    },
+    {
+      "id": "comic-builder",
+      "repository": "https://github.com/MgtyQUINN/comic-builder",
+      "license": "CC-BY-4.0",
+      "commit": "de876afc258667697f46b2b7571a3d2b89648b6d",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "SKILL.md",
+        "references"
+      ],
+      "stored": [],
+      "status": "noted",
+      "use": "Comic script: page rhythm and balloon limits.",
+      "used_in": [
+        "skills/game-factory/references/story.md"
+      ]
+    },
+    {
+      "id": "game-narrative-skills",
+      "repository": "https://github.com/LocalGore/Game-Narrative-Skills",
+      "license": "none stated",
+      "commit": "9075dd93718e71e2eea6f9eee00b7cf6a2833387",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "plugin/skills/game-narrative-craft"
+      ],
+      "stored": [],
+      "status": "noted",
+      "use": "Writing for game text surfaces; read and link only.",
+      "used_in": [
+        "skills/game-factory/references/story.md"
+      ]
     }
   ]
 }

@@ -48,6 +48,10 @@ as a comparison.
 | Control a browser, record images and measurement data | Node.js with Playwright and Chromium | Tested for fixed camera points and input sequences. Log the browser and the actual renderer. |
 | Check local delivery with HTTPS and defined headers | nginx | Tested for web tests. Check responses and startup in a fresh browser profile. |
 
+## Text and language
+
+Writing guides for authors, including the required edit pass before the user sees player text, are listed in [Write the words](skills/game-factory/references/story.md#write-the-words).
+
 ## Speech samples
 
 | Task | First choice | Status and check |
