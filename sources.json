@@ -795,6 +795,68 @@
       "used_in": [
         "skills/game-factory/references/free-tools.md"
       ]
+    },
+    {
+      "id": "kenney",
+      "repository": "https://kenney.nl/support",
+      "license": "CC0 (game assets)",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/free-tools.md"
+      ]
+    },
+    {
+      "id": "polyhaven",
+      "repository": "https://polyhaven.com/license",
+      "license": "CC0 (assets)",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/free-tools.md"
+      ]
+    },
+    {
+      "id": "sfxr",
+      "repository": "https://sfxr.me/",
+      "license": "see site",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/audio-production.md",
+        "skills/game-factory/references/free-tools.md"
+      ]
+    },
+    {
+      "id": "audacity",
+      "repository": "https://www.audacityteam.org/",
+      "license": "see site",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/audio-production.md",
+        "skills/game-factory/references/free-tools.md"
+      ]
+    },
+    {
+      "id": "material-maker",
+      "repository": "https://www.materialmaker.org/",
+      "license": "see site",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/free-tools.md"
+      ]
     }
   ]
 }
