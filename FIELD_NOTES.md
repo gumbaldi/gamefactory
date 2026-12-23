@@ -296,3 +296,25 @@ Two new briefs, a village that builds by day and defends by night, and a railway
 - For the mixed game the agents opened 18 and 20 library pages, index included, for the strategy game eight each. The cost was 72,000 to 79,000 tokens against 62,000. The index now sets a limit for whole games. A cheap agent asked afterwards for a mixed whole game named five; it did not write the plan.
 
 Limits: agents judged on paper, small margins (one to four points per judge), one kind of model, nobody played anything.
+
+## Tested – level of the Game Director
+
+2026-12-23, Claude Code. Five agents wrote the same concept and roadmap (a deduction and repair game) with these skills, one run per level. Judges did not know the levels; Opus 5.6 at medium and Sonnet 5.6 at high effort, points of 50.
+
+| Director | Judges | Mean | Output tokens | Context tokens read again |
+|---|---|---|---|---|
+| Sonnet 5.6, medium | 34.5, 34.5, 35.5, 32.5 | 34.3 | 11,700 | 533,000 |
+| Sonnet 5.6, high | 35.5, 37, 40, 35 | 36.9 | 15,100 | 454,000 |
+| Opus 5.6, low | 37, 34.5, 37, 31 | 34.9 | 12,900 | 649,000 |
+| Opus 5.6, medium | 39, 33, 40.5, 33.5 | 36.5 | 16,700 | 710,000 |
+| Opus 5.6, high | 38, 33 | 35.5 | 18,300 | 697,000 |
+
+- Two judgments of Opus at high effort were dropped: they had been given an unfinished draft.
+- The two Opus judges put Opus at medium first, the two Sonnet judges Sonnet at high. The differences are smaller than the disagreement between judges.
+- Every concept had a hole in its core rules that a reader found by playing one round on paper. That led to the step *Attack the rules*.
+
+**Team rules.** The same chapter was planned with the old and the shortened collaboration rules, one run each with Sonnet at medium effort: 25 against 8 planned messages in the busiest stage, 8 to 12 against 5 to 7 agent starts, 99,000 against 67,000 tokens for planning. The leaner plan had dropped the independent look at story and pictures, so the rules now demand it.
+
+**Question about the level.** Eight cases, one run: asked for clearly wrong levels only, stayed silent for small tasks and after "go on anyway".
+
+Limits: plans on paper, one run per level, judges of the same model family, no game built. Codex was not tested.
