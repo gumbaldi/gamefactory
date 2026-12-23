@@ -36,4 +36,4 @@ Keep a separate voice profile for each character. One Audio agent can cover mult
 
 ## Audio programming and mixing
 
-Map events to buses, spatial sources, priorities, ducking, and transitions in the engine mixer or existing middleware. Deliver the mapping, state changes, and diagnostic log. Test nested interruptions, pause, loading, and rapid retriggering. Verify event counts and the actual recording separately. Music must leave warnings audible and return to the intended level when dialogue ends. Bus layout, ducking settings and loudness are in the [stored mix guide](tools.md#audio).
+Map events to buses, spatial sources, priorities, ducking, and transitions in the engine mixer or existing middleware. Deliver the mapping, state changes, and diagnostic log. Test nested interruptions, pause, loading, and rapid retriggering. Verify event counts and the actual recording separately. Music must leave warnings audible and return to the intended level when dialogue ends. For bus layout, ducking and loudness see [Godot for the mix](tools.md#godot-for-the-mix); the `audio-design` [outside guide](tools.md#outside-guides) goes deeper.

@@ -6,6 +6,22 @@
     }
   },
   "tools": {
+    "awesome-gamedev-agent-skills": {
+      "purpose": "17 outside guides that go deeper than our pages: sound, hit feedback, level design, performance, physics, character AI, generated maps and genres",
+      "also": "the rest of the project, 83 skills in all (82 and a router), which are not checked",
+      "skill": "skills",
+      "read": "GROUP/NAME/SKILL.md of a listed guide",
+      "default": "all",
+      "variants": {
+        "all": {
+          "about": "the whole project",
+          "download_gb": 0.01,
+          "disk_gb": 0.01,
+          "peak_gb": 0.02,
+          "basis": "disk measured 2026-12-23, download estimated"
+        }
+      }
+    },
     "sfx-skill": {
       "purpose": "sound effects from layers, recipes and CC0 field recordings, rendered by scripts",
       "also": "NumPy (BSD), FFmpeg (GPL), optionally FSD50K recordings (each CC0)",

@@ -2,7 +2,7 @@
 
 **Carried by:** Wanting to know what happens, and choices that show who someone is.
 
-**Start with:** [Playable drama](../../story.md) and the [story check](../../story-check.md). Deeds that are remembered: [Inhabitants who remember](../remembering-people.md). Routes, saves, backlog and skip: the [stored visual novel guide](../index.md#covered-elsewhere).
+**Start with:** [Playable drama](../../story.md) and the [story check](../../story-check.md). Deeds that are remembered: [Inhabitants who remember](../remembering-people.md). Routes, saves, backlog and skip: the [outside visual novel guide](../index.md#covered-elsewhere).
 
 **Usually without:** Movement, fights, skill tests.
 

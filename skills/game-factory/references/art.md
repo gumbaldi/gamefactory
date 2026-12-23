@@ -2,9 +2,34 @@
 
 All agents use the same revision of the style reference and the same comparison scene. Deliver editable source, export, provenance, dimensions, and a preview at gameplay scale. Route changes to shared materials, rigs, or imports to their respective owners.
 
+## From draft to game object
+
+For a first attempt at a new asset:
+
+1. **View in the game.** Start with an object that is seen often. Record its size, camera distance, background and most important identifying features.
+2. **Shape.** Start with simple bodies. Work out details only when the silhouette reads in the small image.
+3. **Drafts.** Keep the perspective and change only shape, color or material each time. For model templates ask for neutral light and equally sized front, back and side views ([reference pictures](reference-art.md)).
+4. **Source and export.** Keep editable files. For 3D try GLB (binary glTF) first. Check scale, orientation, origin, UVs (texture coordinates) and face normals; a distinctive edge and an asymmetric detail make import errors visible.
+5. **Material.** Keep baked-in shadows out of the base color. Roughness sets the width of highlights, the metallic value the kind of material. Normal maps add small relief; the outer contour needs geometry. View a tile at least 3 x 3 times.
+6. **Accept it in the game,** from the usual distance and in motion. Record sources and usage rights in the game repository. Export again from the source, so that a later change needs no manual work on the export.
+
+Which tool for which object: [free tools](free-tools.md#3d-models-and-scenes).
+
+### Example: a rusty fuse box
+
+A proposal that shows the steps on one object.
+
+1. In the game, set width, grip height and largest viewing distance. Make the hinge the origin of the door. Model handle and housing; only paint the small screws.
+2. Lay out the UV islands (surface pieces for painting) with similar pixel density. Round the edges slightly so they catch light. Paint is not metal; show bare metal through a mask. Put rust only where water would stay.
+3. Keep painted light out of the base color and bake procedural shaders into textures before export ([UVs, baking and materials](blender.md#uvs-baking-and-materials)). Check the seam in a 3 x 3 grid and the relief under a light that moves sideways.
+4. Keep the editable source and export [GLB for Godot](https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_3d_scenes/available_formats.html). Put the imported model into a separate game scene and keep interaction and collision there. Export twice more and check that the door still turns at the hinge.
+5. Check the file with the [glTF Validator](https://github.com/KhronosGroup/glTF-Validator) (format errors) and [glTF Transform](https://gltf-transform.dev/cli) (geometry and textures), for example `gltf-transform inspect box.glb`. For memory problems, first try textures with half the edge length. With the same camera, compare load time, memory and readability. Use compression only after the target imported it correctly.
+
+Links read 2026-12-21.
+
 ## Art direction
 
-Translate readability and the intended emotion into rules for shape language, contrast, color, scale, and movement. Compare two approaches in Krita or the engine viewport using an identical camera. A style is also a [budget decision](budgets.md#a-style-is-a-budget-decision): test one scene in the target build before a series. Deliver a reference image, an explained counterexample, and testable limits for the series. Check the ensemble in motion and against a busy background.
+Translate readability and the intended emotion into rules for shape language, contrast, color, scale, and movement. Compare two approaches in Krita or the engine viewport using an identical camera. Method and template: [style guide](style-guide.md). A style is also a [budget decision](budgets.md#a-style-is-a-budget-decision): test one scene in the target build before a series. Deliver a reference image, an explained counterexample, and testable limits for the series. Check the ensemble in motion and against a busy background.
 
 ## Concept art
 
@@ -20,7 +45,7 @@ Give each agent a specialty such as characters, vehicles, or props. For a new ob
 
 ## Textures and materials
 
-Differentiate surfaces through texture, sheen, and wear at plausible contact points. Use Blender, Krita, or Material Maker for samples. Specify tiling, texel density, color spaces, and channel assignments for base color, normals, and roughness. Check seams, visible repetition, distant views, and grazing light with the actual shader. Test the export before producing a batch.
+Differentiate surfaces through texture, sheen, and wear at plausible contact points. Use Blender, Krita, or Material Maker for samples. Specify tiling, texel density, color spaces, and channel assignments for base color, normals, and roughness. Check seams, visible repetition, distant views, and grazing light with the actual shader. Test the export before producing a batch. An unattended export tool can hang, crash or end without output: export into an empty folder, set a time limit, check the exit status and load the files in the engine.
 
 ## Environment art
 

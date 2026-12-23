@@ -2,7 +2,7 @@
 
 **Problem:** Generated content cannot be finished, or all plays alike.
 
-**Use when:** Runs or tasks repeat. Not for a fixed, hand-made campaign. Route dependencies and economy: [procedural levels](../progression.md). Map algorithms: the stored guide `third_party/awesome-gamedev-agent-skills/skills/disciplines/procedural-gen/SKILL.md`, after its [rules](../tools.md#stored-outside-guides). First: [what may adapt](adapting-rules.md).
+**Use when:** Runs or tasks repeat. Not for a fixed, hand-made campaign. Route dependencies and economy: [procedural levels](../progression.md). Map algorithms, deeper: `procedural-gen` [outside guide](../tools.md#outside-guides). First: [what may adapt](adapting-rules.md).
 
 **How:**
 

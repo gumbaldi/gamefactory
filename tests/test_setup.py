@@ -205,6 +205,24 @@ class SetupTests(unittest.TestCase):
         self.install()
         self.assertFalse(planted.exists())
 
+    def test_where_of_a_collection_of_skills(self):
+        """A source with many skills and no setup of its own: no packages, variables or check."""
+        def collection(tool):
+            del tool["env"], tool["steps"]
+            tool.update(skill="skills", read="GROUP/NAME/SKILL.md")
+
+        self.change(collection)
+        (self.upstream / "skills/genres/puzzle").mkdir(parents=True)
+        self.commit({"skills/genres/puzzle/SKILL.md": "guide"})
+        self.register()
+        self.install()
+        where = self.setup_tool(0, "where", "fake")
+        folder = self.version() / "code" / "skills"
+        self.assertIn("skills: %s (read GROUP/NAME/SKILL.md there)" % folder, where)
+        self.assertTrue((folder / "genres/puzzle/SKILL.md").is_file())
+        if setup.keeps_permissions(self.store):  # else the setup sets a variable of its own
+            self.assertNotIn("environment variables", where)
+
     def test_install_where_and_repeat(self):
         self.assertIn("not installed", self.setup_tool(1, "where", "fake"))
         self.install()

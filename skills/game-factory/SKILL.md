@@ -17,7 +17,7 @@ Do this once per task, after the request is clear and before reading further; sw
 
 ## Pick the path
 
-- **Review or improve an existing game,** from one bug to an open-ended polish pass: follow [Improve an existing game](references/improve.md). A small, focused task needs only that page and what it links; skip the studio steps below.
+- **Review or improve an existing game,** from one bug to an open-ended polish pass: follow [Improve an existing game](references/improve.md). From a game-critic review implement [only what the user adopted](references/improve.md#work-from-a-review). A small, focused task needs only that page and what it links; skip the studio steps below.
 - **Look of the game** (art direction, style guide, HUD, menu, UI assets): follow [Design game visuals](references/visual.md).
 - **New game, large rework, or work for several specialists:** continue with step 1.
 
@@ -35,12 +35,12 @@ Start alone as Game Director. Handle project management, priorities, and integra
 
 | Specialist role | When does a separate agent help? | Relevant expertise |
 |---|---|---|
-| Game Design | A rule, level, or encounter needs a testable alternative. | [Mechanics, balance, levels, encounters](references/design.md), [procedural levels, progression and economies](references/progression.md), [stored level, shooter and platformer guides](references/tools.md#game-design) |
+| Game Design | A rule, level, or encounter needs a testable alternative. | [Mechanics, balance, levels, encounters](references/design.md), [procedural levels, progression and economies](references/progression.md), [outside level, shooter and platformer guides](references/tools.md#game-design) |
 | Story | Characters, story paths, or scenes need a dedicated draft. | [Character arcs, reversals, branching, humor and story state](references/story.md), [story check for logic and comprehension](references/story-check.md), [storyboards and dialogue](references/design.md), [voice context](references/experience.md) |
-| Art | A visual concept, asset, or technical import can be evaluated independently. | [Art direction, 2D, 3D, textures, environments, rigging, animation, lighting, VFX, technical art](references/art.md), [stored hit feedback guide](references/tools.md#art), [reference pictures and handover for 3D objects](references/reference-art.md) |
+| Art | A visual concept, asset, or technical import can be evaluated independently. | [Art direction, 2D, 3D, textures, environments, rigging, animation, lighting, VFX, technical art](references/art.md), [outside hit feedback guide](references/tools.md#art), [reference pictures and handover for 3D objects](references/reference-art.md) |
 | UI/UX | An interaction needs to work from the first cue through the final action. | [Controller focus, rebinding, accessibility and localization](references/interaction.md), [HUD](references/experience.md), [input and UI code](references/engineering.md) |
-| Audio | A sequence of sounds, score, voice sample, or mix has a specific listening goal. | [Music, sound effects, voice direction, voice acting, audio programming](references/experience.md), [stored mix guide](references/tools.md#audio) |
-| Programming | A technical change has a clear interface and can be tested in isolation. | [Core systems, gameplay, rendering, networking, servers, tools, builds](references/engineering.md), [enemy AI, navigation, physics and save migration](references/agents-and-saves.md), [stored hit feedback, shooter, physics and character AI guides](references/tools.md#programming) |
+| Audio | A sequence of sounds, score, voice sample, or mix has a specific listening goal. | [Music, sound effects, voice direction, voice acting, audio programming](references/experience.md), [outside mix guide](references/tools.md#audio) |
+| Programming | A technical change has a clear interface and can be tested in isolation. | [Core systems, gameplay, rendering, networking, servers, tools, builds](references/engineering.md), [enemy AI, navigation, physics and save migration](references/agents-and-saves.md), [outside hit feedback, shooter, physics and character AI guides](references/tools.md#programming) |
 | IT operations | The game offers something over a network: at the concept and before each release. A small project does it as a step, not as an extra agent. | [Deployment, maintenance and security](references/operations.md), [operations page](references/operations-template.md) |
 | Testing and Analysis | An independent check, measurement, or player study could change the acceptance decision. | [QA, user research, performance, operational data](references/production.md), [route checks, playtest bots and long sessions](references/playtesting.md) |
 
@@ -61,28 +61,28 @@ Briefly state each agent's assignment, dependencies, deliverable, write access, 
 
 ### Select a technical guide by risk
 
-Use only the relevant sections. Paths that start with `third_party/` are [stored outside guides](references/tools.md#stored-outside-guides): read the rules there first. For each specialist define an observable demonstration. Use the actual project tests and state which skills remain unverified.
+Use only the relevant sections. Where a row also names an [outside guide](references/tools.md#outside-guides), our pages are enough to work with. The guide goes deeper and is installed only with the user's consent: read that section before you use or offer one. For each specialist define an observable demonstration. Use the actual project tests and state which skills remain unverified.
 
 | Need | Read |
 |---|---|
 | New game, prototype, takeover, port, rework or release: vision, concept checklist, risks, roadmap | [From vision to roadmap](references/concept.md) |
-| Mix, buses, ducking, loudness, adaptive music | `third_party/awesome-gamedev-agent-skills/skills/disciplines/audio-design/SKILL.md` with [Godot for the mix](references/tools.md#godot-for-the-mix) and [Audio production](references/audio-production.md) |
+| Mix, buses, ducking, loudness, adaptive music | [Godot for the mix](references/tools.md#godot-for-the-mix) and [Audio production](references/audio-production.md); deeper: `audio-design` [outside guide](references/tools.md#outside-guides) |
 | Making sound effects or music | [Installed outside tools](references/tools.md#installed-outside-tools) with [Audio production](references/audio-production.md) |
-| Hit feedback: shake, hit-stop, flash, knockback | `third_party/awesome-gamedev-agent-skills/skills/disciplines/game-feel/SKILL.md` with [Visual effects](references/art.md#visual-effects) (Art) or [Godot simulation, animation and rendering](references/tools.md#godot-simulation-animation-and-rendering) (Programming) |
-| Shooter weapon: shot model, time to kill, recoil, spread | `third_party/awesome-gamedev-agent-skills/skills/genres/fps-shooter/SKILL.md` with [Game mechanics](references/design.md#game-mechanics) and [Encounter design](references/design.md#encounter-design) |
-| Level layout, pacing, gating, empty areas; structure of a space, track, fight area or exploration | `third_party/awesome-gamedev-agent-skills/skills/disciplines/level-design/SKILL.md` with [Level design](references/design.md#level-design); more than a small fix: also the blocks that fit, from the [design library index](references/design-library/index.md) |
-| A design problem, a whole genre or a mix of genres: dragging middle, unlocks, power growth, unspent currency, first minutes, failure, replay; strategy, tower defense or building games: map, hidden information, runaway lead, production, crises, too many decisions; players stuck on puzzles or clues; a past or secret told in a level; rhythm timing and note charts; multiplayer; runs that differ, a reacting story or world, adapting difficulty or offers | [Design library](references/design-library/index.md): the group that names the problem; for progress over hours also [progression](references/progression.md), for a genre also the [stored genre guides](references/tools.md#game-design) |
-| Enemies, companions, inhabitants or a computer opponent that feel stupid, unfair or annoying | `third_party/awesome-gamedev-agent-skills/skills/disciplines/game-ai/SKILL.md` with [Explain a pursuit](references/agents-and-saves.md#explain-a-pursuit); what plays well: the [design library](references/design-library/index.md#characters-the-game-controls) |
+| Hit feedback: shake, hit-stop, flash, knockback | [Visual effects](references/art.md#visual-effects) (Art) or [Godot simulation, animation and rendering](references/tools.md#godot-simulation-animation-and-rendering) (Programming); deeper: `game-feel` [outside guide](references/tools.md#outside-guides) |
+| Shooter weapon: shot model, time to kill, recoil, spread | [Game mechanics](references/design.md#game-mechanics) and [Encounter design](references/design.md#encounter-design); deeper: `fps-shooter` [outside guide](references/tools.md#outside-guides) |
+| Level layout, pacing, gating, empty areas; structure of a space, track, fight area or exploration | [Level design](references/design.md#level-design); more than a small fix: also the blocks that fit, from the [design library index](references/design-library/index.md); deeper: `level-design` [outside guide](references/tools.md#outside-guides) |
+| A design problem, a whole genre or a mix of genres: dragging middle, unlocks, power growth, unspent currency, first minutes, failure, replay; strategy, tower defense or building games: map, hidden information, runaway lead, production, crises, too many decisions; players stuck on puzzles or clues; a past or secret told in a level; rhythm timing and note charts; multiplayer; runs that differ, a reacting story or world, adapting difficulty or offers | [Design library](references/design-library/index.md): the group that names the problem; for progress over hours also [progression](references/progression.md), for a genre also the [genre guides](references/tools.md#game-design) |
+| Enemies, companions, inhabitants or a computer opponent that feel stupid, unfair or annoying | [Explain a pursuit](references/agents-and-saves.md#explain-a-pursuit); what plays well: the [design library](references/design-library/index.md#characters-the-game-controls); deeper: `game-ai` [outside guide](references/tools.md#outside-guides) |
 | Frame time, memory, loading and download budgets; limits per asset; a style that fits them | [Performance budgets and style](references/budgets.md) |
 | New 3D object, or a change to one: designs, model sheet, fact sheet, modeler, reviewer | [Reference pictures and handover for 3D objects](references/reference-art.md) |
 | Flat-looking Godot 3D scene | [Light a flat-looking Godot scene](references/art.md#light-a-flat-looking-godot-scene) |
-| Engine architecture, GDScript, TypeScript, Godot web exports, Three.js and WebGPU | [Engine programming](references/engine.md) |
+| Engine choice and architecture, GDScript, TypeScript, Godot web exports, Three.js and WebGPU | [Choose an engine](references/engine-choice.md), [Engine programming](references/engine.md) |
 | Server or web deployment, containers, hardening, security patches, backup and rollback | [Deployment, maintenance and security](references/operations.md) |
 | Prediction, authoritative state, WebSocket, WebRTC, recovery | [Network and multiplayer](references/network.md) |
-| Frame pacing, server ticks, shader warm-up, GPU and browser profiling | [Performance and timing analysis](references/performance.md); for profilers and fixes in Godot, Unity or Unreal also `third_party/awesome-gamedev-agent-skills/skills/disciplines/performance-optimization/SKILL.md` |
+| Frame pacing, server ticks, shader warm-up, GPU and browser profiling | [Performance and timing analysis](references/performance.md); deeper on profilers and fixes in Godot, Unity or Unreal: `performance-optimization` [outside guide](references/tools.md#outside-guides) |
 | Character sculpting, generated models, retargeting, facial rigs, VFX, PBR and shaders | [Characters and surfaces](references/characters.md) |
 | Voice performance, Qwen3-TTS, adaptive music, spatial mixing, effects and Web Audio | [Audio production](references/audio-production.md). For casting and reusable voice profiles, have Audio use game-voice-production when available. |
-| Godot, Node and browser tests, evidence of proficiency | [Testing and acceptance](references/testing.md) |
+| Godot, Node and browser tests, evidence of proficiency | [Testing and acceptance](references/testing.md), [Examine a running game](references/analysis.md) |
 
 ## 4. Assign specialists
 
@@ -101,4 +101,4 @@ Evaluate each contribution against the agreed sample. Resolve conflicts in favor
 
 For changes affecting supported behavior or workflows, update the relevant player instructions and reproducible technical notes within the authorized scope. Check the links and label unrun examples. For read-only tasks return the notes directly. Report the effect in play, team contributions, decisions, tests, limitations, and next acceptance check. Distinguish concept, produced asset, integration, and confirmation in the target build. Publish or engage external contributors only when authorized.
 
-For additional guidance, locate the Gamefactory repository two levels above the resolved skill directory and consult TOOLS.md, FIELD_NOTES.md, and shared/knowledge/ where available. Keep project artifacts with the game.
+For pictures, models, sound, speech and tests see [Free tools](references/free-tools.md). Keep project artifacts with the game.

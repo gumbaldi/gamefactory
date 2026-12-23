@@ -1,16 +1,16 @@
 # Audio production, performance and integration
 
-Start with the exact scene, duration window, player decision and competing sounds. Consult [Audio tool practice](tools.md#audio) for LMMS, Audacity and Godot operations, and for the [stored mix guide](tools.md#stored-outside-guides) and its rules. Keep original sessions and lossless masters separate from runtime assets.
+Start with the exact scene, duration window, player decision and competing sounds. Consult [Audio tool practice](tools.md#audio) for LMMS, Audacity and Godot operations. The `audio-design` [outside guide](tools.md#outside-guides) goes deeper. Keep original sessions and lossless masters separate from runtime assets.
 
 ## Voice direction and Qwen3-TTS
 
-For a casting or dialogue assignment, use game-voice-production when available. Identify the generator and profile before recording. Verify a new line with the exact checkpoint, reference inputs and settings. Give Story the text and pronunciation decisions, and the Game Director a playable comparison with profile IDs and any listening checks still open. Keep personal library paths out of game documentation.
+Which speech tool: [free tools](free-tools.md#speech). For a casting or dialogue assignment, use game-voice-production when available. Identify the generator and profile before recording. Verify a new line with the exact checkpoint, reference inputs and settings. Give Story the text and pronunciation decisions, and the Game Director a playable comparison with profile IDs and any listening checks still open. Keep personal library paths out of game documentation.
 
 1. Create a voice sheet per character. Record desired age impression, register, texture, accent, rhythm, default energy, emotional range, articulation and contrasts with the rest of the cast. Use an original voice or an authorized reference. Record provenance, approved uses and any transfer restrictions. Never treat a public recording as permission.
 2. Direct an action toward a listener. For example, “warn your partner across a noisy room before the gate shuts” gives a playable intention. Mark the stressed word, breath, pace, intended final syllable and time window. Distinguish intensity from playback gain. Compare equal-loudness takes and listen for a natural finish.
 3. Check installed model, language, dependency revision, available memory and expected latency. With [VoiceDesign](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign), use the local workflow for an original short voice sample. Change one aspect of the direction per variation. Choose a clean approved reference only after hearing contrasting lines. Avoid a full batch until the anchor is accepted.
 4. With authorized audio and [Base](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base), use the [project API examples](https://github.com/QwenLM/Qwen3-TTS) matching the installed version. For transcript-conditioned synthesis, match `ref_text` exactly to `ref_audio`. Check the returned sample rate. Compare embedding-only generation separately if used. Keep voice ID, reference revision, normalized line, model revision, language and synthesis settings in the cache identity. Never put private recordings or actual secrets in the shared skill.
-5. Produce a small evaluation set with a short reaction, quiet explanation, urgent call, difficult proper name and interrupted sentence. Randomize comparable takes for listening. Check omissions, added words, pronunciation, identity drift, strained sibilants, onset and ending. Evaluate after encoding and under gameplay noise. Mark synthetic takes and separate timing validation from artistic approval.
+5. Produce a small evaluation set with a short reaction, quiet explanation, urgent call, difficult proper name and interrupted sentence. Randomize comparable takes for listening. Also render one short command, such as "Open door twelve. Now!" in the game's language, quietly, neutrally and hectically, and repeat it after a longer passage. Check omissions, added words, pronunciation, identity drift, strained sibilants, onset and ending. A transcription check only confirms the word sequence, and a small speech-to-text model can mishear; judge expression, role and intelligibility by ear in the game. Spelled-out laughter can sound artificial. To compare deliveries, shorten pauses or change tempo without changing pitch. Evaluate after encoding and under gameplay noise. Mark synthetic takes and separate timing validation from artistic approval. Render pre-produced speech in advance. For each line keep ID, language, text version, voice, approval and subtitle.
 6. For runtime synthesis measure queue, synthesis, delivery and playback start separately. Define behavior for a late line, cancelled scene and missing service. Verify that a stale response cannot interrupt the current speaker. Test simultaneous requests, repeated text from different characters, offline behavior and subtitle timing. For mouth animation check visible closures and prominent vowels against the actual audio, including playback speed changes and interruption.
 
 ## Music and effects
@@ -21,6 +21,18 @@ To make effects or music with scripts, see the [installed outside tools](tools.m
 - For vertical mixing align stems to the same grid and export length. For horizontal transitions mark entry, exit, bridge, tail and emergency cut. Exercise slow and rapid alternation, victory during danger, pause, restart and silence. Check phase and balance in mono before final stereo placement.
 - For effects, match the transient to the impact frame, body to mass and tail to space. Compare near and distant perspectives. Use a small controlled variant pool and inspect the extreme combinations. Bound simultaneous voices. A critical warning must remain identifiable over a dense burst of ordinary impacts.
 - Compare the loudest overlap at fixed levels, then test independent volume controls, dialogue ducking and recovery. Check peak clipping, summing, fatigue, repeated starts and silent gaps after interruption. Document target levels in the project's chosen units. A loudness target belongs to the whole mix. Avoid universal loudness targets for every asset.
+
+## Record effects
+
+A [forum thread on sound design](https://www.reddit.com/r/GameDevelopment/comments/1yc6ij4/help_finding_a_tool_for_creating_sound_effects/) (read 2026-12-21) recommends, among other things, phone recordings and [Audacity](https://www.audacityteam.org/). That helps most when the game needs its own sounds. Proposals:
+
+- **Mechanical door.** Record three sources: a key ring for the latch, a cabinet for the movement, a book for the impact. Cut, reduce low background noise, set short fades. Bind movement and impact to separate animation events, so that an interrupted door plays no impact.
+- **Footsteps.** Four variants per surface, same loudness, no direct repeat. Take ten quick steps and listen for overlap.
+- **Retro interface.** Three related sounds for focus, confirm and error in [jsfxr](https://sfxr.me/). Save the settings next to the sound file. Limit repeats while a key is held.
+
+## Layer a loop for calm and combat
+
+At 120 beats per minute in 4/4 time, eight bars last 16 seconds. Write bass and pads first, then a drum track that can be switched on its own. Export both from the same bar with the same length, including the silence at the start, and lay the reverb tail over the loop start. Start both in sync; in combat raise the drums over one bar. Listen to ten loops and three fast changes of state for clicks and drift.
 
 ## Arrange a motif around a warning
 

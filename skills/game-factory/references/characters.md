@@ -17,6 +17,15 @@ Follow the project's specific provider workflow. Before using a remote service c
 - Inspect untextured geometry, reverse views and internal gaps. Typical failure points include fused fingers, double straps, holes under arms, painted-on features, unwanted floors and disconnected islands. Preserve the raw result. Fix the source views if the whole shape is wrong. Repair local defects in Blender before making more variations.
 - Check [rigging suitability](https://docs.meshy.ai/en/api/rigging) against actual anatomy and supported body types. Require a clear limb structure. For unusual anatomy, plan custom bones and weights. Assess the cost of retopology against a clean rebuild. Topology changes can invalidate existing skinning, shape keys and UVs. Recheck all dependent data after edits.
 
+## Accept a generated figure step by step
+
+A proposal for the parts the lists above do not cover.
+
+1. Views: an asymmetric figure needs front, back and both true side views. Choose a pose that fits the rig, such as an A-pose (arms angled down). Match palms, thumbs, hairline and equipment in all views. Check which of the pictures the tool really processes together.
+2. Result: also view the textured model from all sides and look for hidden eyes and clothing that passes through the body.
+3. Motion: use existing compatible animations where possible. Check shoulder, wrist and knee in several extreme poses, and watch for jumps when standing turns into running. Check whether a physics simulation or an animation moves the figure, and that the motion is not applied twice.
+4. In the game: check that the model appears instead of the placeholder. Compare running and looking direction, ground contact and hit areas. For groups, use the intended number and compare frame times with the scene before.
+
 ## Motion and transfer
 
 Block anticipation, contact, follow-through and recovery in stepped poses. Check the timing against the gameplay tick of impact. During the support phase, measure the foot against a fixed floor mark in world space. If the planted foot slides, compare clip stride divided by cycle time with actual travel speed. Change playback rate, stride or the movement contract deliberately. Never apply both root movement and gameplay displacement accidentally.

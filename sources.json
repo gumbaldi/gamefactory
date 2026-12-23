@@ -8,6 +8,8 @@
       "reviewed": "2026-12-23",
       "watch": [
         "CHANGELOG.md",
+        "LICENSE",
+        "NOTICE",
         "skills/disciplines",
         "skills/genres/fps-shooter",
         "skills/genres/platformer",
@@ -22,86 +24,9 @@
         "skills/genres/puzzle",
         "skills/genres/visual-novel"
       ],
-      "stored": [
-        {
-          "upstream": "LICENSE",
-          "local": "third_party/awesome-gamedev-agent-skills/LICENSE"
-        },
-        {
-          "upstream": "NOTICE",
-          "local": "third_party/awesome-gamedev-agent-skills/NOTICE"
-        },
-        {
-          "upstream": "skills/disciplines/ai-behavior-trees-utility-ai",
-          "local": "third_party/awesome-gamedev-agent-skills/skills/disciplines/ai-behavior-trees-utility-ai"
-        },
-        {
-          "upstream": "skills/disciplines/audio-design",
-          "local": "third_party/awesome-gamedev-agent-skills/skills/disciplines/audio-design"
-        },
-        {
-          "upstream": "skills/disciplines/game-ai",
-          "local": "third_party/awesome-gamedev-agent-skills/skills/disciplines/game-ai"
-        },
-        {
-          "upstream": "skills/disciplines/game-feel",
-          "local": "third_party/awesome-gamedev-agent-skills/skills/disciplines/game-feel"
-        },
-        {
-          "upstream": "skills/disciplines/level-design",
-          "local": "third_party/awesome-gamedev-agent-skills/skills/disciplines/level-design"
-        },
-        {
-          "upstream": "skills/disciplines/performance-optimization",
-          "local": "third_party/awesome-gamedev-agent-skills/skills/disciplines/performance-optimization"
-        },
-        {
-          "upstream": "skills/genres/fps-shooter",
-          "local": "third_party/awesome-gamedev-agent-skills/skills/genres/fps-shooter"
-        },
-        {
-          "upstream": "skills/disciplines/procedural-gen",
-          "local": "third_party/awesome-gamedev-agent-skills/skills/disciplines/procedural-gen"
-        },
-        {
-          "upstream": "skills/disciplines/physics-tuning",
-          "local": "third_party/awesome-gamedev-agent-skills/skills/disciplines/physics-tuning"
-        },
-        {
-          "upstream": "skills/genres/platformer",
-          "local": "third_party/awesome-gamedev-agent-skills/skills/genres/platformer"
-        },
-        {
-          "upstream": "skills/genres/rpg",
-          "local": "third_party/awesome-gamedev-agent-skills/skills/genres/rpg"
-        },
-        {
-          "upstream": "skills/genres/roguelike",
-          "local": "third_party/awesome-gamedev-agent-skills/skills/genres/roguelike"
-        },
-        {
-          "upstream": "skills/genres/survival-crafting",
-          "local": "third_party/awesome-gamedev-agent-skills/skills/genres/survival-crafting"
-        },
-        {
-          "upstream": "skills/genres/card-game",
-          "local": "third_party/awesome-gamedev-agent-skills/skills/genres/card-game"
-        },
-        {
-          "upstream": "skills/genres/tower-defense",
-          "local": "third_party/awesome-gamedev-agent-skills/skills/genres/tower-defense"
-        },
-        {
-          "upstream": "skills/genres/puzzle",
-          "local": "third_party/awesome-gamedev-agent-skills/skills/genres/puzzle"
-        },
-        {
-          "upstream": "skills/genres/visual-novel",
-          "local": "third_party/awesome-gamedev-agent-skills/skills/genres/visual-novel"
-        }
-      ],
-      "status": "stored",
-      "use": "Specialist guides for sound mixing, hit feedback, level design, performance work, shooters, platformer movement, physics tuning, character AI, generated maps and seven genres (role-playing, roguelike, survival and crafting, card games, tower defense, puzzle, visual novel), kept unchanged. Ideas from game-docs and prototype-fast (one short design document, one round of questions, keep and stop signals before a test) are rewritten in the concept guide. dialogue-systems was read and left out: written branches are covered by our story guides, and its graph check misses a choice list that the conditions empty. The other skills are watched for ideas only.",
+      "stored": [],
+      "status": "setup",
+      "use": "Specialist guides for sound mixing, hit feedback, level design, performance work, shooters, platformer movement, physics tuning, character AI, generated maps and seven genres (role-playing, roguelike, survival and crafting, card games, tower defense, puzzle, visual novel). Not part of this repository: tools/setup.py installs the whole project on request in this version, and agents read only the 17 guides listed in references/tools.md. Ideas from game-docs and prototype-fast (one short design document, one round of questions, keep and stop signals before a test) are rewritten in the concept guide. dialogue-systems was read and left out: written branches are covered by our story guides, and its graph check misses a choice list that the conditions empty. The other skills are watched for ideas only.",
       "used_in": [
         "skills/game-factory/SKILL.md",
         "skills/game-factory/references/tools.md",

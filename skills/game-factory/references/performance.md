@@ -8,6 +8,7 @@ Begin with a player-visible symptom and the affected target. Respect project res
 - Define the metric and budget before changing code. A 60 Hz presentation has about 16.67 ms per refresh. A 30 Hz simulation advances every 33.33 ms. These are different deadlines. Leave headroom for scheduling, other rooms and platform variation. If no target exists, label an exploratory threshold as proposed.
 - Separate a fresh process, first use, warmed steady state and long-session behavior. Document cache conditions. Keep warm-up samples apart. For comparisons use the same fixture and alternate runs, for example A/B/B/A. Retain tails and failures. List sample counts, runs and variation per run. A single trace locates a problem but seldom proves the speedup.
 - For a before/after comparison change one factor at a time. Include a correctness check, a visual or audio quality check and a neighboring route. Confirm the result with detailed instrumentation turned off. Report regressions even when the main metric improves.
+- To compare graphics changes, replay the same inputs and save the images at the same simulation tick. Measure frame times in runs without pauses for recording. Compare the game state separately: identical end positions prove nothing about image quality. Label software rendering; it says nothing about GPU (graphics card) performance.
 
 ## Locate the bottleneck
 
@@ -23,6 +24,8 @@ Begin with a player-visible symptom and the affected target. Respect project res
 ### Godot
 
 Compare the script profiler's self and inclusive costs with call counts. Inspect physics time even in headless mode. Compare ticks with and without state packing. Test a single expensive callback separately from thousands of cheap ones. In a rendered build compare the same view at different occlusion, shadow and light settings. Inspect draw calls, visible geometry and overdraw. Try spatially partitioned MultiMeshes for repeated compatible objects or mesh LODs for distance. Check real visibility and transition artifacts. See [Godot performance principles](https://docs.godotengine.org/en/stable/tutorials/performance/general_optimization.html), [3D optimization](https://docs.godotengine.org/en/stable/tutorials/performance/optimizing_3d_performance.html) and [frame pacing](https://docs.godotengine.org/en/4.7/tutorials/rendering/jitter_stutter.html).
+
+For loading pauses in a web export, measure the same scene in a fresh browser profile and after a reload, and read the active renderer and canvas size in the running game. On a level change record the trigger, the largest gap between two browser frames and the first simulation frame separately; also measure the first shot or effect. Several material channels of a GLB file can point to the same image, and reading it back from the GPU (`get_image()`) can stall every time, so reuse the result per texture. Spreading first draws over frames behind the loading screen shortens the longest pause but can delay readiness.
 
 ### Three.js and browser GPU work
 

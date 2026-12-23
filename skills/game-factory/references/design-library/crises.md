@@ -18,4 +18,4 @@
 
 **Fails when:** Sudden ruin is the announced point.
 
-**Source:** The [stored survival guide](index.md#covered-elsewhere) (warn, then wear down with time to recover; announce big raids a day ahead), read 2026-12-23. Table and check: own reasoning, untested.
+**Source:** The `survival-crafting` [outside guide](../tools.md#outside-guides) (warn, then wear down with time to recover; announce big raids a day ahead), read 2026-12-23. Table and check: own reasoning, untested.

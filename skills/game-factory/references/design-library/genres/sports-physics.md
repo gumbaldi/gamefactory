@@ -2,7 +2,7 @@
 
 **Carried by:** A ball, body or object whose motion players learn to predict and use.
 
-**Start with:** The [stored physics guide](../index.md#covered-elsewhere) and [View, controls and scale](../view-and-scale.md). Fights for space or the ball: [Contested places](../contested-places.md). Teams: [Shared tasks](../shared-tasks.md).
+**Start with:** [Godot simulation](../../tools.md#godot-simulation-animation-and-rendering) (deeper: [outside physics guide](../index.md#covered-elsewhere)) and [View, controls and scale](../view-and-scale.md). Fights for space or the ball: [Contested places](../contested-places.md). Teams: [Shared tasks](../shared-tasks.md).
 
 **Usually without:** Levels in sequence, enemy waves.
 

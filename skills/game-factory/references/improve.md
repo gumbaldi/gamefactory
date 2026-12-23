@@ -9,6 +9,16 @@ Use this to review or improve a game that already exists. Work alone for focused
 - For a large rework, first agree on vision, concept and roadmap with [From vision to roadmap](concept.md).
 - For focused work, examine the affected gameplay sequence directly. For a broad review, follow the loop from entry through the first important decision to success, failure and retry.
 
+## Work from a review
+
+A review by game-critic is an opinion, not a work order. Implement only findings the user adopted. The answers are in `.gamefactory/review-decisions.md` in the game's main checkout, also when you work in another worktree; find the path with [these lines](../../game-critic/references/decisions.md#find-the-file-and-keep-git-clean). Per finding the last `Decision` line counts.
+
+- **Adopted:** implement it from its entry with the steps below, using its check for success. An adopted strength is a property to protect; follow its suggestion. Then add a line `- **Implemented:** date, build` with the result, so that nobody does it twice. If a later review finds that the check for success fails, it is open work again.
+- **Undecided,** which means `discuss`, no entry or no file: ask the user to adopt, discuss or reject it before any work. “Implement the review” does not decide single findings; naming a finding does. If you cannot ask, hand it back as undecided.
+- **Rejected:** leave it alone, also as a side effect of other work.
+
+Before storing an answer or a result, follow [Decisions about findings](../../game-critic/references/decisions.md#find-the-file-and-keep-git-clean). If that page is missing or Git tracks the file, do not write; put the lines into your report.
+
 ## Establish a baseline
 
 1. Read local instructions and check version control status. Identify the engine, target platform and how to start and test the game from project files. Preserve work in progress and use test profiles in place of personal saves.
@@ -46,4 +56,4 @@ For each improvement you implement, follow these steps.
 
 Lead with the most important effect on players. For each finding, give the location and trigger, evidence, reason for priority, action and acceptance criterion. Distinguish observation, suspected cause and preference. For implementation work, include changed files, before and after results, tests run and any outstanding device checks or human assessments. If no defect has solid support, say so and name the largest gap in the evidence.
 
-Keep project evidence with the game. If the Gamefactory handbook is available, consult `FIELD_NOTES.md` or the relevant files in `shared/knowledge/{graphics,audio,analysis,agents}.md` as needed. The handbook root is two levels above the resolved skill directory.
+Keep project evidence with the game. As needed, read about [models and textures](art.md#from-draft-to-game-object), [audio](audio-production.md), [looking inside a running game](analysis.md), [keeping features across sessions](feature-rules.md) or [which free tool fits](free-tools.md).

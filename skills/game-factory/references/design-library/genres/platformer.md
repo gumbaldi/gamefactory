@@ -2,7 +2,7 @@
 
 **Carried by:** Movement that is pleasant by itself, and places that ask more of it.
 
-**Start with:** Jump feel and reach from the [stored platformer guide](../index.md#covered-elsewhere), then [Movement chains](../move-chains.md) and [View, controls and scale](../view-and-scale.md).
+**Start with:** Jump feel and reach: [Game mechanics](../../design.md#game-mechanics), deeper the [outside platformer guide](../index.md#covered-elsewhere). Then [Movement chains](../move-chains.md) and [View, controls and scale](../view-and-scale.md).
 
 **Usually without:** Fight positions, inventory, economy.
 

@@ -1,4 +1,4 @@
-"""Install large outside tools into a storage place you choose, and update, move or remove them.
+"""Install outside tools and guides into a storage place you choose, and update, move or remove them.
 
 The tools are listed in tools.json beside this file, their repository, commit and license in
 sources.json. Nothing is installed, moved or removed without --yes. Each tool gets one folder:
@@ -1084,15 +1084,17 @@ def cmd_where(args, tools, config):
     parts = ", plus " + ",".join(record["add"]) if record.get("add") else ""
     print("%s: %s%s, version %s" % (tool["name"], record["variant"], parts, record["commit"][:10]))
     print("folder: %s" % root)
-    if tool.get("skill"):
-        print("skill: %s (read SKILL.md there)" % (code / tool["skill"]))
+    if tool.get("skill"):  # "read" marks a folder that holds many skills
+        print("%s: %s (read %s there)" % ("skills" if "read" in tool else "skill", code / tool["skill"],
+                                          tool.get("read", "SKILL.md")))
     else:
         print("code: %s (read README.md there)" % code)
     try:
         print("python: %s" % find_python(tool, None, built_for(root, record), config["python"].get(tool["name"]))[0])
     except Refused as error:
         print("python: %s" % error)
-    print("set these environment variables for its scripts:")
+    if record["env"]:
+        print("set these environment variables for its scripts:")
     for key, value in record["env"].items():
         print("  %s=%s" % (key, value))
 

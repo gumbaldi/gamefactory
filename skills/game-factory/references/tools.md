@@ -1,29 +1,50 @@
 # Tool practice by role
 
-Use the section for the assigned work. Match the project's toolchain, versions and target platform. Check that the chosen tool can actually run and that its output can be opened or heard. A linked manual is a reference, never evidence of a local installation. Use a disposable sample first. Preserve sources, import settings and the command or editor steps that reproduced the result. Name the limitation when a step needs a human or an unavailable tool.
+Which tool to choose for a task: [Free tools](free-tools.md). Use the section for the assigned work. Match the project's toolchain, versions and target platform. Check that the chosen tool can actually run and that its output can be opened or heard. A linked manual is a reference, never evidence of a local installation. Use a disposable sample first. Preserve sources, import settings and the command or editor steps that reproduced the result. Name the limitation when a step needs a human or an unavailable tool.
 
-## Stored outside guides
+## Outside guides
 
-The Gamefactory repository keeps unchanged copies of seventeen guides from another project. Their paths start at the repository root. The root is two levels above the resolved skill directory (the real folder behind the installed link). If `third_party/` is missing there, use our sections and report the gap.
+[awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) (Apache-2.0) is another project. Some of its guides go deeper than our pages, mostly with code and numbers. They are not part of the Gamefactory repository. The setup can install them on request, always in the version recorded in `sources.json`. Our own sections cover every topic, so work goes on without them.
 
-Read the outside guide together with the section of ours named beside it in your role below.
+Run the commands from the root of the Gamefactory repository. The root is two levels above the resolved skill directory (the real folder behind the installed link). If `tools/setup.py` is not there, use our sections and report the gap.
+
+1. Run `python3 tools/setup.py where awesome-gamedev-agent-skills`. Installed: it prints the folder of the skills. Read `<that folder>/<guide>/SKILL.md` for a guide in the list below, together with the section of ours named beside it in your role below.
+2. Not installed: use our section. Say that a deeper guide exists, and offer it with the size that `where` shows (about 10 MB). Never install it without the user's consent. With consent, and once a [storage place](documentation.md#put-large-files-in-the-storage-place) is chosen: `python3 tools/setup.py install awesome-gamedev-agent-skills --yes`.
+3. The installation was interrupted, or the drive is missing: follow the setup's message and go on with our sections.
+
+| Guide | Covers |
+|---|---|
+| `disciplines/audio-design` | Mix, buses, ducking, loudness, adaptive music |
+| `disciplines/game-feel` | Hit feedback: shake, hit-stop, flash, knockback |
+| `disciplines/level-design` | Movement measurements, blockout, gating, soft locks, pacing |
+| `disciplines/performance-optimization` | Profilers and fixes in Godot, Unity and Unreal |
+| `disciplines/physics-tuning` | Fixed step, jitter, objects passing through walls |
+| `disciplines/game-ai` | State machines, senses, paths, steering |
+| `disciplines/ai-behavior-trees-utility-ai` | Behavior trees and scored decisions |
+| `disciplines/procedural-gen` | Map and terrain algorithms, seeds, drop tables |
+| `genres/fps-shooter` | Shot model, time to kill, recoil, spread |
+| `genres/platformer` | Jump feel, forgiveness windows, gap sizes, wall jumps |
+| `genres/rpg` | Character stats, damage formulas, level curves, loot, quests |
+| `genres/roguelike` | Run seeds, floor checks, turn order, field of view, saves |
+| `genres/survival-crafting` | Needs, recipes, spoilage, building, raid pacing |
+| `genres/card-game` | Card zones, effect order, shuffling, deck odds |
+| `genres/tower-defense` | Paths, wave curves, targeting, gold |
+| `genres/puzzle` | Match, push, slide and merge boards, logic grids, undo, solvers |
+| `genres/visual-novel` | Routes, saves, backlog, skip, reachable endings |
+
+Rules for reading them:
 
 - The game project's own rules come first, before our guides and the outside ones.
 - A loudness target applies to the whole mix, for example a few minutes of play. Do not set each sound file to that number.
 - Hit-stop is a short freeze when a hit lands. If a server or a fixed rate drives the simulation, freeze only what is displayed. Do not change the game's time scale.
-- The outside guides name more skills, for example `godot-audio`, `game-ui-ux`, `godot-2d-movement`, `camera-systems` or `unity-navmesh`. Apart from `audio-design`, `game-feel`, `level-design`, `performance-optimization`, `physics-tuning`, `fps-shooter`, `platformer`, `rpg`, `roguelike`, `survival-crafting`, `card-game`, `tower-defense`, `puzzle`, `visual-novel`, `game-ai`, `ai-behavior-trees-utility-ai` and `procedural-gen`, they are **not included**. Do not search for them.
-- The two AI guides (`game-ai`, `ai-behavior-trees-utility-ai`) give structure and code, not behavior that plays well: their example attack hits without warning. Use the [blocks](design-library/index.md#characters-the-game-controls) for that. Before copying code: take random numbers from the game's seeded generator, move characters every physics tick even if they decide less often, do not repeat their softmax choice every tick (it keeps no commitment), and add the hearing sensor to the group that sounds are sent to.
-- The guides `rpg`, `roguelike`, `survival-crafting` and `card-game` give data shapes, code and tests. Their pacing, price and probability numbers are starting guesses. Two traps: read the role-playing reference's push and pop of modifiers as add and remove by source, not as a stack; the survival reference's example hunger rate empties in about 100 seconds, so size rates from the game's day length instead.
-- The tower defense guide brings a wave checker. It models one tower type and no range, slow or splash. Read its whole table, not the first error: its example "growth 1.25 walls by wave 2" misses there by only one percent, because only whole towers can be bought; with 400 starting gold instead of 300 the first wall comes at wave 8 (calculated 2026-12-23).
-- The generation guide (`procedural-gen`) covers maps, terrain and drop tables, not tasks or rewards. It seeds a system or chunk from the next draw of a shared stream, so a new system or another visiting order changes the rest: make each seed from run seed and name. Its sweep tests only repeatability and connected floor, and its step for rejecting and regenerating names no retry limit or fallback: keep the promises and fallback of [Levels, tasks and rewards from parts](design-library/assembled-content.md).
-- The `puzzle` guide covers board rules, undo and solvers, not puzzle chains or falling blocks. Treat undo as a design choice. A solver's effort is not how hard people find a level, and its dead squares miss boxes that block each other.
+- The installation brings the whole project: 83 skills (82 and a router that picks among them). Read only the 17 in the list above, because we have not checked the others. The listed guides also name others, for example `godot-audio`, `game-ui-ux`, `godot-2d-movement`, `camera-systems` or `unity-navmesh`. Do not follow those names.
 - The `visual-novel` guide covers routes, saves and reading comforts, not writing: for that use [playable drama](story.md). How often a choice should come and where routes lock are guesses. Its typewriter example shows nothing at speed 0 until a press; treat 0 as instant.
 - The asset and time limits in the performance guide are its authors' guesses. Set the game's own limits with [Performance budgets](budgets.md).
 - If `ffmpeg` or another tool that a guide uses is missing, name the gap. Do not report a measurement that you did not take.
 
 ## Installed outside tools
 
-Some outside skills need gigabytes of programs and recordings, so they are not stored in the repository. `tools/setup.py` in the Gamefactory repository installs them into a storage place that the user chose, and shows their sizes first. Run it from the repository root.
+Some outside skills need gigabytes of programs and recordings, so they are not stored in the repository. (The [outside guides](#outside-guides) are small and use the same setup.) `tools/setup.py` in the Gamefactory repository installs them into a storage place that the user chose, and shows their sizes first. Run it from the repository root.
 
 | Tool | Use | Strong at | Weak at | Load |
 |---|---|---|---|---|
@@ -74,11 +95,11 @@ Here `python3.12` stands for that Python, and `$SFX` and `$MUSIC` for the two sk
 
 ## Game Design
 
-- Level: `third_party/awesome-gamedev-agent-skills/skills/disciplines/level-design/SKILL.md` with [Level design](design.md#level-design).
-- Shooter weapon or fight: `third_party/awesome-gamedev-agent-skills/skills/genres/fps-shooter/SKILL.md` with [Game mechanics](design.md#game-mechanics) and [Encounter design](design.md#encounter-design).
-- Generated map, terrain or drop table: `third_party/awesome-gamedev-agent-skills/skills/disciplines/procedural-gen/SKILL.md` with [Procedural levels](progression.md) and [Levels, tasks and rewards from parts](design-library/assembled-content.md).
-- Platformer jump and movement feel: `third_party/awesome-gamedev-agent-skills/skills/genres/platformer/SKILL.md` with [Game mechanics](design.md#game-mechanics).
-- Character growth, stats and quests: `third_party/awesome-gamedev-agent-skills/skills/genres/rpg/SKILL.md`; runs and seeds: `third_party/awesome-gamedev-agent-skills/skills/genres/roguelike/SKILL.md`; needs and crafting: `third_party/awesome-gamedev-agent-skills/skills/genres/survival-crafting/SKILL.md`; cards: `third_party/awesome-gamedev-agent-skills/skills/genres/card-game/SKILL.md`; tower defense paths, waves, targeting and gold: `third_party/awesome-gamedev-agent-skills/skills/genres/tower-defense/SKILL.md`; board puzzles: `third_party/awesome-gamedev-agent-skills/skills/genres/puzzle/SKILL.md`; visual novels: `third_party/awesome-gamedev-agent-skills/skills/genres/visual-novel/SKILL.md`. With [progression](progression.md) and the [design blocks](design-library/index.md#progress-over-hours).
+- Level: [Level design](design.md#level-design); deeper: `level-design` [outside guide](#outside-guides).
+- Shooter weapon or fight: [Game mechanics](design.md#game-mechanics) and [Encounter design](design.md#encounter-design); deeper: `fps-shooter` [outside guide](#outside-guides).
+- Generated map, terrain or drop table: [Procedural levels](progression.md) and [Levels, tasks and rewards from parts](design-library/assembled-content.md); deeper: `procedural-gen` [outside guide](#outside-guides).
+- Platformer jump and movement feel: [Game mechanics](design.md#game-mechanics) and the [platformer card](design-library/genres/platformer.md); deeper: `platformer` [outside guide](#outside-guides).
+- Character growth, runs, crafting, cards, tower defense, board puzzles and visual novels: [progression](progression.md), the [design blocks](design-library/index.md#progress-over-hours) and the [genre cards](design-library/index.md#genre-cards); deeper: the genre [outside guides](#outside-guides) `rpg`, `roguelike`, `survival-crafting`, `card-game`, `tower-defense`, `puzzle` and `visual-novel`.
 
 ### Godot CSG for layout and encounter timing
 
@@ -118,7 +139,7 @@ Use a [file layer](https://docs.krita.org/en/reference_manual/layers_and_masks/f
 
 ## Art
 
-- Hit feedback: `third_party/awesome-gamedev-agent-skills/skills/disciplines/game-feel/SKILL.md` with [Visual effects](art.md#visual-effects).
+- Hit feedback: [Visual effects](art.md#visual-effects); deeper: `game-feel` [outside guide](#outside-guides).
 - Flat-looking Godot scene: [lighting order](art.md#light-a-flat-looking-godot-scene).
 
 For modeling, materials, animation and glTF handoff, use the [Blender workshop](blender.md). For designs, model sheets and the handover to the modeler, use [Reference pictures and handover](reference-art.md). For concept work and UI, apply [visual design](visual.md).
@@ -150,7 +171,7 @@ In Godot use [anchors and offsets](https://docs.godotengine.org/en/stable/tutori
 
 ## Audio
 
-- Mix, ducking, loudness or adaptive music: `third_party/awesome-gamedev-agent-skills/skills/disciplines/audio-design/SKILL.md` with [Godot for the mix](#godot-for-the-mix) below and [Audio production](audio-production.md).
+- Mix, ducking, loudness or adaptive music: [Godot for the mix](#godot-for-the-mix) below and [Audio production](audio-production.md); deeper: `audio-design` [outside guide](#outside-guides).
 
 ### LMMS for music that reacts to play
 
@@ -168,14 +189,15 @@ Export synchronized stems with the same start, length and sample rate. For a ste
 
 Trace each sound through its [bus](https://docs.godotengine.org/en/stable/tutorials/audio/audio_buses.html) to Master and meter the loudest overlap. Give ducking a defined recovery path. Trigger interruption, pause, reload and rapid repeat. Verify that gain returns correctly, critical cues stay audible and the player's volume choices persist. Check [stream and playback behavior](https://docs.godotengine.org/en/stable/tutorials/audio/audio_streams.html) after actual import.
 
+For delivery, first compare short, frequent effects as WAV and long music as Ogg Vorbis ([importing audio](https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_audio_samples.html), read 2026-12-21). Keep single sources placed in the world mono at first. Put music, speech, effects and interface sounds on separate buses (mixer channels). Test speech over running music with several hits, on headphones and small speakers. Check master peaks, loop boundaries and decoding load on the target device.
+
 ## Programming
 
-- Hit feedback: `third_party/awesome-gamedev-agent-skills/skills/disciplines/game-feel/SKILL.md` with [Godot simulation, animation and rendering](#godot-simulation-animation-and-rendering).
-- Shooter weapon: `third_party/awesome-gamedev-agent-skills/skills/genres/fps-shooter/SKILL.md` with [Godot simulation, animation and rendering](#godot-simulation-animation-and-rendering) and, for several players, [Network and multiplayer](network.md).
-- Enemies and other characters: `third_party/awesome-gamedev-agent-skills/skills/disciplines/game-ai/SKILL.md` and `third_party/awesome-gamedev-agent-skills/skills/disciplines/ai-behavior-trees-utility-ai/SKILL.md` with [Enemy behavior, physics and saved worlds](agents-and-saves.md) and the [design blocks](design-library/index.md#characters-the-game-controls).
-
-- Frame rate, stutter or profiling: `third_party/awesome-gamedev-agent-skills/skills/disciplines/performance-optimization/SKILL.md` with [Performance budgets](budgets.md) and [Performance investigation](performance.md).
-- Jitter, tunnelling or frame-rate dependent physics: `third_party/awesome-gamedev-agent-skills/skills/disciplines/physics-tuning/SKILL.md` with [Godot simulation, animation and rendering](#godot-simulation-animation-and-rendering).
+- Hit feedback: [Godot simulation, animation and rendering](#godot-simulation-animation-and-rendering); deeper: `game-feel` [outside guide](#outside-guides).
+- Shooter weapon: [Godot simulation, animation and rendering](#godot-simulation-animation-and-rendering) and, for several players, [Network and multiplayer](network.md); deeper: `fps-shooter` [outside guide](#outside-guides).
+- Enemies and other characters: [Enemy behavior, physics and saved worlds](agents-and-saves.md) and the [design blocks](design-library/index.md#characters-the-game-controls); deeper: `game-ai` and `ai-behavior-trees-utility-ai` [outside guides](#outside-guides).
+- Frame rate, stutter or profiling: [Performance budgets](budgets.md) and [Performance investigation](performance.md); deeper: `performance-optimization` [outside guide](#outside-guides).
+- Jitter, tunnelling or frame-rate dependent physics: [Godot simulation, animation and rendering](#godot-simulation-animation-and-rendering); deeper: `physics-tuning` [outside guide](#outside-guides).
 
 For architecture, renderer integration and replication, use [Engine programming](engine.md), [Network and multiplayer](network.md) and [Performance](performance.md).
 
@@ -190,6 +212,8 @@ Use the [profiler](https://docs.godotengine.org/en/stable/tutorials/scripting/de
 Use the project's transport. In [Godot multiplayer](https://docs.godotengine.org/en/stable/tutorials/networking/high_level_multiplayer.html), identify authority, peer, node path, transfer mode and channel per event. Separate discrete decisions from disposable movement snapshots. Trace one action from input sequence through server acceptance to both displayed outcomes. Simulate delay and jitter in an isolated test. Compare correction distance, displayed delay, duplicates and final state. Test reconnect during a contested action and verify that the action is applied once.
 
 ## Testing and Analysis
+
+To give an agent access to a running editor or game, or to trace a wrong pixel in a captured frame: [Examine a running game](analysis.md).
 
 ### Playwright for browser games
 

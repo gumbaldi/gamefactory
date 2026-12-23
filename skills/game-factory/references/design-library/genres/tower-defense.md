@@ -2,7 +2,7 @@
 
 **Carried by:** Choosing what to build where with limited money, then watching the plan meet the wave.
 
-**Start with:** Paths, waves, targeting and gold: the [stored tower defense guide](../index.md#covered-elsewhere). Spots: [Placement](../placement.md), [Range and sight](../range-and-sight.md). Money: [Currency that gets spent](../currency-sinks.md). Announcing waves: [Scouting](../scouting.md).
+**Start with:** Paths, waves, targeting and gold: the [outside tower defense guide](../index.md#covered-elsewhere). Spots: [Placement](../placement.md), [Range and sight](../range-and-sight.md). Money: [Currency that gets spent](../currency-sinks.md). Announcing waves: [Scouting](../scouting.md).
 
 **Usually without:** A moving hero, story, fast reflexes.
 

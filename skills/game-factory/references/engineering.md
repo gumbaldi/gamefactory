@@ -16,7 +16,7 @@ Align collision shapes, layers, time step, acceleration, and contact response wi
 
 ## Game AI and navigation
 
-Separate perception, decision-making, and movement. Design states or scoring functions using only the knowledge available to the character. Use navigation overlays, decision logs, and fixed seeds. Deliver behavior that can be explained, including a fallback. Check loss of sight, blocked targets, crowd congestion, and unfair knowledge of hidden players. Structure and code are in the [stored guides](tools.md#stored-outside-guides) `third_party/awesome-gamedev-agent-skills/skills/disciplines/game-ai/SKILL.md` and `third_party/awesome-gamedev-agent-skills/skills/disciplines/ai-behavior-trees-utility-ai/SKILL.md`, what makes the behavior good to play in the [design library](design-library/index.md#characters-the-game-controls).
+Separate perception, decision-making, and movement. Design states or scoring functions using only the knowledge available to the character. Use navigation overlays, decision logs, and fixed seeds. Deliver behavior that can be explained, including a fallback. Check loss of sight, blocked targets, crowd congestion, and unfair knowledge of hidden players. For more on structure and code there are the [outside guides](tools.md#outside-guides) `game-ai` and `ai-behavior-trees-utility-ai`; what makes the behavior good to play in the [design library](design-library/index.md#characters-the-game-controls).
 
 ## Graphics programming
 

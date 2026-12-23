@@ -1,147 +1,85 @@
 # Gamefactory
 
-[Knowledge library](shared/index.md) · [Getting started with Codex and Claude](shared/knowledge/agents.md)
+Three skills that let an AI (artificial intelligence) coding agent make, improve and review games. A skill is a folder of instructions the agent reads when needed.
 
-Cross-project handbook for game development. If you want to solve a task, the
-[tool catalog](TOOLS.md) offers a first choice, alternatives and a small
-suitability test. The [practice guide](FIELD_NOTES.md) describes the path from the
-draft to the check in the game.
+**The problem:** an agent can write code that runs, while the game still plays, looks or sounds wrong.
 
-## What belongs where?
+- **Checked in the game.** The agent is told to test changes the way a player meets them.
+- **You decide.** A review lists findings. You adopt, discuss or reject each one.
+- **Knowledge at hand.** Guides and check scripts, read only when a task needs them.
+- **Not tied to one model.** The skills name strength classes, not products.
 
-- **Here** we collect reusable methods, tool comparisons, repeatable checks and
-  known limits. Even a failed attempt can save time.
-- **In the game repository** stay the style, characters, assets, license entries,
-  concrete paths, local installation states, tasks, measurement data and decisions.
-- Other projects can refer to this repository in their working instructions.
-  With neighboring checkouts, the entry point is `../gamefactory/README.md`.
-  The rules of the respective game take precedence.
+```mermaid
+flowchart TD
+    wish["Your wish"] --> critic["game-critic: reviews the game"]
+    wish --> factory["game-factory: plans, builds, fixes"]
+    wish --> voice["game-voice-production: voices"]
+    critic -->|"findings you adopt"| factory
+    factory -->|"lines to speak"| voice
+    voice -->|"audio"| factory
+    factory --> game["Tested game"]
+```
 
-## How reliable is a recommendation?
+[game-critic](skills/game-critic/SKILL.md) only judges. [game-factory](skills/game-factory/SKILL.md) leads the work as "Game Director". [game-voice-production](skills/game-voice-production/SKILL.md) designs voices and speaks new lines.
 
-**Tested** means that the described use has worked in a game project. This says
-nothing about other platforms or versions. **Proposal** denotes a reasoned tool
-choice with an open practical test. **Candidate** means that even the suitability
-for your own setup is still open.
+## I want to ...
 
-An installation alone is not a practical test. When you have new findings, update
-the matching entry and use the [template](FIELD_NOTES.md#recording-experience).
+Calls for Claude Code. In Codex, write `$` instead of `/`.
 
-## Game criticism and benchmark
-
-[game-critic](skills/game-critic/SKILL.md) runs an [editorial team with ten perspectives](skills/game-critic/references/editorial.md). Graphics, audio and game feel get their own checks. The review explains what the game does well, where it misses its goals and which attempt is worth trying first. The [benchmark](skills/game-critic/references/benchmark.md) compares suitable rubrics under the same conditions. [Reading and sources](skills/game-critic/references/reading.md)
-
-- `$game-critic Review the opening. What should we preserve and what should we change first?`
-- `$game-critic Benchmark the first round and save the record to reviews/start.json in the game repository.`
-- `$game-critic Repeat the benchmark from reviews/start.json. Explain gains, regressions and open questions.`
-
-## Assemble a studio
-
-[game-factory](skills/game-factory/SKILL.md) works as Game Director and lead game designer. For the task, it selects specialists, distributes the work and checks how the parts fit together. It also handles project management. A new project or a large rework starts [from vision to roadmap](skills/game-factory/references/concept.md): the situation, a checked concept, the riskiest assumptions and milestones, with a [template](skills/game-factory/references/concept-template.md) (ideas partly from [Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios), MIT, and awesome-gamedev-agent-skills, Apache-2.0). Eight specialist roles are available, from game design through story, graphics, UI/UX, audio, programming and IT operations to testing and analysis. The [team examples](skills/game-factory/references/examples.md) also show how to staff one role more than once. Performance is planned from the first concept: [budgets and a style that fits them](skills/game-factory/references/budgets.md), with [check_budget.py](skills/game-factory/scripts/check_budget.py) for delivered models and pictures.
-
-- `$game-factory Plan a small team for the first playable prototype. Planning only.`
-- `$game-factory Build the workshop. Assign separate 3D artists to machinery and hand tools. Test both together in the game.`
-
-#### Which model should run the Game Director?
-
-The skills name no models, only the *cheapest*, *middle* and *strongest* class of whatever provider you use, so they also work with others and with later models. As a suggestion, as of December 2026:
-
-| Work | Anthropic | OpenAI (not tested yet) | Any other provider |
-|---|---|---|---|
-| Small corrections | Sonnet, low to medium | Sol, low to medium | middle class |
-| Milestones with an agreed concept | Sonnet, medium | Sol, medium | middle class, medium effort |
-| New concept, large rework | Sonnet, high, plus one check by Opus, medium | Sol, high, plus one check by Astra, low to medium | middle class, high effort, plus one check by the strongest |
-
-The strongest class does not need to run the whole session; single hard questions go to it. On a small subscription this matters most, because the Game Director runs longest. The Game Director compares its own level with the task at the start. If it is clearly too high or too low, it says so and asks once whether to go on anyway. It chooses the model and effort of each team member by task. What was compared: [field notes](FIELD_NOTES.md#tested--level-of-the-game-director). OpenAI's classes follow its [model guide](https://learn.chatgpt.com/docs/model-selection) (read 2026-12-23).
-
-The [collaboration rules](skills/game-factory/references/team.md) cover direct messages, decisions of the Game Director, costs and the adoption of results. For the specialists there are [tool guides](skills/game-factory/references/tools.md) and a [Blender workshop](skills/game-factory/references/blender.md). For design tasks, graphics and UI/UX use [visual design](skills/game-factory/references/visual.md).
-
-### Reusable voices
-
-The [voice catalog](skills/game-voice-production/references/voice-catalog.md) documents models, settings, direction notes and listening ratings, kept separate from private recordings.
-
-[game-voice-production](skills/game-voice-production/SKILL.md) makes the voice sample the starting point for new dialogue. The private [voice library](skills/game-voice-production/references/library.md) contains only profiles that the generator has already used to create a new line. Model version, inputs and settings travel with the export. The [Qwen workshop](skills/game-voice-production/references/voice-design.md) explains how to check voice timbre and delivery separately.
-
-- `$game-voice-production Compare two authorized profiles on the same new line and keep the original voices unchanged.`
-
-### Project documentation and technical checks
-
-The skills read two optional pages in the respective game repository when needed. `.gamefactory/project.md` leads to the responsible modules, local rules and checks. `.gamefactory/settings.md` holds the game's own settings for the skills, such as which image generation to use. The game's `AGENTS.md` stays the only entry point and needs one short hint to the folder. The [documentation rules](skills/game-factory/references/documentation.md) describe when the pages are updated. They also describe how project knowledge is kept in a short state page, an index and one page per thing, so that each specialist reads only what the task needs, and `check_docs.py` finds dead links and pages nobody reaches.
-
-| Question | Guide |
+| I want to ... | Call |
 |---|---|
-| How does a decision stay noticeable after two story paths merge? | [Drama, character development and branching stories](skills/game-factory/references/story.md) |
-| What happens on controller loss, a language switch or muted sound? | [Controls, accessibility and localization](skills/game-factory/references/interaction.md) |
-| How do we shape a level, a track, a fight area or a strategy map, unstick a puzzle chain, keep a game interesting over hours, and what does a genre or a mix of genres need first? | [Design library: short blocks by problem](skills/game-factory/references/design-library/index.md) |
-| How can each run differ, or the game react to the world and the player? | [Design library: a game that adapts](skills/game-factory/references/design-library/index.md#a-game-that-adapts) |
-| How do we test randomly generated levels and long-term rewards? | [Level layout, progression and game economy](skills/game-factory/references/progression.md) |
-| Why does the chase stall after a room change or after loading a save? | [Enemy behavior, physics and saves](skills/game-factory/references/agents-and-saves.md) |
-| How do we find dead ends and recognize stuck test runs? | [Route checks, test bots and long-running tests](skills/game-factory/references/playtesting.md) |
-| Why do the camera and the player character react differently? | [Engine programming](skills/game-factory/references/engine.md) |
-| How is a server game deployed in containers, and how does an agent patch it? | [Deployment, maintenance and security](skills/game-factory/references/operations.md) with the [operations page template](skills/game-factory/references/operations-template.md) |
-| When do two players see the same state? | [Networking and multiplayer](skills/game-factory/references/network.md) |
-| Where do stutters occur and how do we measure them? | [Performance and measurement tools](skills/game-factory/references/performance.md) |
-| How do we check characters and surfaces in motion? | [Characters, animation and materials](skills/game-factory/references/characters.md) |
-| How do we judge voices, music and the mix? | [Audio production](skills/game-factory/references/audio-production.md) |
-| Which statement does which test support? | [Playtests and acceptance](skills/game-factory/references/testing.md) |
+| plan a new game | `/game-factory Plan vision, concept and roadmap for a small puzzle game. Planning only.` |
+| build a playable part | `/game-factory Build the workshop. Test machines and hand tools together in the game.` |
+| fix a weak spot | `/game-factory Improve enemy readability in the first level. Keep style and difficulty. Compare before and after.` |
+| see a design first | `/game-factory Design two HUD (on-screen display) alternatives for one combat scene. Preview only.` |
+| get a second opinion | `/game-critic Review the opening. What should we preserve and what should we change first?` |
+| measure progress | `/game-critic Benchmark the first round and save the record to .gamefactory/reviews/start.json.` |
+| compare a later build | `/game-critic Repeat the benchmark from .gamefactory/reviews/start.json. Explain gains and regressions.` |
+| give a character a voice | `/game-voice-production Design and compare original voices for this scene.` |
 
-## Outside sources and updates
+Voices need a local speech model you set up yourself: [voice library](skills/game-voice-production/references/library.md).
 
-Gamefactory leads the work and keeps its own methods. Where others maintain specialist knowledge better, we use theirs. [sources.json](sources.json) names each outside project with its license, the exact version, what we use and where. Articles are cited where they are used. Unchanged copies live under [third_party](third_party) with their license texts. They are guides to read by path. Leave them unlinked in the skill folders, otherwise they compete with our skills.
+## Install
 
-Look for news about once a month. The command needs Git and a network and changes nothing.
+You need Git, Python 3, Claude Code or Codex, and Linux (also WSL, Windows Subsystem for Linux). Other systems are not tried.
 
 ```bash
-python3 tools/check_sources.py
+git clone https://github.com/gumbaldi/gamefactory.git
+cd gamefactory
 ```
 
-1. **Judge.** Open the listed changes at the source. Outside skills are instructions from strangers. Read the full text and every script before using it, and check that the license still fits.
-2. **Take over.** Replace a stored copy completely with the new version and never edit it. Our additions belong in our own guides. Rewrite single ideas briefly in our own words and name the source there.
-3. **Record.** Set `commit` and `reviewed` in the register, also when you took nothing over. Update `status`, `use` and `used_in`. Then run the command and `python3 -m unittest discover -s tests` again.
-
-In the register, `stored` marks an unchanged copy, `adapted` ideas in our own guides, `setup` a tool that the setup installs on request, and `planned` a source that was read but is not used yet. `NOT CHECKED` means that nothing is known about news there.
-
-## Large outside tools
-
-Some outside skills and local sound generators bring gigabytes of sound banks, recordings, models or programs (up to about 13 GB each). [tools/setup.py](tools/setup.py) installs them into a folder of your choice, also on another drive. They are not linked into the skill folders: the [audio guide](skills/game-factory/references/tools.md#installed-outside-tools) reads them on demand.
+For **Claude Code**:
 
 ```bash
-python3 tools/setup.py list                              # tools, sizes, what is installed
-python3 tools/setup.py path /mnt/data/gamefactory        # choose the storage place (example)
-python3 tools/setup.py install sfx-skill                 # shows size, target and free space
-python3 tools/setup.py install sfx-skill --yes           # installs the smallest set
-python3 tools/setup.py install sfx-skill --variant recordings --yes   # later: add field recordings
-python3 tools/setup.py where sfx-skill                   # folder and variables to use it
+mkdir -p ~/.claude/skills
+ls -l ~/.claude/skills
+ln -s "$PWD"/skills/* ~/.claude/skills/
 ```
 
-- Start small. The default of each skill is its smallest useful set; add more when a task needs it. `install sfx-skill --variant recordings` adds field recordings, `install music-skill --add orchestra` adds single sound banks or a group, `--variant full` adds them all. What is already there is used again.
-- Installing can take several minutes, longer for large sets, and can run in the background.
-- `path --tool NAME FOLDER` gives one tool its own place. The choice is kept in `~/.config/gamefactory/tools.json` (or the file that `GAMEFACTORY_SETUP_CONFIG` names), never in this repository.
-- Nothing is installed, moved or removed without `--yes`. `install NAME --variant V` picks another set; `list` shows them, with the sizes counted at install (`list --measure` counts again).
-- `update NAME` moves to the version that `sources.json` now records, keeps unchanged data and leaves the old version in use if it fails. If only settings of a tool changed, nothing is downloaded or built again. News from upstream are only reported by `check_sources.py`.
-- `move NAME FOLDER` moves without downloading again; if it is interrupted, repeat it. `remove NAME` deletes only what the setup created.
-- The drive or folder has another path now (for example a new drive letter): `path --tool NAME FOLDER` with the new path finds the installation again.
-- The settings file also records the Python each tool uses. If it is gone, `install NAME --python PATH --yes` names another; with another Python version, the Python packages are built again.
-- Everything large, downloads and caches included, stays in the chosen place. The settings file stays in your home folder, and Git uses the system's temporary folder for a moment, because it cannot work on a Windows drive seen from WSL (Windows Subsystem for Linux).
-- You need Git, Python 3.9 or newer, and for most tools Python 3.10 or newer with pip. `ace-step` also needs a C++ compiler and `make`; `moss-sound` needs Python 3.12 and about 11 GB of free memory.
-- Tried on Linux x86-64. `ace-step` and `moss-sound` are set up for Linux x86-64 only. For `music-skill` on macOS install FluidSynth with a package manager first; Windows and macOS are not tried.
-
-## Improve an existing game or give it a style
-
-Both are part of game-factory. See [Improve an existing game](skills/game-factory/references/improve.md) and [Design game visuals](skills/game-factory/references/visual.md). The [styleguide template](templates/STYLEGUIDE.md) belongs in the game repository, filled in.
-
-- `$game-factory Review the opening and prioritize the biggest issues. Report only.`
-- `$game-factory Improve enemy readability in the first level. Preserve the style and difficulty. Compare before and after.`
-- `$game-factory Design two HUD alternatives for the same combat scene. Show only the preview first.`
-
-## Local setup
-
-All skills are written in English and reply in your language. To use them in other repositories on the same machine, link the desired folders once from the Gamefactory repository.
-Check existing links beforehand.
+For **Codex**:
 
 ```bash
 mkdir -p ~/.codex/skills
-ln -sT "$PWD/skills/game-critic" ~/.codex/skills/game-critic
-ln -sT "$PWD/skills/game-factory" ~/.codex/skills/game-factory
-ln -sT "$PWD/skills/game-voice-production" ~/.codex/skills/game-voice-production
+ls -l ~/.codex/skills
+ln -s "$PWD"/skills/* ~/.codex/skills/
 ```
+
+`ls -l` shows what is already there: a link looks like `game-factory -> /some/folder`, a real folder has no arrow. For both, `ln` says `File exists` and keeps them; the other skills are still linked. To switch an old link to this clone, remove it (`rm ~/.claude/skills/game-factory`, for Codex under `~/.codex`) and run `ln` again. Move a real folder away first.
+
+Then start a new session in your game's folder and type a call from the table. The skills reply in your language. `git pull` in the clone updates them.
+
+## What belongs where
+
+This repository owns reusable skills, methods, checks and known limits. Your game repository owns style, assets, licenses, tasks, measurements and decisions. What the skills write for themselves goes into its `.gamefactory/` folder; without the skills you can ignore it. Gamefactory does not own outside tools, AI models or agent programs. A game's own rules come first; its working instructions may point to `../gamefactory/README.md` (neighbor folder).
+
+## How sure is this?
+
+The design library and the Game Director's model level were [compared only on paper, in small samples](docs/evidence.md). Nobody built or played the planned games. Agents do not replace human players.
+
+## More
+
+- [Which model should run the Game Director?](docs/models.md)
+- [Large outside tools](docs/outside-tools.md), for example for sound
+- [Outside sources and updates](docs/sources.md)
+
+License: [MIT](LICENSE). Outside projects keep their own licenses, listed in [sources.json](sources.json).

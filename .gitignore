@@ -14,8 +14,9 @@ voices/
 *.mp3
 *.ogg
 
-# Local feedback notes, not part of the shared skills
-feedback/
+
+# Local project data: field notes, feedback; not part of the shared skills
+.gamefactory/
 
 # OS and editor files
 .DS_Store

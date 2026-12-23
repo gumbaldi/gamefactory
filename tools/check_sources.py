@@ -1,6 +1,6 @@
 """Show what changed in the outside sources since the version recorded in sources.json.
 
-Reads only. Taking over a change is a separate, deliberate step, see README.md.
+Reads only. Taking over a change is a separate, deliberate step, see docs/sources.md.
 Exit code 0: every source was checked and stored copies are unchanged. New upstream
 commits are news, not an error. 1: a stored copy differs. 2: a source was not checked.
 """

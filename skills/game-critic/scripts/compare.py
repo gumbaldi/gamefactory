@@ -44,8 +44,8 @@ def read(path):
         fields(result, "score evidence", key)
         label(result["evidence"], key)
         score = result["score"]
-        if score is not None and (type(score) is not int or score not in range(5)):
-            raise ValueError(f"{key} requires an integer from 0 to 4 or null")
+        if score is not None and (type(score) is not int or score not in range(11)):
+            raise ValueError(f"{key} requires an integer from 0 to 10 or null")
     return data
 
 

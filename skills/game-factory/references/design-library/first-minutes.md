@@ -13,7 +13,7 @@
 - Teach by doing, in the real game, one thing at a time.
 - Postpone what the first goal does not need.
 - Keep text short and play running; hint only to players going wrong.
-- For one mechanic use the [stored level guide](index.md#covered-elsewhere).
+- For one mechanic use the [outside level guide](index.md#covered-elsewhere).
 
 **Check in play:** Watch a newcomer without helping. Time first action and first own decision. Fail if they need explaining or cannot name their goal.
 
