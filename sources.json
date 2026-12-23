@@ -77,9 +77,11 @@
         "scripts"
       ],
       "stored": [],
-      "status": "planned",
+      "status": "adapted",
       "use": "Measuring floating parts and gaps. Editing the build script instead of regenerating it.",
-      "used_in": []
+      "used_in": [
+        "skills/game-factory/scripts/check_parts.py"
+      ]
     },
     {
       "id": "godot-skill-quality",

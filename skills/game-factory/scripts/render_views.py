@@ -48,6 +48,9 @@ Job file (shared with compare_views.py; paths are relative to it; unknown keys a
     front_points  optional, left/right/top views: where the front points in the drawing.
                   Default: left (left and top view), right (right view).
     tolerance     optional: colour distance from the background that counts as object (40)
+  separate_parts  optional, used by check_parts.py: names of parts that do not touch the rest
+                  on purpose. A name is an object name (all its pieces) or one piece as
+                  check_parts.py prints it, for example "Body#3".
 
 Exit codes: 0 done, 2 bad input, 3 Blender not found, 4 Blender failed.
 """
@@ -101,6 +104,35 @@ def axis_name(vector):
     return ("+" if vector[index] > 0 else "-") + "XYZ"[index]
 
 
+def find_blender(name):
+    blender = shutil.which(name)
+    if not blender:
+        raise Failure(MISSING_DEPENDENCY, "Blender not found: %s (use --blender)" % name)
+    return blender
+
+
+def run_blender(blender, script, order):
+    """Run a script of this folder inside Blender; order reaches it as JSON."""
+    return subprocess.run([blender, "--background", "--factory-startup", "--disable-autoexec",
+                           "--python-exit-code", "1", "--python", str(Path(script).resolve()),
+                           "--", json.dumps(order)], capture_output=True, text=True,
+                          errors="replace")
+
+
+def blender_failure(run):
+    tail = "\n".join((run.stdout + run.stderr).strip().splitlines()[-15:])
+    return Failure(BLENDER_FAILED, "Blender failed (exit %d):\n%s" % (run.returncode, tail))
+
+
+def check_model(path):
+    model = Path(path).resolve()
+    if not model.is_file():
+        raise Failure(BAD_INPUT, "model file not found: %s" % model)
+    if model.suffix.lower() not in (".glb", ".blend"):
+        raise Failure(BAD_INPUT, "model must be a .glb or .blend file: %s" % model)
+    return model
+
+
 def main(argv):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("model")
@@ -113,11 +145,7 @@ def main(argv):
     parser.add_argument("--blender", default="blender")
     args = parser.parse_args(argv)
 
-    model = Path(args.model).resolve()
-    if not model.is_file():
-        raise Failure(BAD_INPUT, "model file not found: %s" % model)
-    if model.suffix.lower() not in (".glb", ".blend"):
-        raise Failure(BAD_INPUT, "model must be a .glb or .blend file: %s" % model)
+    model = check_model(args.model)
     forward = args.forward or (read_json(args.job).get("forward") if args.job else None)
     if forward not in FORWARD:
         raise Failure(BAD_INPUT, "forward axis must be +X, -X, +Y or -Y "
@@ -127,9 +155,7 @@ def main(argv):
         raise Failure(BAD_INPUT, "views must be chosen from " + ", ".join(VIEWS))
     if args.res < 64:
         raise Failure(BAD_INPUT, "--res must be at least 64")
-    blender = shutil.which(args.blender)
-    if not blender:
-        raise Failure(MISSING_DEPENDENCY, "Blender not found: %s (use --blender)" % args.blender)
+    blender = find_blender(args.blender)
 
     out = Path(args.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -137,17 +163,14 @@ def main(argv):
     results = [out / "render_info.json"] + [out / (v + ".png") for v in VIEWS]
     for path in results:
         path.unlink(missing_ok=True)
-    order = json.dumps({"model": str(model), "out": str(out), "forward": forward,
-                        "views": views, "res": args.res})
-    run = subprocess.run([blender, "--background", "--factory-startup", "--disable-autoexec",
-                          "--python-exit-code", "1", "--python", str(Path(__file__).resolve()),
-                          "--", order], capture_output=True, text=True, errors="replace")
+    order = {"model": str(model), "out": str(out), "forward": forward,
+             "views": views, "res": args.res}
+    run = run_blender(blender, __file__, order)
     wanted = [results[0]] + [out / (v + ".png") for v in views]
     if run.returncode or not all(p.is_file() for p in wanted):
         for path in results:
             path.unlink(missing_ok=True)
-        tail = "\n".join((run.stdout + run.stderr).strip().splitlines()[-15:])
-        raise Failure(BLENDER_FAILED, "Blender failed (exit %d):\n%s" % (run.returncode, tail))
+        raise blender_failure(run)
     info = read_json(results[0])
     print("model size in metres: " + "  ".join("%s %.3f" % i for i in info["size_m"].items()))
     for name, view in info["views"].items():
@@ -176,9 +199,8 @@ def load_model(bpy, model):
     bpy.context.view_layer.update()
 
 
-def bounds(bpy):
-    """Tight world bounds of all rendered geometry, from the evaluated vertices."""
-    low, high = [float("inf")] * 3, [float("-inf")] * 3
+def evaluated_meshes(bpy):
+    """Yield (object name, mesh, world matrix) for everything that is rendered."""
     for instance in bpy.context.evaluated_depsgraph_get().object_instances:
         obj = instance.object
         if obj.type not in ("MESH", "CURVE", "SURFACE", "META", "FONT") or obj.original.hide_render:
@@ -186,13 +208,19 @@ def bounds(bpy):
         mesh = obj.to_mesh()
         if mesh is None:
             continue
-        matrix = instance.matrix_world.copy()
+        yield obj.original.name, mesh, instance.matrix_world.copy()
+        obj.to_mesh_clear()
+
+
+def bounds(bpy):
+    """Tight world bounds of all rendered geometry, from the evaluated vertices."""
+    low, high = [float("inf")] * 3, [float("-inf")] * 3
+    for _, mesh, matrix in evaluated_meshes(bpy):
         for vertex in mesh.vertices:
             point = matrix @ vertex.co
             for i in range(3):
                 low[i] = min(low[i], point[i])
                 high[i] = max(high[i], point[i])
-        obj.to_mesh_clear()
     if low[0] > high[0]:
         raise RuntimeError("the model has no visible geometry")
     return low, high

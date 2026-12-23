@@ -57,6 +57,28 @@ Exit codes: `0` measured, also with a poor overlap; `2` bad input; `3` Blender o
 
 Limits: an outline says nothing about the surfaces inside it, and holes are filled before measuring. A boxy shape already scores high in the top view. The overlap depends on the quality of the drawing, so compare it only between runs with the same job file. It helps to find the next correction. It does not approve the model.
 
+## Check that all parts hold together
+
+Run this after each build and before the handoff. A part is one connected piece of mesh, so a single object can hold many parts. Commands run from the skill folder; Blender must be on PATH or be given with `--blender`.
+
+```sh
+python3 scripts/check_parts.py car.glb --job car.json
+```
+
+It lists every part or group of parts that does not reach the main body, with the distance to the nearest other part and the centre of each part in metres (Blender axes). Surfaces that intersect or are at most 1 mm apart touch (`--gap 0.001`, in metres). A part inside a closed part is connected to it. The main body is the connected group with the largest bounding box diagonal. With `--job` it also compares the model's size with `dimensions_m` and allows 2 percent (`--tolerance`, in percent). Without `--job` the output says that the size was not checked.
+
+Some parts stand apart on purpose, such as a hovering light or a separate projectile. Name them in the job file:
+
+```json
+"separate_parts": ["halo", "Body#3"]
+```
+
+`halo` means all pieces of that object. `Body#3` means one piece, as the output prints it. Numbers follow the position and can change after an edit, so prefer a separate object with its own name. A name that matches nothing is an error, so a typo cannot hide a part.
+
+Exit codes: `0` passed; `2` bad input or unknown name; `3` Blender missing; `4` Blender failed or the model has no mesh; `6` floating parts or wrong size.
+
+Fix a finding in the build script and run it again: edit the build script, never regenerate it from scratch, because that loses earlier corrections. Limits: an open shell does not count as closed, so a part inside it is reported. Touching says nothing about whether the joint looks right. Every rendered mesh counts for the size, also separate parts.
+
 ## Build editable geometry
 
 - **Machinery and architecture.** Start from real sections. Extrude a profile for cast brackets, spin a radial section for turned parts, use curves for routed cables, arrays for pitch, and linked data for repeated hardware. Maintain wall thickness, fastener clearance, believable joints and support against gravity. Hide construction cutters from export. Convert evaluated curves on an export copy if the importer drops them.
