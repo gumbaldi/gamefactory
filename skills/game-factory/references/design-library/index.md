@@ -73,6 +73,24 @@ What makes the next hour different. A short or purely skill-based game may need 
 - [What a run leaves behind](between-runs.md): runs blur, or carried strength replaces skill.
 - [A reason to play again](replay.md): nothing is left after one time through.
 
+## A game that adapts
+
+For games that play differently each time or answer the state of the world and the player's way of playing. Not needed for a competition that must be equal for everyone, a fixed puzzle or a one-time authored sequence.
+
+Read [What may adapt](adapting-rules.md) first (watched values, limits, fallback, log, seed). Then take only what the wish needs:
+
+- "Each run shall feel different": parts, pressure and calm, story pieces.
+- "The story shall react to what the player did": story pieces, then groups or inhabitants.
+- "Adapt to weaker players": difficulty.
+
+- [Pressure and calm](pressure-and-calm.md): threats or events come at a flat rate, pile up or are learned by heart.
+- [Difficulty that adapts](adapting-difficulty.md): weaker players stall and strong ones coast.
+- [Story pieces in any order](story-pieces.md): events contradict each other, or nothing fits any more.
+- [A world that acts on itself](acting-world.md): the world waits, and every reaction is scripted.
+- [Groups that remember](group-memory.md): deeds change nothing between factions.
+- [Levels, tasks and rewards from parts](assembled-content.md): generated content is unbeatable or all alike.
+- [Offers that fit the player](play-style.md): the game offers what this player does not care for.
+
 ## Genre cards
 
 Only for a whole game or a mixture of genres: what carries the genre, which blocks come first, a cheap first test. A single task skips them.
@@ -112,4 +130,6 @@ Read the [rules for stored guides](../tools.md#stored-outside-guides) before usi
 - Telegraphs, escape options, breathers, spawn tables and reset rules: [Encounter design](../design.md#encounter-design).
 - Lag, prediction and reconnect: [Network and multiplayer](../network.md).
 - Generated routes, progression across sessions, economy: [Procedural levels, progression and economies](../progression.md).
+- Map and terrain algorithms, seeds and drop tables: the stored guide `third_party/awesome-gamedev-agent-skills/skills/disciplines/procedural-gen/SKILL.md`.
+- Written branches and saved story state: [Playable drama](../story.md); whether a story holds together: [Story check](../story-check.md).
 - Believable places: [World and graphics](../../../game-improve/references/world.md). Difficulty: [Difficulty modes and fairness](../../../game-improve/references/balance.md).

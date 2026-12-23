@@ -58,6 +58,10 @@
           "local": "third_party/awesome-gamedev-agent-skills/skills/genres/fps-shooter"
         },
         {
+          "upstream": "skills/disciplines/procedural-gen",
+          "local": "third_party/awesome-gamedev-agent-skills/skills/disciplines/procedural-gen"
+        },
+        {
           "upstream": "skills/disciplines/physics-tuning",
           "local": "third_party/awesome-gamedev-agent-skills/skills/disciplines/physics-tuning"
         },
