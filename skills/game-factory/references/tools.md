@@ -4,14 +4,15 @@ Use the section for the assigned work. Match the project's toolchain, versions a
 
 ## Stored outside guides
 
-The Gamefactory repository keeps unchanged copies of four guides from another project. Their paths start at the repository root. The root is two levels above the resolved skill directory (the real folder behind the installed link). If `third_party/` is missing there, use our sections and report the gap.
+The Gamefactory repository keeps unchanged copies of five guides from another project. Their paths start at the repository root. The root is two levels above the resolved skill directory (the real folder behind the installed link). If `third_party/` is missing there, use our sections and report the gap.
 
 Read the outside guide together with the section of ours named beside it in your role below.
 
 - The game project's own rules come first, before our guides and the outside ones.
 - A loudness target applies to the whole mix, for example a few minutes of play. Do not set each sound file to that number.
 - Hit-stop is a short freeze when a hit lands. If a server or a fixed rate drives the simulation, freeze only what is displayed. Do not change the game's time scale.
-- The outside guides name more skills, for example `godot-audio`, `game-ui-ux`, `platformer`, `procedural-gen`, `camera-systems` or `game-ai`. Apart from `audio-design`, `game-feel`, `level-design` and `fps-shooter`, they are **not included**. Do not search for them.
+- The outside guides name more skills, for example `godot-audio`, `game-ui-ux`, `platformer`, `procedural-gen`, `camera-systems` or `game-ai`. Apart from `audio-design`, `game-feel`, `level-design`, `performance-optimization` and `fps-shooter`, they are **not included**. Do not search for them.
+- The asset and time limits in the performance guide are its authors' guesses. Set the game's own limits with [Performance budgets](budgets.md).
 - If `ffmpeg` or another tool that a guide uses is missing, name the gap. Do not report a measurement that you did not take.
 
 ## Game Design
@@ -111,6 +112,8 @@ Trace each sound through its [bus](https://docs.godotengine.org/en/stable/tutori
 
 - Hit feedback: `third_party/awesome-gamedev-agent-skills/skills/disciplines/game-feel/SKILL.md` with [Godot simulation, animation and rendering](#godot-simulation-animation-and-rendering).
 - Shooter weapon: `third_party/awesome-gamedev-agent-skills/skills/genres/fps-shooter/SKILL.md` with [Godot simulation, animation and rendering](#godot-simulation-animation-and-rendering) and, for several players, [Network and multiplayer](network.md).
+
+- Frame rate, stutter or profiling: `third_party/awesome-gamedev-agent-skills/skills/disciplines/performance-optimization/SKILL.md` with [Performance budgets](budgets.md) and [Performance investigation](performance.md).
 
 For architecture, renderer integration and replication, use [Engine programming](engine.md), [Network and multiplayer](network.md) and [Performance](performance.md).
 

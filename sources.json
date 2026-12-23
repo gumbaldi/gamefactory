@@ -34,12 +34,16 @@
           "local": "third_party/awesome-gamedev-agent-skills/skills/disciplines/level-design"
         },
         {
+          "upstream": "skills/disciplines/performance-optimization",
+          "local": "third_party/awesome-gamedev-agent-skills/skills/disciplines/performance-optimization"
+        },
+        {
           "upstream": "skills/genres/fps-shooter",
           "local": "third_party/awesome-gamedev-agent-skills/skills/genres/fps-shooter"
         }
       ],
       "status": "stored",
-      "use": "Specialist guides for sound mixing, hit feedback, level design and shooters, kept unchanged. The other skills are watched for ideas only.",
+      "use": "Specialist guides for sound mixing, hit feedback, level design, performance work and shooters, kept unchanged. The other skills are watched for ideas only.",
       "used_in": [
         "skills/game-factory/SKILL.md",
         "skills/game-factory/references/tools.md",
@@ -98,6 +102,23 @@
       "use": "Order of steps for outdoor lighting in Godot. Small project, so every step needs our own test.",
       "used_in": [
         "skills/game-factory/references/art.md"
+      ]
+    },
+    {
+      "id": "godot-prompter",
+      "repository": "https://github.com/jame581/GodotPrompter",
+      "license": "MIT",
+      "commit": "d791c0eb50ef973d4d5645ac42dbe08b2a663694",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "skills/godot-optimization",
+        "skills/3d-essentials"
+      ],
+      "stored": [],
+      "status": "adapted",
+      "use": "Facts about draw calls, batching and distance versions in Godot, each checked before use.",
+      "used_in": [
+        "skills/game-factory/references/budgets.md"
       ]
     },
     {

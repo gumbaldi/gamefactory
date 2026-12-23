@@ -34,6 +34,8 @@ For a full review, cover every applicable area. For targeted requests, go direct
 - [World and graphics](references/world.md) for believable details, environmental reactions and visual troubleshooting in the running game.
 - [Visual design](references/design.md) for style consistency, UI, iconography and comparison with approved concepts.
 
+For performance problems or a costly style, compare with the budgets in `../game-factory/references/budgets.md` if available, or propose them.
+
 ## Decide and verify
 
 Use the relevant rows in [playtests](references/playtests.md). For each one, identify what the player perceives, which action becomes harder and how to distinguish the suspected cause from an alternative.

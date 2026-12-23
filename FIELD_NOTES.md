@@ -116,15 +116,17 @@ and load the files separately in Godot.
 
 ## Generate pictures through another agent
 
-Example of one setup, tested on 2026-12-23 with Codex CLI 0.179.0. Any other agent or program with image generation can take its place. An agent with its own image tool uses that directly. Four pictures were made this way, two of them with the cheap model and low effort shown here, in 45 and 49 seconds.
+Example of one setup, tested on 2026-12-23 with Codex CLI 0.179.0. Any other agent or program with image generation can take its place. An agent with its own image tool uses that directly. Eight pictures were made with the cheap model and low effort shown here, each in about one minute.
 
 ```sh
 codex exec --skip-git-repo-check -s workspace-write -m gpt-6-luna -c model_reasoning_effort=low \
   -C "$PWD/work" -o "$PWD/work/answer.txt" -i "$PWD/work/style.png" -- - < work/prompt.txt
 ```
 
-`work/prompt.txt` starts with the order to generate exactly one image with the built-in image tool from the prompt below, unchanged, to copy it to `./result.png`, and to do nothing else. Then follows the finished prompt. The calling agent writes the prompt and judges the picture.
+`work/prompt.txt` starts with the order to generate exactly one image with the built-in image tool from the prompt below, unchanged, and not to copy, move or print any file or image data. Then follows the finished prompt. The calling agent writes the prompt and judges the picture.
 
-- Exit code 0 does not prove that the file exists. In one of the two cheap runs the picture was made, but the copy failed. It was still in `~/.codex/generated_images/<session>/`. Check for the file and fetch it from there.
+- Fetch the picture yourself. The output of the run names a session id, and the picture lies in `~/.codex/generated_images/<session id>/`. Exit code 0 does not prove that it exists.
+- Do not let the small model copy the file. In two of six runs it tried to pass the whole picture through a command line and failed, although the picture was finished.
+- A second pass with the wrong view and the chosen picture as inputs, and one named correction, fixed two contradicting views at the first attempt.
 - Model names change. Pick the cheapest model of the installed version that can call the image tool, and set it in the call.
 - The pictures count against the subscription of that agent. Ask its owner first.

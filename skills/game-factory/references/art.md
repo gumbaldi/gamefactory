@@ -4,7 +4,7 @@ All agents use the same revision of the style reference and the same comparison 
 
 ## Art direction
 
-Translate readability and the intended emotion into rules for shape language, contrast, color, scale, and movement. Compare two approaches in Krita or the engine viewport using an identical camera. Deliver a reference image, an explained counterexample, and testable limits for the series. Check the ensemble in motion and against a busy background.
+Translate readability and the intended emotion into rules for shape language, contrast, color, scale, and movement. Compare two approaches in Krita or the engine viewport using an identical camera. A style is also a [budget decision](budgets.md#a-style-is-a-budget-decision): test one scene in the target build before a series. Deliver a reference image, an explained counterexample, and testable limits for the series. Check the ensemble in motion and against a busy background.
 
 ## Concept art
 
@@ -65,4 +65,4 @@ Shape anticipation, impact, and decay with particles, shaders, and engine animat
 
 ## Technical art
 
-Bridge art production and rendering. Automate import, material assignment, LODs, and budget checks with Blender Python, engine importers, or existing validators. Deliver a reproducible sample export and diagnostics for one failing case. Check repeated imports for duplicates, compare visual differences, and measure resource use in the target build.
+Bridge art production and rendering. Automate import, material assignment, LODs, and budget checks with Blender Python, engine importers, or existing validators. [check_budget.py](../scripts/check_budget.py) checks delivered GLB and picture files against [class limits](budgets.md#budget-file-and-check). Deliver a reproducible sample export and diagnostics for one failing case. Check repeated imports for duplicates, compare visual differences, and measure resource use in the target build.

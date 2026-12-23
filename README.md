@@ -37,7 +37,7 @@ the matching entry and use the [template](FIELD_NOTES.md#recording-experience).
 
 ## Assemble a studio
 
-[game-factory](skills/game-factory/SKILL.md) works as Game Director and lead game designer. For the task, it selects specialists, distributes the work and checks how the parts fit together. It also handles project management. Seven specialist roles are available, from game design through story, graphics, UI/UX, audio and programming to testing and analysis. The [team examples](skills/game-factory/references/examples.md) also show how to staff one role more than once.
+[game-factory](skills/game-factory/SKILL.md) works as Game Director and lead game designer. For the task, it selects specialists, distributes the work and checks how the parts fit together. It also handles project management. Seven specialist roles are available, from game design through story, graphics, UI/UX, audio and programming to testing and analysis. The [team examples](skills/game-factory/references/examples.md) also show how to staff one role more than once. Performance is planned from the first concept: [budgets and a style that fits them](skills/game-factory/references/budgets.md), with [check_budget.py](skills/game-factory/scripts/check_budget.py) for delivered models and pictures.
 
 - `$game-factory Plan a small team for the first playable prototype. Planning only.`
 - `$game-factory Build the workshop. Assign separate 3D artists to machinery and hand tools. Test both together in the game.`

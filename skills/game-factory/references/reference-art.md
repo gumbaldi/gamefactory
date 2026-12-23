@@ -22,7 +22,7 @@ If the user or project already has an approved design, start at step 3.
 6. **Compare and check.** [Compare with the model sheet](blender.md#compare-the-model-with-its-model-sheet) ([compare_views.py](../scripts/compare_views.py)). [Check floating parts and size](blender.md#check-that-all-parts-hold-together) ([check_parts.py](../scripts/check_parts.py)). Fix the blockout first.
 7. **Details.** Add secondary shapes, materials and small features.
 8. **Compare and check again** with both scripts.
-9. **In the game.** Take pictures from the player's camera at the closest and the usual viewing distance.
+9. **In the game.** Take pictures from the player's camera at the closest and the usual viewing distance. Check the file with [check_budget.py](../scripts/check_budget.py), and [the heaviest scene and first appearance](budgets.md#carry-the-budget-into-the-work).
 10. **Review**, as described under [Handover](#handover).
 
 **Stop rule.** A round is one correction followed by new pictures and numbers. After five rounds, or when a round brings no measurable and no visible gain, go back to the blockout or ask the user. A better overlap number is not a gain when the picture looks worse.
@@ -86,7 +86,13 @@ Chosen picture: <path> (chosen by <who>, reason)
 - Moving parts, each with its pivot and range:
 - Materials per part:
 - Three most recognizable features:
-- Budget: triangles, materials, textures (count and size):
+- Budget, from the [class limits](budgets.md#shares-per-role-and-asset-class), measured or guessed:
+  - Class:
+  - Triangles and drawn surfaces:
+  - Materials:
+  - Textures (count and size):
+  - Distance version (triangles and from which distance, or none):
+  - Visible at once:
 - Viewing distance: closest and usual:
 - Not shown in the pictures (and what was decided):
 - Contradictions between pictures (and which source wins):
