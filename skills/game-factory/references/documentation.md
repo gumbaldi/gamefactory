@@ -8,6 +8,17 @@ Keep skill files and their examples in English. Use the project's documentation 
 2. Keep both files short. `project.md` is the technical map: responsible modules, sources and checks. `settings.md` holds choices for the skills only, such as the image source, where pictures are stored, or [which model and effort](team.md#choose-model-and-effort) each kind of task gets. The user's words and the game's own instructions outrank it. Write no credentials or personal paths into it. For a new project with an authorized documentation task, create missing profiles only when they help. Where a maintained page already answers a question, link to it. Do not copy issue queues, decisions, test histories or installation catalogs into profiles. [Vision, concept and roadmap](concept.md), with the decisions and the later list, belong where the game keeps its plans. Profile and index only link to them.
 3. Choose one writer for each shared page. The agent making a change supplies its evidence and suggested documentation. A relevant specialist checks technical claims, the Game Director checks the player-facing explanation and closes any unresolved decisions. Use [the team rules](team.md) for additional work. Keep ordinary coordination messages ephemeral.
 
+## Put large files in the storage place
+
+The user can choose one storage place for everything large, often on another drive. `python3 tools/setup.py path` in the Gamefactory repository prints it. Use it for all large files that do not belong in the game's version control, temporary ones too: recordings and sound takes, uncompressed masters, video, render series, texture and model sources, downloads, model weights, build and test copies.
+
+- Work in `work/<game>/<task>/` inside it. The folders of installed tools beside it belong to the setup and are not for project files.
+- Point the caches and output folders of your programs there as well before a large run; many write to the home folder by default.
+- **The storage place is for working, the game repository is for the game.** Everything the project needs to run, build or continue goes into the repository by the project's rules: finished assets within the budget, and the scripts, settings and sources to make them again. The end product always belongs there, without exception; only temporary files and intermediate steps may live elsewhere. The game must build from a fresh clone without the storage place. If a source behind an end product is too large for the repository, tell the user and agree where it is kept and backed up.
+- When the task is accepted, delete your own temporary files there and say what stays and how large it is. Do not delete what others put there.
+- Some drives lack Linux permissions or are slow with many small files. Keep program environments and tiny scratch files local then.
+- No place chosen, or the drive is missing: small files go to the usual temporary folder. Before more than about 1 GB, tell the user the size and ask where to put it. Never quietly fall back to the system disk.
+
 ## Find what the task needs
 
 Knowledge lives in plain Markdown pages in the game repository. Keep the folders, names and documents the project has: link them, do not rewrite them. Without a form of its own, use `docs/` and the [page templates](knowledge-template.md). There are three layers:

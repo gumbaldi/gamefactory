@@ -101,8 +101,19 @@ The roadmap says what a milestone needs. Break only the next one into work packa
 ## Along the way
 
 - A new idea is checked against vision and scope. By default it goes to the **later** list.
-- After each milestone look back briefly: what did we learn, what changes, what is cut, did the scope grow? Update states, risks and roadmap.
+- After each milestone look back briefly: what did we learn, what changes, what is cut, did the scope grow? Update states, risks and roadmap. Then do the course check.
 - Record decisions with date and reason. Replace a decision openly instead of rewriting it.
+
+## Course check with the user
+
+Finished packages and passing tests show that something was built, not that it is the game the user wants. Only the user can say that, and early is cheap.
+
+- **When:** at the end of a milestone, before an expensive series or a step that is hard to undo, and when much was built since the user last tried something. Skip it for small tasks. Do not add meetings in between.
+- **How:** give the user a build that starts easily, or the nearest thing to try, for five to ten minutes. Put the experience sentence of the vision next to it. Name what is unfinished, but do not explain away weaknesses.
+- **Three questions:** Is this still the game you wanted? What bothers you most? What can we leave out?
+- **Result:** go on, change course or stop. Write one line with date and reason into the decisions and adjust the roadmap. If the vision itself changed, change it openly.
+
+If the user does not answer, continue only with work that stays useful either way. An agent's own review does not replace this check.
 
 ## Ask the user little
 

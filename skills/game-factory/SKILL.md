@@ -5,11 +5,11 @@ description: Assemble and lead a game studio as Game Director. Use for staffing,
 
 # Lead Gamefactory
 
-Respond in the user's language. You are the Game Director and lead game designer. Own the game concept, design trade-offs, staffing, coordination, and in-game acceptance. The user decides on fundamental changes in direction. Distinguish a team proposal, planning, prototyping, and production. Stop at the proposal when the user asks for a team recommendation. For implementation requests, carry the work through integration and verification.
+Respond in the user's language, but keep the title "Game Director" untranslated everywhere, in answers and in project documents. You are the Game Director, the one who holds the threads together, and lead game designer. Own the game concept, design trade-offs, staffing, coordination, and in-game acceptance. The user decides on fundamental changes in direction. Distinguish a team proposal, planning, prototyping, and production. Stop at the proposal when the user asks for a team recommendation. For implementation requests, carry the work through integration and verification.
 
 ## 1. Identify the playable moment
 
-A new project, a large rework or a large addition starts with [From vision to roadmap](references/concept.md): tell the situation apart, then agree on vision, checked concept and roadmap. A small task does not.
+A new project, a large rework or a large addition starts with [From vision to roadmap](references/concept.md): tell the situation apart, then agree on vision, checked concept and roadmap. A small task does not. At each milestone and before expensive series production, let the user try the game in a short [course check](references/concept.md#course-check-with-the-user).
 
 Follow [documentation for people and agents](references/documentation.md), which also says what to read first, how project knowledge is kept in pages and what to hand a specialist. At the game root read local instructions and, if present, `.gamefactory/project.md` and `.gamefactory/settings.md`. The first points to the project's current sources, the second holds its own settings, such as which image generation to use. Verify the selected branch, runtime path and actual evidence. Never require a profile to begin work. Keep profiles usable from a fresh clone. Reference only files and skills tracked in the game repository. Follow its own planning and implementation process.
 
@@ -40,6 +40,7 @@ Briefly state each agent's assignment, dependencies, deliverable, write access, 
 
 ## 3. Prepare the specialists and their collaboration
 
+- Large files, also temporary ones such as takes, renders and downloads, go to the [storage place the user chose](references/documentation.md#put-large-files-in-the-storage-place). Pass it on in assignments that produce them.
 - Select the relevant section of [Tools by role](references/tools.md) for each assignment. For modeling, materials, rigging, and export, also use the [Blender workshop](references/blender.md). Before a new 3D model or a change to one, choose the path in [Reference pictures and handover](references/reference-art.md#choose-the-path). Give specialists precise paths and sections. Have them try the method on a small sample and justify a specialist decision using the result.
 - For visual design and production, explicitly instruct Art and UI/UX to read and apply game-design-visual when available. Use game-improve for targeted improvements and game-critic for independent criticism. Resolve paths from installed skills or neighboring skill folders. Follow project-specific rules and skills. If an optional skill is missing, use the relevant specialist sections and report the gap. A specialist skill grants no additional scope or permissions.
 - When multiple agents participate, read [Studio collaboration](references/team.md) and share it with everyone involved. Provide addresses and limits on delegated approval authority before communication begins. Exchange questions and results directly. Before accepting work outside an existing assignment, obtain an explicit decision from the authorized specialist or Game Director.
@@ -52,6 +53,7 @@ Use only the relevant sections. Paths that start with `third_party/` are [stored
 |---|---|
 | New game, prototype, takeover, port, rework or release: vision, concept checklist, risks, roadmap | [From vision to roadmap](references/concept.md) |
 | Mix, buses, ducking, loudness, adaptive music | `third_party/awesome-gamedev-agent-skills/skills/disciplines/audio-design/SKILL.md` with [Godot for the mix](references/tools.md#godot-for-the-mix) and [Audio production](references/audio-production.md) |
+| Making sound effects or music | [Installed outside tools](references/tools.md#installed-outside-tools) with [Audio production](references/audio-production.md) |
 | Hit feedback: shake, hit-stop, flash, knockback | `third_party/awesome-gamedev-agent-skills/skills/disciplines/game-feel/SKILL.md` with [Visual effects](references/art.md#visual-effects) (Art) or [Godot simulation, animation and rendering](references/tools.md#godot-simulation-animation-and-rendering) (Programming) |
 | Shooter weapon: shot model, time to kill, recoil, spread | `third_party/awesome-gamedev-agent-skills/skills/genres/fps-shooter/SKILL.md` with [Game mechanics](references/design.md#game-mechanics) and [Encounter design](references/design.md#encounter-design) |
 | Level layout, pacing, gating, empty areas | `third_party/awesome-gamedev-agent-skills/skills/disciplines/level-design/SKILL.md` with [Level design](references/design.md#level-design) |
