@@ -1,0 +1,493 @@
+{
+  "micromamba": {
+    "linux-x86_64": {
+      "url": "https://github.com/mamba-org/micromamba-releases/releases/download/2.10.0-1/micromamba-linux-64",
+      "sha256": "73ffc9f5294c552c6abf3c647a014e3076a19e6dccd01286302e923a1cba9d1d"
+    }
+  },
+  "tools": {
+    "sfx-skill": {
+      "purpose": "sound effects from layers, recipes and CC0 field recordings, rendered by scripts",
+      "also": "NumPy (BSD), FFmpeg (GPL), optionally FSD50K recordings (each CC0)",
+      "skill": "skills/sound-effects",
+      "python": [
+        3,
+        10
+      ],
+      "pip": [
+        "{skill}/requirements.txt",
+        "{locks}/ffmpeg.txt"
+      ],
+      "rebuild_on_repeat": true,
+      "programs": {
+        "ffmpeg": {
+          "wheel": "imageio_ffmpeg/binaries/ffmpeg-*"
+        }
+      },
+      "env": {
+        "SFX_SKILL_LIBRARY": "{data}/library",
+        "SFX_SKILL_FFMPEG": "{ffmpeg}"
+      },
+      "check": [
+        "{skill}/scripts/sfx.py",
+        "doctor",
+        "--library",
+        "{data}/library"
+      ],
+      "default": "synth",
+      "variants": {
+        "synth": {
+          "about": "synthesis only, no recordings",
+          "download_gb": 0.05,
+          "disk_gb": 0.4,
+          "peak_gb": 0.5,
+          "basis": "disk measured 2026-12-23, the rest estimated"
+        },
+        "recordings": {
+          "about": "with 6,718 CC0 field recordings",
+          "download_gb": 2.9,
+          "disk_gb": 4.7,
+          "peak_gb": 7.5,
+          "basis": "disk measured 2026-12-23, download and peak as stated by the project",
+          "steps": [
+            {
+              "run": [
+                "{skill}/scripts/sfx.py",
+                "samples",
+                "--download-fsd50k",
+                "{cache}/fsd50k",
+                "--library",
+                "{data}/library"
+              ],
+              "once": [
+                "{skill}/scripts/sfxlib/fsd50k.py",
+                "RELEASE_INDEX_SHA256 = '([0-9a-f]{64})'"
+              ],
+              "index": "{data}/library/index.json",
+              "discard": "{cache}/fsd50k"
+            }
+          ]
+        }
+      }
+    },
+    "music-skill": {
+      "purpose": "music written note by note, played on sampled instruments and synthesizers, mixed by scripts",
+      "also": "NumPy (BSD), FFmpeg (GPL), FluidSynth (LGPL-2.1), Surge XT and pedalboard (GPL-3.0), MS Basic bank (MIT), optional banks (CC0 or free to use)",
+      "skill": "skills/music-production",
+      "python": [
+        3,
+        10
+      ],
+      "pip": [
+        "{skill}/requirements.txt",
+        "{locks}/ffmpeg.txt"
+      ],
+      "programs": {
+        "ffmpeg": {
+          "wheel": "imageio_ffmpeg/binaries/ffmpeg-*",
+          "posix_only": true
+        },
+        "fluidsynth": {
+          "posix_only": true,
+          "conda": {
+            "linux-x86_64": "fluidsynth-linux-64.txt"
+          }
+        }
+      },
+      "env": {
+        "MUSIC_SKILL_CONFIG": "{runtime}/config.json",
+        "LD_LIBRARY_PATH": "{runtime}/lib",
+        "DISPLAY": "none"
+      },
+      "steps": [
+        {
+          "run": [
+            "{skill}/scripts/bootstrap.py",
+            "--runtime",
+            "{data}/music",
+            "--config",
+            "{runtime}/config.json",
+            "--archive-cache",
+            "{cache}/music"
+          ],
+          "posix_args": [
+            "--system",
+            "--fluidsynth",
+            "{fluidsynth}",
+            "--ffmpeg",
+            "{ffmpeg}"
+          ],
+          "keys": [
+            "{runtime}/config.json",
+            [
+              "soundfont",
+              "surge"
+            ]
+          ]
+        },
+        {
+          "platform": "linux-x86_64",
+          "copy": {
+            "from": "{runtime}/conda/lib",
+            "files": [
+              "libatomic.so.1",
+              "libgcc_s.so.1",
+              "libstdc++.so.6"
+            ],
+            "to": "{runtime}/lib"
+          }
+        },
+        {
+          "platform": "linux-x86_64",
+          "run": [
+            "-c",
+            "import ctypes, json, sys; sys.path.insert(0, sys.argv[1]); import pedalboard; c = json.load(open(sys.argv[2])); [ctypes.CDLL(c[k][\"binary\"]) for k in (\"surge\", \"surge_fx\")]",
+            "{data}/music/pylib",
+            "{runtime}/config.json"
+          ]
+        }
+      ],
+      "check": [
+        "{skill}/scripts/studio.py",
+        "doctor"
+      ],
+      "default": "small",
+      "variants": {
+        "small": {
+          "about": "MS Basic General MIDI bank and Surge XT",
+          "download_gb": 0.4,
+          "disk_gb": 1.4,
+          "peak_gb": 1.6,
+          "basis": "disk measured 2026-12-23, download as stated by the project"
+        },
+        "lite": {
+          "about": "all banks as Ogg Vorbis copies",
+          "download_gb": 2.0,
+          "disk_gb": 3.0,
+          "peak_gb": 5.0,
+          "basis": "stated by the project",
+          "env": {
+            "MUSIC_SKILL_CONFIG": "{runtime}/banks.json"
+          },
+          "steps": [
+            {
+              "run": [
+                "{skill}/scripts/fetch_soundbanks.py",
+                "--config",
+                "{runtime}/config.json",
+                "--runtime",
+                "{data}/music",
+                "--output",
+                "{runtime}/banks.json",
+                "--archive-cache",
+                "{cache}/banks",
+                "--tier",
+                "lite",
+                "--delete-sources"
+              ]
+            }
+          ]
+        },
+        "full": {
+          "about": "all banks",
+          "download_gb": 4.0,
+          "disk_gb": 10.0,
+          "peak_gb": 13.0,
+          "basis": "disk measured 2026-12-23, download and peak as stated by the project",
+          "env": {
+            "MUSIC_SKILL_CONFIG": "{runtime}/banks.json"
+          },
+          "steps": [
+            {
+              "run": [
+                "{skill}/scripts/fetch_soundbanks.py",
+                "--config",
+                "{runtime}/config.json",
+                "--runtime",
+                "{data}/music",
+                "--output",
+                "{runtime}/banks.json",
+                "--archive-cache",
+                "{cache}/banks",
+                "--tier",
+                "full",
+                "--delete-sources"
+              ]
+            }
+          ]
+        }
+      },
+      "add": {
+        "about": "sound banks by name, or the groups world (about 1 GB), orchestra (about 3.3 GB), band (about 4.2 GB)",
+        "variants": [
+          "small"
+        ],
+        "gb": {
+          "world": 1.0,
+          "orchestra": 3.3,
+          "band": 4.2,
+          "examples": 6.1,
+          "each": 0.8
+        },
+        "env": {
+          "MUSIC_SKILL_CONFIG": "{runtime}/banks.json"
+        },
+        "steps": [
+          {
+            "run": [
+              "{skill}/scripts/fetch_soundbanks.py",
+              "--config",
+              "{runtime}/config.json",
+              "--runtime",
+              "{data}/music",
+              "--output",
+              "{runtime}/banks.json",
+              "--archive-cache",
+              "{cache}/banks",
+              "--only",
+              "{add}",
+              "--delete-sources"
+            ]
+          }
+        ]
+      }
+    },
+    "ace-step": {
+      "purpose": "music and songs generated from a text description (ACE-Step 1.5, C++ port), on the CPU",
+      "also": "model weights (MIT), CMake (BSD) to build it; needs a C++ compiler and make",
+      "python": [
+        3,
+        9
+      ],
+      "pip": [
+        "{locks}/cmake.txt"
+      ],
+      "needs": [
+        "c++",
+        "make"
+      ],
+      "programs": {
+        "cmake": {
+          "wheel": "cmake/data/bin/cmake"
+        }
+      },
+      "weights": [
+        {
+          "source": "ace-step-weights",
+          "file": "Qwen3-Embedding-0.6B-Q8_0.gguf",
+          "sha256": "972f23255e46adfe744a0eb9a0039f3c63988f65753b0968d776e8b27168c321",
+          "to": "models"
+        },
+        {
+          "source": "ace-step-weights",
+          "file": "acestep-5Hz-lm-1.7B-Q8_0.gguf",
+          "sha256": "726f99a82f050b32ebc5c5e36acaa9d7acd06bfe5e579a62b00e0d0d6d0b7ec6",
+          "to": "models"
+        },
+        {
+          "source": "ace-step-weights",
+          "file": "acestep-v15-turbo-Q8_0.gguf",
+          "sha256": "288f708a61cfc241013a98a62f98ba331f83fe34d0d3559acdd9b0f6a2f7cd6b",
+          "to": "models"
+        },
+        {
+          "source": "ace-step-weights",
+          "file": "vae-BF16.gguf",
+          "sha256": "0599862ac5d15cd308e1d2e368373aea6c02e25ebd1737ad4a4562a0901b0ef8",
+          "to": "models"
+        }
+      ],
+      "env": {
+        "ACESTEP_BIN": "{runtime}/bin",
+        "ACESTEP_MODELS": "{data}/models"
+      },
+      "steps": [
+        {
+          "exec": [
+            "{cmake}",
+            "-S",
+            "{code}",
+            "-B",
+            "{temp}",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DBUILD_SHARED_LIBS=OFF",
+            "-DGGML_NATIVE=OFF"
+          ]
+        },
+        {
+          "exec": [
+            "{cmake}",
+            "--build",
+            "{temp}",
+            "-j",
+            "12",
+            "--target",
+            "ace-lm",
+            "ace-synth"
+          ]
+        },
+        {
+          "copy": {
+            "from": "{temp}",
+            "files": [
+              "ace-lm",
+              "ace-synth"
+            ],
+            "to": "{runtime}/bin"
+          }
+        }
+      ],
+      "default": "turbo",
+      "variants": {
+        "turbo": {
+          "about": "turbo model in Q8 with the 1.7B planner, about 4 GB of memory",
+          "download_gb": 5.7,
+          "disk_gb": 5.8,
+          "peak_gb": 6.3,
+          "basis": "measured 2026-12-23"
+        }
+      },
+      "platforms": [
+        "linux-x86_64"
+      ]
+    },
+    "moss-sound": {
+      "purpose": "sound effects generated from a text description (MOSS-SoundEffect 2.0), on the CPU",
+      "also": "model weights (Apache-2.0); PyTorch (BSD). Slow on a CPU; needs about 11 GB of free memory",
+      "python": [
+        3,
+        12
+      ],
+      "python_below": [
+        3,
+        13
+      ],
+      "pip": [
+        "{locks}/moss-sound.txt"
+      ],
+      "weights": [
+        {
+          "source": "moss-sound-weights",
+          "file": "model_index.json",
+          "sha256": "28ed3d19217bf774394bd5992d1a6dfd1ffab2863117423c3fe4945dadabb3be",
+          "to": "model"
+        },
+        {
+          "source": "moss-sound-weights",
+          "file": "scheduler/scheduler_config.json",
+          "sha256": "060d9ee9ea73310ff1a47e589a5e37d3e03d99711a6277646b3f679030606977",
+          "to": "model"
+        },
+        {
+          "source": "moss-sound-weights",
+          "file": "text_encoder/config.json",
+          "sha256": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+          "to": "model"
+        },
+        {
+          "source": "moss-sound-weights",
+          "file": "text_encoder/generation_config.json",
+          "sha256": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+          "to": "model"
+        },
+        {
+          "source": "moss-sound-weights",
+          "file": "text_encoder/model-00001-of-00002.safetensors",
+          "sha256": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+          "to": "model"
+        },
+        {
+          "source": "moss-sound-weights",
+          "file": "text_encoder/model-00002-of-00002.safetensors",
+          "sha256": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9",
+          "to": "model"
+        },
+        {
+          "source": "moss-sound-weights",
+          "file": "text_encoder/model.safetensors.index.json",
+          "sha256": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d",
+          "to": "model"
+        },
+        {
+          "source": "moss-sound-weights",
+          "file": "tokenizer/merges.txt",
+          "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+          "to": "model"
+        },
+        {
+          "source": "moss-sound-weights",
+          "file": "tokenizer/tokenizer.json",
+          "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "to": "model"
+        },
+        {
+          "source": "moss-sound-weights",
+          "file": "tokenizer/tokenizer_config.json",
+          "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+          "to": "model"
+        },
+        {
+          "source": "moss-sound-weights",
+          "file": "tokenizer/vocab.json",
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "to": "model"
+        },
+        {
+          "source": "moss-sound-weights",
+          "file": "transformer/config.json",
+          "sha256": "168ed701ba50c85d15a4a052a29038b81a8dbde0590cda3c5672b3cb1a263906",
+          "to": "model"
+        },
+        {
+          "source": "moss-sound-weights",
+          "file": "transformer/diffusion_pytorch_model.safetensors",
+          "sha256": "bda86e4d6730ff47cea47851d219880191e9d21d4d264b21a6ffe7cb2db9dfb0",
+          "to": "model"
+        },
+        {
+          "source": "moss-sound-weights",
+          "file": "vae/config.json",
+          "sha256": "92cdfc4c26b7f88efc15316e70faa6c53695f933ebaf1300c636b040d8e69d04",
+          "to": "model"
+        },
+        {
+          "source": "moss-sound-weights",
+          "file": "vae/vae_128d_48k.pth",
+          "sha256": "07e6139ff33bd21ba8a7a7f40ed24aab13ac0d100cd686f8a9f3e03dc5251cb1",
+          "to": "model"
+        }
+      ],
+      "env": {
+        "MOSS_CODE": "{code}",
+        "MOSS_MODEL": "{data}/model",
+        "MOSS_RUNNER": "{runtime}/moss_sound.py",
+        "HF_HOME": "{cache}/hf"
+      },
+      "default": "cpu",
+      "variants": {
+        "cpu": {
+          "about": "the model with PyTorch for the CPU, about 11 GB of free memory",
+          "download_gb": 11.5,
+          "disk_gb": 12.7,
+          "peak_gb": 13.0,
+          "basis": "measured 2026-12-23"
+        }
+      },
+      "steps": [
+        {
+          "copy": {
+            "from": "{runners}",
+            "files": [
+              "moss_sound.py"
+            ],
+            "to": "{runtime}"
+          }
+        }
+      ],
+      "platforms": [
+        "linux-x86_64"
+      ],
+      "submodules": false
+    }
+  }
+}

@@ -200,3 +200,34 @@ codex exec --skip-git-repo-check -s workspace-write -m gpt-6-luna -c model_reaso
 - **Where it ends** – One story, one reader, all stations in one file, so not truly blind.
   The project had chosen to tell its story in play; other styles were not tried.
   The repaired story was not read again. Whether people understand it or laugh is open.
+
+## Sound tools under WSL2 on 2026-12-23
+
+AlmaLinux 9 under WSL2 (Windows Subsystem for Linux), x86_64, 16 logical cores, 15 GB of
+memory, no graphics card for computing. Every tool was installed with `tools/setup.py` into a
+folder on a Windows drive.
+
+| Tool | On disk | One result | Peak memory |
+|---|---|---|---|
+| `sfx-skill` with recordings | 4.7 GB | a 2 s gate from one field recording | not measured |
+| `music-skill`, all banks | 9.8 GB | 8 bars with piano, bass, drums and a Surge XT lead | 0.5 GB |
+| `ace-step` | 5.8 GB | 20 s of combat music from a description | 4.1 GB |
+| `moss-sound` | 12.7 GB | 3 s of a gate from a description, 30 steps | 10.2 GB |
+
+Peak and loudness of each file were measured; nothing was silent. `ace-step` writes its result
+at full scale. Nobody has judged by ear whether any of it sounds good. The two generators are
+much slower than the two script tools.
+
+- **A Windows drive** cannot set file permissions. Git cannot create a repository there and
+  CMake cannot configure there, so the setup uses the temporary folder for both. The
+  generators load their models from it without trouble.
+- **Where installing spends its time** on such a drive: the sound banks of `music-skill` are
+  downloaded, unpacked and checked one after another, and programs made of many small files
+  (Python packages, FluidSynth, synthesizer presets) are slow to write there. Building on the
+  Linux disk and moving the result would need that room on the Linux disk, so it was left so.
+- **Older Linux libraries** – the Surge XT plugin needs a newer C++ library than this system
+  has. The setup puts a newer copy next to the tool only, not into the system.
+- **A display server that does not answer** let Surge XT wait forever while loading, although
+  it draws nothing. `DISPLAY=none`, which the setup prints for this tool, avoids the wait.
+- **An assembler older than the processor** could not build `ace-step` with processor-specific
+  instructions. The portable build (`GGML_NATIVE=OFF`) works and is probably slower.

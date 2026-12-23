@@ -15,6 +15,49 @@ Read the outside guide together with the section of ours named beside it in your
 - The asset and time limits in the performance guide are its authors' guesses. Set the game's own limits with [Performance budgets](budgets.md).
 - If `ffmpeg` or another tool that a guide uses is missing, name the gap. Do not report a measurement that you did not take.
 
+## Installed outside tools
+
+Some outside skills need gigabytes of programs and recordings, so they are not stored in the repository. `tools/setup.py` in the Gamefactory repository installs them into a storage place that the user chose, and shows their sizes first. Run it from the repository root.
+
+| Assignment | Tool |
+|---|---|
+| Sound effects, ambience loops, interface sounds, wordless character voices | `sfx-skill` |
+| Composed music that must be editable or loop: title theme, game loops, calm and combat layers | `music-skill` |
+| A sound effect from a text description, where no recording or recipe fits | `moss-sound` |
+| A whole track or song from a text description: mood drafts, radio songs. Its notes cannot be edited and it is not made to loop | `ace-step` |
+
+The two generators run on the processor, are slower, and need more memory than the script tools. Try the script tools first.
+
+1. Run `python3 tools/setup.py where <tool>`. It prints the folder of the skill, the Python to use and the environment variables to set. Then read the `SKILL.md` there and follow it for this assignment.
+2. Not installed: say what the tool would add and how large it is (`python3 tools/setup.py list`), and offer it. Say that installing can take several minutes, longer for large sets, and can run in the background. Never install, update, move or remove it without the user's consent. Without it, go on with the means at hand and name the gap.
+3. Start with what is installed. The default is the smallest set: `sfx-skill` without recordings (`synth`), `music-skill` with one General MIDI bank and the Surge XT synthesizer (`small`). Offer a larger part only when you tried the small one and can say what it lacks for this task, and name what the larger one adds. Recordings: `install sfx-skill --variant recordings`. Single sound banks or a group (`world`, `orchestra`, `band`): `install music-skill --add orchestra`. All banks: `--variant full`. What is already there is used again. Where the tool itself names a command of its own to install a bank, use the setup instead, so that it lands in the storage place.
+4. The game project's rules come first, then our guides, then the tool's. Keep game projects, renders and notes in the game repository, never in the tool folder.
+5. The scripts measure level, peaks and silence. Only a person can judge how it sounds: hand over a sample to listen to and leave that open. For generated sound, also keep the description, the seed and the model version with the asset, and listen for passages that resemble a known work.
+
+The two generators have no skill of their own. Run them with the variables that `where` prints, in a folder of your work (not in the tool folder).
+
+A track with `ace-step`: a first program plans it, a second one renders it.
+
+```bash
+cat > request.json <<'END'
+{"lm_model": "acestep-5Hz-lm-1.7B-Q8_0.gguf", "synth_model": "acestep-v15-turbo-Q8_0.gguf",
+ "caption": "tense combat music, driving bass, punchy drums, instrumental", "lyrics": "[Instrumental]",
+ "duration": 20, "seed": 7, "inference_steps": 8, "guidance_scale": 1.0, "shift": 3.0, "output_format": "wav16"}
+END
+"$ACESTEP_BIN/ace-lm" --models "$ACESTEP_MODELS" --request request.json      # writes request0.json
+"$ACESTEP_BIN/ace-synth" --models "$ACESTEP_MODELS" --request request0.json  # writes request00.wav
+```
+
+The result is raised to full scale: lower it in the game or before mixing.
+
+A sound with `moss-sound`, where `python3.12` stands for the Python that `where` prints:
+
+```bash
+python3.12 "$MOSS_RUNNER" "a heavy iron gate slams shut in a stone courtyard" gate.wav --seconds 3 --steps 30
+```
+
+For a `surge` layer or a sampled instrument in `sfx-skill`, install `music-skill` too: set its `MUSIC_SKILL_CONFIG` and pass its skill folder with `--music-skill`.
+
 ## Game Design
 
 - Level: `third_party/awesome-gamedev-agent-skills/skills/disciplines/level-design/SKILL.md` with [Level design](design.md#level-design).
