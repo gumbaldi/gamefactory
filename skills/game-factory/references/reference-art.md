@@ -35,7 +35,7 @@ Take the first source that works:
 2. Another installed agent or program that the user has agreed to use.
 3. Pictures from the user.
 
-Ask for consent before you use another subscription or paid service. When another agent only passes a finished prompt to an image generator, give it no further tasks. Set its cheapest suitable model and low effort explicitly. Do not rely on its defaults. A tested example call is in `PRAXIS.md` of the Gamefactory repository (two levels above the resolved skill folder), heading "Generate pictures through another agent". This guide also works without it.
+Ask for consent before you use another subscription or paid service. When another agent only passes a finished prompt to an image generator, give it no further tasks. Set its cheapest suitable model and low effort explicitly. Do not rely on its defaults. A tested example call is in `FIELD_NOTES.md` of the Gamefactory repository (two levels above the resolved skill folder), heading "Generate pictures through another agent". This guide also works without it.
 
 Store every prompt, style picture and result in the game repository. Record origin and rights of each picture where that repository keeps its licenses.
 

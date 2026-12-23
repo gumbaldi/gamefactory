@@ -24,6 +24,6 @@ The handbook lives two levels above the resolved skill directory. Use these reso
 - Style and series production — `shared/knowledge/design.md` and `templates/STYLEGUIDE.md`
 - Interaction and layout — `shared/knowledge/ui-design.md`
 - Icons, type and atlases — `shared/knowledge/ui-assets.md`
-- Models and materials — `shared/knowledge/grafik.md`
+- Models and materials — `shared/knowledge/graphics.md`
 
 Keep project-specific style decisions, images and test evidence in the game's repository.

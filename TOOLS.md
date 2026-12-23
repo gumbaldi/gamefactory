@@ -1,6 +1,6 @@
 # Tool catalog
 
-[Overview](README.md) · [Practice guide](PRAXIS.md)
+[Overview](README.md) · [Practice guide](FIELD_NOTES.md)
 
 The first choice depends on the result the game needs.
 The tables are not a shared installation list.
@@ -52,4 +52,4 @@ as a comparison.
 
 | Task | First choice | Status and check |
 |---|---|---|
-| Design your own German character voice | Qwen3-TTS VoiceDesign and Base | Tested locally on CPU for short [listening samples](PRAXIS.md#german-speech-samples). Judge expression and voice consistency by ear. |
+| Design your own German character voice | Qwen3-TTS VoiceDesign and Base | Tested locally on CPU for short [listening samples](FIELD_NOTES.md#german-speech-samples). Judge expression and voice consistency by ear. |

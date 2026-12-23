@@ -56,4 +56,4 @@ The second run only checks the start over a few frames. Also evaluate the error 
 
 ## Same experiment for two favorites
 
-Build a door with a key, sound and saved state. Then change the key's location and, in a fresh session, add a second door. Use the same requirements, hardware, time limit and reference images. For each agent and engine, count the time to the first playable build, manual editor interventions, faulty references and lost requirements. Compare only candidates with a working target build and a passed [acceptance check](agenten.md). In a tie, choose the simpler installation.
+Build a door with a key, sound and saved state. Then change the key's location and, in a fresh session, add a second door. Use the same requirements, hardware, time limit and reference images. For each agent and engine, count the time to the first playable build, manual editor interventions, faulty references and lost requirements. Compare only candidates with a working target build and a passed [acceptance check](agents.md). In a tie, choose the simpler installation.

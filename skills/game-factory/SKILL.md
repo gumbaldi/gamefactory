@@ -76,4 +76,4 @@ Evaluate each contribution against the agreed sample. Resolve conflicts in favor
 
 For changes affecting supported behavior or workflows, update the relevant player instructions and reproducible technical notes within the authorized scope. Check the links and label unrun examples. For read-only tasks return the notes directly. Report the effect in play, team contributions, decisions, tests, limitations, and next acceptance check. Distinguish concept, produced asset, integration, and confirmation in the target build. Publish or engage external contributors only when authorized.
 
-For additional guidance, locate the Gamefactory repository two levels above the resolved skill directory and consult WERKZEUGE.md, PRAXIS.md, and shared/knowledge/ where available. Keep project artifacts with the game.
+For additional guidance, locate the Gamefactory repository two levels above the resolved skill directory and consult TOOLS.md, FIELD_NOTES.md, and shared/knowledge/ where available. Keep project artifacts with the game.

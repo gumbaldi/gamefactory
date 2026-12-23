@@ -1,10 +1,10 @@
 # Gamefactory
 
-[Knowledge library](shared/index.md) · [Getting started with Codex and Claude](shared/knowledge/agenten.md)
+[Knowledge library](shared/index.md) · [Getting started with Codex and Claude](shared/knowledge/agents.md)
 
 Cross-project handbook for game development. If you want to solve a task, the
-[tool catalog](WERKZEUGE.md) offers a first choice, alternatives and a small
-suitability test. The [practice guide](PRAXIS.md) describes the path from the
+[tool catalog](TOOLS.md) offers a first choice, alternatives and a small
+suitability test. The [practice guide](FIELD_NOTES.md) describes the path from the
 draft to the check in the game.
 
 ## What belongs where?
@@ -25,7 +25,7 @@ choice with an open practical test. **Candidate** means that even the suitabilit
 for your own setup is still open.
 
 An installation alone is not a practical test. When you have new findings, update
-the matching entry and use the [template](PRAXIS.md#recording-experience).
+the matching entry and use the [template](FIELD_NOTES.md#recording-experience).
 
 ## Game criticism and benchmark
 

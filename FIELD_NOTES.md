@@ -1,6 +1,6 @@
 # From draft to game object
 
-[Overview](README.md) · [Tool catalog](WERKZEUGE.md)
+[Overview](README.md) · [Tool catalog](TOOLS.md)
 
 ## Recommended first attempt
 

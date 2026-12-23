@@ -6,4 +6,4 @@ Keep reusable methods in Gamefactory. Keep game-specific design decisions, asset
 
 Files under `third_party/` are unchanged copies. Never edit them. Put additions into our own guides and record every outside source in `sources.json`.
 
-Skills must work in any agent, such as Claude Code or Codex. Describe the ability that is needed, not a product's command, tool name or model name. Tested commands of one setup belong in `PRAXIS.md`, with version and date.
+Skills must work in any agent, such as Claude Code or Codex. Describe the ability that is needed, not a product's command, tool name or model name. Tested commands of one setup belong in `FIELD_NOTES.md`, with version and date.

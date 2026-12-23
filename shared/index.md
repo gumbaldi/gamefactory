@@ -4,17 +4,17 @@ type: Shared Learning Library
 
 # Game development with free tools
 
-[Gamefactory](../README.md) · [Tool catalog](../WERKZEUGE.md) · [Practice results](../PRAXIS.md)
+[Gamefactory](../README.md) · [Tool catalog](../TOOLS.md) · [Practice results](../FIELD_NOTES.md)
 
 | Question | Entry point | First choice |
 |---|---|---|
 | Which engine fits the game? | [Engine comparison](knowledge/engines.md) | Godot 4 and GDScript for 3D, Phaser for small 2D web games |
-| How do features and style stay consistent? | [Project template and skill](knowledge/agenten.md) | Shared rules, reference scene and regression tests |
+| How do features and style stay consistent? | [Project template and skill](knowledge/agents.md) | Shared rules, reference scene and regression tests |
 | How does a consistent game style emerge? | [Art direction](knowledge/design.md) and [styleguide](../templates/STYLEGUIDE.md) | Compare patterns in the game context |
 | How are HUD and menus created? | [UI design](knowledge/ui-design.md) and [UI graphics](knowledge/ui-assets.md) | Plan the states before the individual graphics |
-| How are models and materials created? | [3D and textures](knowledge/grafik.md) | Blender, Krita, Ucupaint, GLB |
+| How are models and materials created? | [3D and textures](knowledge/graphics.md) | Blender, Krita, Ucupaint, GLB |
 | How does the game get a distinct sound? | [Music, SFX and speech](knowledge/audio.md) | LMMS, own recordings, Audacity, local speech samples |
-| How can the agent examine running games? | [MCP and reverse engineering](knowledge/analyse.md) | First CLI and measurement data, then targeted editor or frame analysis |
+| How can the agent examine running games? | [MCP and reverse engineering](knowledge/analysis.md) | First CLI and measurement data, then targeted editor or frame analysis |
 
 ## Research and maintenance
 
