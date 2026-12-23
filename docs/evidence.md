@@ -23,7 +23,7 @@ Limits: one run per side.
 
 ## Design library: the whole library
 
-Two new briefs, a village that builds by day and defends by night, and a railway strategy game for two. Each was solved twice with and twice without the library, including its genre pages. Same rules as above; briefs and criteria were fixed before the last pages were written. A pair on which the judges disagree counts as a tie.
+Two new briefs, a village that builds by day and defends by night, and a railway strategy game for two. Each was solved twice with and twice without the library. The "with" side also had its genre pages and the outside guides that were then stored with it. Same rules as above; briefs and criteria were fixed before the last pages were written. A pair on which the judges disagree counts as a tie.
 
 | Pair (points of 48, both judges) | With library | Without | Result |
 |---|---|---|---|

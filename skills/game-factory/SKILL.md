@@ -76,13 +76,13 @@ Use only the relevant sections. Where a row also names an [outside guide](refere
 | Frame time, memory, loading and download budgets; limits per asset; a style that fits them | [Performance budgets and style](references/budgets.md) |
 | New 3D object, or a change to one: designs, model sheet, fact sheet, modeler, reviewer | [Reference pictures and handover for 3D objects](references/reference-art.md) |
 | Flat-looking Godot 3D scene | [Light a flat-looking Godot scene](references/art.md#light-a-flat-looking-godot-scene) |
-| Which engine; engine architecture, GDScript, TypeScript, Godot web exports, Three.js and WebGPU | [Choose an engine](references/engine-choice.md), [Engine programming](references/engine.md) |
+| Engine choice and architecture, GDScript, TypeScript, Godot web exports, Three.js and WebGPU | [Choose an engine](references/engine-choice.md), [Engine programming](references/engine.md) |
 | Server or web deployment, containers, hardening, security patches, backup and rollback | [Deployment, maintenance and security](references/operations.md) |
 | Prediction, authoritative state, WebSocket, WebRTC, recovery | [Network and multiplayer](references/network.md) |
 | Frame pacing, server ticks, shader warm-up, GPU and browser profiling | [Performance and timing analysis](references/performance.md); deeper on profilers and fixes in Godot, Unity or Unreal: `performance-optimization` [outside guide](references/tools.md#outside-guides) |
 | Character sculpting, generated models, retargeting, facial rigs, VFX, PBR and shaders | [Characters and surfaces](references/characters.md) |
 | Voice performance, Qwen3-TTS, adaptive music, spatial mixing, effects and Web Audio | [Audio production](references/audio-production.md). For casting and reusable voice profiles, have Audio use game-voice-production when available. |
-| Godot, Node and browser tests, evidence of proficiency; looking inside a running game | [Testing and acceptance](references/testing.md), [Examine a running game](references/analysis.md) |
+| Godot, Node and browser tests, evidence of proficiency | [Testing and acceptance](references/testing.md), [Examine a running game](references/analysis.md) |
 
 ## 4. Assign specialists
 
@@ -101,4 +101,4 @@ Evaluate each contribution against the agreed sample. Resolve conflicts in favor
 
 For changes affecting supported behavior or workflows, update the relevant player instructions and reproducible technical notes within the authorized scope. Check the links and label unrun examples. For read-only tasks return the notes directly. Report the effect in play, team contributions, decisions, tests, limitations, and next acceptance check. Distinguish concept, produced asset, integration, and confirmation in the target build. Publish or engage external contributors only when authorized.
 
-To choose a free tool for pictures, models, sound, speech or tests, read the matching section of [Free tools](references/free-tools.md). Keep project artifacts with the game.
+For pictures, models, sound, speech and tests see [Free tools](references/free-tools.md). Keep project artifacts with the game.

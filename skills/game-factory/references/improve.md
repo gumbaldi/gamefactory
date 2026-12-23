@@ -11,9 +11,9 @@ Use this to review or improve a game that already exists. Work alone for focused
 
 ## Work from a review
 
-A review by game-critic is an opinion, not a work order. Implement only findings the user adopted. The answers are in `.gamefactory/review-decisions.md` in the game's main checkout (first entry of `git worktree list`), also when you work in another worktree. Per finding the last `Decision` line counts.
+A review by game-critic is an opinion, not a work order. Implement only findings the user adopted. The answers are in `.gamefactory/review-decisions.md` in the game's main checkout, also when you work in another worktree; find the path with [these lines](../../game-critic/references/decisions.md#find-the-file-and-keep-git-clean). Per finding the last `Decision` line counts.
 
-- **Adopted:** implement it from its entry with the steps below, using its check for success. An adopted strength is a property to protect; follow its suggestion. Then add a line `- **Implemented:** date, build` with the result, so that nobody does it twice.
+- **Adopted:** implement it from its entry with the steps below, using its check for success. An adopted strength is a property to protect; follow its suggestion. Then add a line `- **Implemented:** date, build` with the result, so that nobody does it twice. If a later review finds that the check for success fails, it is open work again.
 - **Undecided,** which means `discuss`, no entry or no file: ask the user to adopt, discuss or reject it before any work. “Implement the review” does not decide single findings; naming a finding does. If you cannot ask, hand it back as undecided.
 - **Rejected:** leave it alone, also as a side effect of other work.
 
