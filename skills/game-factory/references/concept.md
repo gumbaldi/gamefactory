@@ -104,6 +104,16 @@ The roadmap says what a milestone needs. Break only the next one into work packa
 - After each milestone look back briefly: what did we learn, what changes, what is cut, did the scope grow? Update states, risks and roadmap. Then do the course check.
 - Record decisions with date and reason. Replace a decision openly instead of rewriting it.
 
+## Attack the rules
+
+For a new concept or a new core rule, before anything is built on it: give the rules, without your reasons, to one agent that did not write them. Its task is to break them by playing one round through on paper, and to report only holes with an example:
+
+- an action or order that always wins, or that makes another part of the game unnecessary
+- a state that cannot be solved or left, or a promise the rules do not keep when the player interferes
+- a number that does not add up, such as time, cost or distance
+
+Close the holes, then decide. It is one short assignment, and cheaper than a prototype of a broken rule.
+
 ## Course check with the user
 
 Finished packages and passing tests show that something was built, not that it is the game the user wants. Only the user can say that, and early is cheap.

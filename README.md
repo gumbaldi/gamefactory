@@ -42,7 +42,19 @@ the matching entry and use the [template](FIELD_NOTES.md#recording-experience).
 - `$game-factory Plan a small team for the first playable prototype. Planning only.`
 - `$game-factory Build the workshop. Assign separate 3D artists to machinery and hand tools. Test both together in the game.`
 
-The [collaboration rules](skills/game-factory/references/team.md) cover direct messages, specialist approvals and the adoption of results. For the specialists there are [tool guides](skills/game-factory/references/tools.md) and a [Blender workshop](skills/game-factory/references/blender.md). For design tasks, graphics and UI/UX use the available skill game-design-visual.
+#### Which model should run the Game Director?
+
+The skills name no models, only the *cheapest*, *middle* and *strongest* class of whatever provider you use, so they also work with others and with later models. As a suggestion, as of December 2026:
+
+| Work | Anthropic | OpenAI (not tested yet) | Any other provider |
+|---|---|---|---|
+| Small corrections | Sonnet, low to medium | Sol, low to medium | middle class |
+| Milestones with an agreed concept | Sonnet, medium | Sol, medium | middle class, medium effort |
+| New concept, large rework | Sonnet, high, plus one check by Opus, medium | Sol, high, plus one check by Astra, low to medium | middle class, high effort, plus one check by the strongest |
+
+The strongest class does not need to run the whole session; single hard questions go to it. On a small subscription this matters most, because the Game Director runs longest. The Game Director compares its own level with the task at the start. If it is clearly too high or too low, it says so and asks once whether to go on anyway. It chooses the model and effort of each team member by task. What was compared: [field notes](FIELD_NOTES.md#tested--level-of-the-game-director). OpenAI's classes follow its [model guide](https://learn.chatgpt.com/docs/model-selection) (read 2026-12-23).
+
+The [collaboration rules](skills/game-factory/references/team.md) cover direct messages, decisions of the Game Director, costs and the adoption of results. For the specialists there are [tool guides](skills/game-factory/references/tools.md) and a [Blender workshop](skills/game-factory/references/blender.md). For design tasks, graphics and UI/UX use the available skill game-design-visual.
 
 ### Reusable voices
 
