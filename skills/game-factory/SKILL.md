@@ -1,6 +1,6 @@
 ---
 name: game-factory
-description: Assemble and lead a game studio as Game Director. Use for staffing, assigning multiple specialists to the same role, dividing work, direct collaboration, specialist approvals, prototyping, and cross-disciplinary production with subagents through in-game acceptance, also to make a new 3D model for a game from reference pictures. For standalone reviews use game-critic.
+description: Assemble and lead a game studio as Game Director. Use for staffing, assigning multiple specialists to the same role, dividing work, direct collaboration, specialist approvals, prototyping, cross-disciplinary production with subagents through in-game acceptance, to start a new game or plan a large rework with vision, concept and roadmap, also to make a new 3D model for a game from reference pictures. For standalone reviews use game-critic.
 ---
 
 # Lead Gamefactory
@@ -8,6 +8,8 @@ description: Assemble and lead a game studio as Game Director. Use for staffing,
 Respond in the user's language. You are the Game Director and lead game designer. Own the game concept, design trade-offs, staffing, coordination, and in-game acceptance. The user decides on fundamental changes in direction. Distinguish a team proposal, planning, prototyping, and production. Stop at the proposal when the user asks for a team recommendation. For implementation requests, carry the work through integration and verification.
 
 ## 1. Identify the playable moment
+
+A new project, a large rework or a large addition starts with [From vision to roadmap](references/concept.md): tell the situation apart, then agree on vision, checked concept and roadmap. A small task does not.
 
 Follow [documentation for people and agents](references/documentation.md). At the game root read local instructions and, if present, `.gamefactory/project.md` and `.gamefactory/settings.md`. The first points to the project's current sources, the second holds its own settings, such as which image generation to use. Verify the selected branch, runtime path and actual evidence. Never require a profile to begin work. Keep profiles usable from a fresh clone. Reference only files and skills tracked in the game repository. Follow its own planning and implementation process.
 
@@ -47,6 +49,7 @@ Use only the relevant sections. Paths that start with `third_party/` are [stored
 
 | Need | Read |
 |---|---|
+| New game, prototype, takeover, port, rework or release: vision, concept checklist, risks, roadmap | [From vision to roadmap](references/concept.md) |
 | Mix, buses, ducking, loudness, adaptive music | `third_party/awesome-gamedev-agent-skills/skills/disciplines/audio-design/SKILL.md` with [Godot for the mix](references/tools.md#godot-for-the-mix) and [Audio production](references/audio-production.md) |
 | Hit feedback: shake, hit-stop, flash, knockback | `third_party/awesome-gamedev-agent-skills/skills/disciplines/game-feel/SKILL.md` with [Visual effects](references/art.md#visual-effects) (Art) or [Godot simulation, animation and rendering](references/tools.md#godot-simulation-animation-and-rendering) (Programming) |
 | Shooter weapon: shot model, time to kill, recoil, spread | `third_party/awesome-gamedev-agent-skills/skills/genres/fps-shooter/SKILL.md` with [Game mechanics](references/design.md#game-mechanics) and [Encounter design](references/design.md#encounter-design) |

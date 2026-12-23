@@ -150,6 +150,19 @@ class BudgetTests(unittest.TestCase):
         self.file("data.bin", b"12")
         self.assertIn("truncated", self.check_model(2, document))
 
+    def test_external_files_outside_the_model_folder_are_not_read(self):
+        outside = self.file("secret.png", png(4, 4))
+        inner = self.root / "models" / "m.glb"
+        (inner.parent / "sub").mkdir(parents=True)
+        (inner.parent / "link.png").symlink_to(outside)
+        for uri in ("../secret.png", str(outside), "file://" + str(outside), "%2e%2e/secret.png",
+                    "C:\\secret.png", "link.png", "/dev/zero", "sub"):
+            with self.subTest(uri=uri):
+                self.file("models/m.glb", glb(model(images=[{"uri": uri}], textures=[{"source": 0}])))
+                output = self.run_check(2, inner)
+                self.assertIn("external file", output)
+                self.assertNotIn("texture_side", output)
+
     def test_data_uri_and_webp_fallback(self):
         def uri(data):
             return {"uri": "data:image/x;base64," + base64.b64encode(data).decode()}

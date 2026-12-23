@@ -20,6 +20,7 @@ Budget file (unknown keys are rejected, so that a typing error cannot switch a c
                           width * height * 4 bytes over every level, halving (rounded down,
                           at least 1) down to 1 x 1
     file_bytes            size of the file, plus the external files a .glb refers to
+                          (read only from the folder of the .glb and below)
 
 With EXT_mesh_gpu_instancing a surface counts as one draw and its triangles once per instance.
 A limit that cannot apply to a picture (triangles, ...) is not checked for it.
@@ -165,8 +166,17 @@ def read_uri(path, uri):
     """Return the bytes of a data: URI or of an external file next to the model."""
     if uri.startswith("data:"):
         return base64.b64decode(uri.split(",", 1)[1], validate=True), 0
-    target = path.parent / unquote(uri)
+    # A model from elsewhere must not make the script read other files of this computer.
+    name = unquote(uri)
+    if ":" in name or "\\" in name:
+        raise Failure("external file must be a relative path next to the model: %s" % uri)
     try:
+        folder = path.parent.resolve()
+        target = (folder / name).resolve()
+        if not target.is_relative_to(folder):
+            raise Failure("external file lies outside the model's folder, not read: %s" % uri)
+        if not target.is_file():
+            raise Failure("external file is missing or not a regular file: %s" % uri)
         data = target.read_bytes()
     except (OSError, ValueError):
         raise Failure("external file is missing or unreadable: %s" % uri)

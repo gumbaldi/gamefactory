@@ -13,6 +13,7 @@ Read the target game’s `.gamefactory/project.md` and `.gamefactory/settings.md
 
 - For requests such as “check this,” “what could be better?” or a review only, provide findings without changing project files. Use an isolated copy for imports, builds or saves that write files, or stick to read-only analysis.
 - For requests to improve, optimize or implement a specific change, make and test the relevant changes. Respect explicit limits on areas, work packages and counts. For open-ended optimization, first resolve one well-supported bottleneck end to end.
+- For a large rework, first agree on vision, concept and roadmap with `../game-factory/references/concept.md` if available.
 - For focused work, examine the affected gameplay sequence directly. For a broad review, follow the loop from entry through the first important decision to success, failure and retry.
 
 ## Establish a baseline

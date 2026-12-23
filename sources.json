@@ -10,7 +10,9 @@
         "CHANGELOG.md",
         "skills/disciplines",
         "skills/genres/fps-shooter",
-        "skills/godot"
+        "skills/godot",
+        "skills/workflows/game-docs",
+        "skills/workflows/prototype-fast"
       ],
       "stored": [
         {
@@ -43,13 +45,32 @@
         }
       ],
       "status": "stored",
-      "use": "Specialist guides for sound mixing, hit feedback, level design, performance work and shooters, kept unchanged. The other skills are watched for ideas only.",
+      "use": "Specialist guides for sound mixing, hit feedback, level design, performance work and shooters, kept unchanged. Ideas from game-docs and prototype-fast (one short design document, one round of questions, keep and stop signals before a test) are rewritten in the concept guide. The other skills are watched for ideas only.",
       "used_in": [
         "skills/game-factory/SKILL.md",
         "skills/game-factory/references/tools.md",
         "skills/game-factory/references/design.md",
         "skills/game-factory/references/experience.md",
-        "skills/game-factory/references/audio-production.md"
+        "skills/game-factory/references/audio-production.md",
+        "skills/game-factory/references/concept.md"
+      ]
+    },
+    {
+      "id": "donchitos-game-studios",
+      "repository": "https://github.com/Donchitos/Claude-Code-Game-Studios",
+      "license": "MIT",
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "reviewed": "2026-12-23",
+      "watch": [
+        ".claude/docs/templates/game-concept.md",
+        ".claude/skills/vertical-slice",
+        ".claude/skills/scope-check"
+      ],
+      "stored": [],
+      "status": "adapted",
+      "use": "Ideas only: principles that settle disputes and what a game is not, a sample in final quality that also measures effort, comparing the scope with the concept after a milestone.",
+      "used_in": [
+        "skills/game-factory/references/concept.md"
       ]
     },
     {

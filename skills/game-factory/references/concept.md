@@ -1,0 +1,117 @@
+# From vision to roadmap
+
+Use this when a game project starts or changes its size or direction. It ends in one short document: vision, concept, checked list, risks and roadmap. Copy the [template](concept-template.md). A small change (a fix, one asset, one tuning value) needs none of this.
+
+## Choose the situation
+
+| Situation | First step | Write | Leave out |
+|---|---|---|---|
+| New game from an idea | Vision | The whole document | The look at an existing game |
+| Prototype, experiment or jam | Name the one question and the time limit | Short vision, checklist in grouped rows, one test, one to three milestones; in a jam, its rules (deadline, allowed assets, how to submit) and an early trial submission | Sample in final quality, release beyond the submission, anything the question does not need |
+| Large addition to a working game | Play the part it touches | What the addition serves, the points it changes, its risks and milestones | A new vision: check the addition against the existing one |
+| Rework of an existing or unfinished game | Honest look | The whole document, with what stays | Features for their own sake |
+| Taking over an unknown project | Build and start it, then the honest look | What is there, what was intended (from files), open points, first milestone: a safe change and its check | New features until the user has set the direction |
+| Port to another device or engine | Run the original and list what it does | What must stay equal, what may change; input, screen, performance, saves, store rules; a test on the target first | Redesign, unless the target forces it |
+| Finishing and release | Play from a fresh start to the end | What is missing to ship, what gets cut, release and support | New ideas: they go to the later list |
+
+If two fit, take the one with the wider scope. Add to an existing concept or plan in its own form instead of writing a second one.
+
+## Honest look at an existing game
+
+Do this before vision and concept. Play it from the normal start as a new player would. If you cannot run it, say so and ask the user or a tester to report. Note with evidence:
+
+- what works and **stays**,
+- what is weak, and what the player notices,
+- what blocks further work (does not build, no way to test, missing sources or rights).
+
+What the code intends and what a player experiences are separate findings. A cause you have not observed is a guess: mark it and test it. If players already stop or complain, first find where and why, from reports or by watching one or two. For a rework, say for each existing part: keep, change or cut.
+
+## Vision
+
+Half a page, before any feature list. If the idea has no core loop yet, propose two or three in a sentence each and let the cheapest test choose.
+
+- **Experience** in one sentence: what the player does and feels.
+- **For whom**, on what occasion.
+- **Why this game:** its unique points. Compare each with similar games you actually know or have looked at; otherwise write "not compared". A project for fun or learning needs no market claim.
+- **Three to five guiding principles.** Each settles a real dispute ("short turns over deep systems"). "Fun" settles nothing.
+- **What the game is not.**
+- **Mood and look** in a few references, and what is taken from each.
+- **What matters most to the user** (a fun project, learning, release, income) and how success will be recognized.
+- **What the user decides personally.**
+
+## Concept checklist
+
+Give every point a state: **decided**, **open until** a named milestone, or **not needed** because of a stated reason. Skip none silently; points with the same reason may share a line. Read a linked guide only when its point is open or risky.
+
+| Point | Question | If forgotten | Deeper |
+|---|---|---|---|
+| **Experience** | | | |
+| 1 Core loop | What does the player do again and again, and why once more? | Features without a game | [design](design.md#game-mechanics) |
+| 2 Goals and progress | What is the player working toward, and what changes on the way? | Players drift off | [progression](progression.md) |
+| 3 Difficulty | How does it grow, what does failure cost, who may ease it? | Walls or boredom | [design](design.md#encounter-design) |
+| 4 Story | How much is there, and how does it reach the player? | Late rewrites, unpayable scenes | [story](story.md) |
+| 5 First minutes and session | What happens in the first minutes? How long is a session, where can one stop? | Players leave before the good part | [design](design.md#level-design) |
+| **Presentation** | | | |
+| 6 Look | Which style can be produced for all content and runs on the weakest device? | Too heavy, too costly or needlessly plain | [art](art.md), [style and budgets](budgets.md#a-style-is-a-budget-decision) |
+| 7 Sound | What must be heard to play, what sets the mood, who makes it? | Silent or mismatched game | [audio](audio-production.md) |
+| 8 UI and readability | What must be readable at a glance, on the smallest screen? | Players cannot see what happens | [interaction](interaction.md) |
+| 9 Accessibility and languages | Which barriers are removed, which languages, how are texts stored? | Excluded players, texts fixed in pictures or code | [interaction](interaction.md) |
+| **Technology** | | | |
+| 10 Devices and input | Which devices and controls, which is the weakest? | Controls redesigned late | [interaction](interaction.md) |
+| 11 Engine and pipeline | Does the engine fit, and how does content get from tool to game? | Work that cannot be imported or repeated | [engine](engine.md) |
+| 12 Performance budgets | What are the limits, and where is there room to spare? | Stutter, long loading, or unused room | [budgets](budgets.md) |
+| 13 Saves | What is kept, when, and what happens after an update? | Lost progress | [saves](agents-and-saves.md#restore-a-consistent-world) |
+| 14 Online | Does anything go over a network? Who decides the state, who pays the server? | A rebuild of the simulation | [network](network.md) |
+| **Production** | | | |
+| 15 Content amount | How many of each kind, how is one made, how long does one take? | A game that never gets finished | [art](art.md) |
+| 16 Level size and structure | How large, in what order, filled with what? | Large empty spaces or repetition | [design](design.md#level-design) |
+| 17 Tests with people | Who plays it, when, and what is watched? | Only its makers understand it | [research](production.md#games-user-research), [bots](playtesting.md) |
+| 18 Rights | May we use every asset, font, name and service this way? | Removal or no release | [release](production.md#asset-management-and-release) |
+| 19 Release and support | Where does it appear, under which rules, who fixes it afterwards? | Rejected or abandoned release | [release](production.md#asset-management-and-release) |
+| 20 Time, money, tokens | How much of each is there, and what happens when it runs out? | Work stops halfway | [producer](production.md#producer-and-project-management) |
+
+## Check the points in pairs
+
+Each point can look fine alone. Check at least these pairs and write down every conflict with its choice:
+
+- Unique points and scope: can the thing that sets the game apart be built with point 20?
+- Look and engine, devices and budgets (6, 10, 11, 12).
+- Content amount and level size against each other and against time (15, 16, 20).
+- Online against simulation, saves and running costs (14, 1, 13, 20).
+- Session length against goals and save points (5, 2, 13).
+- Story against languages, sound and content amount (4, 9, 7, 15).
+- Devices and input against core loop and UI (10, 1, 8).
+
+## Riskiest assumptions
+
+Name at most three things that would sink the plan if false. **"Is it fun?"** (for a rework: does the change remove the weakness?) is one until people have played and shown it. For each, choose the cheapest test that could prove it wrong: a paper round, a prototype with placeholder shapes, a stress scene, one asset through the whole pipeline. Before testing, write what counts as **keep**, **change** or **stop**. Watch a person who was not told how to play; your own run shows only that it works. These tests are the first milestones. A failed test leads back to the concept or ends the project. Stopping in time is a result.
+
+## One part in final quality
+
+Before content is produced in series, make one small part as it shall ship (look, sound, controls, one stretch of play) on the weakest device. The user accepts it. Take the time it cost and correct the amounts in points 15, 16 and 20. Prototypes and jams skip this.
+
+## Roadmap
+
+An ordered list of milestones. Each has: the vision point it serves, the **playable or visible** result, what it depends on, acceptance, rough effort (marked as a guess), and **what is cut first**. Usual order: risk tests, sample in final quality, series production, finishing and release. Plan the far ones roughly.
+
+The roadmap says what a milestone needs. Break only the next one into work packages, in the project's own planning or task system. Keep no second task list here.
+
+## Along the way
+
+- A new idea is checked against vision and scope. By default it goes to the **later** list.
+- After each milestone look back briefly: what did we learn, what changes, what is cut, did the scope grow? Update states, risks and roadmap.
+- Record decisions with date and reason. Replace a decision openly instead of rewriting it.
+
+## Ask the user little
+
+Read what exists first. Then ask **one bundled round** of at most about six numbered questions, each with your recommendation, about direction only: what matters most, audience and device, time and money, what stays, what they decide personally. Fill in the rest yourself and mark it **(assumed)**. The user decides the direction: an assumption about it stays visible until confirmed, and nothing that is hard to undo is built on it. If no answer can be had, continue with the recommendations. Before content production, show the user the document and let them confirm or change the direction.
+
+## Keep it small
+
+For a small game: at most one page for vision and concept, one for the checklist. Risks, roadmap and lists follow, as short. A prototype or jam fits on one page altogether: experience, audience, one or two principles, the checklist in grouped rows, one test, the milestones. Leave out unique points, comparisons, later releases and support unless the question is about them. Leave out any heading you have nothing real to say under.
+
+The document lives in the game repository, in the project's documentation language, where the project keeps its plans.
+
+---
+
+Ideas partly adapted from [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) (`game-docs`, `prototype-fast`, Apache-2.0) and from the source `donchitos-game-studios` (MIT) in the repository's `sources.json`.
