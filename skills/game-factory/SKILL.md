@@ -17,7 +17,7 @@ Do this once per task, after the request is clear and before reading further; sw
 
 ## Pick the path
 
-- **Review or improve an existing game,** from one bug to an open-ended polish pass: follow [Improve an existing game](references/improve.md). A small, focused task needs only that page and what it links; skip the studio steps below.
+- **Review or improve an existing game,** from one bug to an open-ended polish pass: follow [Improve an existing game](references/improve.md). From a game-critic review implement [only what the user adopted](references/improve.md#work-from-a-review). A small, focused task needs only that page and what it links; skip the studio steps below.
 - **Look of the game** (art direction, style guide, HUD, menu, UI assets): follow [Design game visuals](references/visual.md).
 - **New game, large rework, or work for several specialists:** continue with step 1.
 

@@ -29,7 +29,7 @@ the matching entry and use the [template](FIELD_NOTES.md#recording-experience).
 
 ## Game criticism and benchmark
 
-[game-critic](skills/game-critic/SKILL.md) runs an [editorial team with ten perspectives](skills/game-critic/references/editorial.md). Graphics, audio and game feel get their own checks. The review explains what the game does well, where it misses its goals and which attempt is worth trying first. The [benchmark](skills/game-critic/references/benchmark.md) compares suitable rubrics under the same conditions. [Reading and sources](skills/game-critic/references/reading.md)
+[game-critic](skills/game-critic/SKILL.md) sends [three independent critics](skills/game-critic/references/editorial.md) into the game: a genre fan, a newcomer and a craft critic. The report shows strengths and weaknesses with evidence, keeps disagreement visible and ends with 0 to 10 points per tested category. You then [adopt, discuss or reject](skills/game-critic/references/decisions.md) each finding, and game-factory implements only what you adopted. The [benchmark](skills/game-critic/references/benchmark.md) compares suitable rubrics under the same conditions. [Reading and sources](skills/game-critic/references/reading.md)
 
 - `$game-critic Review the opening. What should we preserve and what should we change first?`
 - `$game-critic Benchmark the first round and save the record to reviews/start.json in the game repository.`
@@ -66,7 +66,7 @@ The [voice catalog](skills/game-voice-production/references/voice-catalog.md) do
 
 ### Project documentation and technical checks
 
-The skills read two optional pages in the respective game repository when needed. `.gamefactory/project.md` leads to the responsible modules, local rules and checks. `.gamefactory/settings.md` holds the game's own settings for the skills, such as which image generation to use. The game's `AGENTS.md` stays the only entry point and needs one short hint to the folder. The [documentation rules](skills/game-factory/references/documentation.md) describe when the pages are updated. They also describe how project knowledge is kept in a short state page, an index and one page per thing, so that each specialist reads only what the task needs, and `check_docs.py` finds dead links and pages nobody reaches.
+The skills read two optional pages in the respective game repository when needed. `.gamefactory/project.md` leads to the responsible modules, local rules and checks. `.gamefactory/settings.md` holds the game's own settings for the skills, such as which image generation to use. A review adds the private, untracked [`review-decisions.md`](skills/game-critic/references/decisions.md). The game's `AGENTS.md` stays the only entry point and needs one short hint to the folder. The [documentation rules](skills/game-factory/references/documentation.md) describe when the pages are updated. They also describe how project knowledge is kept in a short state page, an index and one page per thing, so that each specialist reads only what the task needs, and `check_docs.py` finds dead links and pages nobody reaches.
 
 | Question | Guide |
 |---|---|
