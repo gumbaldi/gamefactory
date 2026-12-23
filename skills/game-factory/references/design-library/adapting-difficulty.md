@@ -2,7 +2,7 @@
 
 **Problem:** Weak players stall, strong ones coast, and a mode picked at the start fits neither.
 
-**Use when:** Trouble is measurable. Not for competition, rankings or one-solution puzzles. First: [what may adapt](adapting-rules.md). Fixed modes: [difficulty](../../../game-improve/references/balance.md).
+**Use when:** Trouble is measurable. Not for competition, rankings or one-solution puzzles. First: [what may adapt](adapting-rules.md). Fixed modes: [difficulty](../balance.md).
 
 **How:** Take the most open way that works.
 

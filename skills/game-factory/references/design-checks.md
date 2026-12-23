@@ -23,7 +23,7 @@ Use these questions as heuristics. Choose them to suit the audience, genre and i
 ## Further checks
 
 - [Difficulty and fairness](balance.md) for multiple modes, combat, puzzles or unusual dropout patterns.
-- [Story and quest logic](story.md) for narrative events, dialogue, missions or choices.
+- [Story and quest logic](story-paths.md) for narrative events, dialogue, missions or choices.
 - [World and graphics](world.md) for atmosphere, visual guidance and rendering defects.
 
 For a full review, consider every area present in the game. State which sections you actually played and the most important gaps. Your own run cannot establish how much players enjoy the game or how easily newcomers understand it.

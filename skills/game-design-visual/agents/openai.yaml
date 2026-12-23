@@ -1,4 +1,0 @@
-interface:
-  display_name: "Game Visual Design"
-  short_description: "Design and review game art, HUDs and menus"
-  default_prompt: "Use $game-design-visual to develop a visual concept for this game and show it before implementation."

@@ -1,6 +1,6 @@
 ---
 name: game-factory
-description: Assemble and lead a game studio as Game Director. Use for staffing, assigning multiple specialists to the same role, dividing work, direct collaboration, specialist approvals, prototyping, cross-disciplinary production with subagents through in-game acceptance, to start a new game or plan a large rework with vision, concept and roadmap, also to make a new 3D model for a game from reference pictures, and to plan deployment, maintenance and security of a game that runs on a server. For standalone reviews use game-critic.
+description: Make, improve and lead games as Game Director with a studio of specialists. Use to start a new game or plan a large rework (vision, concept, roadmap); to analyze, fix or polish an existing game (core loop, balance, difficulty, story and plot holes, level and world design, visual defects, UI, controls, sound, performance); for art direction, style guides, HUDs, menus, UI assets and new 3D models from reference pictures; to staff and coordinate subagents through in-game acceptance; and to plan deployment, maintenance and security of server games. For journalistic reviews and benchmarks use game-critic.
 ---
 
 # Lead Gamefactory
@@ -14,6 +14,12 @@ Do this once per task, after the request is clear and before reading further; sw
 - **It fits, or the task is small:** start without a word about it.
 - **Clearly too high or too low:** say in two or three sentences what you run on, what you recommend and why, and ask whether to go on anyway. Add the request as one sentence to paste, in case the user prefers to switch and start again. On yes, go on and do not ask again for this task.
 - **Model or effort not visible to you:** do not guess. Name the recommended level in one line and continue; ask only if the task is a new concept or a large rework.
+
+## Pick the path
+
+- **Review or improve an existing game,** from one bug to an open-ended polish pass: follow [Improve an existing game](references/improve.md). A small, focused task needs only that page and what it links; skip the studio steps below.
+- **Look of the game** (art direction, style guide, HUD, menu, UI assets): follow [Design game visuals](references/visual.md).
+- **New game, large rework, or work for several specialists:** continue with step 1.
 
 ## 1. Identify the playable moment
 
@@ -50,7 +56,7 @@ Briefly state each agent's assignment, dependencies, deliverable, write access, 
 
 - Large files, also temporary ones such as takes, renders and downloads, go to the [storage place the user chose](references/documentation.md#put-large-files-in-the-storage-place). Pass it on in assignments that produce them. Before a series of slow renders or generated media, measure one piece and [extrapolate](references/production.md#long-computations).
 - Select the relevant section of [Tools by role](references/tools.md) for each assignment. For modeling, materials, rigging, and export, also use the [Blender workshop](references/blender.md). Before a new 3D model or a change to one, choose the path in [Reference pictures and handover](references/reference-art.md#choose-the-path). Give specialists precise paths and sections. Have them try the method on a small sample and justify a specialist decision using the result.
-- For visual design and production, explicitly instruct Art and UI/UX to read and apply game-design-visual when available. Use game-improve for targeted improvements and game-critic for independent criticism. Resolve paths from installed skills or neighboring skill folders. Follow project-specific rules and skills. If an optional skill is missing, use the relevant specialist sections and report the gap. A specialist skill grants no additional scope or permissions.
+- For visual design and production, explicitly instruct Art and UI/UX to read and apply [visual design](references/visual.md). Give targeted improvements [the improvement workflow](references/improve.md). Use game-critic for independent criticism. Resolve paths from installed skills or neighboring skill folders. Follow project-specific rules and skills. If an optional skill is missing, use the relevant specialist sections and report the gap. A specialist skill grants no additional scope or permissions.
 - Before you start the first agent, read [Studio collaboration](references/team.md): what costs money, model choice and running the team. Agents that depend on each other get its [rules for everyone](references/team.md#rules-for-everyone), the roster with addresses and the agreed interface before they start, and then exchange questions and results directly.
 
 ### Select a technical guide by risk

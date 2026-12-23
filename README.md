@@ -54,7 +54,7 @@ The skills name no models, only the *cheapest*, *middle* and *strongest* class o
 
 The strongest class does not need to run the whole session; single hard questions go to it. On a small subscription this matters most, because the Game Director runs longest. The Game Director compares its own level with the task at the start. If it is clearly too high or too low, it says so and asks once whether to go on anyway. It chooses the model and effort of each team member by task. What was compared: [field notes](FIELD_NOTES.md#tested--level-of-the-game-director). OpenAI's classes follow its [model guide](https://learn.chatgpt.com/docs/model-selection) (read 2026-12-23).
 
-The [collaboration rules](skills/game-factory/references/team.md) cover direct messages, decisions of the Game Director, costs and the adoption of results. For the specialists there are [tool guides](skills/game-factory/references/tools.md) and a [Blender workshop](skills/game-factory/references/blender.md). For design tasks, graphics and UI/UX use the available skill game-design-visual.
+The [collaboration rules](skills/game-factory/references/team.md) cover direct messages, decisions of the Game Director, costs and the adoption of results. For the specialists there are [tool guides](skills/game-factory/references/tools.md) and a [Blender workshop](skills/game-factory/references/blender.md). For design tasks, graphics and UI/UX use [visual design](skills/game-factory/references/visual.md).
 
 ### Reusable voices
 
@@ -126,27 +126,13 @@ python3 tools/setup.py where sfx-skill                   # folder and variables 
 - You need Git, Python 3.9 or newer, and for most tools Python 3.10 or newer with pip. `ace-step` also needs a C++ compiler and `make`; `moss-sound` needs Python 3.12 and about 11 GB of free memory.
 - Tried on Linux x86-64. `ace-step` and `moss-sound` are set up for Linux x86-64 only. For `music-skill` on macOS install FluidSynth with a package manager first; Windows and macOS are not tried.
 
-## Improve an existing game
+## Improve an existing game or give it a style
 
-Call the [game-improve skill](skills/game-improve/SKILL.md) in the game project.
-It uses [playtests](skills/game-improve/references/playtests.md) for gameplay,
-controls, graphics, sound, performance and saved progress.
-The overall review also includes [game design](skills/game-improve/references/game-design.md),
-[story and quest logic](skills/game-improve/references/story.md),
-[difficulty levels](skills/game-improve/references/balance.md) and
-[game world and graphics defects](skills/game-improve/references/world.md).
+Both are part of game-factory. See [Improve an existing game](skills/game-factory/references/improve.md) and [Design game visuals](skills/game-factory/references/visual.md). The [styleguide template](templates/STYLEGUIDE.md) belongs in the game repository, filled in.
 
-- `$game-improve Review the opening and prioritize the biggest issues. Report only.`
-- `$game-improve Improve enemy readability in the first level. Preserve the style and difficulty. Compare before and after.`
-
-For style consistency and UI, see the [visual review](skills/game-improve/references/design.md).
-
-## Give the game a visual style
-
-[game-design-visual](skills/game-design-visual/SKILL.md) supports design and implementation. The [styleguide template](templates/STYLEGUIDE.md) belongs in the game repository, filled in.
-
-- `$game-design-visual Design two HUD alternatives for the same combat scene. Show only the preview first.`
-- `$game-design-visual Implement the approved menu and test focus and disabled options.`
+- `$game-factory Review the opening and prioritize the biggest issues. Report only.`
+- `$game-factory Improve enemy readability in the first level. Preserve the style and difficulty. Compare before and after.`
+- `$game-factory Design two HUD alternatives for the same combat scene. Show only the preview first.`
 
 ## Local setup
 
@@ -158,6 +144,4 @@ mkdir -p ~/.codex/skills
 ln -sT "$PWD/skills/game-critic" ~/.codex/skills/game-critic
 ln -sT "$PWD/skills/game-factory" ~/.codex/skills/game-factory
 ln -sT "$PWD/skills/game-voice-production" ~/.codex/skills/game-voice-production
-ln -sT "$PWD/skills/game-improve" ~/.codex/skills/game-improve
-ln -sT "$PWD/skills/game-design-visual" ~/.codex/skills/game-design-visual
 ```

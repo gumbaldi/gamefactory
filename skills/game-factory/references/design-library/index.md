@@ -124,5 +124,5 @@ For a whole game or a mix of genres: what carries it, first blocks, a cheap firs
 - Telegraphs, escape options, breathers, spawn tables, reset rules: [Encounter design](../design.md#encounter-design)
 - Lag, prediction, reconnect: [Network and multiplayer](../network.md)
 - Generated routes, progression across sessions, economy: [Procedural levels, progression and economies](../progression.md)
-- Believable places: [World and graphics](../../../game-improve/references/world.md)
-- Difficulty modes: [Difficulty modes and fairness](../../../game-improve/references/balance.md)
+- Believable places: [World and graphics](../world.md)
+- Difficulty modes: [Difficulty modes and fairness](../balance.md)

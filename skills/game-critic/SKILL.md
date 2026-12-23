@@ -1,6 +1,6 @@
 ---
 name: game-critic
-description: Review games as a games journalist, explain strengths and weaknesses, recommend improvements, and compare builds in a repeatable benchmark. Use for a critique, review, second opinion, score, or reassessment. For targeted fixes and implementation use game-improve.
+description: Review games as a games journalist, explain strengths and weaknesses, recommend improvements, and compare builds in a repeatable benchmark. Use for a critique, review, second opinion, score, or reassessment. For targeted fixes and implementation use game-factory.
 ---
 
 # Lead a game review

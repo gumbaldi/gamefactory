@@ -1,6 +1,6 @@
 # Story check: does it hold together, and does the player get it?
 
-Use this before voices, cutscenes and levels are produced, again after each larger story change, and when someone says the story feels like a pile of ideas. It checks a story as a player receives it. For writing scenes use [playable drama](story.md), for alternative paths and saved state the story guide of game-improve.
+Use this before voices, cutscenes and levels are produced, again after each larger story change, and when someone says the story feels like a pile of ideas. It checks a story as a player receives it. For writing scenes use [playable drama](story.md), for alternative paths and saved state [story paths](story-paths.md).
 
 Writers know the intention, so they read it into the text. A plan can be convincing while the game never says the decisive sentence. Therefore check what the game delivers, not what the documents claim.
 
