@@ -131,12 +131,12 @@ codex exec --skip-git-repo-check -s workspace-write -m gpt-6-luna -c model_reaso
 - Model names change. Pick the cheapest model of the installed version that can call the image tool, and set it in the call.
 - The pictures count against the subscription of that agent. Ask its owner first.
 
-## Build a car from a model sheet, twice
+## Build a car from a model sheet, three times
 
 - **Test bench** – 2026-12-23, Blender 4.5.18 without a graphics card, Godot 4.7.2
   with a software renderer. One 1950s cruiser, 5.6 m, from a chosen three-quarter
   view, a model sheet and a fact sheet. Limits: 15,000 triangles, 8 surfaces, one
-  1024 px texture set. Both builds by the same cheaper model, one agent each.
+  1024 px texture set. The first two builds by the same cheaper model, one agent each.
 - **First build** – Assembled from separate pieces, five rounds, about 13 minutes. Size,
   parts and budget passed (14,288 triangles) and the design was recognizable. An
   independent look still found a hole and a ragged seam at the headlight brow, loose
@@ -151,6 +151,15 @@ codex exec --skip-git-repo-check -s workspace-write -m gpt-6-luna -c model_reaso
   expensive model. Which of the two helped more was not separated.
 - **Still weak** – Lid-like roof, dark undersides of the brows, a plain distant version.
   The Compatibility renderer showed the car brighter and more saturated than Forward+.
+- **Third build, smallest model** – Same assignment as the second build, one agent on the
+  smallest available model at high effort. Two rounds on the bare body and four on
+  details, 12,492 triangles, 7 surfaces. Size, parts and budget passed again. It looked
+  clearly worse: a bulbous nose, a black panel instead of the grille, no window
+  frames, ragged color edges. It also produced more output than the second build
+  (about 189,000 against 120,000 tokens), so the lower price per token bought little.
+  For a shaped main object the middle model was the better value. One run each.
+- **Checks passed, picture failed** – All scripts accepted this third car. A person or a
+  stronger model must look at the pictures before acceptance.
 - **Where it ends** – One object, one design. No frame times, no real web export. The
   project owner called the second car clearly good, after seeing it on one page with
   the first build and an earlier trial without references.
