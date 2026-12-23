@@ -19,14 +19,14 @@ IT operations is asked at the concept: where does the game run, which data does 
 
 ## The operations page
 
-Copy the [template](operations-template.md) into the game as `docs/operations.md`, unless the project has its own form. It holds the inventory, the exact commands and the patch routine, for an agent that does not have these skills. Link it from the game's entry point (`AGENTS.md` or the file it already uses) with a line such as "Deployment, updates and security fixes: `docs/operations.md`". Without this link the one-sentence request does not work. Run every command once on the real host, or mark it as not run.
+Copy the [template](operations-template.md) into the game as `docs/operations.md`, unless the project has its own form. It holds the inventory, the exact commands and the patch routine, for an agent that does not have these skills. Link it from the game's entry point (`AGENTS.md` or the file it already uses) with a line such as "Deployment, updates and security fixes: `docs/operations.md`". Without this link the one-sentence request does not work. Try every command once on a separate test copy with its own name, port and data, or mark it as not run. On the live host, start, restore, stop and roll back only with the owner's permission.
 
 ## Deploy
 
 - **One command** builds and starts everything. A Compose file is the default for one host. A game does not need a cluster. Keep to common Compose features, so that rootless engines (Podman, rootless Docker) can run it too.
 - **Configuration and secrets** come from outside the image: environment variables or mounted files. Never put a secret into the image, a build argument or the repository. List the names of the secrets on the page, not their values.
-- **TLS** (encrypted HTTPS and WSS) ends at a reverse proxy in front. Publish the game port only to the proxy, for example `127.0.0.1:8080:8080`. A published port can get past the host firewall.
-- **Health check:** a cheap request that fails when the game cannot serve players. Put it in the Compose file: some engines ignore it in an image. An engine restarts a container that exits, not necessarily an unhealthy one, so someone must look.
+- **TLS** (encrypted HTTPS and WSS) ends at a reverse proxy in front. Publish the game port only to the proxy, for example `127.0.0.1:8080:8080`. A published port can get past the host firewall. Docker before version 28 can also expose a port bound to `127.0.0.1` to the local network. A proxy that runs in a container shares a container network with the game instead.
+- **Health check:** a cheap request that fails when the game cannot serve players. Put it in the Compose file: some engines ignore it in an image. An engine restarts a container that exits, not necessarily an unhealthy one, so someone must look. Check that the game comes back after a restart of the host: rootless Podman needs its `podman-restart` service and a user session that stays active.
 - **Logs** go to standard output, without secrets and with as little about players as possible. Limit their size.
 - **Data** lives in a named volume, never in the container. Back it up before every change that touches it and keep a copy on another machine. A backup counts only after one restore has been tried.
 - **Rollback:** give every release its own image tag and keep the previous one. New data formats must stay readable by the previous version, or the rollback needs the backup.

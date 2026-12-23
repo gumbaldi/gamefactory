@@ -152,8 +152,8 @@ codex exec --skip-git-repo-check -s workspace-write -m gpt-6-luna -c model_reaso
 - **Still weak** – Lid-like roof, dark undersides of the brows, a plain distant version.
   The Compatibility renderer showed the car brighter and more saturated than Forward+.
 - **Where it ends** – One object, one design. No frame times, no real web export. The
-  project owner was already pleased with the pictures of the first build. A verdict
-  against an earlier trial without references is still open.
+  project owner called the second car clearly good, after seeing it on one page with
+  the first build and an earlier trial without references.
 
 ## Patch a game server with one sentence
 
@@ -169,6 +169,9 @@ codex exec --skip-git-repo-check -s workspace-write -m gpt-6-luna -c model_reaso
   sees. The rest was judged not reachable or waits for a new base image.
 - **What was unclear** – Which release line to choose, what to do with unreachable
   findings, which scanner, whether to commit, what triggers the next check. The
-  template now answers these. The corrected template was not run again.
+  template now answers these. A later review found
+  that its upgrade commands could succeed without changing anything, and that an agent
+  on the live host could have replaced the game unasked. Both are corrected. The
+  corrected template was not run again as a whole.
 - **Where it ends** – One small server, no public host, no reverse proxy, limits for
   memory and processes not verified. Real Docker was not used.
