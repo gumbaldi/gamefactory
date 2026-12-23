@@ -13,6 +13,6 @@
 
 **Check in play:** Compare earnings per minute of playing on and of dying at once repeatedly; fail if dying wins. Fail if a full profile needs no decisions or an empty one cannot advance.
 
-**Fails when:** The next unlock is a grind gate. Advise against login rewards and paid permanent strength.
+**Fails when:** The next unlock is a grind gate.
 
 **Source:** [Greg Kasavin on Hades](https://www.tomsguide.com/features/hades-exclusive-interview-supergiant) (knowledge and a stronger character together reach farther); [Hanjo92's roguelike guide](https://github.com/Hanjo92/roguelike-game-designer-skill/blob/360533660b7f16c68aeeb3cb59ebedc58ed623b3/references/meta-progression-unlocks.md) (fast deaths, fresh and full profiles), read 2026-12-23.

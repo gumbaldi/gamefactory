@@ -1,6 +1,6 @@
 # Power against challenge
 
-**Problem:** Late fights are trivial or a slog.
+**Problem:** Late fights or tasks are trivial or a slog.
 
 **Use when:** Both strength and opposition grow. Not where only skill grows.
 
@@ -9,7 +9,7 @@
 1. Pick two felt measures, such as hits to win and hits survived.
 2. Take their range from a stretch that plays well.
 3. Table them at several points for weakest, typical and strongest likely build.
-4. Vary it: harder in a new region, easier as power arrives, then a peak. Old foes show growth.
+4. Vary it: harder in a new region, easier as power arrives, then a peak. Old obstacles show growth.
 
 Skill grows too, so equal numbers feel easier later.
 

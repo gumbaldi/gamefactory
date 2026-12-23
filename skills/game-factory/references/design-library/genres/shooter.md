@@ -6,6 +6,6 @@
 
 **Usually without:** Movement puzzles, timetables, clue chains.
 
-**Typical mistakes:** Weapons that differ only in numbers. One best spot. Damage tuned before the distances exist. Hits from enemies the player cannot notice.
+**Typical mistakes:** Weapons that differ only in numbers. One best spot. Fights at a flat rate ([Pressure and calm](../pressure-and-calm.md)). Damage tuned before the distances exist. Hits from enemies the player cannot notice.
 
 **First test:** One grey room, two weapons, two enemy kinds. Does the player change position and weapon?

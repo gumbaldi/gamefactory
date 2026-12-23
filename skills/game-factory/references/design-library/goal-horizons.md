@@ -18,6 +18,6 @@
 
 **Check in play:** Stop testers midway and ask what they want next and later. Fail on one answer or "more of the same".
 
-**Fails when:** Errand lists replace wanting. Daily quests and streaks make play an appointment: let progress wait for the player.
+**Fails when:** Errand lists replace wanting.
 
-**Source:** [Daniel Cook, Loops and Arcs](https://lostgarden.com/2012/04/30/loops-and-arcs/) (loops at several levels); [Ian Schreiber](https://gamebalanceconcepts.wordpress.com/2010/08/18/level-7-advancement-progression-and-pacing/) (interleave kinds of reward); [Zagal et al.](https://gup.ub.gu.se/file/101018) (appointments as a dark pattern), read 2026-12-23. Table: own reasoning, untested.
+**Source:** [Daniel Cook, Loops and Arcs](https://lostgarden.com/2012/04/30/loops-and-arcs/) (loops at several levels); [Ian Schreiber](https://gamebalanceconcepts.wordpress.com/2010/08/18/level-7-advancement-progression-and-pacing/) (interleave kinds of reward), read 2026-12-23. Table: own reasoning, untested.

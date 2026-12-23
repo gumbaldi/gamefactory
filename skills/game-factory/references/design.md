@@ -20,7 +20,7 @@ Check large areas for emptiness. A decision is a moment that changes what the pl
 
 ## Encounter design
 
-Arrange enemy roles, telegraphs, cover, escape options, and breathers in the blockout. Use a spawn table, timeline, and replay. Give AI and gameplay programmers triggers with reset rules. Test a slow approach, an aggressive one, and an interrupted attempt. Explain what players could perceive and avoid before taking a hit. For shooter fights and weapon numbers use the [stored shooter guide](tools.md#game-design).
+Arrange enemy roles, telegraphs, cover, escape options, and breathers in the blockout. Use a spawn table, timeline, and replay. Give AI and gameplay programmers triggers with reset rules. Test a slow approach, an aggressive one, and an interrupted attempt. Explain what players could perceive and avoid before taking a hit. For warnings, turns and positions use [Readable intention](design-library/readable-intention.md), [Taking turns](design-library/taking-turns.md) and [Fight positions](design-library/fight-positions.md). For shooter fights and weapon numbers use the [stored shooter guide](tools.md#game-design).
 
 ## Narrative design and storytelling
 

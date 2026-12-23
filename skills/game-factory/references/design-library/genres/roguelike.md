@@ -2,7 +2,7 @@
 
 **Carried by:** Making the best of what this run offers, with knowledge that outlasts it.
 
-**Start with:** [What a run leaves behind](../between-runs.md), [Unlocks](../unlocks.md), [Getting going again](../after-failure.md), [A reason to play again](../replay.md). Seeds, turns and sight: the [stored roguelike guide](../index.md#covered-elsewhere).
+**Start with:** [What a run leaves behind](../between-runs.md), [Unlocks](../unlocks.md), [Getting going again](../after-failure.md), [A reason to play again](../replay.md). Generated places or rewards: [Levels, tasks and rewards from parts](../assembled-content.md). Seeds, turns and sight: the [stored roguelike guide](../index.md#covered-elsewhere).
 
 **Usually without:** Reloading a save, a fixed order of places.
 

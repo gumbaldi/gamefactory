@@ -12,7 +12,6 @@
 - Let players meet the obstacle before its solution, so a find reads as one.
 - A near miss gets a reply that names what is off. Accept other ways that make sense.
 - Offer hints on request, one step per request: where to look, what matters, what to do. The last one solves it.
-- Humor in replies only if the project wants it, and never instead of the information.
 
 **Check in play:** Let a tester think aloud. Fail if the answer needs a meaning or fact the game never showed, or a sensible try gets a stock refusal.
 

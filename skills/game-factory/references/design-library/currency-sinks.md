@@ -15,6 +15,6 @@
 
 **Check in play:** Per third of the game, for the most direct and most thorough player, count spending moments with nothing or everything affordable; fail above your limit. Ask testers what they save for.
 
-**Fails when:** Scarcity is the point, or uses are only fees. Shortages that money removes are pay to skip: don't.
+**Fails when:** Scarcity is the point, or uses are only fees.
 
-**Source:** [Daniel Cook, Value Chains](https://lostgarden.com/2021/12/12/value-chains/) (worth comes from use; farmed income swamps fixed and repeatable sinks in ongoing games); [Zagal et al.](https://gup.ub.gu.se/file/101018) (pay to skip), read 2026-12-23. The count: own reasoning, only calculated.
+**Source:** [Daniel Cook, Value Chains](https://lostgarden.com/2021/12/12/value-chains/) (worth comes from use; farmed income swamps fixed and repeatable sinks in ongoing games), read 2026-12-23. The count: own reasoning, only calculated.

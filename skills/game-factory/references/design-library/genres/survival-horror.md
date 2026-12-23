@@ -2,7 +2,7 @@
 
 **Carried by:** Too little of something and choosing what to risk for it. Horror also: what the player cannot see or control.
 
-**Start with:** [Currency that gets spent](../currency-sinks.md) (materials too), [Goals near and far](../goal-horizons.md), [Getting going again](../after-failure.md). Watchful threats: [Alarm and calm again](../alarm-levels.md). Needs and recipes: the [stored survival guide](../index.md#covered-elsewhere).
+**Start with:** [Currency that gets spent](../currency-sinks.md) (materials too), [Goals near and far](../goal-horizons.md), [Getting going again](../after-failure.md). Threats that come and go: [Pressure and calm](../pressure-and-calm.md); watchful ones: [Alarm and calm again](../alarm-levels.md). Needs and recipes: the [stored survival guide](../index.md#covered-elsewhere).
 
 **Usually without:** A steady power fantasy. Horror often needs no crafting; crafting often needs no horror.
 

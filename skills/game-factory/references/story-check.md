@@ -1,4 +1,4 @@
-# Story check: does it hold together, does the player get it, is it funny?
+# Story check: does it hold together, and does the player get it?
 
 Use this before voices, cutscenes and levels are produced, again after each larger story change, and when someone says the story feels like a pile of ideas. It checks a story as a player receives it. For writing scenes use [playable drama](story.md), for alternative paths and saved state the story guide of game-improve.
 
@@ -55,33 +55,17 @@ Check that every clue is used, every announced task is kept, and the main charac
 
 Prefer the smallest repair in this order: say the missing sentence earlier, give an existing object or person the job, remove a detour, and only then add something new.
 
-## 5. Check jokes and allusions one by one
-
-Nonsense is welcome when it follows rules the player can learn. Go through the jokes and write down only those that fail one of these points, with one better line or a cut.
-
-- **Prepared.** The listener knows the person, the rule or the expectation that the joke breaks. A punch line about someone nobody has met falls flat.
-- **Specific.** It fits this person in this situation. If any other character could say it anywhere, it is filler.
-- **Short, with the surprise at the end.** No explanation afterwards.
-- **Taken seriously.** Absurd events work better when the people in them behave consistently.
-- **Growing.** A running joke changes or escalates each time and stops before it wears out.
-- **Playable.** The best place is something the player causes, sees coming or can try. Lines that repeat need variants and a pause.
-- **Not in the way.** A joke never hides a needed fact or an instruction.
-
-An allusion must work for players who do not recognize it: the scene has its own purpose and its own joke. Those who do recognize it get a bonus. A story that follows a list of references instead of a cause needs step 4 again. Use own names and designs; how close they may come to the original is the owner's decision and can be a legal question. Do not remove a tribute without asking the owner.
-
-**Writing jokes as an agent.** Language models tend to repeat familiar jokes and to explain convincingly why a weak one is funny ([study of an older model, 2023](https://aclanthology.org/2023.wassa-1.29)). So start from the contradiction in the person or situation, not from a pun. Write several clearly different versions, drop the first obvious ones, read them aloud in the scene, keep one or none. Few good jokes beat a constant stream. Never report that something *is* funny; say why it could work and who still has to laugh.
-
-## 6. Report
+## 5. Report
 
 Write for someone who knows neither code nor plans. Judge honestly, praise what carries.
 
 1. The core in one sentence, and whether the player learns it in time.
 2. Per station: what the player sees and does, what was meant, what they probably understand, with a verdict: clear, half clear, unclear. Show the pictures if there are any.
 3. The core facts with the places that carry them, the broken links of the chain, and the worst gaps with their location. Each gets the smallest repair, with the exact line where a line is missing.
-4. Allusions with their source and whether the scene works without it. Jokes that carry and jokes that do not, quoted, with the reason.
+4. Whether the intended tone comes across, with the scenes where it breaks.
 5. The story in about six sentences as it would run after the repairs.
 6. What you did not play, hear or test, and the decisions left to the owner.
 
-## 7. Ask people
+## 6. Ask people
 
-Whether it is understood and funny is decided by people who did not make it. Two or three are enough to find the big gaps. Let them play or read without help and without saying what the story is about. Note where they laugh, frown or skip, then ask: Tell me the story in three sentences. What did the main character want, and the opponent? Which moment do you remember? Where were you lost? Do not explain and do not ask leading questions. If several miss the same fact, change the game, not the explanation. Record only answers that were really given.
+Whether it is understood and has the intended effect is decided by people who did not make it. Two or three are enough to find the big gaps. Let them play or read without help and without saying what the story is about. Note where they react, frown or skip, then ask: Tell me the story in three sentences. What did the main character want, and the opponent? Which moment do you remember? Where were you lost? Do not explain and do not ask leading questions. If several miss the same fact, change the game, not the explanation. Record only answers that were really given.

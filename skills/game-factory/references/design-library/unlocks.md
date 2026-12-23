@@ -16,6 +16,6 @@
 
 **Check in play:** Compare choices in alike situations before and after. Fail if nothing changes or the old option is never chosen.
 
-**Fails when:** Trade-offs are so even that nothing feels gained. Selling a way past trouble the game made is pay to skip: don't.
+**Fails when:** Trade-offs are so even that nothing feels gained.
 
-**Source:** [Ian Schreiber](https://gamebalanceconcepts.wordpress.com/2010/08/18/level-7-advancement-progression-and-pacing/) (spacing new abilities); [Hanjo92's roguelike guide](https://github.com/Hanjo92/roguelike-game-designer-skill/blob/360533660b7f16c68aeeb3cb59ebedc58ed623b3/references/meta-progression-unlocks.md) (pool dilution); [Zagal et al.](https://gup.ub.gu.se/file/101018) (pay to skip), read 2026-12-23. Table: own reasoning, untested.
+**Source:** [Ian Schreiber](https://gamebalanceconcepts.wordpress.com/2010/08/18/level-7-advancement-progression-and-pacing/) (spacing new abilities); [Hanjo92's roguelike guide](https://github.com/Hanjo92/roguelike-game-designer-skill/blob/360533660b7f16c68aeeb3cb59ebedc58ed623b3/references/meta-progression-unlocks.md) (pool dilution), read 2026-12-23. Table: own reasoning, untested.

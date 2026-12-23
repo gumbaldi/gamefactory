@@ -2,7 +2,7 @@
 
 **Problem:** One start is better, a base is never or always taken, or one spot decides every fight.
 
-**Use when:** Players hold sites and move groups. Without bases, use the last two columns.
+**Use when:** Players hold sites and move groups. Without bases, use the last two columns. Single prizes: [contested places](contested-places.md).
 
 **How:** On the [connection map](connection-map.md), fill one row per site and player.
 

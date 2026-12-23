@@ -279,3 +279,20 @@ Limits: facts and timing only, simple scripted players, nobody played it, so whe
 ## Puzzle chart checked on paper (2026-12-23)
 
 An invented chain of eleven steps with one planted dead end and one planted linear stretch, played through every order by a throwaway script. Counting how few steps are open at once was useless: in some order every step is at times the only one. Asking what a player stuck on a step can still solve found the stretch and passed the sound variant, but only after pickups and optional steps were left out. The [block](skills/game-factory/references/design-library/puzzle-chain.md) has that rule. Limits: the chart's maker planted the faults, which steps count as a mere pickup is judgment, and nobody played it.
+
+## Whole library compared blind (2026-12-23)
+
+Two new briefs, a village that builds by day and defends by night, and a railway strategy game for two, were each solved twice with and twice without the [design library](skills/game-factory/references/design-library/index.md), its genre cards and the guides stored with it. Same rules as in the first comparison: fresh agents with the same model and effort, briefs and criteria fixed before the last blocks were written, two judges with a stronger model, unmarked pairs in opposite order. A pair on which the judges disagree is a tie.
+
+| Pair (both judges, of 48) | With library | Without | Result |
+|---|---|---|---|
+| Village 1 | 42 | 36 | with |
+| Village 2 | 42 | 38 | with |
+| Railway 1 | 40 | 37 | with |
+| Railway 2 | 39 | 36 | tie, judges disagreed |
+
+- Gains lay in decisions and in how the systems fit together. Two plans without the library had a better curve over time or a better late goal.
+- Figures were no longer a weakness, but one plan with the library left the most obvious route without a price.
+- For the mixed game the agents opened 18 and 20 library pages, index included, for the strategy game eight each. The cost was 72,000 to 79,000 tokens against 62,000. The index now sets a limit for whole games. A cheap agent asked afterwards for a mixed whole game named five; it did not write the plan.
+
+Limits: agents judged on paper, small margins (one to four points per judge), one kind of model, nobody played anything.

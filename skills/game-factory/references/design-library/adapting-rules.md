@@ -17,6 +17,6 @@
 
 **Check in play:** Replay a logged run: any other choice fails. Fail if the log cannot say why something happened. Empty the candidates and push values to their limits: the fallback must run. Switched off, the game must still be finishable.
 
-**Fails when:** Nobody notices the variation, or it contradicts the story. Players learn the trigger and perform it, or feel the win was handed to them.
+**Fails when:** Nobody notices the variation, or it contradicts what the game has told. Players learn the trigger and perform it, or feel the win was handed to them.
 
 **Source:** [Kate Compton](https://galaxykate0.tumblr.com/post/139774965871/so-you-want-to-build-a-generator) (different numbers can look alike), read 2026-12-23. The rest: own reasoning; replay simulated only.

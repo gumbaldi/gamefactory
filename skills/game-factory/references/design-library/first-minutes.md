@@ -17,6 +17,6 @@
 
 **Check in play:** Watch a newcomer without helping. Time first action and first own decision. Fail if they need explaining or cannot name their goal.
 
-**Fails when:** A slow, moody opening is intended. Offers, sign-ups or login rewards before play: advise against them.
+**Fails when:** A slow, moody opening is intended. Offers or sign-ups before play delay the first decision.
 
 **Source:** [George Fan's Plants vs. Zombies talk, reported](https://gamedeveloper.com/design/gdc-2012-10-tutorial-tips-from-i-plants-vs-zombies-i-creator-george-fan) (do rather than read; money only after ten levels; tips for those going wrong), read 2026-12-23. Table: own reasoning, untested.

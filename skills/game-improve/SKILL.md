@@ -24,13 +24,13 @@ Read the target game’s `.gamefactory/project.md` and `.gamefactory/settings.md
 
 ## Assess game design
 
-For broad reviews, open-ended improvements and design questions, read [game design checks](references/game-design.md). First examine the experience the game promises and the behavior its rules actually reward. Follow the main loop beyond the first repetition. Choose further checks to suit the genre and brief. For purely technical tasks, focus on affected properties of the game.
+For broad reviews, open-ended improvements and design questions, read [game design checks](references/game-design.md). First examine the experience the game promises and the behavior its rules actually reward. Follow the main loop beyond the first repetition. Choose further checks to suit the genre and brief. For a design problem you find, take the matching blocks from the [design library](../game-factory/references/design-library/index.md) if available. For purely technical tasks, focus on affected properties of the game.
 
 Record what already works and why it matters. Ground design criticism in an observed situation, the player decision it affects and a testable alternative. If the only issue is a matter of taste, propose a playtest before changing a mechanic.
 
 For a full review, cover every applicable area. For targeted requests, go directly to the relevant checks.
 
-- [Story and quest logic](references/story.md) for contradictions, character knowledge and alternative paths. When players cannot follow the story or its humor falls flat, use the story check in `../game-factory/references/story-check.md` if available.
+- [Story and quest logic](references/story.md) for contradictions, character knowledge and alternative paths. When players cannot follow the story, use the story check in `../game-factory/references/story-check.md` if available.
 - [Difficulty modes](references/balance.md) for mode comparisons, learning curves, fairness and the costs of defeat.
 - [World and graphics](references/world.md) for believable details, environmental reactions and visual troubleshooting in the running game.
 - [Visual design](references/design.md) for style consistency, UI, iconography and comparison with approved concepts.
