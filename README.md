@@ -85,7 +85,32 @@ python3 tools/check_sources.py
 2. **Take over.** Replace a stored copy completely with the new version and never edit it. Our additions belong in our own guides. Rewrite single ideas briefly in our own words and name the source there.
 3. **Record.** Set `commit` and `reviewed` in the register, also when you took nothing over. Update `status`, `use` and `used_in`. Then run the command and `python3 -m unittest discover -s tests` again.
 
-In the register, `stored` marks an unchanged copy, `adapted` ideas in our own guides, and `planned` a source that was read but is not used yet. `NOT CHECKED` means that nothing is known about news there.
+In the register, `stored` marks an unchanged copy, `adapted` ideas in our own guides, `setup` a tool that the setup installs on request, and `planned` a source that was read but is not used yet. `NOT CHECKED` means that nothing is known about news there.
+
+## Large outside tools
+
+Some outside skills and local sound generators bring gigabytes of sound banks, recordings, models or programs (up to about 13 GB each). [tools/setup.py](tools/setup.py) installs them into a folder of your choice, also on another drive. They are not linked into the skill folders: the [audio guide](skills/game-factory/references/tools.md#installed-outside-tools) reads them on demand.
+
+```bash
+python3 tools/setup.py list                              # tools, sizes, what is installed
+python3 tools/setup.py path /mnt/data/gamefactory        # choose the storage place (example)
+python3 tools/setup.py install sfx-skill                 # shows size, target and free space
+python3 tools/setup.py install sfx-skill --yes           # installs the smallest set
+python3 tools/setup.py install sfx-skill --variant recordings --yes   # later: add field recordings
+python3 tools/setup.py where sfx-skill                   # folder and variables to use it
+```
+
+- Start small. The default of each skill is its smallest useful set; add more when a task needs it. `install sfx-skill --variant recordings` adds field recordings, `install music-skill --add orchestra` adds single sound banks or a group, `--variant full` adds them all. What is already there is used again.
+- Installing can take several minutes, longer for large sets, and can run in the background.
+- `path --tool NAME FOLDER` gives one tool its own place. The choice is kept in `~/.config/gamefactory/tools.json` (or the file that `GAMEFACTORY_SETUP_CONFIG` names), never in this repository.
+- Nothing is installed, moved or removed without `--yes`. `install NAME --variant V` picks another set; `list` shows them, with the sizes counted at install (`list --measure` counts again).
+- `update NAME` moves to the version that `sources.json` now records, keeps unchanged data and leaves the old version in use if it fails. If only settings of a tool changed, nothing is downloaded or built again. News from upstream are only reported by `check_sources.py`.
+- `move NAME FOLDER` moves without downloading again; if it is interrupted, repeat it. `remove NAME` deletes only what the setup created.
+- The drive or folder has another path now (for example a new drive letter): `path --tool NAME FOLDER` with the new path finds the installation again.
+- The settings file also records the Python each tool uses. If it is gone, `install NAME --python PATH --yes` names another; with another Python version, the Python packages are built again.
+- Everything large, downloads and caches included, stays in the chosen place. The settings file stays in your home folder, and Git uses the system's temporary folder for a moment, because it cannot work on a Windows drive seen from WSL (Windows Subsystem for Linux).
+- You need Git, Python 3.9 or newer, and for most tools Python 3.10 or newer with pip. `ace-step` also needs a C++ compiler and `make`; `moss-sound` needs Python 3.12 and about 11 GB of free memory.
+- Tried on Linux x86-64. `ace-step` and `moss-sound` are set up for Linux x86-64 only. For `music-skill` on macOS install FluidSynth with a package manager first; Windows and macOS are not tried.
 
 ## Improve an existing game
 

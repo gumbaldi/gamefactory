@@ -131,12 +131,12 @@ codex exec --skip-git-repo-check -s workspace-write -m gpt-6-luna -c model_reaso
 - Model names change. Pick the cheapest model of the installed version that can call the image tool, and set it in the call.
 - The pictures count against the subscription of that agent. Ask its owner first.
 
-## Build a car from a model sheet, twice
+## Build a car from a model sheet, three times
 
 - **Test bench** – 2026-12-23, Blender 4.5.18 without a graphics card, Godot 4.7.2
   with a software renderer. One 1950s cruiser, 5.6 m, from a chosen three-quarter
   view, a model sheet and a fact sheet. Limits: 15,000 triangles, 8 surfaces, one
-  1024 px texture set. Both builds by the same cheaper model, one agent each.
+  1024 px texture set. The first two builds by the same cheaper model, one agent each.
 - **First build** – Assembled from separate pieces, five rounds, about 13 minutes. Size,
   parts and budget passed (14,288 triangles) and the design was recognizable. An
   independent look still found a hole and a ragged seam at the headlight brow, loose
@@ -151,6 +151,15 @@ codex exec --skip-git-repo-check -s workspace-write -m gpt-6-luna -c model_reaso
   expensive model. Which of the two helped more was not separated.
 - **Still weak** – Lid-like roof, dark undersides of the brows, a plain distant version.
   The Compatibility renderer showed the car brighter and more saturated than Forward+.
+- **Third build, smallest model** – Same assignment as the second build, one agent on the
+  smallest available model at high effort. Two rounds on the bare body and four on
+  details, 12,492 triangles, 7 surfaces. Size, parts and budget passed again. It looked
+  clearly worse: a bulbous nose, a black panel instead of the grille, no window
+  frames, ragged color edges. It also produced more output than the second build
+  (about 189,000 against 120,000 tokens), so the lower price per token bought little.
+  For a shaped main object the middle model was the better value. One run each.
+- **Checks passed, picture failed** – All scripts accepted this third car. A person or a
+  stronger model must look at the pictures before acceptance.
 - **Where it ends** – One object, one design. No frame times, no real web export. The
   project owner called the second car clearly good, after seeing it on one page with
   the first build and an earlier trial without references.
@@ -175,3 +184,50 @@ codex exec --skip-git-repo-check -s workspace-write -m gpt-6-luna -c model_reaso
   corrected template was not run again as a whole.
 - **Where it ends** – One small server, no public host, no reverse proxy, limits for
   memory and processes not verified. Real Docker was not used.
+
+## Read a planned story blind
+
+- **Test bench** – 2026-12-23. The planned story of one comic shooter, reduced to what
+  a player gets: first only the required route without cutscenes, then optional
+  objects and cutscenes. A cheaper model at high effort knew neither plans nor game.
+- **Finding** – It retold who the opponent is and what they want, but not three facts the
+  author had thought secured: why the hero travels on, how the injury happened, and what
+  the marriages pay for. The author, a stronger model, had just repaired the plan for
+  exactly this and still missed them. One sentence each closed the gaps.
+- **Also useful** – "What is the simplest way to the same goal" and "therefore or and then"
+  exposed detours. Comparing optional content with the required route found a discovery
+  that an optional photo gives away.
+- **Where it ends** – One story, one reader, all stations in one file, so not truly blind.
+  The project had chosen to tell its story in play; other styles were not tried.
+  The repaired story was not read again. Whether people understand it or laugh is open.
+
+## Sound tools under WSL2 on 2026-12-23
+
+AlmaLinux 9 under WSL2 (Windows Subsystem for Linux), x86_64, 16 logical cores, 15 GB of
+memory, no graphics card for computing. Every tool was installed with `tools/setup.py` into a
+folder on a Windows drive.
+
+| Tool | On disk | One result | Peak memory |
+|---|---|---|---|
+| `sfx-skill` with recordings | 4.7 GB | a 2 s gate from one field recording | not measured |
+| `music-skill`, all banks | 9.8 GB | 8 bars with piano, bass, drums and a Surge XT lead | 0.5 GB |
+| `ace-step` | 5.8 GB | 20 s of combat music from a description | 4.1 GB |
+| `moss-sound` | 12.7 GB | 3 s of a gate from a description, 30 steps | 10.2 GB |
+
+Peak and loudness of each file were measured; nothing was silent. `ace-step` writes its result
+at full scale. Nobody has judged by ear whether any of it sounds good. The two generators are
+much slower than the two script tools.
+
+- **A Windows drive** cannot set file permissions. Git cannot create a repository there and
+  CMake cannot configure there, so the setup uses the temporary folder for both. The
+  generators load their models from it without trouble.
+- **Where installing spends its time** on such a drive: the sound banks of `music-skill` are
+  downloaded, unpacked and checked one after another, and programs made of many small files
+  (Python packages, FluidSynth, synthesizer presets) are slow to write there. Building on the
+  Linux disk and moving the result would need that room on the Linux disk, so it was left so.
+- **Older Linux libraries** – the Surge XT plugin needs a newer C++ library than this system
+  has. The setup puts a newer copy next to the tool only, not into the system.
+- **A display server that does not answer** let Surge XT wait forever while loading, although
+  it draws nothing. `DISPLAY=none`, which the setup prints for this tool, avoids the wait.
+- **An assembler older than the processor** could not build `ace-step` with processor-specific
+  instructions. The portable build (`GGML_NATIVE=OFF`) works and is probably slower.

@@ -225,6 +225,129 @@
       "used_in": [
         "skills/game-factory/references/operations.md"
       ]
+    },
+    {
+      "id": "sfx-skill",
+      "repository": "https://github.com/owoevan-dev/sfx-skill",
+      "license": "MIT",
+      "commit": "c28bc08c4242a95b73c959f5f8fca47b953f7ab7",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "skills/sound-effects",
+        "CHANGELOG.md",
+        "THIRD_PARTY_NOTICES.md"
+      ],
+      "stored": [],
+      "status": "setup",
+      "use": "Sound effects skill, installed on request by tools/setup.py and read from there. Watched: the skill with its download addresses and checksums, the change log and third-party notices.",
+      "used_in": [
+        "tools/tools.json",
+        "skills/game-factory/references/tools.md",
+        "skills/game-factory/references/audio-production.md"
+      ]
+    },
+    {
+      "id": "music-skill",
+      "repository": "https://github.com/owoevan-dev/music-skill",
+      "license": "MIT; its Surge XT and VST3 host scripts are GPL-3.0-or-later",
+      "commit": "a1ac2f3688aad82f15b09450b843ba782cbcf656",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "skills/music-production",
+        "CHANGELOG.md",
+        "THIRD_PARTY.md"
+      ],
+      "stored": [],
+      "status": "setup",
+      "use": "Music production skill, installed on request by tools/setup.py and read from there. Watched: the skill with its download locks (programs, sound banks), the change log and third-party notices.",
+      "used_in": [
+        "tools/tools.json",
+        "skills/game-factory/references/tools.md",
+        "skills/game-factory/references/audio-production.md"
+      ]
+    },
+    {
+      "id": "ace-step",
+      "repository": "https://github.com/ServeurpersoCom/acestep.cpp",
+      "license": "MIT",
+      "commit": "dea01b490beb0a58dfd6d4b8d37bfb8392236176",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "src",
+        "tools",
+        "CMakeLists.txt",
+        "docs"
+      ],
+      "stored": [],
+      "status": "setup",
+      "use": "C++ port of the ACE-Step 1.5 music model, built from source by tools/setup.py. Its submodule is the authors' fork of ggml (MIT, https://github.com/ServeurpersoCom/ggml), pinned by this commit.",
+      "used_in": [
+        "tools/tools.json",
+        "skills/game-factory/references/tools.md",
+        "skills/game-factory/references/audio-production.md"
+      ]
+    },
+    {
+      "id": "ace-step-weights",
+      "repository": "https://huggingface.co/Serveurperso/ACE-Step-1.5-GGUF",
+      "license": "MIT",
+      "commit": "666ac70204440867d8c01ba4b119cc79c95b370a",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "README.md",
+        "Qwen3-Embedding-0.6B-Q8_0.gguf",
+        "acestep-5Hz-lm-1.7B-Q8_0.gguf",
+        "acestep-v15-turbo-Q8_0.gguf",
+        "vae-BF16.gguf"
+      ],
+      "stored": [],
+      "status": "setup",
+      "use": "ACE-Step 1.5 weights in GGUF form (base model ACE-Step/Ace-Step1.5, MIT). The setup fetches four files with recorded SHA-256.",
+      "used_in": [
+        "tools/tools.json",
+        "skills/game-factory/references/tools.md",
+        "skills/game-factory/references/audio-production.md"
+      ]
+    },
+    {
+      "id": "moss-sound",
+      "repository": "https://github.com/OpenMOSS/MOSS-TTS",
+      "license": "Apache-2.0",
+      "commit": "6d24d68d3cb785c9ce8b627e18e1ae83c162c7f0",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "moss_soundeffect_v2"
+      ],
+      "stored": [],
+      "status": "setup",
+      "use": "Model code of MOSS-SoundEffect 2.0, run through tools/runners/moss_sound.py.",
+      "used_in": [
+        "tools/tools.json",
+        "skills/game-factory/references/tools.md",
+        "skills/game-factory/references/audio-production.md"
+      ]
+    },
+    {
+      "id": "moss-sound-weights",
+      "repository": "https://huggingface.co/OpenMOSS-Team/MOSS-SoundEffect-v2.0",
+      "license": "Apache-2.0",
+      "commit": "517659da401f2702565ddafda9379efc7ccfc6ab",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "README.md",
+        "model_index.json",
+        "transformer",
+        "vae",
+        "text_encoder"
+      ],
+      "stored": [],
+      "status": "setup",
+      "use": "MOSS-SoundEffect 2.0 weights, each file fetched with a recorded SHA-256.",
+      "used_in": [
+        "tools/tools.json",
+        "skills/game-factory/references/tools.md",
+        "skills/game-factory/references/audio-production.md"
+      ]
     }
   ]
 }
