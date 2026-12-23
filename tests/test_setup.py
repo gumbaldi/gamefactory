@@ -1,15 +1,20 @@
 """Check tools/setup.py with a small made-up tool from a local repository, without a network."""
 import hashlib
+import http.server
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "tools/setup.py"
+sys.path.insert(0, str(ROOT / "tools"))
+import setup  # noqa: E402
 
 # The made-up tool: its setup step notes that it ran, keeps data and writes a configuration that
 # holds an absolute path. FAKE_FAIL stands for a lost connection, a file BROKEN for a bad release.
@@ -49,6 +54,37 @@ os.chmod = os.fchmod = os.utime = refuse
 sys.argv = sys.argv[1:]
 runpy.run_path(sys.argv[0], run_name="__main__")
 """
+
+
+# Stands for a step that is cut off: runs the setup with one of its functions replaced.
+PATCHED = """
+import sys; sys.path.insert(0, sys.argv.pop(1)); import setup
+def cut(*args, **kwargs):
+    raise OSError("cut")
+exec(sys.argv.pop(1))
+sys.exit(setup.main(sys.argv[2:]))
+"""
+# Stands for a nearly full drive: FREE bytes are left.
+FULL = """
+import os, runpy, shutil, sys
+real = shutil.disk_usage
+shutil.disk_usage = lambda path: real(path)._replace(free=int(os.environ["FREE"]))
+sys.argv = sys.argv[1:]
+runpy.run_path(sys.argv[0], run_name="__main__")
+"""
+
+
+def patched(code):
+    return ["-c", PATCHED, str(ROOT / "tools"), code]
+
+
+def other_python():
+    """A Python of another minor version than this one, or None."""
+    for name in ("python3.12", "python3.13", "python3.11", "python3.10"):
+        path = shutil.which(name)
+        if path and name != "python%d.%d" % sys.version_info[:2] \
+                and not subprocess.run([path, "-c", ""], capture_output=True).returncode:
+            return path
 
 
 def size(peak=0.001, **more):
@@ -218,6 +254,7 @@ class SetupTests(unittest.TestCase):
         self.assertTrue(self.version().exists())
         self.assertIn("my notes.txt", self.setup_tool(0, "remove", "fake", "--yes"))
         self.assertEqual([p.name for p in self.tool.iterdir()], ["my notes.txt"])
+        self.assertIn("move your files away", self.setup_tool(1, "install", "fake", "--yes"))
 
     def test_foreign_folder_is_left_alone(self):
         self.tool.mkdir()
@@ -521,6 +558,242 @@ class SetupTests(unittest.TestCase):
         self.setup_tool(0, "path", self.store)
         self.assertIn("incomplete", self.setup_tool(1, "install", "fake", "--variant", "big", "--yes"))
         self.assertTrue((self.tool / "cache" / "fetched" / "archive").exists())
+
+
+    def second_drive(self):
+        if not (os.path.isdir("/dev/shm")
+                and os.stat("/dev/shm").st_dev != os.stat(tempfile.gettempdir()).st_dev):
+            self.skipTest("needs a second drive")
+        folder = tempfile.TemporaryDirectory(dir="/dev/shm")
+        self.addCleanup(folder.cleanup)
+        return Path(folder.name).resolve()
+
+    @unittest.skipIf(os.name == "nt", "needs a shell script")
+    def test_a_program_with_a_lock_comes_from_the_lock_even_if_on_path(self):
+        micromamba = self.root / "micromamba"
+        micromamba.write_text('#!/bin/sh\nwhile [ "$1" != --prefix ]; do shift; done\n'
+                              'mkdir -p "$2/bin" "$2/lib" && : > "$2/bin/fluidsynth" && : > "$2/lib/lib.so"\n')
+        data = json.loads((self.root / "tools.json").read_text())
+        data["micromamba"] = {setup.this_platform(): {
+            "url": micromamba.as_uri(), "sha256": hashlib.sha256(micromamba.read_bytes()).hexdigest()}}
+        data["tools"]["fake"]["programs"] = {"fluidsynth": {"conda": {setup.this_platform(): "lock.txt"}}}
+        data["tools"]["fake"]["steps"].append(
+            {"copy": {"from": "{runtime}/conda/lib", "files": ["lib.so"], "to": "{runtime}/lib"}})
+        (self.root / "tools.json").write_text(json.dumps(data))
+        (self.root / "bin").mkdir()
+        (self.root / "bin" / "fluidsynth").write_text("#!/bin/sh\n")
+        (self.root / "bin" / "fluidsynth").chmod(0o755)
+        self.setup_tool(0, "path", self.store)
+        self.setup_tool(0, "install", "fake", "--yes",
+                        PATH=str(self.root / "bin") + os.pathsep + os.environ["PATH"])
+        self.assertIn(str(self.version() / "runtime" / "conda"), self.marker()["active"]["programs"]["fluidsynth"])
+
+    def test_space_already_used_is_not_needed_again(self):
+        self.setup_tool(0, "path", self.store)
+        full = dict(wrapper=["-c", FULL], FREE="500000")
+        self.assertIn("not enough space", self.setup_tool(1, "install", "fake", "--yes", **full))
+        self.setup_tool(1, "install", "fake", "--yes", FAKE_FAIL="1")
+        (self.tool / "cache" / "fetched").write_bytes(b"x" * 2_000_000)
+        self.setup_tool(0, "install", "fake", "--yes", **full)
+        self.commit({"skill/SKILL.md": "new guide"})
+        self.register()
+        self.setup_tool(0, "update", "fake", "--yes", **full)
+
+    def check_interrupted_move(self, target, code):
+        self.install("--variant", "big")
+        self.setup_tool(1, "move", "fake", target, "--yes", wrapper=patched(code))
+        self.setup_tool(0, "move", "fake", target, "--yes")
+        self.check_moved(target)
+        self.assertNotIn("moving_from", self.marker())
+
+    def test_move_cut_off_before_the_settings_can_be_repeated(self):
+        self.check_interrupted_move(self.root / "new drive", "setup.settings = cut")
+
+    def test_move_cut_off_while_fitting_paths_can_be_repeated(self):
+        self.check_interrupted_move(self.root / "new drive", "setup.relocate = cut")
+
+    def test_copy_cut_off_in_the_middle_can_be_repeated(self):
+        self.check_interrupted_move(self.second_drive(), """
+real, count = setup.shutil.copyfile, []
+def some(*args):
+    count.append(1)
+    return real(*args) if len(count) < 4 else cut()
+setup.shutil.copyfile = some""")
+
+    def test_a_half_copy_is_never_taken_for_the_installation(self):
+        target = self.second_drive()
+        self.install("--variant", "big")
+        self.setup_tool(1, "move", "fake", target, "--yes", wrapper=patched("setup.shutil.copyfile = cut"))
+        self.store.rename(self.root / "unplugged")
+        self.assertIn("not whole", self.setup_tool(1, "move", "fake", target, "--yes"))
+        self.assertNotIn("Found", self.setup_tool(0, "path", "--tool", "fake", target))
+        self.setup_tool(1, "where", "fake")
+        self.assertNotIn("Nothing to do", self.setup_tool(0, "install", "fake", "--yes"))
+        self.assertNotIn("moving_from", (target / "fake" / "gamefactory-tool.json").read_text())
+
+    def test_move_to_another_drive_cut_off_while_fitting_paths_can_be_repeated(self):
+        self.check_interrupted_move(self.second_drive(), "setup.relocate = cut")
+
+    def test_move_to_another_drive_cut_off_while_deleting_can_be_repeated(self):
+        self.check_interrupted_move(self.second_drive(), "setup.remove_ours = cut")
+
+    def test_a_storage_place_with_a_new_path_is_found_again(self):
+        self.install("--variant", "big")
+        renamed = self.root / "other letter"
+        self.store.rename(renamed)
+        hint = "path --tool fake"
+        for command in (["install", "fake"], ["remove", "fake"], ["move", "fake", renamed]):
+            self.assertIn(hint, self.setup_tool(1, *command, "--yes"))
+        self.assertIn(hint, self.setup_tool(1, "where", "fake"))
+        self.assertIn("paths", self.setup_tool(0, "path", "--tool", "fake", renamed))
+        self.check_moved(renamed)
+
+    def test_a_new_place_replaces_one_that_cannot_be_reached(self):
+        self.install()
+        self.store.rename(self.root / "unplugged")
+        other = self.root / "other drive"
+        self.assertIn("nothing is deleted", self.setup_tool(0, "path", "--tool", "fake", other))
+        self.setup_tool(0, "install", "fake", "--yes")
+        self.assertTrue((other / "fake" / "versions").is_dir())
+
+    @unittest.skipIf(os.name == "nt", "needs symbolic links")
+    def test_a_vanished_python_is_replaced(self):
+        mine = self.root / "python3"
+        mine.symlink_to(sys.executable)
+        self.install("--python", mine)
+        self.assertIn("python: %s" % mine, self.setup_tool(0, "where", "fake"))
+        self.assertEqual(self.marker()["active"]["python_version"], "%d.%d" % sys.version_info[:2])
+        mine.unlink()
+        self.assertNotIn(str(mine), self.setup_tool(0, "where", "fake"))
+        self.setup_tool(0, "install", "fake", "--yes")
+        self.setup_tool(0, "install", "fake", "--yes", "--python", sys.executable)
+        self.assertIn("python: %s" % sys.executable, self.setup_tool(0, "where", "fake"))
+        self.assertEqual(self.log(), ["install"], "the same minor version builds nothing")
+
+    @unittest.skipUnless(other_python(), "needs a second Python version")
+    def test_another_python_version_builds_the_packages_again(self):
+        package = ("import sys; from pathlib import Path; p = Path(sys.argv[1]) / 'pylib'; "
+                   "p.mkdir(exist_ok=True); (p / ('%d.%d' % sys.version_info[:2])).touch()")
+        self.change(lambda tool: tool["steps"].append({"run": ["-c", package, "{data}"]}))
+        self.setup_tool(0, "path", self.store)
+        self.install()
+        other = other_python()
+        self.assertIn("built again", self.setup_tool(3, "install", "fake", "--python", other))
+        self.setup_tool(0, "update", "fake", "--yes", "--python", other)
+        version = self.marker()["active"]["python_version"]
+        self.assertNotEqual(version, "%d.%d" % sys.version_info[:2])
+        self.assertEqual([p.name for p in (self.version() / "data" / "pylib").iterdir()], [version])
+        self.assertIn("python: %s" % other, self.setup_tool(0, "where", "fake"))
+        self.assertIn("Nothing to do", self.setup_tool(0, "install", "fake", "--yes"))
+
+    def test_a_half_deleted_install_is_not_installed(self):
+        self.install("--variant", "big")
+        shutil.rmtree(self.version() / "data")
+        self.setup_tool(1, "where", "fake")
+        self.setup_tool(0, "install", "fake", "--yes")
+        self.assertTrue((self.version() / "data" / "library" / "sound-one").is_file())
+        shutil.rmtree(self.version() / "runtime")
+        self.assertIn("not installed yet", self.setup_tool(1, "install", "fake", "--yes", FAKE_FAIL="1"))
+        self.setup_tool(1, "where", "fake")
+        self.setup_tool(0, "install", "fake", "--yes")
+        self.assertIn("fake: big", self.setup_tool(0, "where", "fake"), "the repeat keeps the variant")
+
+    def test_an_interrupted_remove_is_not_installed(self):
+        self.install()
+        self.setup_tool(1, "remove", "fake", "--yes", wrapper=patched("setup.shutil.rmtree = cut"))
+        self.setup_tool(1, "where", "fake")
+        self.assertIn("unfinished", self.setup_tool(0, "list"))
+
+    def test_move_to_a_drive_without_permissions(self):
+        self.install()
+        target = self.root / "windows drive"
+        self.setup_tool(0, "move", "fake", target, "--yes", wrapper=["-c", NO_CHMOD])
+        self.tool = target / "fake"
+        shim = self.version() / "runtime" / "shim"
+        self.assertTrue((shim / "sitecustomize.py").is_file())
+        self.assertIn("PYTHONPATH=%s" % shim, self.setup_tool(0, "where", "fake"))
+
+    @unittest.skipIf(os.name == "nt", "needs a file lock")
+    def test_measuring_writes_nothing_while_a_setup_works(self):
+        import fcntl
+        self.install()
+        record = self.marker()
+        del record["active"]["size_gb"]
+        (self.tool / "gamefactory-tool.json").write_text(json.dumps(record))
+        with open(self.tool / "setup.lock", "a+") as handle:
+            fcntl.flock(handle, fcntl.LOCK_EX)
+            self.assertIn("another setup", self.setup_tool(0, "list", "--measure"))
+        self.assertEqual(self.marker(), record)
+
+    @unittest.skipIf(os.name == "nt", "needs a shell script")
+    def test_no_program_named_in_the_storage_folder_is_run(self):
+        self.install()
+        ran = self.root / "ran"
+        trap = self.tool / "python3"
+        trap.write_text('#!/bin/sh\ntouch "%s"\n' % ran)
+        trap.chmod(0o755)
+        marker = self.marker()
+        marker["active"]["python"] = str(trap)  # as an older installation, or a tampered drive
+        (self.tool / "gamefactory-tool.json").write_text(json.dumps(marker))
+        (self.root / "settings.json").write_text(json.dumps(
+            {"storage": str(self.store), "installed": {"fake": str(self.store)}}))
+        self.assertNotIn(str(trap), self.setup_tool(0, "where", "fake"))
+        self.setup_tool(0, "list")
+        self.setup_tool(0, "install", "fake", "--yes")
+        self.commit({"skill/SKILL.md": "new guide"})
+        self.register()
+        self.setup_tool(3, "update", "fake")
+        self.setup_tool(0, "update", "fake", "--yes")
+        self.assertFalse(ran.exists())
+
+    def test_a_smaller_variant_says_that_the_data_stays(self):
+        self.change(lambda tool: tool["variants"]["big"].update(disk_gb=2))
+        self.setup_tool(0, "path", self.store)
+        self.install("--variant", "big")
+        self.assertIn("stays on disk", self.setup_tool(3, "install", "fake", "--variant", "small"))
+
+
+class DownloadTests(unittest.TestCase):
+    def test_a_broken_connection_keeps_the_part(self):
+        data, cut = b"x" * 3_000_000, [True]
+
+        class Server(http.server.BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+
+            def do_GET(self):
+                start = int((self.headers.get("Range") or "bytes=0-")[6:-1])
+                self.send_response(206 if start else 200)
+                self.send_header("Content-Length", str(len(data) - start))
+                self.end_headers()
+                self.wfile.write(data[start:2_000_000] if cut else data[start:])
+
+        server = http.server.HTTPServer(("127.0.0.1", 0), Server)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        url = "http://127.0.0.1:%d/model" % server.server_port
+        with tempfile.TemporaryDirectory() as folder:
+            target, part = Path(folder) / "model", Path(folder) / "model.part"
+            with self.assertRaisesRegex(setup.Refused, "connection broke"):
+                setup.download(url, hashlib.sha256(data).hexdigest(), target)
+            self.assertEqual(part.stat().st_size, 2_000_000)
+            cut.clear()
+            setup.download(url, hashlib.sha256(data).hexdigest(), target)
+            self.assertEqual(target.read_bytes(), data)
+            target.unlink()
+            with self.assertRaisesRegex(setup.Refused, "checksum"):
+                setup.download(url, "0" * 64, target)
+            self.assertEqual(list(Path(folder).iterdir()), [])
+
+
+class RunnerTests(unittest.TestCase):
+    def test_moss_refuses_a_missing_output_folder_before_computing(self):
+        with tempfile.TemporaryDirectory() as folder:
+            result = subprocess.run([sys.executable, "-B", str(ROOT / "tools/runners/moss_sound.py"), "a door",
+                                     str(Path(folder) / "none" / "door.wav")], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("no such folder", result.stderr)
 
 
 class DefinitionTests(unittest.TestCase):

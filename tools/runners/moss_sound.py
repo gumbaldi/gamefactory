@@ -45,6 +45,8 @@ def main():
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--threads", type=int, default=min(12, os.cpu_count() or 1))
     args = parser.parse_args()
+    if not args.output.resolve().parent.is_dir():  # found out now, not after computing
+        parser.error("no such folder: %s" % args.output.parent)
 
     sys.stdout.reconfigure(line_buffering=True)  # show progress when the output goes to a file
     os.environ["HF_HUB_OFFLINE"] = "1"  # everything it needs was installed by the setup

@@ -105,7 +105,9 @@ python3 tools/setup.py where sfx-skill                   # folder and variables 
 - `path --tool NAME FOLDER` gives one tool its own place. The choice is kept in `~/.config/gamefactory/tools.json` (or the file that `GAMEFACTORY_SETUP_CONFIG` names), never in this repository.
 - Nothing is installed, moved or removed without `--yes`. `install NAME --variant V` picks another set; `list` shows them, with the sizes counted at install (`list --measure` counts again).
 - `update NAME` moves to the version that `sources.json` now records, keeps unchanged data and leaves the old version in use if it fails. If only settings of a tool changed, nothing is downloaded or built again. News from upstream are only reported by `check_sources.py`.
-- `move NAME FOLDER` moves without downloading again. `remove NAME` deletes only what the setup created.
+- `move NAME FOLDER` moves without downloading again; if it is interrupted, repeat it. `remove NAME` deletes only what the setup created.
+- The drive or folder has another path now (for example a new drive letter): `path --tool NAME FOLDER` with the new path finds the installation again.
+- The settings file also records the Python each tool uses. If it is gone, `install NAME --python PATH --yes` names another; with another Python version, the Python packages are built again.
 - Everything large, downloads and caches included, stays in the chosen place. The settings file stays in your home folder, and Git uses the system's temporary folder for a moment, because it cannot work on a Windows drive seen from WSL (Windows Subsystem for Linux).
 - You need Git, Python 3.9 or newer, and for most tools Python 3.10 or newer with pip. `ace-step` also needs a C++ compiler and `make`; `moss-sound` needs Python 3.12 and about 11 GB of free memory.
 - Tried on Linux x86-64. `ace-step` and `moss-sound` are set up for Linux x86-64 only. For `music-skill` on macOS install FluidSynth with a package manager first; Windows and macOS are not tried.

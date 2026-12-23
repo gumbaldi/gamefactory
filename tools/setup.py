@@ -17,6 +17,7 @@ import concurrent.futures
 import configparser
 import contextlib
 import hashlib
+import http.client
 import json
 import os
 from pathlib import Path
@@ -35,6 +36,7 @@ MARKER = "gamefactory-tool.json"
 MADE_BY = "gamefactory tools/setup.py"
 OURS = ("versions", "cache", "setup.lock", MARKER)
 CONFIG_ENV = "GAMEFACTORY_SETUP_CONFIG"
+GONE = "(drive not connected?); if it has another path now: setup.py path --tool %s FOLDER"
 # Written only where chmod fails, such as a Windows drive seen from WSL. Outside tools and pip
 # set permissions and file times; this ignores exactly that failure for files on the same drive.
 SHIM = '''import os
@@ -95,7 +97,7 @@ def write_json(path, value):
 
 def load_config():
     config = read_json(config_file(), {})
-    for key in ("places", "installed"):
+    for key in ("places", "installed", "python"):
         config.setdefault(key, {})
     return config
 
@@ -175,8 +177,8 @@ def marker_of(root, name):
     path = root / MARKER
     marker = None if is_link(path) or not path.is_file() else read_json(path)
     if not isinstance(marker, dict) or marker.get("made_by") != MADE_BY or marker.get("tool") != name:
-        raise Refused("%s was not made by this setup (no matching %s); it is left alone"
-                      % (root, MARKER))
+        raise Refused("%s was not made by this setup (no matching %s); it is left alone. If these are "
+                      "your own files left after a removal, move your files away and repeat" % (root, MARKER))
     if root == Path.home() or (root / ".git").exists():
         raise Refused("%s is the home folder or a repository; it is left alone" % root)
     for entry in OURS:
@@ -220,6 +222,12 @@ def keeps_permissions(folder):
             return False
 
 
+def add_shim(runtime):
+    (runtime / "shim").mkdir(exist_ok=True)
+    (runtime / "shim" / "sitecustomize.py").write_text(SHIM, encoding="utf-8")
+    return str(runtime / "shim")
+
+
 def make_executable(path):
     try:
         os.chmod(path, 0o755)
@@ -238,6 +246,8 @@ def clone(source, target, link):
         here.mkdir(parents=True, exist_ok=True)
         for name in folders + files:
             old, new = os.path.join(folder, name), here / name
+            if name == MARKER:  # the caller writes it
+                continue
             if is_link(old):
                 if not os.path.lexists(new):
                     os.symlink(os.readlink(old), new)
@@ -270,7 +280,8 @@ def relocate(folder, old, new):
         if isinstance(value, list):
             return [moved(item) for item in value]
         if isinstance(value, dict):
-            return {key: moved(item) for key, item in value.items()}
+            # The note of an unfinished move names the old place and stays.
+            return {key: item if key == "moving_from" else moved(item) for key, item in value.items()}
         return value
 
     for path in Path(folder).rglob("*.json"):
@@ -281,6 +292,32 @@ def relocate(folder, old, new):
                 continue
             if moved(value) != value:
                 write_json(path, moved(value))
+
+
+def built_in(record):
+    """The tool folder the paths of a record were written for."""
+    mark = os.sep + os.path.join("versions", record["version"]) + os.sep
+    return next((value.split(mark)[0] for value in record["env"].values() if mark in value), None)
+
+
+def settle(root, old):
+    """Fit an installation that now lies at `root` and was built at `old`: its paths, and the shim
+    where the drive keeps no permissions. It can be repeated; the marker loses the note of a move."""
+    if old and old != str(root):
+        relocate(root, old, str(root))
+    marker = read_json(root / MARKER)
+    record = marker["active"]
+    if record and not keeps_permissions(root):
+        shim = add_shim(root / "versions" / record["version"] / "runtime")
+        search = record["env"].get("PYTHONPATH", "").split(os.pathsep)
+        record["env"]["PYTHONPATH"] = os.pathsep.join([shim] + [p for p in search if p not in ("", shim)])
+        write_json(root / MARKER, marker)
+
+
+def forget_move(root):
+    marker = read_json(root / MARKER)
+    if marker.pop("moving_from", None):
+        write_json(root / MARKER, marker)
 
 
 def remove_ours(root):
@@ -386,13 +423,21 @@ def download(url, sha256, target):
     part = target.with_name(target.name + ".part")
     have = part.stat().st_size if part.is_file() else 0
     request = urllib.request.Request(url, headers={"Range": "bytes=%d-" % have} if have else {})
+    length = 0  # of the whole file, as announced
     try:
         with urllib.request.urlopen(request, timeout=120) as response:
-            with open(part, "ab" if response.getcode() == 206 else "wb") as handle:
+            resumed = response.getcode() == 206
+            if response.headers.get("Content-Length"):
+                length = int(response.headers["Content-Length"]) + (have if resumed else 0)
+            with open(part, "ab" if resumed else "wb") as handle:
                 shutil.copyfileobj(response, handle, 1 << 20)
     except urllib.error.HTTPError as error:
         if error.code != 416:  # 416: the part is already complete
             raise
+    except http.client.HTTPException as error:
+        raise Refused("the connection broke (%r): %s" % (error, url))
+    if part.stat().st_size < length:
+        raise Refused("the connection broke after %d of %d bytes: %s" % (part.stat().st_size, length, url))
     if sha256_of(part) != sha256:
         part.unlink()
         raise Refused("the download does not match its recorded checksum: " + url)
@@ -404,21 +449,43 @@ def this_platform():
     return "%s-%s" % (sys.platform.rstrip("0123456789"), {"amd64": "x86_64"}.get(machine, machine))
 
 
-def find_python(tool, wanted):
-    """A Python the tool can run on: the one named, this one, or one found on PATH."""
+def find_python(tool, wanted=None, minor=None, prefer=None):
+    """(path, "3.x") of a Python the tool can run on: the one named, else the preferred one, this one
+    or one on PATH, of the `minor` version its packages were built for. Only the user's command line,
+    settings file and PATH name programs here, never the storage folder."""
     least = tuple(tool.get("python", [3, 9]))
     below = tuple(tool.get("python_below", [4, 0]))  # pinned packages exist for some versions only
-    probe = "import sys%s; sys.exit(not %r <= sys.version_info[:2] < %r)" % (
+    probe = "import sys%s; v = sys.version_info[:2]; print('%%d.%%d' %% v); sys.exit(not %r <= v < %r)" % (
         ", pip" if tool.get("pip") else "", least, below)
-    names = [wanted] if wanted else [sys.executable, "python3.12", "python3.13",
-                                     "python3.11", "python3.10", "python3", "python"]
-    for name in names:
+    if wanted or minor and not least <= tuple(map(int, minor.split("."))) < below:
+        minor = None
+    names = [wanted] if wanted else [prefer, sys.executable, minor and "python" + minor, "python3.12",
+                                     "python3.13", "python3.11", "python3.10", "python3", "python"]
+    for name in filter(None, names):
         path = shutil.which(name)
-        if path and subprocess.run([path, "-c", probe], capture_output=True).returncode == 0:
-            return path
+        if path:
+            result = subprocess.run([path, "-c", probe], capture_output=True, text=True)
+            if result.returncode == 0 and minor in (None, result.stdout.strip()):
+                return path, result.stdout.strip()
+    if minor:
+        raise Refused("%s was built for Python %s, which was not found; install it, or name another "
+                      "with 'setup.py install %s --python PATH' (the packages are then built again)"
+                      % (tool["name"], minor, tool["name"]))
     raise Refused("%s needs Python %d.%d or newer%s%s; name one with --python"
                   % (tool["name"], *least, " and older than %d.%d" % below if "python_below" in tool else "",
                      " with pip" if tool.get("pip") else ""))
+
+
+def built_for(root, record):
+    """The Python minor version of an installation. Older records lack it: the file names of the
+    compiled packages say it."""
+    if record.get("python_version"):
+        return record["python_version"]
+    for _, _, files in os.walk(root / "versions" / record["version"] / "runtime" / "pylib"):
+        for name in files:
+            match = re.search(r"\.(?:cpython-|cp)3(\d+)-[\w-]+\.(?:so|pyd)$", name)
+            if match:
+                return "3." + match.group(1)
 
 
 def conda_environment(tool, lock, target, cache, env):
@@ -446,14 +513,15 @@ def programs(tool, paths, env):
                 raise Refused(name + " is missing from the installed Python packages")
             make_executable(matches[0])
             found[name] = str(matches[0])
+        elif this_platform() in how.get("conda", {}):
+            # Always then, also if PATH has the program: steps take libraries from this environment.
+            conda_environment(tool, how["conda"][this_platform()], paths["runtime"] / "conda",
+                              paths["cache"], env)
+            found[name] = str(paths["runtime"] / "conda" / "bin" / name)
         elif shutil.which(name):
             found[name] = shutil.which(name)
         else:
-            lock = how.get("conda", {}).get(this_platform())
-            if not lock:
-                raise Refused("install %s with your package manager, then repeat" % name)
-            conda_environment(tool, lock, paths["runtime"] / "conda", paths["cache"], env)
-            found[name] = str(paths["runtime"] / "conda" / "bin" / name)
+            raise Refused("install %s with your package manager, then repeat" % name)
     return found
 
 
@@ -536,11 +604,11 @@ def apply_settings(tool, root, record):
     record["settings"] = fingerprints(tool, record["variant"], add)[1]
 
 
-def build(tool, root, variant, add, active, python):
+def build(tool, root, variant, add, active, python, minor):
     """Make versions/<commit>-<variant> complete and return its record. The active version is not
     changed; its data is taken over as hard links."""
     definition, settings_digest = fingerprints(tool, variant, add)
-    version = "%s-%s-%s" % (tool["commit"][:12], variant, definition[:6])
+    version = "%s-%s-%s-py%s" % (tool["commit"][:12], variant, definition[:6], minor)
     vdir = root / "versions" / version
     previous = root / "versions" / active["version"] if active else None
     if previous == vdir:  # the active version is damaged: build it again in place
@@ -555,6 +623,9 @@ def build(tool, root, variant, add, active, python):
     fetch_code(tool["repository"], tool["commit"], paths["code"], tool.get("submodules", True))
     if previous and (previous / "data").is_dir():
         clone(previous / "data", paths["data"], link=True)
+        if built_for(root, active) not in (None, minor):  # its packages do not load: build them again
+            for packages in list(paths["data"].rglob("pylib")):
+                shutil.rmtree(packages)
         relocate(paths["data"], str(previous), str(vdir))
 
     cache = paths["cache"]
@@ -563,9 +634,7 @@ def build(tool, root, variant, add, active, python):
                PIP_DISABLE_PIP_VERSION_CHECK="1", PYTHONDONTWRITEBYTECODE="1")
     search = []
     if not keeps_permissions(paths["runtime"]):
-        (paths["runtime"] / "shim").mkdir()
-        (paths["runtime"] / "shim" / "sitecustomize.py").write_text(SHIM, encoding="utf-8")
-        search.append(str(paths["runtime"] / "shim"))
+        search.append(add_shim(paths["runtime"]))
     if tool.get("pip"):
         search.append(str(paths["runtime"] / "pylib"))
     env["PYTHONPATH"] = os.pathsep.join(search)
@@ -629,7 +698,7 @@ def build(tool, root, variant, add, active, python):
     shutil.rmtree(cache / "tmp", ignore_errors=True)
     if search:
         tool_env["PYTHONPATH"] = os.pathsep.join(search)
-    return {"version": version, "commit": tool["commit"], "variant": variant, "python": python,
+    return {"version": version, "commit": tool["commit"], "variant": variant, "python_version": minor,
             "definition": definition, "settings": settings_digest, "add": add, "programs": found,
             "env": tool_env, "once": once}
 
@@ -650,7 +719,12 @@ def installed(config, tool):
 
 
 def complete(root, record):
-    return bool(record) and (root / "versions" / record["version"] / "code").is_dir()
+    """Whether what the record needs is on disk; a half-deleted installation does not count."""
+    if not record or record.get("incomplete"):
+        return False
+    version = root / "versions" / record["version"]
+    return (all((version / name).is_dir() for name in ("code", "runtime", "data"))
+            and all(os.path.exists(program) for program in record.get("programs", {}).values()))
 
 
 def current(tool, record):
@@ -721,10 +795,18 @@ def cmd_list(args, tools, config):
         record = marker and marker.get("active")
         if not record or not complete(root, record):
             missing = tool["name"] in config["installed"] and not root.exists()
-            print("  installed: " + ("recorded, but the folder is not there (drive not connected?)"
+            print("  installed: " + ("recorded, but the folder is not there " + GONE % tool["name"]
                                      if missing else "unfinished, repeat the install" if marker else "no"))
             continue
-        size = count_size(root, marker) if args.measure else record.get("size_gb")
+        size = record.get("size_gb")
+        if args.measure:
+            try:
+                with locked(root):  # read again: an update may have finished since
+                    marker = installed(config, tool)[1]
+                    record = marker["active"]
+                    size = count_size(root, marker)
+            except Refused as error:
+                print("  size not counted again: %s" % error)
         parts = ", plus " + ",".join(record["add"]) if record.get("add") else ""
         print("  installed: %s%s, version %s, %s at %s"
               % (record["variant"], parts, record["commit"][:10],
@@ -748,16 +830,33 @@ def cmd_path(args, tools, config):
             print("  %s: %s" % (name, storage_of(config, name) or "not chosen"))
         return
     place = check_place(args.folder)
-    if args.tool and config["installed"].get(args.tool) not in (None, str(place)):
+    recorded = config["installed"].get(args.tool) if args.tool else None
+    changes = args.tool and recorded != str(place)
+    if changes and recorded and (Path(recorded) / args.tool / MARKER).is_file():
         raise Refused("%s is installed elsewhere; use: setup.py move %s %s"
                       % (args.tool, args.tool, place))
     if not place.exists():
         if not place.parent.is_dir():
             raise Refused("%s does not exist (drive not connected?)" % place.parent)
         place.mkdir()
+    there = marker_of(place / args.tool, args.tool) if changes else None
+    found = there and not there.get("partial") and there.get("active")
+    if found:  # the drive or folder has another path now
+        settle(place / args.tool, str(Path(recorded) / args.tool) if recorded else built_in(found))
+        forget_move(place / args.tool)
+        print("Found the installation in %s. It is used from now on; its paths were fitted." % (place / args.tool))
+    elif changes and recorded:
+        print("The installation recorded in %s cannot be reached, and %s holds no copy of it. It is "
+              "forgotten; nothing is deleted. Install it again with: setup.py install %s"
+              % (recorded, place, args.tool))
     with settings(config):
         if args.tool:
             config["places"][args.tool] = str(place)
+            if found:
+                config["installed"][args.tool] = str(place)
+            elif changes:
+                config["installed"].pop(args.tool, None)
+                config["python"].pop(args.tool, None)
         else:
             config["storage"] = str(place)
     print("Storage place for %s: %s (free %s)" % (args.tool or "all tools", place, gb(free_gb(place))))
@@ -775,7 +874,7 @@ def cmd_install(args, tools, config, update=False):
                       % tool["name"])
     place = check_place(place)
     if not place.is_dir():
-        raise Refused("the storage place %s is not there (drive not connected?)" % place)
+        raise Refused("the storage place %s is not there %s" % (place, GONE % tool["name"]))
     root, marker = installed(config, tool)
     record = (marker or {}).get("active")
     if update and not record:
@@ -787,19 +886,22 @@ def cmd_install(args, tools, config, update=False):
     if this_platform() not in tool.get("platforms", [this_platform()]):
         raise Refused("%s is only set up for %s so far" % (tool["name"], " and ".join(tool["platforms"])))
     add = added(tool, variant, record, getattr(args, "add", None))
-    python = find_python(tool, args.python or (record or {}).get("python"))
-    if record and complete(root, record) and (record["variant"], record.get("add", [])) == (variant, add):
+    minor = built_for(root, record) if record else None
+    python, version = find_python(tool, args.python, minor, config["python"].get(tool["name"]))
+    whole = complete(root, record)
+    if whole and (record["variant"], record.get("add", [])) == (variant, add):
         built, recorded = current(tool, record)
-        if built:
+        if built and minor in (None, version):
             if not recorded:
                 print("%s: only its settings changed; nothing is downloaded or built." % tool["name"])
                 confirm(args, "update" if update else "install")
                 with locked(root):
                     apply_settings(tool, root, record)
                     write_json(root / MARKER, marker)
-            if config["installed"].get(tool["name"]) != str(place):
+            if (config["installed"].get(tool["name"]), config["python"].get(tool["name"])) != (str(place), python):
                 with settings(config):
                     config["installed"][tool["name"]] = str(place)
+                    config["python"][tool["name"]] = python
             print("%s is up to date: %s, version %s at %s.%s"
                   % (tool["name"], variant, tool["commit"][:10], root, " Nothing to do." if recorded else ""))
             if update:
@@ -815,25 +917,41 @@ def cmd_install(args, tools, config, update=False):
     if add:
         print("  plus the parts %s: up to about %s more" % (",".join(add), gb(more)))
     print("  target: %s (free %s); downloads and caches stay there" % (root, gb(free)))
+    if minor not in (None, version):
+        print("  the Python packages are built again for Python %s (now %s)" % (version, minor))
+    if record and chosen["disk_gb"] < tool["variants"].get(record["variant"], chosen)["disk_gb"]:
+        print("  the data of '%s' stays on disk; for a smaller folder, remove the tool and install it again"
+              % record["variant"])
     print("  " + WAIT)
-    if free < chosen["peak_gb"] + more:
-        raise Refused("not enough space: %s needed, %s free" % (gb(chosen["peak_gb"] + more), gb(free)))
+    need = chosen["peak_gb"] + more
+    if free < need and marker:
+        need -= size_of(root) / 1e9  # what lies there already is used again
+    if free < need:
+        raise Refused("not enough space: %s more needed, %s free" % (gb(need), gb(free)))
     confirm(args, "update" if update else "install")
     root.mkdir(exist_ok=True)
     marker = marker or {"made_by": MADE_BY, "tool": tool["name"], "active": None}
     write_json(root / MARKER, marker)
     with settings(config):
         config["installed"][tool["name"]] = str(place)
+        config["python"][tool["name"]] = python
     with locked(root):
+        previous = marker["active"]
+        if previous and not whole:  # damaged: run every step again, and do not count it until that worked
+            previous = marker["active"] = dict(previous, once={}, incomplete=True)
+            write_json(root / MARKER, marker)
         try:
-            record = build(tool, root, variant, add, marker["active"], python)
+            record = build(tool, root, variant, add, previous, python, version)
         except (Refused, OSError, KeyboardInterrupt) as error:
             old = marker["active"]
             raise Refused("%s\n%s Repeat the command to continue; downloaded files are kept."
                           % (str(error) or "stopped",
-                             "The installed version %s stays in use." % old["commit"][:10] if old
+                             "The installed version %s stays in use." % old["commit"][:10]
+                             if old and not old.get("incomplete")
                              else "%s is not installed yet." % tool["name"]))
         marker["active"] = record
+        if marker.pop("partial", None):  # a new installation where a copy had stopped half way
+            marker.pop("moving_from", None)
         write_json(root / MARKER, marker)
         for other in (root / "versions").iterdir():
             if other.name != record["version"] and not is_link(other):
@@ -852,63 +970,85 @@ def cmd_remove(args, tools, config):
     root, marker = installed(config, tool)
     if not marker:
         if root and tool["name"] in config["installed"] and not root.parent.is_dir():
-            raise Refused("%s is not there (drive not connected?)" % root.parent)
+            raise Refused("%s is not there %s" % (root.parent, GONE % tool["name"]))
         print(tool["name"] + " is not installed. Nothing to remove.")
         return
     print("Remove %s: %s, %s" % (tool["name"], root, gb(recorded_size(root, marker))))
     confirm(args, "remove it")
     with locked(root):  # only to see that nobody else works there: a Windows drive cannot
         pass            # delete or rename a folder while a file in it is open
+    write_json(root / MARKER, dict(marker, active=None))  # an interrupted removal is not installed
     remove_ours(root)
     with settings(config):
         config["installed"].pop(tool["name"], None)
+        config["python"].pop(tool["name"], None)
     print("Removed.")
 
 
 def cmd_move(args, tools, config):
+    """Every state an interruption can leave is finished by repeating the command: the target notes
+    where it comes from until all is done, and the settings change as soon as the files are there."""
     tool = tools[args.tool]
     name = tool["name"]
     root, marker = installed(config, tool)
-    if not marker:
-        raise Refused(name + " is not installed")
     place = check_place(args.folder)
     target = place / name
-    if target == root:
-        print("%s is already at %s. Nothing to do." % (name, root))
-        return
-    if root in place.parents or place == root:
-        raise Refused("the new place lies inside the tool folder")
-    if not place.is_dir() and not place.parent.is_dir():
-        raise Refused("%s does not exist (drive not connected?)" % place.parent)
-    there = marker_of(target, name)
-    if there and there.get("moving_from") != str(root):
-        raise Refused("%s already holds an installation of %s" % (target, name))
+    there = marker_of(target, name) if root else None
+    origin = (there or {}).get("moving_from")
+    resume = bool(origin) and (target == root or origin == str(root))
+    if not resume:
+        if not marker:
+            if name in config["installed"] and not root.exists():
+                raise Refused("%s is not there %s" % (root, GONE % name))
+            raise Refused(name + " is not installed")
+        if target == root:
+            print("%s is already at %s. Nothing to do." % (name, root))
+            return
+        if root in place.parents or place == root:
+            raise Refused("the new place lies inside the tool folder")
+        if not place.is_dir() and not place.parent.is_dir():
+            raise Refused("%s does not exist (drive not connected?)" % place.parent)
+        if there:
+            raise Refused("%s already holds an installation of %s" % (target, name))
+    old = Path(origin) if resume else root
+    there_already = resume and (target == root or not (old / MARKER).is_file())
+    if there_already and there.get("partial"):
+        raise Refused("%s is not there (drive not connected?) and the copy in %s is not whole" % (old, target))
     place_exists = place if place.is_dir() else place.parent
-    same_drive = os.stat(place_exists).st_dev == os.stat(root).st_dev
+    same_drive = not resume and os.stat(place_exists).st_dev == os.stat(root).st_dev
+    copy = not same_drive and not there_already
     # Only a copy to another drive needs room, and it takes far longer than counting the files.
-    size, free = recorded_size(root, marker) if same_drive else size_of(root) / 1e9, free_gb(place)
-    print("Move %s: %s (%s) to %s (free %s)" % (name, root, gb(size), target, gb(free)))
-    if not same_drive and free < size:
-        raise Refused("not enough space: %s needed, %s free" % (gb(size), gb(free)))
+    size, free = size_of(old) / 1e9 if copy else recorded_size(target if there_already else old,
+                                                              there if there_already else marker), free_gb(place)
+    print("%s %s: %s (%s) to %s (free %s)"
+          % ("Finish the move of" if resume else "Move", name, old, gb(size), target, gb(free)))
+    need = size - (size_of(target) / 1e9 if copy and resume else 0)
+    if copy and free < need:
+        raise Refused("not enough space: %s needed, %s free" % (gb(need), gb(free)))
     confirm(args, "move it")
     place.mkdir(exist_ok=True)
-    with locked(root):  # as in remove: released before the folder is renamed
-        pass
-    if same_drive and not there:
+    if not there_already:
+        with locked(old):  # as in remove: released before the folder is renamed
+            pass
+    if same_drive:
+        write_json(old / MARKER, dict(marker, moving_from=str(old)))
         if target.exists():
             target.rmdir()
-        os.rename(root, target)
-    else:
+        os.rename(old, target)
+    elif copy:
         target.mkdir(exist_ok=True)
-        write_json(target / MARKER, dict(marker, moving_from=str(root)))
-        clone(root, target, link=False)
-        write_json(target / MARKER, marker)
-    relocate(target, str(root), str(target))
+        half = marker["active"] and dict(marker["active"], incomplete=True)  # until the copy is whole
+        write_json(target / MARKER, dict(marker, active=half, moving_from=str(old), partial=True))
+        clone(old, target, link=False)
+        write_json(target / MARKER, dict(read_json(old / MARKER), moving_from=str(old)))
     with settings(config):
         config["installed"][name] = str(place)
         config["places"][name] = str(place)
-    if not same_drive or there:
-        remove_ours(root)
+    settle(target, str(old))
+    if old != target and (old / MARKER).is_file():
+        marker_of(old, name)  # only a folder of this setup, without links
+        remove_ours(old)
+    forget_move(target)
     print("Moved. See: setup.py where " + name)
 
 
@@ -922,8 +1062,7 @@ def cmd_where(args, tools, config):
     record = (marker or {}).get("active")
     if not record or not complete(root, record):
         if root and tool["name"] in config["installed"] and not root.exists():
-            print("%s is recorded at %s, but the folder is not there (drive not connected?)."
-                  % (tool["name"], root))
+            print("%s is recorded at %s, but the folder is not there %s" % (tool["name"], root, GONE % tool["name"]))
         else:
             print(tool["name"] + " is not installed. Offer it with its size; never install unasked.")
         offer(tool)
@@ -931,6 +1070,8 @@ def cmd_where(args, tools, config):
         print("Install after consent: setup.py install %s --yes (the default is the smallest set)"
               % tool["name"])
         return 1
+    if marker.get("moving_from") not in (None, str(root)):
+        print("A move was not finished. Repeat: setup.py move %s %s --yes" % (tool["name"], root.parent))
     code = root / "versions" / record["version"] / "code"
     parts = ", plus " + ",".join(record["add"]) if record.get("add") else ""
     print("%s: %s%s, version %s" % (tool["name"], record["variant"], parts, record["commit"][:10]))
@@ -939,7 +1080,10 @@ def cmd_where(args, tools, config):
         print("skill: %s (read SKILL.md there)" % (code / tool["skill"]))
     else:
         print("code: %s (read README.md there)" % code)
-    print("python: %s" % record["python"])
+    try:
+        print("python: %s" % find_python(tool, None, built_for(root, record), config["python"].get(tool["name"]))[0])
+    except Refused as error:
+        print("python: %s" % error)
     print("set these environment variables for its scripts:")
     for key, value in record["env"].items():
         print("  %s=%s" % (key, value))
@@ -966,7 +1110,7 @@ def main(argv=None):
                          help="count the installed files again (takes a while)")
     path = add("path", cmd_path, "show or choose the storage place", tool=False)
     path.add_argument("folder", nargs="?")
-    path.add_argument("--tool", help="choose a place for this tool only")
+    path.add_argument("--tool", help="choose a place for this tool only, or give the new path of its drive or folder")
     install = add("install", cmd_install, "install a tool or another variant of it", yes=True)
     install.add_argument("--variant")
     install.add_argument("--add", help="single parts on top of a small variant, comma-separated (see list)")
