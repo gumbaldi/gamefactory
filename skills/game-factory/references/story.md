@@ -1,5 +1,7 @@
 # Playable drama and nonlinear storytelling
 
+Before a story goes into production, run the [story check](story-check.md): does it hold together, does a new player understand it, do the jokes work?
+
 Start with the difficult action the player will take. Describe what each person wants from the other and what they risk if the player walks away. A scene earns its time when the player can act differently afterward, interpret an earlier action differently, or anticipate a new cost.
 
 ## Build a character through play

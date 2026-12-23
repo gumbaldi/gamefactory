@@ -49,7 +49,7 @@ Give every point a state: **decided**, **open until** a named milestone, or **no
 | 1 Core loop | What does the player do again and again, and why once more? | Features without a game | [design](design.md#game-mechanics) |
 | 2 Goals and progress | What is the player working toward, and what changes on the way? | Players drift off | [progression](progression.md) |
 | 3 Difficulty | How does it grow, what does failure cost, who may ease it? | Walls or boredom | [design](design.md#encounter-design) |
-| 4 Story | How much is there, and how does it reach the player? | Late rewrites, unpayable scenes | [story](story.md) |
+| 4 Story | How much is there, and how does it reach the player? | Late rewrites, unpayable scenes, a story nobody follows | [story](story.md), [check](story-check.md) |
 | 5 First minutes and session | What happens in the first minutes? How long is a session, where can one stop? | Players leave before the good part | [design](design.md#level-design) |
 | **Presentation** | | | |
 | 6 Look | Which style can be produced for all content and runs on the weakest device? | Too heavy, too costly or needlessly plain | [art](art.md), [style and budgets](budgets.md#a-style-is-a-budget-decision) |

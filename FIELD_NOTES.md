@@ -184,3 +184,19 @@ codex exec --skip-git-repo-check -s workspace-write -m gpt-6-luna -c model_reaso
   corrected template was not run again as a whole.
 - **Where it ends** – One small server, no public host, no reverse proxy, limits for
   memory and processes not verified. Real Docker was not used.
+
+## Read a planned story blind
+
+- **Test bench** – 2026-12-23. The planned story of one comic shooter, reduced to what
+  a player gets: first only the required route without cutscenes, then optional
+  objects and cutscenes. A cheaper model at high effort knew neither plans nor game.
+- **Finding** – It retold who the opponent is and what they want, but not three facts the
+  author had thought secured: why the hero travels on, how the injury happened, and what
+  the marriages pay for. The author, a stronger model, had just repaired the plan for
+  exactly this and still missed them. One sentence each closed the gaps.
+- **Also useful** – "What is the simplest way to the same goal" and "therefore or and then"
+  exposed detours. Comparing optional content with the required route found a discovery
+  that an optional photo gives away.
+- **Where it ends** – One story, one reader, all stations in one file, so not truly blind.
+  The project had chosen to tell its story in play; other styles were not tried.
+  The repaired story was not read again. Whether people understand it or laugh is open.
