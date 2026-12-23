@@ -1,3 +1,38 @@
+- batchNumber: 2
+  batch: 002-2026-12-23-design-library
+  branch: cfq/002-design-library
+  base: 136addfe9
+  started: 2026-12-23
+  status: done
+  finished: 2026-12-23
+  phases:
+    - phase: "01-pilot-form-index-first-blocks-and-the-comparison-m"
+      status: "green"
+      summary: "Design library with six blocks for spaces, fights and exploration"
+    - phase: "02-spaces-fights-movement-and-playing-together-m"
+      status: "green"
+      summary: "Design blocks and genre cards for spaces, movement and multiplayer"
+    - phase: "03-progression-difficulty-economy-and-runs-m"
+      status: "green"
+      summary: "Design blocks and genre cards for progression, failure and replay"
+    - phase: "04-puzzles-adventures-and-stories-to-play-s"
+      status: "green"
+      summary: "Design blocks and genre cards for puzzles, secrets and rhythm"
+    - phase: "05-strategy-tactics-building-and-management-m"
+      status: "green"
+      summary: "Design blocks and genre cards for strategy, building and management"
+    - phase: "07-behavior-of-opponents-companions-and-other-charact"
+      status: "green"
+      summary: "Design blocks and stored guides for characters the game controls"
+    - phase: "08-a-game-that-adapts-directors-dynamic-stories-and-g"
+      status: "green"
+      summary: "Design blocks for games that adapt to the player and the world"
+    - phase: "06-mixed-genres-connection-second-comparison-and-prun"
+      status: "green"
+      summary: "Mixed genres, a shorter way in and a second blind comparison"
+    - phase: "09-repairs-from-the-final-review-s"
+      status: "green"
+      summary: "Repair defects found by the final review of the design library"
 - batchNumber: 1
   batch: 001-2026-12-23-artist-and-sources
   branch: cfq/001-2026-12-23-artist-and-sources

@@ -10,9 +10,17 @@
         "CHANGELOG.md",
         "skills/disciplines",
         "skills/genres/fps-shooter",
+        "skills/genres/platformer",
         "skills/godot",
         "skills/workflows/game-docs",
-        "skills/workflows/prototype-fast"
+        "skills/workflows/prototype-fast",
+        "skills/genres/rpg",
+        "skills/genres/roguelike",
+        "skills/genres/survival-crafting",
+        "skills/genres/card-game",
+        "skills/genres/tower-defense",
+        "skills/genres/puzzle",
+        "skills/genres/visual-novel"
       ],
       "stored": [
         {
@@ -24,8 +32,16 @@
           "local": "third_party/awesome-gamedev-agent-skills/NOTICE"
         },
         {
+          "upstream": "skills/disciplines/ai-behavior-trees-utility-ai",
+          "local": "third_party/awesome-gamedev-agent-skills/skills/disciplines/ai-behavior-trees-utility-ai"
+        },
+        {
           "upstream": "skills/disciplines/audio-design",
           "local": "third_party/awesome-gamedev-agent-skills/skills/disciplines/audio-design"
+        },
+        {
+          "upstream": "skills/disciplines/game-ai",
+          "local": "third_party/awesome-gamedev-agent-skills/skills/disciplines/game-ai"
         },
         {
           "upstream": "skills/disciplines/game-feel",
@@ -42,17 +58,78 @@
         {
           "upstream": "skills/genres/fps-shooter",
           "local": "third_party/awesome-gamedev-agent-skills/skills/genres/fps-shooter"
+        },
+        {
+          "upstream": "skills/disciplines/procedural-gen",
+          "local": "third_party/awesome-gamedev-agent-skills/skills/disciplines/procedural-gen"
+        },
+        {
+          "upstream": "skills/disciplines/physics-tuning",
+          "local": "third_party/awesome-gamedev-agent-skills/skills/disciplines/physics-tuning"
+        },
+        {
+          "upstream": "skills/genres/platformer",
+          "local": "third_party/awesome-gamedev-agent-skills/skills/genres/platformer"
+        },
+        {
+          "upstream": "skills/genres/rpg",
+          "local": "third_party/awesome-gamedev-agent-skills/skills/genres/rpg"
+        },
+        {
+          "upstream": "skills/genres/roguelike",
+          "local": "third_party/awesome-gamedev-agent-skills/skills/genres/roguelike"
+        },
+        {
+          "upstream": "skills/genres/survival-crafting",
+          "local": "third_party/awesome-gamedev-agent-skills/skills/genres/survival-crafting"
+        },
+        {
+          "upstream": "skills/genres/card-game",
+          "local": "third_party/awesome-gamedev-agent-skills/skills/genres/card-game"
+        },
+        {
+          "upstream": "skills/genres/tower-defense",
+          "local": "third_party/awesome-gamedev-agent-skills/skills/genres/tower-defense"
+        },
+        {
+          "upstream": "skills/genres/puzzle",
+          "local": "third_party/awesome-gamedev-agent-skills/skills/genres/puzzle"
+        },
+        {
+          "upstream": "skills/genres/visual-novel",
+          "local": "third_party/awesome-gamedev-agent-skills/skills/genres/visual-novel"
         }
       ],
       "status": "stored",
-      "use": "Specialist guides for sound mixing, hit feedback, level design, performance work and shooters, kept unchanged. Ideas from game-docs and prototype-fast (one short design document, one round of questions, keep and stop signals before a test) are rewritten in the concept guide. The other skills are watched for ideas only.",
+      "use": "Specialist guides for sound mixing, hit feedback, level design, performance work, shooters, platformer movement, physics tuning, character AI, generated maps and seven genres (role-playing, roguelike, survival and crafting, card games, tower defense, puzzle, visual novel), kept unchanged. Ideas from game-docs and prototype-fast (one short design document, one round of questions, keep and stop signals before a test) are rewritten in the concept guide. dialogue-systems was read and left out: written branches are covered by our story guides, and its graph check misses a choice list that the conditions empty. The other skills are watched for ideas only.",
       "used_in": [
         "skills/game-factory/SKILL.md",
         "skills/game-factory/references/tools.md",
         "skills/game-factory/references/design.md",
         "skills/game-factory/references/experience.md",
         "skills/game-factory/references/audio-production.md",
-        "skills/game-factory/references/concept.md"
+        "skills/game-factory/references/concept.md",
+        "skills/game-factory/references/engineering.md",
+        "skills/game-factory/references/design-library/index.md",
+        "skills/game-factory/references/design-library/crises.md",
+        "skills/game-factory/references/design-library/assembled-content.md"
+      ]
+    },
+    {
+      "id": "roguelike-game-designer-skill",
+      "repository": "https://github.com/Hanjo92/roguelike-game-designer-skill",
+      "license": "MIT stated in README and SKILL.md, no license file",
+      "commit": "360533660b7f16c68aeeb3cb59ebedc58ed623b3",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "references/meta-progression-unlocks.md"
+      ],
+      "stored": [],
+      "status": "adapted",
+      "use": "Ideas only, no text copied: more unlocks dilute random offers; a lost run pays without making quick deaths the best income; test an empty and a full profile.",
+      "used_in": [
+        "skills/game-factory/references/design-library/unlocks.md",
+        "skills/game-factory/references/design-library/between-runs.md"
       ]
     },
     {

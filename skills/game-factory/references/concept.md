@@ -28,7 +28,7 @@ What the code intends and what a player experiences are separate findings. A cau
 
 ## Vision
 
-Half a page, before any feature list. If the idea has no core loop yet, propose two or three in a sentence each and let the cheapest test choose.
+Half a page, before any feature list. If the idea has no core loop yet, propose two or three in a sentence each and let the cheapest test choose. Once the genre is clear, read its [genre card](design-library/index.md#genre-cards), and for a mix of genres also [Mixing genres](design-library/mixing-genres.md). Purchases inside the game are not planned unless the owner asks for them explicitly; then the concept says so.
 
 - **Experience** in one sentence: what the player does and feels.
 - **For whom**, on what occasion.

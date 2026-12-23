@@ -60,6 +60,8 @@ The skills read two optional pages in the respective game repository when needed
 |---|---|
 | How does a decision stay noticeable after two story paths merge? | [Drama, character development and branching stories](skills/game-factory/references/story.md) |
 | What happens on controller loss, a language switch or muted sound? | [Controls, accessibility and localization](skills/game-factory/references/interaction.md) |
+| How do we shape a level, a track, a fight area or a strategy map, unstick a puzzle chain, keep a game interesting over hours, and what does a genre or a mix of genres need first? | [Design library: short blocks by problem](skills/game-factory/references/design-library/index.md) |
+| How can each run differ, or the game react to the world and the player? | [Design library: a game that adapts](skills/game-factory/references/design-library/index.md#a-game-that-adapts) |
 | How do we test randomly generated levels and long-term rewards? | [Level layout, progression and game economy](skills/game-factory/references/progression.md) |
 | Why does the chase stall after a room change or after loading a save? | [Enemy behavior, physics and saves](skills/game-factory/references/agents-and-saves.md) |
 | How do we find dead ends and recognize stuck test runs? | [Route checks, test bots and long-running tests](skills/game-factory/references/playtesting.md) |
@@ -73,7 +75,7 @@ The skills read two optional pages in the respective game repository when needed
 
 ## Outside sources and updates
 
-Gamefactory leads the work and keeps its own methods. Where others maintain specialist knowledge better, we use theirs. [sources.json](sources.json) names each outside source with its license, the exact version, what we use and where. Unchanged copies live under [third_party](third_party) with their license texts. They are guides to read by path. Leave them unlinked in the skill folders, otherwise they compete with our skills.
+Gamefactory leads the work and keeps its own methods. Where others maintain specialist knowledge better, we use theirs. [sources.json](sources.json) names each outside project with its license, the exact version, what we use and where. Articles are cited where they are used. Unchanged copies live under [third_party](third_party) with their license texts. They are guides to read by path. Leave them unlinked in the skill folders, otherwise they compete with our skills.
 
 Look for news about once a month. The command needs Git and a network and changes nothing.
 

@@ -1,6 +1,6 @@
 # Playable drama and nonlinear storytelling
 
-Before a story goes into production, run the [story check](story-check.md): does it hold together, does a new player understand it, do the jokes work?
+Before a story goes into production, run the [story check](story-check.md): does it hold together, and does a new player understand it?
 
 Start with the difficult action the player will take. Describe what each person wants from the other and what they risk if the player walks away. A scene earns its time when the player can act differently afterward, interpret an earlier action differently, or anticipate a new cost.
 
@@ -50,3 +50,19 @@ Use the project's smallest state representation that distinguishes future outcom
 4. Cross early, late and missed log with both choices. Skip before the reveal, restore at the choice, then restore again just after committing. Check available choices, seal count, helper presence, exit, next alarm and returned controls. Force a duplicate callback. For larger sets, [explore reachable states](playtesting.md#explore-a-small-model).
 
 Hand off a short beat table, line IDs with performance and interruption notes, changed state, shared and divergent content, and the shortest route to a contradiction. Ask a fresh player “What did you expect to lose?” and “What made you change your mind?” before explaining the intended reversal. Keep actual responses separate from design predictions.
+
+## Humor and allusions
+
+Nonsense is welcome when it follows rules the player can learn. Go through the jokes and rework only those that fail one of these points, with one better line or a cut.
+
+- **Prepared.** The listener knows the person, the rule or the expectation that the joke breaks. A punch line about someone nobody has met falls flat.
+- **Specific.** It fits this person in this situation. If any other character could say it anywhere, it is filler.
+- **Short, with the surprise at the end.** No explanation afterwards.
+- **Taken seriously.** Absurd events work better when the people in them behave consistently.
+- **Growing.** A running joke changes or escalates each time and stops before it wears out.
+- **Playable.** The best place is something the player causes, sees coming or can try. Lines that repeat need variants and a pause.
+- **Not in the way.** A joke never hides a needed fact or an instruction.
+
+An allusion must work for players who do not recognize it: the scene has its own purpose and its own joke. Those who do recognize it get a bonus. A story that follows a list of references instead of a cause needs [its chain tested](story-check.md#4-test-the-chain). Use own names and designs; how close they may come to the original is the owner's decision and can be a legal question. Do not remove a tribute without asking the owner.
+
+**Writing jokes as an agent.** Language models tend to repeat familiar jokes and to explain convincingly why a weak one is funny ([study of an older model, 2023](https://aclanthology.org/2023.wassa-1.29)). So start from the contradiction in the person or situation, not from a pun. Write several clearly different versions, drop the first obvious ones, read them aloud in the scene, keep one or none. Few good jokes beat a constant stream. Never report that something *is* funny; say why it could work and who still has to laugh.

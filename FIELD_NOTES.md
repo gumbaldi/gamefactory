@@ -231,3 +231,68 @@ much slower than the two script tools.
   it draws nothing. `DISPLAY=none`, which the setup prints for this tool, avoids the wait.
 - **An assembler older than the processor** could not build `ace-step` with processor-specific
   instructions. The portable build (`GGML_NATIVE=OFF`) works and is probably slower.
+
+## Design blocks compared blind (2026-12-23)
+
+Two briefs, a street fight for a shooter and a detective game without fights, were each solved twice by fresh agents with the same model, effort and prompt. Only one of each pair had the first six blocks of the [design library](skills/game-factory/references/design-library/index.md). Briefs and criteria were fixed before the blocks were written, and their author did not see them. Two judges with a stronger model saw the pairs unmarked, in opposite order.
+
+| Brief | With blocks | Without |
+|---|---|---|
+| Street fight (both judges, of 48) | 39 | 36 |
+| Snowed-in station (both judges, of 48) | 42 | 40 |
+
+- Both judges preferred the plan with blocks in both pairs, each time narrowly (55 to 65 % sure).
+- The clearest gain was the use of the space: areas were crossed again with a changed meaning. Both station plans had equally clear orientation.
+- The blocks did not help with figures. The street plan with blocks had a runner arriving within two seconds where it promised time to aim. The index now asks for recalculation.
+- Each agent opened three or four of the six blocks, the fitting ones, and used about as many tokens as without.
+
+Limits: one run per side, agents judged on paper, nobody played either map.
+
+## Taking turns, tried as a simulation (2026-12-23)
+
+A throwaway script: five attackers, two attack speeds, one minute, 20 seeds, invented numbers. Capping the attackers at two
+did not help enough: about 45 pairs of hits per fight still landed closer together than a dodge allows. Spacing the moments of
+impact removed them. With a slower dodge, slow attacks then got four turns for each quick one until nobody could overtake
+the longest-waiting attacker. The [block](skills/game-factory/references/design-library/taking-turns.md) has both rules.
+Limits: timing only, no positions, a player who never fails to dodge, and nobody played it, so whether it is fun is open.
+
+## Economy and power checks, tried as calculations (2026-12-23)
+
+A throwaway script, 2000 seeded runs of 30 steps, invented numbers. Prices that grew slower than income looked fine for a player who skips optional content; a thorough player could buy everything at 79 % of the visits in the last third. With compounding damage bonuses the typical build stayed in its range and only the strongest 5 % left it. So the [currency](skills/game-factory/references/design-library/currency-sinks.md) and [power](skills/game-factory/references/design-library/power-curve.md) blocks ask for both extremes and each stage. Limits: the variants were built to differ, buying was greedy and nobody played.
+
+## A runaway lead, tried as a calculation (2026-12-23)
+
+A throwaway script: two equal sides, 40 steps, 4000 seeded matches per variant, invented numbers. The winner of the first
+fight won about 87 % of matches when gains compounded, 68 % with brakes and 53 % with a strong bonus for the side behind.
+The braked variant still ran 16 more steps after one side led by half and then almost never lost, so the
+[block](skills/game-factory/references/design-library/runaway-lead.md) also asks for an ending. A 10 % head start separated
+the variants less and moved with the amount of chance. Limits: fixed behavior instead of players, no map, nobody played.
+
+## Story pieces and pressure phases, tried as a simulation (2026-12-23)
+
+Two throwaway scripts, invented content and numbers: 11 story pieces over 2,000 seeds, a pressure director over 200 seeds and four scripted players.
+Playing a required beat as soon as it fits, then the most specific piece, left 3 orders and 5 pieces never played; letting the beat wait gave all pieces and 62 orders, 232 with a random pick.
+A planted contradiction was found only with the claim written apart from the condition, and a filler that may repeat at will hid a dead end from a check for an empty pool; one that may not repeat at once only delayed the finding.
+Without a longest build the strong player's cycle stalled in 149 of 200 runs; without a longest fade one enemy left alive stopped all new threats in every run.
+Limits: facts and timing only, simple scripted players, nobody played it, so whether it is fun is open.
+
+## Puzzle chart checked on paper (2026-12-23)
+
+An invented chain of eleven steps with one planted dead end and one planted linear stretch, played through every order by a throwaway script. Counting how few steps are open at once was useless: in some order every step is at times the only one. Asking what a player stuck on a step can still solve found the stretch and passed the sound variant, but only after pickups and optional steps were left out. The [block](skills/game-factory/references/design-library/puzzle-chain.md) has that rule. Limits: the chart's maker planted the faults, which steps count as a mere pickup is judgment, and nobody played it.
+
+## Whole library compared blind (2026-12-23)
+
+Two new briefs, a village that builds by day and defends by night, and a railway strategy game for two, were each solved twice with and twice without the [design library](skills/game-factory/references/design-library/index.md), its genre cards and the guides stored with it. Same rules as in the first comparison: fresh agents with the same model and effort, briefs and criteria fixed before the last blocks were written, two judges with a stronger model, unmarked pairs in opposite order. A pair on which the judges disagree is a tie.
+
+| Pair (both judges, of 48) | With library | Without | Result |
+|---|---|---|---|
+| Village 1 | 42 | 36 | with |
+| Village 2 | 42 | 38 | with |
+| Railway 1 | 40 | 37 | with |
+| Railway 2 | 39 | 36 | tie, judges disagreed |
+
+- Gains lay in decisions and in how the systems fit together. Two plans without the library had a better curve over time or a better late goal.
+- Figures were no longer a weakness, but one plan with the library left the most obvious route without a price.
+- For the mixed game the agents opened 18 and 20 library pages, index included, for the strategy game eight each. The cost was 72,000 to 79,000 tokens against 62,000. The index now sets a limit for whole games. A cheap agent asked afterwards for a mixed whole game named five; it did not write the plan.
+
+Limits: agents judged on paper, small margins (one to four points per judge), one kind of model, nobody played anything.
