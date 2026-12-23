@@ -10,6 +10,7 @@
         "CHANGELOG.md",
         "skills/disciplines",
         "skills/genres/fps-shooter",
+        "skills/genres/platformer",
         "skills/godot",
         "skills/workflows/game-docs",
         "skills/workflows/prototype-fast"
@@ -42,17 +43,26 @@
         {
           "upstream": "skills/genres/fps-shooter",
           "local": "third_party/awesome-gamedev-agent-skills/skills/genres/fps-shooter"
+        },
+        {
+          "upstream": "skills/disciplines/physics-tuning",
+          "local": "third_party/awesome-gamedev-agent-skills/skills/disciplines/physics-tuning"
+        },
+        {
+          "upstream": "skills/genres/platformer",
+          "local": "third_party/awesome-gamedev-agent-skills/skills/genres/platformer"
         }
       ],
       "status": "stored",
-      "use": "Specialist guides for sound mixing, hit feedback, level design, performance work and shooters, kept unchanged. Ideas from game-docs and prototype-fast (one short design document, one round of questions, keep and stop signals before a test) are rewritten in the concept guide. The other skills are watched for ideas only.",
+      "use": "Specialist guides for sound mixing, hit feedback, level design, performance work, shooters, platformer movement and physics tuning, kept unchanged. Ideas from game-docs and prototype-fast (one short design document, one round of questions, keep and stop signals before a test) are rewritten in the concept guide. The other skills are watched for ideas only.",
       "used_in": [
         "skills/game-factory/SKILL.md",
         "skills/game-factory/references/tools.md",
         "skills/game-factory/references/design.md",
         "skills/game-factory/references/experience.md",
         "skills/game-factory/references/audio-production.md",
-        "skills/game-factory/references/concept.md"
+        "skills/game-factory/references/concept.md",
+        "skills/game-factory/references/design-library/index.md"
       ]
     },
     {

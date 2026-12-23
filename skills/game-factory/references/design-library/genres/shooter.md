@@ -1,0 +1,11 @@
+# Shooter
+
+**Carried by:** Aiming and where to stand. Each weapon and enemy matters at some distance.
+
+**Start with:** [Range and sight](../range-and-sight.md), [Fight positions](../fight-positions.md), [Connection map](../connection-map.md). Weapon numbers: the [stored shooter guide](../index.md#covered-elsewhere).
+
+**Usually without:** Movement puzzles, timetables, clue chains.
+
+**Typical mistakes:** Weapons that differ only in numbers. One best spot. Damage tuned before the distances exist. Hits from enemies the player cannot notice.
+
+**First test:** One grey room, two weapons, two enemy kinds. Does the player change position and weapon?
