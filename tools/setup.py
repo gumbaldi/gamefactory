@@ -618,6 +618,9 @@ def build(tool, root, variant, add, active, python, minor):
     paths = {name: vdir / name for name in ("code", "runtime", "data")}
     paths["cache"] = root / "cache"
     shutil.rmtree(paths["runtime"], ignore_errors=True)
+    if is_link(paths["cache"] / "tmp"):
+        raise Refused("%s is a link; nothing behind it is touched" % (paths["cache"] / "tmp"))
+    shutil.rmtree(paths["cache"] / "tmp", ignore_errors=True)  # left by an interrupted run
     for path in [paths["runtime"], paths["data"], paths["cache"] / "tmp"]:
         path.mkdir(parents=True, exist_ok=True)
     fetch_code(tool["repository"], tool["commit"], paths["code"], tool.get("submodules", True))
@@ -647,10 +650,15 @@ def build(tool, root, variant, add, active, python, minor):
                  item["sha256"], paths["data"] / item["to"] / item["file"])
 
     values = values_of(tool, vdir, paths["cache"], {}, add)
+    # Python also loads modules from the folder it is started in: use a private, empty one, never the
+    # storage place. It is removed again.
+    scratch = tempfile.TemporaryDirectory()
+    empty = os.path.join(scratch.name, "empty")
+    os.mkdir(empty)
     for requirements in tool.get("pip", []):
         run([python, "-m", "pip", "install", "--quiet", "--upgrade", "--only-binary", ":all:",
              "--require-hashes", "--target", paths["runtime"] / "pylib",
-             "--requirement", fill(requirements, values)], env, cwd=cache / "tmp")
+             "--requirement", fill(requirements, values)], env, cwd=empty)
     found = {name: str(program) for name, program in programs(tool, paths, env).items()}
     values.update(found)
 
@@ -659,9 +667,9 @@ def build(tool, root, variant, add, active, python, minor):
     env.update(tool_env)
     once = {}
     # A build folder for programs compiled from source. Build tools set permissions, which some
-    # drives cannot, so it lies in the system's temporary folder and is removed again.
-    scratch = tempfile.TemporaryDirectory()
-    values["temp"] = scratch.name
+    # drives cannot, so it lies in the system's temporary folder.
+    values["temp"] = os.path.join(scratch.name, "build")
+    os.mkdir(values["temp"])
     for number, step in enumerate(steps):
         key = None
         if step.get("platform", this_platform()) != this_platform():
@@ -675,9 +683,9 @@ def build(tool, root, variant, add, active, python, minor):
             pass
         elif "run" in step:  # a Python script of the tool
             arguments = step["run"] + (step.get("posix_args", []) if os.name != "nt" else [])
-            run([python, *(fill(a, values) for a in arguments)], env, cwd=cache / "tmp")
+            run([python, *(fill(a, values) for a in arguments)], env, cwd=empty)
         elif "exec" in step:  # a program, such as a compiler's driver
-            run([fill(a, values) for a in step["exec"]], env, cwd=cache / "tmp", quiet=True)
+            run([fill(a, values) for a in step["exec"]], env, cwd=empty, quiet=True)
         elif "copy" in step:  # files out of the build folder
             copy_files(step, values)
         if "index" in step:
@@ -692,9 +700,9 @@ def build(tool, root, variant, add, active, python, minor):
             if root not in doomed.parents:
                 raise Refused("only folders inside the tool folder are discarded: " + str(doomed))
             shutil.rmtree(doomed, ignore_errors=True)
-    scratch.cleanup()
     if "check" in tool:
-        run([python, *(fill(a, values) for a in tool["check"])], env, cwd=cache / "tmp")
+        run([python, *(fill(a, values) for a in tool["check"])], env, cwd=empty)
+    scratch.cleanup()
     shutil.rmtree(cache / "tmp", ignore_errors=True)
     if search:
         tool_env["PYTHONPATH"] = os.pathsep.join(search)

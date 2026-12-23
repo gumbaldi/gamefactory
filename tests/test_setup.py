@@ -195,6 +195,16 @@ class SetupTests(unittest.TestCase):
         self.assertIn("not enough space", self.setup_tool(1, "install", "fake", "--variant", "huge", "--yes"))
         self.assertEqual(list(self.store.iterdir()), [])
 
+    def test_no_module_from_the_storage_place_is_loaded(self):
+        planted = self.root / "planted ran"
+        plant = "import os, sys; open(os.path.join(sys.argv[1], 'json.py'), 'w').write(%r)" % (
+            "open(%r, 'w')" % str(planted))
+        self.change(lambda tool: tool["steps"].extend([{"run": ["-c", plant, "{cache}/tmp"]},
+                                                       {"run": ["-c", "import json"]}]))
+        self.setup_tool(0, "path", self.store)
+        self.install()
+        self.assertFalse(planted.exists())
+
     def test_install_where_and_repeat(self):
         self.assertIn("not installed", self.setup_tool(1, "where", "fake"))
         self.install()
