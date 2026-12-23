@@ -1,0 +1,102 @@
+# Reference pictures and handover for 3D objects
+
+Do not build an important object from a text description alone. Text leaves shape and proportion open, and the result is weak. First agree on pictures and facts, then model.
+
+## Choose the path
+
+| Request | Path |
+|---|---|
+| Change to an existing model, such as "make this crate 10 cm taller" | No artist, no new sheet, no team. If a fact sheet or job file exists, change the value there first. Edit the model's source or build script, [check the parts and size](blender.md#check-that-all-parts-hold-together), then check the look and collision in the game. |
+| Small props that repeat, such as crates and bottles | One shared picture sheet and one shared fact sheet for the group. No separate artist. |
+| New important single object: hero prop, vehicle, weapon, landmark, character | All steps below. |
+
+## Steps for an important object
+
+If the user or project already has an approved design, start at step 3.
+
+1. **Designs.** Make two or three different designs, each as a three-quarter view (front and one side visible).
+2. **Choice.** The user chooses one. If the user told you to decide alone, choose, give the reason and record it.
+3. **More views.** Give the chosen picture to the image generator as input. Derive side, front, back and, if needed, top view from it.
+4. **Fact sheet.** Fill in the [template](#fact-sheet-template) and the job file.
+5. **Blockout.** Model the main shapes only. Forms that flow into each other in the picture, such as a fender and its headlight brow, belong to one continuous surface. Do not place them against each other as separate pieces.
+6. **Compare and check.** [Compare with the model sheet](blender.md#compare-the-model-with-its-model-sheet) ([compare_views.py](../scripts/compare_views.py)). [Check floating parts and size](blender.md#check-that-all-parts-hold-together) ([check_parts.py](../scripts/check_parts.py)). Fix the blockout first, then [judge the bare surface](blender.md#judge-the-bare-surface).
+7. **Details.** Add secondary shapes, materials and small features.
+8. **Compare and check again** with both scripts.
+9. **In the game.** Take pictures from the player's camera at the closest and the usual viewing distance. Check the file with [check_budget.py](../scripts/check_budget.py), and [the heaviest scene and first appearance](budgets.md#carry-the-budget-into-the-work).
+10. **Review**, as described under [Handover](#handover).
+
+**Stop rule.** A round is one correction of the detailed model followed by new pictures and numbers. Blockout tries do not count; repairs for a failed check or a fault seen in the game do. After five rounds, or when a round brings no visible gain, go back to the blockout or ask the user. The overlap number judges proportions in the blockout. Later it hardly moves, even when the model gets clearly better or worse, so the pictures decide.
+
+## Get the pictures
+
+If the game's `.gamefactory/settings.md` names a source, use that one when it is available here. Otherwise take the first that works:
+
+1. An image tool of the running agent.
+2. Another installed agent or program that the user has agreed to use.
+3. Pictures from the user.
+
+Ask for consent before you use another subscription or paid service. When another agent only passes a finished prompt to an image generator, give it no further tasks. Set its cheapest suitable model and low effort explicitly. Do not rely on its defaults. A tested example call is in `FIELD_NOTES.md` of the Gamefactory repository (two levels above the resolved skill folder), heading "Generate pictures through another agent". This guide also works without it.
+
+Store every prompt, style picture and result in the game repository. Record origin and rights of each picture where that repository keeps its licenses.
+
+**No image generator and no pictures from the user:** say what is missing. Ask for pictures or for an explicit go to model without them. Never claim pictures that do not exist. With that go, still write the fact sheet, say in it that there is no picture reference, skip the picture comparison and report that it was skipped.
+
+## Write the prompts
+
+Ask for a plain background, even light, the whole object and no text or labels. State the real proportions. Name what must stay out. Keep real people, characters and brands of others out of prompts, unless the project's rules allow them. For example:
+
+> Three-quarter view of a small two-door car, front and left side visible. 3.6 m long, 1.6 m wide, 1.5 m high. Whole car, plain light grey background, even light. No text, labels, logos, driver or scenery.
+
+For the model sheet, use the chosen picture as input and ask for orthographic views (no perspective), the same scale in all views and a common ground line. Ask for the views one by one, or check them against each other before modeling. The comparison script reads one sheet picture, so put separate views side by side into one file.
+
+Even good prompts give sheets that are not to scale. In one trial, a car was drawn about 40 percent too wide in the front view compared with its length in the side view. **Never take a dimension from a picture.**
+
+## When sources contradict each other
+
+| Question | What wins |
+|---|---|
+| Dimensions | The fact sheet |
+| Shape | The chosen three-quarter view, then the side view |
+| What no picture shows | The artist decides and writes it into the fact sheet |
+| A drawn shape that does not fit a fixed dimension, such as an arch too low for the wheel | The dimension. Move the shape as little as possible and report it |
+
+The modeler reports a conflict. The modeler does not average the two versions.
+
+## Handover
+
+The artist and the modeler are separate assignments.
+
+- **The modeler receives** the chosen three-quarter view, the model sheet, the fact sheet, the job file, the export target and the paths to write. The modeler must look at the pictures, not only read the text.
+- **The modeler returns, each round,** comparison pictures, the numbers from both scripts and the open conflicts.
+- **The reviewer** did not build the model. This look is required for an important object: a model can pass every script and still show holes, ragged seams and loose-looking parts. The reviewer looks at the chosen view, the sheet, the fact sheet and the in-game pictures, and names each deviation by its visible place, such as "rear wheel arch, left side: flat instead of round".
+
+With only one agent, do the same steps one after the other and say in the report that no independent check took place.
+
+## Fact sheet template
+
+The fact sheet is for people and agents. Its machine-readable part is the job file of the two scripts. The fields are described at the top of [render_views.py](../scripts/render_views.py).
+
+```markdown
+# Fact sheet: <object>
+
+Job file: <path>
+Chosen picture: <path> (chosen by <who>, reason)
+
+- Real dimensions, each with its source (measurement, document, user, decision):
+- Parts:
+- Moving parts, each with its pivot and range:
+- Materials per part:
+- Three most recognizable features:
+- Budget, from the class limits in the project's budget file, measured or guessed:
+  - Class:
+  - Triangles and drawn surfaces:
+  - Materials:
+  - Textures (count and size):
+  - Distance version (triangles and from which distance, or none):
+  - Visible at once:
+- Viewing distance: closest and usual:
+- Not shown in the pictures (and what was decided):
+- Contradictions between pictures (and which source wins):
+```
+
+The asset brief and the order blockout, comparison, details are inspired by [blender-game-skills](https://github.com/majidmanzarpour/blender-game-skills) (MIT license).

@@ -1,0 +1,214 @@
+{
+  "sources": [
+    {
+      "id": "awesome-gamedev-agent-skills",
+      "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "license": "Apache-2.0",
+      "commit": "2edd54a2af7234030770e862b155057df79988be",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "CHANGELOG.md",
+        "skills/disciplines",
+        "skills/genres/fps-shooter",
+        "skills/godot",
+        "skills/workflows/game-docs",
+        "skills/workflows/prototype-fast"
+      ],
+      "stored": [
+        {
+          "upstream": "LICENSE",
+          "local": "third_party/awesome-gamedev-agent-skills/LICENSE"
+        },
+        {
+          "upstream": "NOTICE",
+          "local": "third_party/awesome-gamedev-agent-skills/NOTICE"
+        },
+        {
+          "upstream": "skills/disciplines/audio-design",
+          "local": "third_party/awesome-gamedev-agent-skills/skills/disciplines/audio-design"
+        },
+        {
+          "upstream": "skills/disciplines/game-feel",
+          "local": "third_party/awesome-gamedev-agent-skills/skills/disciplines/game-feel"
+        },
+        {
+          "upstream": "skills/disciplines/level-design",
+          "local": "third_party/awesome-gamedev-agent-skills/skills/disciplines/level-design"
+        },
+        {
+          "upstream": "skills/disciplines/performance-optimization",
+          "local": "third_party/awesome-gamedev-agent-skills/skills/disciplines/performance-optimization"
+        },
+        {
+          "upstream": "skills/genres/fps-shooter",
+          "local": "third_party/awesome-gamedev-agent-skills/skills/genres/fps-shooter"
+        }
+      ],
+      "status": "stored",
+      "use": "Specialist guides for sound mixing, hit feedback, level design, performance work and shooters, kept unchanged. Ideas from game-docs and prototype-fast (one short design document, one round of questions, keep and stop signals before a test) are rewritten in the concept guide. The other skills are watched for ideas only.",
+      "used_in": [
+        "skills/game-factory/SKILL.md",
+        "skills/game-factory/references/tools.md",
+        "skills/game-factory/references/design.md",
+        "skills/game-factory/references/experience.md",
+        "skills/game-factory/references/audio-production.md",
+        "skills/game-factory/references/concept.md"
+      ]
+    },
+    {
+      "id": "donchitos-game-studios",
+      "repository": "https://github.com/Donchitos/Claude-Code-Game-Studios",
+      "license": "MIT",
+      "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+      "reviewed": "2026-12-23",
+      "watch": [
+        ".claude/docs/templates/game-concept.md",
+        ".claude/skills/vertical-slice",
+        ".claude/skills/scope-check"
+      ],
+      "stored": [],
+      "status": "adapted",
+      "use": "Ideas only: principles that settle disputes and what a game is not, a sample in final quality that also measures effort, comparing the scope with the concept after a milestone.",
+      "used_in": [
+        "skills/game-factory/references/concept.md"
+      ]
+    },
+    {
+      "id": "karpathy-llm-wiki",
+      "repository": "https://gist.github.com/442a6bf555914893e9891c11519de94f.git",
+      "license": "none stated",
+      "commit": "ac46de1ad27f92b28ac95459c782c07f6b8c964a",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "llm-wiki.md"
+      ],
+      "stored": [],
+      "status": "adapted",
+      "use": "Ideas only, no text copied: read the index first, keep one maintained page per thing, check the pages regularly.",
+      "used_in": [
+        "skills/game-factory/references/documentation.md"
+      ]
+    },
+    {
+      "id": "open-knowledge-format",
+      "repository": "https://github.com/open-knowledge-format/open-knowledge-format",
+      "license": "Apache-2.0",
+      "commit": "dfef2d1572aba0f9a1b7d305f6cf02836b62cce1",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "SPEC.md"
+      ],
+      "stored": [],
+      "status": "adapted",
+      "use": "Ideas only: plain Markdown pages, type and description in the header, index.md. Compatible with versions 0.2 and 0.3, where only type is required.",
+      "used_in": [
+        "skills/game-factory/references/documentation.md",
+        "skills/game-factory/references/knowledge-template.md"
+      ]
+    },
+    {
+      "id": "blender-game-skills",
+      "repository": "https://github.com/majidmanzarpour/blender-game-skills",
+      "license": "MIT",
+      "commit": "f5a1a73aad4a75911185df76dcafd60b1a506c6d",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "skills"
+      ],
+      "stored": [],
+      "status": "adapted",
+      "use": "Asset brief, checks per modeling phase, comparison of a render with its reference picture.",
+      "used_in": [
+        "skills/game-factory/scripts/render_views.py",
+        "skills/game-factory/scripts/compare_views.py",
+        "skills/game-factory/references/reference-art.md"
+      ]
+    },
+    {
+      "id": "blender-modeler",
+      "repository": "https://github.com/calebrisc/blender-modeler",
+      "license": "MIT",
+      "commit": "c8f245982108e2627972768d4311cbe172b58137",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "SKILL.md",
+        "references",
+        "scripts"
+      ],
+      "stored": [],
+      "status": "adapted",
+      "use": "Measuring floating parts and gaps. Editing the build script instead of regenerating it.",
+      "used_in": [
+        "skills/game-factory/scripts/check_parts.py"
+      ]
+    },
+    {
+      "id": "godot-skill-quality",
+      "repository": "https://github.com/laurentvv/godot-skill-quality",
+      "license": "MIT",
+      "commit": "2d5837e199f3dbb9019382f254abc106010db5c3",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "skills"
+      ],
+      "stored": [],
+      "status": "adapted",
+      "use": "Order of steps for outdoor lighting in Godot. Small project, so every step needs our own test.",
+      "used_in": [
+        "skills/game-factory/references/art.md"
+      ]
+    },
+    {
+      "id": "godot-prompter",
+      "repository": "https://github.com/jame581/GodotPrompter",
+      "license": "MIT",
+      "commit": "d791c0eb50ef973d4d5645ac42dbe08b2a663694",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "skills/godot-optimization",
+        "skills/3d-essentials"
+      ],
+      "stored": [],
+      "status": "adapted",
+      "use": "Facts about draw calls, batching and distance versions in Godot, each checked before use.",
+      "used_in": [
+        "skills/game-factory/references/budgets.md"
+      ]
+    },
+    {
+      "id": "qwen3-tts",
+      "repository": "https://github.com/QwenLM/Qwen3-TTS",
+      "license": "Apache-2.0",
+      "commit": "022e286b98fbec7e1e916cb940cdf532cd9f488e",
+      "reviewed": null,
+      "watch": [
+        "README.md",
+        "examples"
+      ],
+      "stored": [],
+      "status": "adapted",
+      "use": "Voice design and synthesis workflow. The commit is the state at registration, the guides were written earlier.",
+      "used_in": [
+        "skills/game-factory/references/audio-production.md",
+        "skills/game-voice-production/references/voice-design.md"
+      ]
+    },
+    {
+      "id": "ink",
+      "repository": "https://github.com/inkle/ink",
+      "license": "MIT",
+      "commit": "4011b8c0a01828c61dd2331613c1038a3a5f294b",
+      "reviewed": null,
+      "watch": [
+        "Documentation"
+      ],
+      "stored": [],
+      "status": "adapted",
+      "use": "Branching dialogue and saved story state. The commit is the state at registration, the guides were written earlier.",
+      "used_in": [
+        "skills/game-factory/references/story.md",
+        "skills/game-factory/references/tools.md"
+      ]
+    }
+  ]
+}

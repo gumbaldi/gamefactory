@@ -14,11 +14,13 @@ Model resource flows, probability, growth rates, and feedback loops in spreadshe
 
 ## Level design
 
-Use movement metrics, sightlines, and travel times to build a playable blockout in the engine editor or a tool such as Tiled for tile maps. Mark entrances, landmarks, elevations, return paths, and barriers. Give the environment artist a tested route with sightlines to preserve. Traverse it without markers, in reverse, and after rejoining.
+Use movement metrics, sightlines, and travel times to build a playable blockout in the engine editor or a tool such as Tiled for tile maps. Mark entrances, landmarks, elevations, return paths, and barriers. Give the environment artist a tested route with sightlines to preserve. Traverse it without markers, in reverse, and after rejoining. The [stored level guide](tools.md#game-design) adds jump measurement, pacing and soft-lock checks.
+
+Check large areas for emptiness. A decision is a moment that changes what the player does: a choice of route, a threat, a find or a new target in view. Walk the critical path at normal speed and write down the time of each decision. Report the longest time between two decisions and where it happens. Take the limit from a stretch of this game that plays well. Fill, shorten or cut anything longer. Then draw the walked routes on the map. Floor that no route enters needs a reason to visit, or it can go.
 
 ## Encounter design
 
-Arrange enemy roles, telegraphs, cover, escape options, and breathers in the blockout. Use a spawn table, timeline, and replay. Give AI and gameplay programmers triggers with reset rules. Test a slow approach, an aggressive one, and an interrupted attempt. Explain what players could perceive and avoid before taking a hit.
+Arrange enemy roles, telegraphs, cover, escape options, and breathers in the blockout. Use a spawn table, timeline, and replay. Give AI and gameplay programmers triggers with reset rules. Test a slow approach, an aggressive one, and an interrupted attempt. Explain what players could perceive and avoid before taking a hit. For shooter fights and weapon numbers use the [stored shooter guide](tools.md#game-design).
 
 ## Narrative design and storytelling
 

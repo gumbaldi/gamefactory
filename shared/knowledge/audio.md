@@ -56,10 +56,10 @@ The [December thread on sound design](https://www.reddit.com/r/GameDevelopment/c
 |---|---|---|
 | Acting and timing | Own or approved recording, Audacity | Constant microphone distance, room tone, two takes per line |
 | Many placeholders | [Piper](https://github.com/OHF-Voice/piper1-gpl) locally, choose a German voice | License of the specific voice in the model card, pronunciation of numbers and proper names |
-| Designed character voice | [Qwen3-TTS VoiceDesign](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign), then Base with an own approved reference | [Local short samples](../../PRAXIS.md) prove CPU operation. Long dialogues and consistency remain open. |
+| Designed character voice | [Qwen3-TTS VoiceDesign](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign), then Base with an own approved reference | [Local short samples](../../FIELD_NOTES.md) prove CPU operation. Long dialogues and consistency remain open. |
 
 Produce the comparison sentence „Öffne Tür zwölf. Jetzt!“ (“Open door twelve. Now!”) quietly, neutrally and hectically. After a longer passage, repeat the same sentence. Listen blind for speaker changes, swallowed endings and emotion. Render the audio in advance. For each line, save ID, language, text version, voice, approval and subtitle.
 
 ## Mixing and delivery
 
-Keep lossless masters. For [Godot](https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_audio_samples.html), first compare short, frequent effects as WAV and long music as Ogg Vorbis. Keep spatial single sources mono at first. Place music, speech, effects and UI on separate buses. Test speech over running music with several hits on headphones and small speakers. When words are obscured, lower the music gently during speech. Check peaks at the master, loop boundaries and decoder load on the target device. The [acceptance check](agenten.md) contains a repeatable procedure for this.
+Keep lossless masters. For [Godot](https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_audio_samples.html), first compare short, frequent effects as WAV and long music as Ogg Vorbis. Keep spatial single sources mono at first. Place music, speech, effects and UI on separate buses. Test speech over running music with several hits on headphones and small speakers. When words are obscured, lower the music gently during speech. Check peaks at the master, loop boundaries and decoder load on the target device. The [acceptance check](agents.md) contains a repeatable procedure for this.

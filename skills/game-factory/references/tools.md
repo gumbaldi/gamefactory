@@ -2,13 +2,29 @@
 
 Use the section for the assigned work. Match the project's toolchain, versions and target platform. Check that the chosen tool can actually run and that its output can be opened or heard. A linked manual is a reference, never evidence of a local installation. Use a disposable sample first. Preserve sources, import settings and the command or editor steps that reproduced the result. Name the limitation when a step needs a human or an unavailable tool.
 
+## Stored outside guides
+
+The Gamefactory repository keeps unchanged copies of five guides from another project. Their paths start at the repository root. The root is two levels above the resolved skill directory (the real folder behind the installed link). If `third_party/` is missing there, use our sections and report the gap.
+
+Read the outside guide together with the section of ours named beside it in your role below.
+
+- The game project's own rules come first, before our guides and the outside ones.
+- A loudness target applies to the whole mix, for example a few minutes of play. Do not set each sound file to that number.
+- Hit-stop is a short freeze when a hit lands. If a server or a fixed rate drives the simulation, freeze only what is displayed. Do not change the game's time scale.
+- The outside guides name more skills, for example `godot-audio`, `game-ui-ux`, `platformer`, `procedural-gen`, `camera-systems` or `game-ai`. Apart from `audio-design`, `game-feel`, `level-design`, `performance-optimization` and `fps-shooter`, they are **not included**. Do not search for them.
+- The asset and time limits in the performance guide are its authors' guesses. Set the game's own limits with [Performance budgets](budgets.md).
+- If `ffmpeg` or another tool that a guide uses is missing, name the gap. Do not report a measurement that you did not take.
+
 ## Game Design
+
+- Level: `third_party/awesome-gamedev-agent-skills/skills/disciplines/level-design/SKILL.md` with [Level design](design.md#level-design).
+- Shooter weapon or fight: `third_party/awesome-gamedev-agent-skills/skills/genres/fps-shooter/SKILL.md` with [Game mechanics](design.md#game-mechanics) and [Encounter design](design.md#encounter-design).
 
 ### Godot CSG for layout and encounter timing
 
 - Start from the controller's actual capsule, acceleration, jump, turning radius and camera. Set a reference door, step, cover height and sightline. Build a route from additive boxes with subtractive openings in a small [CSG scene](https://docs.godotengine.org/en/stable/tutorials/3d/csg_tools.html). Check the order of boolean operations and enable collision where the controller needs it.
 - Run the same route at walking speed, in a sprint and while retreating. Mark the first frame where a threat is legible, the last frame to react and the time it takes to reach safety. Move one wall or cue, then repeat. Separate movement difficulty from failure to see the route.
-- Preserve the editable blockout. Replace or bake expensive geometry for production as appropriate. Recheck collision, navigation, cover height and lines of fire after the art pass.
+- Preserve the editable blockout. Recheck collision, navigation, cover height and lines of fire after the art pass.
 
 ### Python for balance
 
@@ -42,7 +58,10 @@ Use a [file layer](https://docs.krita.org/en/reference_manual/layers_and_masks/f
 
 ## Art
 
-For modeling, materials, animation and glTF handoff, use the [Blender workshop](blender.md). For concept work and UI, apply game-design-visual when available.
+- Hit feedback: `third_party/awesome-gamedev-agent-skills/skills/disciplines/game-feel/SKILL.md` with [Visual effects](art.md#visual-effects).
+- Flat-looking Godot scene: [lighting order](art.md#light-a-flat-looking-godot-scene).
+
+For modeling, materials, animation and glTF handoff, use the [Blender workshop](blender.md). For designs, model sheets and the handover to the modeler, use [Reference pictures and handover](reference-art.md). For concept work and UI, apply game-design-visual when available.
 
 ### Krita for textures and sprites
 
@@ -71,6 +90,8 @@ In Godot use [anchors and offsets](https://docs.godotengine.org/en/stable/tutori
 
 ## Audio
 
+- Mix, ducking, loudness or adaptive music: `third_party/awesome-gamedev-agent-skills/skills/disciplines/audio-design/SKILL.md` with [Godot for the mix](#godot-for-the-mix) below and [Audio production](audio-production.md).
+
 ### LMMS for music that reacts to play
 
 Write a short original motif in the [Piano Roll](https://docs.lmms.io/user-manual/3-navigating-lmms/piano-roll). Vary note length, accents and instrumentation before adding more layers. Build calm and urgent arrangements on the same downbeat and harmonic grid for vertical mixing. Use [automation](https://docs.lmms.io/user-manual/3-navigating-lmms/automation) for transitions. Check the first and last values of looping envelopes.
@@ -85,9 +106,14 @@ Export synchronized stems with the same start, length and sample rate. For a ste
 
 ### Godot for the mix
 
-Route dialogue, effects, music and interface cues through distinct [buses](https://docs.godotengine.org/en/stable/tutorials/audio/audio_buses.html). Trace the route to Master and meter the loudest overlap. For ducking, use a sidechain or an explicit gain envelope with a defined recovery path. Trigger interruption, pause, reload and rapid repeat. Verify that gain returns correctly, critical cues stay audible and the player's volume choices persist. Check [stream and playback behavior](https://docs.godotengine.org/en/stable/tutorials/audio/audio_streams.html) after actual import.
+Trace each sound through its [bus](https://docs.godotengine.org/en/stable/tutorials/audio/audio_buses.html) to Master and meter the loudest overlap. Give ducking a defined recovery path. Trigger interruption, pause, reload and rapid repeat. Verify that gain returns correctly, critical cues stay audible and the player's volume choices persist. Check [stream and playback behavior](https://docs.godotengine.org/en/stable/tutorials/audio/audio_streams.html) after actual import.
 
 ## Programming
+
+- Hit feedback: `third_party/awesome-gamedev-agent-skills/skills/disciplines/game-feel/SKILL.md` with [Godot simulation, animation and rendering](#godot-simulation-animation-and-rendering).
+- Shooter weapon: `third_party/awesome-gamedev-agent-skills/skills/genres/fps-shooter/SKILL.md` with [Godot simulation, animation and rendering](#godot-simulation-animation-and-rendering) and, for several players, [Network and multiplayer](network.md).
+
+- Frame rate, stutter or profiling: `third_party/awesome-gamedev-agent-skills/skills/disciplines/performance-optimization/SKILL.md` with [Performance budgets](budgets.md) and [Performance investigation](performance.md).
 
 For architecture, renderer integration and replication, use [Engine programming](engine.md), [Network and multiplayer](network.md) and [Performance](performance.md).
 

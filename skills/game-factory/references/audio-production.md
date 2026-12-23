@@ -1,6 +1,6 @@
 # Audio production, performance and integration
 
-Start with the exact scene, duration window, player decision and competing sounds. Consult [Audio tool practice](tools.md#audio) for LMMS, Audacity and Godot operations. Keep original sessions and lossless masters separate from runtime assets.
+Start with the exact scene, duration window, player decision and competing sounds. Consult [Audio tool practice](tools.md#audio) for LMMS, Audacity and Godot operations, and for the [stored mix guide](tools.md#stored-outside-guides) and its rules. Keep original sessions and lossless masters separate from runtime assets.
 
 ## Voice direction and Qwen3-TTS
 
@@ -18,7 +18,7 @@ For a casting or dialogue assignment, use game-voice-production when available. 
 - Compose a compact motif that leaves frequency and rhythmic space for interaction cues. Develop intensity through harmony, register, instrumentation, rhythm and silence. Test whether a stripped arrangement is still recognizable. Identify the point where a repeated cue becomes distracting.
 - For vertical mixing align stems to the same grid and export length. For horizontal transitions mark entry, exit, bridge, tail and emergency cut. Exercise slow and rapid alternation, victory during danger, pause, restart and silence. Check phase and balance in mono before final stereo placement.
 - For effects, match the transient to the impact frame, body to mass and tail to space. Compare near and distant perspectives. Use a small controlled variant pool and inspect the extreme combinations. Bound simultaneous voices. A critical warning must remain identifiable over a dense burst of ordinary impacts.
-- Compare the loudest overlap at fixed levels, then test independent volume controls, dialogue ducking and recovery. Check peak clipping, summing, fatigue, repeated starts and silent gaps after interruption. Document target levels in the project's chosen units. Avoid universal loudness targets for every asset.
+- Compare the loudest overlap at fixed levels, then test independent volume controls, dialogue ducking and recovery. Check peak clipping, summing, fatigue, repeated starts and silent gaps after interruption. Document target levels in the project's chosen units. A loudness target belongs to the whole mix. Avoid universal loudness targets for every asset.
 
 ## Arrange a motif around a warning
 

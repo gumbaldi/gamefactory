@@ -2,7 +2,7 @@
 
 ## Producer and project management
 
-Coordinate schedules, effort, and dependencies. Creative decisions stay with the Game Director. Break the playable section into verifiable handoffs. Use the existing board or a simple dependency table. Identify the critical path, owners, cost drivers, and one stage that could be cut. Before starting parallel work, confirm that each task has the inputs it needs.
+Coordinate schedules, effort, and dependencies. Creative decisions stay with the Game Director. Break the playable section into verifiable handoffs. Use the existing board or a simple dependency table. Identify the critical path, owners, cost drivers, and one stage that could be cut. For a new project or a large rework, first derive the milestones from [vision and concept](concept.md). Before starting parallel work, confirm that each task has the inputs it needs.
 
 ## Games user research
 
@@ -14,7 +14,7 @@ Derive the normal case, boundary values, interruption, and recovery from the pla
 
 ## Performance and platforms
 
-Agree on a frame time, memory, or loading time budget with the Game Director. Measure the same route repeatedly with an engine profiler, browser performance panel, or platform tool. Separate cold starts from warm runs. Report the distribution, spikes linked to specific scenes, hardware, and measurement uncertainty. Check whether optimization degrades visual quality or input behavior.
+Agree on budgets with the Game Director before content production, using [Performance budgets](budgets.md): who owns them, when to measure, who may exceed one. Measure the same route repeatedly with an engine profiler, browser performance panel, or platform tool. Separate cold starts from warm runs. Report the distribution, spikes linked to specific scenes, hardware, and measurement uncertainty. Check whether optimization degrades visual quality or input behavior.
 
 ## Asset management and release
 

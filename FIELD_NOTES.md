@@ -1,6 +1,6 @@
 # From draft to game object
 
-[Overview](README.md) · [Tool catalog](WERKZEUGE.md)
+[Overview](README.md) · [Tool catalog](TOOLS.md)
 
 ## Recommended first attempt
 
@@ -113,3 +113,20 @@ and load the files separately in Godot.
   accesses. A remaining stall on the first draw had a different cause. Staggered
   draw frames behind the loading screen shortened the largest pause but could
   extend the time until the game was ready.
+
+## Generate pictures through another agent
+
+Example of one setup, tested on 2026-12-23 with Codex CLI 0.179.0. Any other agent or program with image generation can take its place. An agent with its own image tool uses that directly. Eight pictures were made with the cheap model and low effort shown here, each in about one minute.
+
+```sh
+codex exec --skip-git-repo-check -s workspace-write -m gpt-6-luna -c model_reasoning_effort=low \
+  -C "$PWD/work" -o "$PWD/work/answer.txt" -i "$PWD/work/style.png" -- - < work/prompt.txt
+```
+
+`work/prompt.txt` starts with the order to generate exactly one image with the built-in image tool from the prompt below, unchanged, and not to copy, move or print any file or image data. Then follows the finished prompt. The calling agent writes the prompt and judges the picture.
+
+- Fetch the picture yourself. The output of the run names a session id, and the picture lies in `~/.codex/generated_images/<session id>/`. Exit code 0 does not prove that it exists.
+- Do not let the small model copy the file. In two of six runs it tried to pass the whole picture through a command line and failed, although the picture was finished.
+- A second pass with the wrong view and the chosen picture as inputs, and one named correction, fixed two contradicting views at the first attempt.
+- Model names change. Pick the cheapest model of the installed version that can call the image tool, and set it in the call.
+- The pictures count against the subscription of that agent. Ask its owner first.

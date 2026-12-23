@@ -67,7 +67,7 @@ Create each skill as a folder with a SKILL.md, following the [Agent Skills speci
 
 | Skill | Trigger | Result |
 |---|---|---|
-| asset-check | GLB or texture changed | [Import report](grafik.md), dimensions, material check, three camera images |
+| asset-check | GLB or texture changed | [Import report](graphics.md), dimensions, material check, three camera images |
 | audio-check | New voice, music or effect | [Listening test](audio.md), loop boundaries, rights and open deviations |
 | feature-check | Gameplay behavior changed | Target-versus-actual table per ID, test output and the remaining manual check |
 
@@ -85,4 +85,4 @@ description: Checks the affected features against the approved rules after gamep
 5. Leave target values and reference files unchanged.
 ```
 
-Where runtime visibility is missing, add [MCP](analyse.md) selectively. Fully accept the first playable scene before the agent generates ten variants.
+Where runtime visibility is missing, add [MCP](analysis.md) selectively. Fully accept the first playable scene before the agent generates ten variants.

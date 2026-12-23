@@ -42,7 +42,7 @@ freshness: fast-moving
 | Tileable wall, floor | [Material Maker](https://www.materialmaker.org/) for procedural maps | For a realistic target, first search [Poly Haven](https://polyhaven.com/license). CC0 applies to the assets; check the website and API separately. |
 | Early playable scene | [Kenney](https://kenney.nl/support) for matching CC0 game assets | With a deviating style, mark them as placeholders and replace them before visual approval. |
 
-In the [Godot thread from July 2026](https://www.reddit.com/r/godot/comments/1ul0a6z/what_program_do_you_use_for_texturing/), developers name both Ucupaint and Material Maker. They solve different problems. A scratch on a door handle needs a fixed position. Plaster across twenty meters of wall needs seamless repetition. For automated exports, the [local hang with Material Maker 1.8](../../PRAXIS.md) outweighs the recommendation in the thread.
+In the [Godot thread from July 2026](https://www.reddit.com/r/godot/comments/1ul0a6z/what_program_do_you_use_for_texturing/), developers name both Ucupaint and Material Maker. They solve different problems. A scratch on a door handle needs a fixed position. Plaster across twenty meters of wall needs seamless repetition. For automated exports, the [local hang with Material Maker 1.8](../../FIELD_NOTES.md) outweighs the recommendation in the thread.
 
 ## Example – a rusty fuse box
 
@@ -56,7 +56,7 @@ In the [Godot thread from July 2026](https://www.reddit.com/r/godot/comments/1ul
 
 Test [TRELLIS.2](https://github.com/microsoft/TRELLIS.2) for image-to-3D and [Hunyuan3D-2](https://github.com/Tencent-Hunyuan/Hunyuan3D-2) for shape and texture, using the same own reference image. Check GPU requirements, weights and terms of use for each variant. There is no blanket classification as a free production solution. Back side, holes, UV seams and editability count. Measure the time to a second corrected export and compare it with Blender. For movable figures, also record the effort for topology and rig.
 
-For agent access and error analysis, see [MCP and analysis](analyse.md).
+For agent access and error analysis, see [MCP and analysis](analysis.md).
 
 ## From template to animated model
 

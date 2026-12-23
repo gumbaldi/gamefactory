@@ -46,7 +46,7 @@ A skill describes the work steps. A CLI command can repeat them. MCP gives an ag
 ## Analysis of own or shared games
 
 1. **Reconstruct behavior.** Example: jump feel. At a constant frame rate, mark the input frame, takeoff, apex and landing. Divide frames by frames per second. Compare short and long presses five times each. Derive your own target curve from this. The measurement reveals no internal implementation.
-2. **Examine assets.** If the Unity source project is lost, test [AssetRipper](https://github.com/AssetRipper/AssetRipper) on a copy of your own build. Compare a mesh and its material assignment against known originals. Exported data can lose editor information. For GLB, first [check format and textures](grafik.md).
+2. **Examine assets.** If the Unity source project is lost, test [AssetRipper](https://github.com/AssetRipper/AssetRipper) on a copy of your own build. Compare a mesh and its material assignment against known originals. Exported data can lose editor information. For GLB, first [check format and textures](graphics.md).
 3. **Narrow down graphics errors.** Use [RenderDoc](https://github.com/baldurk/renderdoc) to capture a faulty frame of a supported application of your own. Trace the affected pixel to the drawing call. Compare the input texture, shader, depth test and output with a good frame. If the input is already wrong, continue the search at import. For runtime costs, measure afterwards without a capture.
 
 ## Operation

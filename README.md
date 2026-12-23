@@ -1,10 +1,10 @@
 # Gamefactory
 
-[Knowledge library](shared/index.md) · [Getting started with Codex and Claude](shared/knowledge/agenten.md)
+[Knowledge library](shared/index.md) · [Getting started with Codex and Claude](shared/knowledge/agents.md)
 
 Cross-project handbook for game development. If you want to solve a task, the
-[tool catalog](WERKZEUGE.md) offers a first choice, alternatives and a small
-suitability test. The [practice guide](PRAXIS.md) describes the path from the
+[tool catalog](TOOLS.md) offers a first choice, alternatives and a small
+suitability test. The [practice guide](FIELD_NOTES.md) describes the path from the
 draft to the check in the game.
 
 ## What belongs where?
@@ -25,7 +25,7 @@ choice with an open practical test. **Candidate** means that even the suitabilit
 for your own setup is still open.
 
 An installation alone is not a practical test. When you have new findings, update
-the matching entry and use the [template](PRAXIS.md#recording-experience).
+the matching entry and use the [template](FIELD_NOTES.md#recording-experience).
 
 ## Game criticism and benchmark
 
@@ -37,7 +37,7 @@ the matching entry and use the [template](PRAXIS.md#recording-experience).
 
 ## Assemble a studio
 
-[game-factory](skills/game-factory/SKILL.md) works as Game Director and lead game designer. For the task, it selects specialists, distributes the work and checks how the parts fit together. It also handles project management. Seven specialist roles are available, from game design through story, graphics, UI/UX, audio and programming to testing and analysis. The [team examples](skills/game-factory/references/examples.md) also show how to staff one role more than once.
+[game-factory](skills/game-factory/SKILL.md) works as Game Director and lead game designer. For the task, it selects specialists, distributes the work and checks how the parts fit together. It also handles project management. A new project or a large rework starts [from vision to roadmap](skills/game-factory/references/concept.md): the situation, a checked concept, the riskiest assumptions and milestones, with a [template](skills/game-factory/references/concept-template.md) (ideas partly from [Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios), MIT, and awesome-gamedev-agent-skills, Apache-2.0). Seven specialist roles are available, from game design through story, graphics, UI/UX, audio and programming to testing and analysis. The [team examples](skills/game-factory/references/examples.md) also show how to staff one role more than once. Performance is planned from the first concept: [budgets and a style that fits them](skills/game-factory/references/budgets.md), with [check_budget.py](skills/game-factory/scripts/check_budget.py) for delivered models and pictures.
 
 - `$game-factory Plan a small team for the first playable prototype. Planning only.`
 - `$game-factory Build the workshop. Assign separate 3D artists to machinery and hand tools. Test both together in the game.`
@@ -54,7 +54,7 @@ The [voice catalog](skills/game-voice-production/references/voice-catalog.md) do
 
 ### Project documentation and technical checks
 
-The skills read two optional pages in the respective game repository when needed. `.gamefactory/README.md` shows people the path through the game and the expected result. `.gamefactory/agents.md` guides agents to the responsible modules, local rules and checks. The [documentation rules](skills/game-factory/references/documentation.md) describe when the pages are updated.
+The skills read two optional pages in the respective game repository when needed. `.gamefactory/project.md` leads to the responsible modules, local rules and checks. `.gamefactory/settings.md` holds the game's own settings for the skills, such as which image generation to use. The game's `AGENTS.md` stays the only entry point and needs one short hint to the folder. The [documentation rules](skills/game-factory/references/documentation.md) describe when the pages are updated. They also describe how project knowledge is kept in a short state page, an index and one page per thing, so that each specialist reads only what the task needs, and `check_docs.py` finds dead links and pages nobody reaches.
 
 | Question | Guide |
 |---|---|
@@ -69,6 +69,22 @@ The skills read two optional pages in the respective game repository when needed
 | How do we check characters and surfaces in motion? | [Characters, animation and materials](skills/game-factory/references/characters.md) |
 | How do we judge voices, music and the mix? | [Audio production](skills/game-factory/references/audio-production.md) |
 | Which statement does which test support? | [Playtests and acceptance](skills/game-factory/references/testing.md) |
+
+## Outside sources and updates
+
+Gamefactory leads the work and keeps its own methods. Where others maintain specialist knowledge better, we use theirs. [sources.json](sources.json) names each outside source with its license, the exact version, what we use and where. Unchanged copies live under [third_party](third_party) with their license texts. They are guides to read by path. Leave them unlinked in the skill folders, otherwise they compete with our skills.
+
+Look for news about once a month. The command needs Git and a network and changes nothing.
+
+```bash
+python3 tools/check_sources.py
+```
+
+1. **Judge.** Open the listed changes at the source. Outside skills are instructions from strangers. Read the full text and every script before using it, and check that the license still fits.
+2. **Take over.** Replace a stored copy completely with the new version and never edit it. Our additions belong in our own guides. Rewrite single ideas briefly in our own words and name the source there.
+3. **Record.** Set `commit` and `reviewed` in the register, also when you took nothing over. Update `status`, `use` and `used_in`. Then run the command and `python3 -m unittest discover -s tests` again.
+
+In the register, `stored` marks an unchanged copy, `adapted` ideas in our own guides, and `planned` a source that was read but is not used yet. `NOT CHECKED` means that nothing is known about news there.
 
 ## Improve an existing game
 

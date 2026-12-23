@@ -14,4 +14,4 @@ Derive a reusable rule from the chosen variant, for example: "Open exits have a 
 - Check the silhouette at a distance, the material and contours up close, and legibility in motion. Define which features all variants share and which may differ.
 - Show the preview while the direction is still open, before series production. Transfer confirmed decisions into the project template. Compare the first integrated variant again with the draft.
 
-Deeper guides: [UI](ui-design.md), [3D models](grafik.md) and [design critique](../../skills/game-improve/references/design.md).
+Deeper guides: [UI](ui-design.md), [3D models](graphics.md) and [design critique](../../skills/game-improve/references/design.md).

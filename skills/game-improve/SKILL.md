@@ -7,12 +7,13 @@ description: Analyze and improve existing games. Use for focused game design rev
 
 Reply in the user's language. Work in the specified game repository or the current game project. If several games are plausible and the context leaves the target unclear, clarify which game to use. The handbook itself contains no game project.
 
-Read the target game’s `.gamefactory/README.md` and `.gamefactory/agents.md` when present. Follow local rules and verify the actual entry point, mode and current build against the project sources.
+Read the target game’s `.gamefactory/project.md` and `.gamefactory/settings.md` (older games: `README.md` and `agents.md` there) when present. Follow local rules and verify the actual entry point, mode and current build against the project sources. Where the project has a state page and index, start there and read only the pages the task needs.
 
 ## Set the scope
 
 - For requests such as “check this,” “what could be better?” or a review only, provide findings without changing project files. Use an isolated copy for imports, builds or saves that write files, or stick to read-only analysis.
 - For requests to improve, optimize or implement a specific change, make and test the relevant changes. Respect explicit limits on areas, work packages and counts. For open-ended optimization, first resolve one well-supported bottleneck end to end.
+- For a large rework, first agree on vision, concept and roadmap with `../game-factory/references/concept.md` if available.
 - For focused work, examine the affected gameplay sequence directly. For a broad review, follow the loop from entry through the first important decision to success, failure and retry.
 
 ## Establish a baseline
@@ -34,6 +35,8 @@ For a full review, cover every applicable area. For targeted requests, go direct
 - [World and graphics](references/world.md) for believable details, environmental reactions and visual troubleshooting in the running game.
 - [Visual design](references/design.md) for style consistency, UI, iconography and comparison with approved concepts.
 
+For performance problems or a costly style, compare with the budgets in `../game-factory/references/budgets.md` if available, or propose them.
+
 ## Decide and verify
 
 Use the relevant rows in [playtests](references/playtests.md). For each one, identify what the player perceives, which action becomes harder and how to distinguish the suspected cause from an alternative.
@@ -50,4 +53,4 @@ For each improvement you implement, follow these steps.
 
 Lead with the most important effect on players. For each finding, give the location and trigger, evidence, reason for priority, action and acceptance criterion. Distinguish observation, suspected cause and preference. For implementation work, include changed files, before and after results, tests run and any outstanding device checks or human assessments. If no defect has solid support, say so and name the largest gap in the evidence.
 
-Keep project evidence with the game. If the Gamefactory handbook is available, consult `PRAXIS.md` or the relevant files in `shared/knowledge/{grafik,audio,analyse,agenten}.md` as needed. The handbook root is two levels above the resolved skill directory.
+Keep project evidence with the game. If the Gamefactory handbook is available, consult `FIELD_NOTES.md` or the relevant files in `shared/knowledge/{graphics,audio,analysis,agents}.md` as needed. The handbook root is two levels above the resolved skill directory.
