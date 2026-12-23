@@ -6,12 +6,12 @@ Coordinate schedules, effort, and dependencies. Creative decisions stay with the
 
 ## Long computations
 
-Renders, generated sound or pictures, baking and similar runs must not hold up the project.
+Renders, generated sound or pictures, baking and similar runs should not hold up the project unnoticed. What is too long depends on the computer and on the user: some accept minutes, others let a machine compute for weeks.
 
 - Before a series make one piece, measure it on this machine and multiply. If the sum is out of proportion to the benefit, take a faster tool, lower the settings or make fewer pieces.
-- Tell the user the estimate and the load on the machine before a run of more than a few minutes. Ask first if it exceeds the limit in the project settings, or about an hour if none is set.
+- Tell the user the estimate and the load on the machine before a run of more than a few minutes. The limit in the project settings applies. If none is set and the run would take long, ask once what is acceptable and record the answer there.
 - Run it in the background and go on with work that does not need its result or the same processor and memory. Never run two heavy computations against each other.
-- Set an end time or a number of attempts beforehand. When it is reached, stop your run and deliver with what is there.
+- Set an end time or a number of attempts that fits this limit beforehand. When it is reached, stop your run and deliver with what is there.
 
 ## Games user research
 

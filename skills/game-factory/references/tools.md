@@ -19,14 +19,14 @@ Read the outside guide together with the section of ours named beside it in your
 
 Some outside skills need gigabytes of programs and recordings, so they are not stored in the repository. `tools/setup.py` in the Gamefactory repository installs them into a storage place that the user chose, and shows their sizes first. Run it from the repository root.
 
-| Assignment | Tool |
-|---|---|
-| Sound effects, ambience loops, interface sounds, wordless character voices | `sfx-skill` |
-| Composed music that must be editable or loop: title theme, game loops, calm and combat layers | `music-skill` |
-| A sound effect from a text description, where no recording or recipe fits | `moss-sound` |
-| A whole track or song from a text description: mood drafts, radio songs. Its notes cannot be edited and it is not made to loop | `ace-step` |
+| Tool | Use | Strong at | Weak at | Load |
+|---|---|---|---|---|
+| `sfx-skill` | Sound effects, ambience loops, interface sounds, wordless character voices | Exact control, matching variants, repeatable results | Sounds for which neither a recording nor a recipe fits | Light |
+| `music-skill` | Title theme, game loops, calm and combat layers | Editable notes, loops, layers of one theme | Needs composing work; no singing from a text | Light; large sound banks |
+| `moss-sound` | A sound effect from a text description | Unusual sounds, raw material for layers | Small targeted changes, matching variants | Heavy: much memory, made for a fast graphics card |
+| `ace-step` | A whole track or song from a text description | Mood drafts, radio songs with singing | Changing single notes; not made to loop | Medium to heavy, faster with a graphics card |
 
-The two generators run on the processor, are much slower, and need more memory than the script tools. The script tools are the normal way. Use a generator as an exception, for a single special sound or piece that they demonstrably cannot make, and follow the rule for [long computations](production.md#long-computations).
+How long a generator takes depends on processor, memory, graphics card and settings: a sound that takes many minutes on one computer can be done far sooner on another. This setup installs both generators for the processor only; the projects themselves also support graphics cards, which would need an installation of its own. So choose by three things: what the assignment needs, one measured piece on this computer, and what the user accepts (see [long computations](production.md#long-computations)). Where a generator is slow, keep it for special sounds that the script tools cannot make; where it is fast, it may be a normal tool.
 
 1. Run `python3 tools/setup.py where <tool>`. It prints the folder of the skill, the Python to use and the environment variables to set. Then read the `SKILL.md` there and follow it for this assignment.
 2. Not installed: say what the tool would add and how large it is (`python3 tools/setup.py list`), and offer it. Say that installing can take several minutes, longer for large sets, and can run in the background. Never install, update, move or remove it without the user's consent. Without it, go on with the means at hand and name the gap.
