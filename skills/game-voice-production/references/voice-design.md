@@ -24,6 +24,30 @@ First test a single clean cue. Then compare a second performance by the same aut
 
 This is a version-sensitive experiment using the prompt object's fields. The acting cue can still influence timbre. Compare identity-only, performance-only and split variants on identical unseen words. Reject drift, doubled syllables, inherited breaths or an unconvincing accent. Store each accepted performance variant separately. Effects and breath inserts belong on independent mix tracks.
 
+## Audition the hardest line first
+
+Pick the German line most likely to expose a flat reading or a break in character. Ask Story what the listener should do, what makes that difficult and what the speaker wants to conceal. Agree with the Game Director on the word that gives it away and the scene in which to judge it. This extends the playable actions in [Performance Direction](https://github.com/calesthio/generative-media-skills/blob/main/skills/production/creative-direction/performance-direction/SKILL.md) (read 2026-12-24).
+
+For example, the group is about to run. Keep them walking so nobody falls. Hide the danger until the word meaning “immediately.” Start low and even, rush into that word with a brief pitch lift, then regain control on the last phrase. A shout throughout loses the attempt to reassure.
+
+Record two dry readings of a different short German sentence with the same authorized voice and wording. Give it a comparable stressed word and room to recover. Read once evenly and once with the turn above. Check that the turn is audible in the cue itself. If it sounds mechanical, retry with one change, such as a shorter pause before the stress. Transcribe each take exactly. VoiceDesign accepts an instruction when creating a cue. In the [Base runner](../scripts/profiles.py), direction is metadata. Editing it alone cannot change the sound.
+
+Render the unseen target three ways with German selected and the same checkpoint, seed and sampling settings.
+
+| Take | Reference and matching transcript | Speaker embedding |
+|---|---|---|
+| A | Neutral | From A's cue |
+| B | Acted | From B's cue |
+| C | Acted, identical to B | From A's cue via the split above |
+
+Match perceived loudness on playback copies and shuffle them under opaque labels. Before revealing the brief, ask a fluent listener what the speaker wants the group to do, what slipped out and where. Compare with the approved identity anchor, then replay each take between the surrounding lines in the game mix. Log separately whether it sounds like the same character, whether the intended feeling comes through and whether the reaction fits the scene. Note the decisive word or timestamp. If B loses identity, check whether C restores it without flattening the turn. If none pass, revise the cue. Without a listener, mark **listening pending** and withhold performance approval.
+
+### Optional fourth take
+
+The [C renderer's 1.7B beta](https://github.com/gabriele-mastrapasqua/qwen3-tts#emotion--expressivity-17b--beta) shows German anger on a preset and Italian examples on a clone. Its [clone recipe](https://github.com/gabriele-mastrapasqua/qwen3-tts/blob/main/docs/emotion-THE-recipe.md) combines steering with a language adapter and an English instruction. The [asset list](https://github.com/gabriele-mastrapasqua/qwen3-tts/blob/main/docs/expressivity-assets.md) includes `german_csp_k6.expr` (all read 2026-12-24). These examples leave German clone identity and word-level timing unverified. Inline switches operate by sentence.
+
+Only add D if a compatible clone of the same authorized voice is available. Use the same target and listening procedure. Record the separate renderer revision, checkpoint, adapter and controls. Treat D as a comparison of complete systems. Keep it outside the Base recipe and library.
+
 ## Diagnose the failure before another batch
 
 | Symptom | Controlled trial |

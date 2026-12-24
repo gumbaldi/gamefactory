@@ -869,6 +869,30 @@
       "used_in": [
         "skills/game-factory/references/improve.md"
       ]
+    },
+    {
+      "id": "performance-direction",
+      "repository": "https://github.com/calesthio/generative-media-skills",
+      "license": "MIT",
+      "reviewed": "2026-12-24",
+      "stored": [],
+      "status": "linked",
+      "use": "Acting objectives, obstacles and involuntary vocal changes.",
+      "used_in": [
+        "skills/game-voice-production/references/voice-design.md"
+      ]
+    },
+    {
+      "id": "qwen3-tts-c",
+      "repository": "https://github.com/gabriele-mastrapasqua/qwen3-tts",
+      "license": "MIT",
+      "reviewed": "2026-12-24",
+      "stored": [],
+      "status": "linked",
+      "use": "Optional German clone listening comparison and evidence limits.",
+      "used_in": [
+        "skills/game-voice-production/references/voice-design.md"
+      ]
     }
   ]
 }
