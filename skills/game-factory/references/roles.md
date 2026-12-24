@@ -34,6 +34,7 @@ Every unit of play: a place or scene, and also a region of an open world, a roun
 | Enemies or threats | [Encounter design](design.md#encounter-design) |
 | A new or rebuilt space, a fight area, exploration | [Design library](design-library/index.md): the blocks that fit |
 | A region or large world to travel | [Long trips](design-library/long-trips.md) |
+| A room of a point-and-click adventure | [Stage picture](design-library/stage-picture.md), [replies to wrong tries](design-library/wrong-tries.md) |
 | A place used again | [Returning to a place](design-library/returning-to-a-place.md) |
 | Connected places: level, arena, town, map | [Connection map](design-library/connection-map.md); strategy maps also [Bases and chokes](design-library/bases-and-chokes.md) |
 | A chapter, era or stage of development | [Unlocks](design-library/unlocks.md), [Power against challenge](design-library/power-curve.md), [Goals near and far](design-library/goal-horizons.md) |
@@ -51,6 +52,7 @@ Plot, characters, scenes, dialogue.
 
 | When the task has | Read |
 |---|---|
+| Replies in a point-and-click adventure | [Replies to wrong tries](design-library/wrong-tries.md) |
 | Lines to be spoken | [Dialogue and character voice](design.md#dialogue-and-character-voice) and [Voice direction](experience.md#voice-direction) |
 | Comic pages, storyboards, cutscenes | [Storyboards and cinematics](design.md#storyboards-and-cinematics) |
 | Lines spoken while the player walks | [Scenes along a route](design.md#scenes-along-a-route) |
@@ -65,6 +67,7 @@ Pictures, models, materials, animation, light, effects.
 
 | When the task has | Read |
 |---|---|
+| A room picture for a point-and-click adventure | [Stage picture](design-library/stage-picture.md) |
 | A new 3D object or a change to one | [Reference pictures and handover](reference-art.md) and [Blender workshop](blender.md) |
 | A figure, face, rig, movement, generated model, shader | [Characters and surfaces](characters.md) |
 | Limits for triangles, textures, effects | [Performance budgets](budgets.md) |
@@ -82,6 +85,7 @@ HUD, menus, controls, accessibility, languages.
 
 | When the task has | Read |
 |---|---|
+| Point-and-click controls | [Controls](design-library/adventure-controls.md) |
 | A new or changed look | [Design game visuals](visual.md) |
 | A HUD, menu or graphic to hand over | [Visual review](visual-review.md) |
 | A first-person view: hands, weapon, crosshair | [Visual review](visual-review.md), [View, controls and scale](design-library/view-and-scale.md) |

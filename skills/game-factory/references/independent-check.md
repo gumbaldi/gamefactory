@@ -17,7 +17,7 @@ This holds on every path, also for a small task without a team. One checker take
 Three cases have their own detailed procedure; follow it:
 
 - **Story:** the reader goes [station by station without the plans](story-check.md#2-read-it-blind).
-- **Level or scene, planned or built:** the checker also gets [level design](design.md#level-design) with [scenes along a route](design.md#scenes-along-a-route) and, with enemies, [encounter design](design.md#encounter-design), and recalculates times and distances. *Level* means every unit of play, also a region, round, chapter, era or puzzle; routes, times and distances count only where there are places to walk through. In a package plan it also reports each package whose [roles](roles.md) are missing or do not fit the work. A missing entry is filled in before that package starts.
+- **Level or scene, planned or built:** the checker also gets [level design](design.md#level-design) with [scenes along a route](design.md#scenes-along-a-route) and, with enemies, [encounter design](design.md#encounter-design), and recalculates times and distances. For a room of a point-and-click adventure it also gets [the stage picture of a room](design-library/stage-picture.md) and [replies to wrong tries](design-library/wrong-tries.md). *Level* means every unit of play, also a region, round, chapter, era or puzzle; routes, times and distances count only where there are places to walk through. In a package plan it also reports each package whose [roles](roles.md) are missing or do not fit the work. A missing entry is filled in before that package starts.
 - **3D object:** the [reviewer in the handover](reference-art.md#handover).
 
 ## The level: what counts as good enough

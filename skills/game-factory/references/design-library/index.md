@@ -42,6 +42,12 @@ Short blocks for design problems, any genre and engine. Find your problem and re
 - Hits in time are judged wrong: [Input on the beat](beat-timing.md)
 - Notes feel random or come without warning: [A chart that follows the music](beat-chart.md)
 
+## Point-and-click scenes
+
+- Actions take many steps, or players hunt for what reacts: [Point-and-click controls](adventure-controls.md)
+- The figure walks on walls, or usable things look like decoration: [The stage picture of a room](stage-picture.md)
+- Wrong tries meet silence or one stock line: [Replies to wrong tries](wrong-tries.md)
+
 ## Characters the game controls
 
 To build them: [Game AI and navigation](../engineering.md#game-ai-and-navigation); deeper: the [outside guides](../tools.md#outside-guides) `game-ai` (model, senses, paths) and `ai-behavior-trees-utility-ai` (trees, scores). Faults: [Explain a pursuit](../agents-and-saves.md#explain-a-pursuit). A language model as a character's brain is a separate subject (cost, delay, safety).

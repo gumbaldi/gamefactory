@@ -46,6 +46,16 @@ class DesignLibraryTests(unittest.TestCase):
                 self.assertTrue((LIBRARY / link).is_file())
         self.assertFalse({p.relative_to(LIBRARY).as_posix() for p, _, _ in pages()} - links)
 
+    def test_point_and_click_craft_is_reached(self):
+        card = (LIBRARY / "genres/adventure-detective.md").read_text(encoding="utf-8")
+        check = (LIBRARY.parent / "independent-check.md").read_text(encoding="utf-8")
+        for page in ("adventure-controls.md", "stage-picture.md", "wrong-tries.md"):
+            with self.subTest(page):
+                self.assertIn(f"](../{page})", card)
+        for page in ("stage-picture.md", "wrong-tries.md"):
+            with self.subTest(check=page):
+                self.assertIn(f"](design-library/{page})", check)
+
 
 if __name__ == "__main__":
     unittest.main()
