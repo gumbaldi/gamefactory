@@ -370,6 +370,76 @@
       ]
     },
     {
+      "id": "ffmpeg",
+      "repository": "https://github.com/FFmpeg/FFmpeg",
+      "license": "LGPL-2.1-or-later (source); the downloaded programs are GPL builds (Linux: GPL-3.0-or-later)",
+      "commit": "47e9d68e203fc5e1ecec0607f39ecfcecce14296",
+      "reviewed": "2026-12-24",
+      "watch": [
+        "LICENSE.md",
+        "Changelog"
+      ],
+      "stored": [],
+      "status": "setup",
+      "use": "Audio and video converter. For sfx-skill and music-skill, tools/setup.py downloads it inside the Python package imageio-ffmpeg 0.8.2 (from PyPI, recorded SHA-256; the package itself is BSD-2-Clause, https://github.com/imageio/imageio-ffmpeg, tag v0.8.2, commit 06bfcb1c45363066dea2c02ab0dda2999642d5a3). The program inside is version 9.0.2 on Linux, built by https://github.com/BtbN/FFmpeg-Builds with --enable-gpl --enable-version3. On Windows the setup of music-skill also downloads a GPL-3.0 build of 9.0.2 from https://github.com/GyanD/codexffmpeg. The package carries builds of other makers for macOS and other Windows computers; their licenses were not read. The source tag n9.0.2 (commit 946fcce07b6dcd0331c8cc609192aeff5e1924f8) is on a release branch, so the recorded commit is the point where that branch left the main history.",
+      "used_in": [
+        "tools/tools.json",
+        "tools/locks/ffmpeg.txt"
+      ]
+    },
+    {
+      "id": "fluidsynth",
+      "repository": "https://github.com/FluidSynth/fluidsynth",
+      "license": "LGPL-2.1-or-later (source); conda-forge labels its Linux package GPL-2.0-or-later",
+      "commit": "38a823746e55b19aa703efaecd5933e214bc2d6f",
+      "reviewed": "2026-12-24",
+      "watch": [
+        "LICENSE",
+        "README.md"
+      ],
+      "stored": [],
+      "status": "setup",
+      "use": "Plays sampled instruments for music-skill. On Linux tools/setup.py installs version 2.6.4 from conda-forge (https://anaconda.org/conda-forge/fluidsynth, recorded SHA-256) with the libraries it needs. On Windows the setup of music-skill downloads version 2.6.3 from the project's GitHub release. The commit is the source tag v2.6.4.",
+      "used_in": [
+        "tools/tools.json",
+        "tools/locks/fluidsynth-linux-64.txt"
+      ]
+    },
+    {
+      "id": "cmake",
+      "repository": "https://github.com/Kitware/CMake",
+      "license": "BSD-3-Clause",
+      "commit": "2803b0fd98c2b0e000d36ef834cf5c2d4992e653",
+      "reviewed": "2026-12-24",
+      "watch": [
+        "LICENSE.rst"
+      ],
+      "stored": [],
+      "status": "setup",
+      "use": "Build tool for ace-step. tools/setup.py downloads version 4.5.1 inside the Python package cmake 4.5.1 (from PyPI, recorded SHA-256; the package is Apache-2.0 AND BSD-3-Clause, https://github.com/scikit-build/cmake-python-distributions, tag 4.5.1, commit 1df843ef87e2c1aa1809bd2daaf29337e10c11e6). The commit is the source tag v4.5.1.",
+      "used_in": [
+        "tools/tools.json",
+        "tools/locks/cmake.txt"
+      ]
+    },
+    {
+      "id": "pedalboard",
+      "repository": "https://github.com/spotify/pedalboard",
+      "license": "GPL-3.0",
+      "commit": "05e8f0b3c4851e77485d7e842dc0355b44106471",
+      "reviewed": "2026-12-24",
+      "watch": [
+        "LICENSE",
+        "README.md"
+      ],
+      "stored": [],
+      "status": "setup",
+      "use": "Python package that loads Surge XT. The setup of music-skill, run by tools/setup.py, downloads version 0.9.26 from PyPI (recorded SHA-256 in that skill's lock file). The commit is the source tag v0.9.26.",
+      "used_in": [
+        "tools/tools.json"
+      ]
+    },
+    {
       "id": "humanizer-de",
       "repository": "https://github.com/marmbiz/humanizer-de",
       "license": "MIT",
@@ -754,13 +824,19 @@
     {
       "id": "surge-synthesizer-surge",
       "repository": "https://github.com/surge-synthesizer/surge",
-      "license": "GPL-3.0",
-      "reviewed": "2026-12-23",
+      "license": "GPL-3.0-or-later",
+      "reviewed": "2026-12-24",
       "stored": [],
-      "status": "linked",
-      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "status": "setup",
+      "use": "Synthesizer, also linked as a tool. The setup of music-skill, run by tools/setup.py, downloads the plugins Surge XT and Surge XT Effects 1.3.4 from https://github.com/surge-synthesizer/releases-xt (recorded SHA-256 in that skill's lock file), and factory and third-party patches from this repository. The source tag release_xt_1.3.4 (commit f7b97c682ade0b87da85ca5968b63d5c7c98e68d) is on a release branch, so the recorded commit is the point where that branch left the main history.",
       "used_in": [
-        "skills/game-factory/references/free-tools.md"
+        "skills/game-factory/references/free-tools.md",
+        "tools/tools.json"
+      ],
+      "commit": "f5bd0e16f20767ea6746d031e744f88571b5d2e7",
+      "watch": [
+        "LICENSE",
+        "README.md"
       ]
     },
     {

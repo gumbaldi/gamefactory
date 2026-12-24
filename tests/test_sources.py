@@ -126,6 +126,11 @@ class RegisterTests(unittest.TestCase):
                 if source["stored"]:
                     self.assertIn("LICENSE", {s["upstream"] for s in source["stored"]})
 
+    def test_downloaded_programs_are_named(self):
+        setup = json.loads((ROOT / "tools/tools.json").read_text(encoding="utf-8"))
+        programs = {"micromamba"}.union(*(t.get("programs", {}) for t in setup["tools"].values()))
+        self.assertEqual(programs - {s["id"] for s in self.sources}, set())
+
     def test_outside_projects_are_not_copied(self):
         self.assertEqual([s["id"] for s in self.sources if s["stored"]], [])
         self.assertFalse((ROOT / "third_party").exists())
