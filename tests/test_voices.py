@@ -1,11 +1,28 @@
-"""Portable voice profile tests. No model or game assets required."""
+"""Portable voice profile tests. No model or game assets required.
+
+The speech model and the audio libraries are replaced by small stand-ins. They
+test the gates and file handling of the scripts, not how anything sounds.
+Tests that render need numpy and are skipped without it.
+"""
+import contextlib
+import hashlib
 import io
 import json
+import os
 from pathlib import Path
+import random
 import sys
 import tempfile
+import types
 import unittest
+from unittest import mock
 import wave
+
+# Import numpy here: mock.patch.dict(sys.modules) would unload a later first import.
+try:
+    import numpy
+except ImportError:
+    numpy = None
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "skills/game-voice-production/scripts"
 sys.path.insert(0, str(SCRIPTS))
@@ -23,7 +40,19 @@ def wav(value):
     return out.getvalue()
 
 
-class VoiceTests(unittest.TestCase):
+def checkpoint_folder(folder, mode="base"):
+    """A tiny folder that passes for a checkpoint. It holds no real weights."""
+    (folder / "speech_tokenizer").mkdir(parents=True)
+    (folder / "config.json").write_text(json.dumps(dict(
+        tts_model_type=mode, tts_model_size="1b7", tokenizer_type="qwen3_tts_tokenizer_12hz")))
+    for part in (folder, folder / "speech_tokenizer"):
+        (part / "model.safetensors").write_bytes(b"fixture")
+    return folder
+
+
+class VoiceFixture(unittest.TestCase):
+    """A private database with one reference take, used by the tests below."""
+
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -50,6 +79,7 @@ class VoiceTests(unittest.TestCase):
         raw = path.read_text().split('id="data">', 1)[1].split('</script>', 1)[0]
         return json.loads(raw)
 
+class VoiceTests(VoiceFixture):
     def test_only_qualified_profiles_and_review(self):
         with self.assertRaises(ValueError):
             self.page()
@@ -75,7 +105,7 @@ class VoiceTests(unittest.TestCase):
         self.assertEqual(profiles.take(db, identity)["audio"], wav(2))
         self.assertEqual(profiles.take(db, self.anchor)["audio"], wav(1))
         bundle["inputs"]["identity"] = bundle["inputs"]["reference"]
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, "Bundle input mismatch"):
             profiles.unpack(bundle, "Test", "R1", {})
         bundle["recipe"]["seed"] = 1
         with self.assertRaisesRegex(ValueError, "Incompatible"):
@@ -120,3 +150,468 @@ class VoiceTests(unittest.TestCase):
             qwen_cast.validate(job, "voice_design", self.db)
             with self.assertRaises(ValueError):
                 qwen_cast.validate(job, "base", self.db)
+
+
+class CommandFixture(VoiceFixture):
+    """Runs the three scripts as commands, with stand-ins for everything heavy."""
+
+    def setUp(self):
+        super().setUp()
+        self.db.commit()
+        self.dbfile = self.folder / "db"
+        self.base = checkpoint_folder(self.folder / "base")
+        self.design = checkpoint_folder(self.folder / "design", "voice_design")
+        # Start with an open mask, so that the scripts have to close it themselves.
+        self.addCleanup(os.umask, os.umask(0o022))
+        self.loads, self.seen, self.imports_offline = [], [], []
+        self.during_render = lambda: None
+        self.samples = None if numpy is None else numpy.full(24000, 0.5, dtype="float32")
+        self.patch(mock.patch.dict(os.environ, {"NUMBA_CACHE_DIR": str(self.folder)}))
+        os.environ.pop("HF_HUB_OFFLINE", None)
+        self.patch(mock.patch.dict(sys.modules, self.stand_ins()))
+        for script in (profiles, qwen_cast):
+            self.patch(mock.patch.object(script, "version", lambda name: "0-test"))
+
+    def patch(self, patcher):
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def stand_ins(self):
+        """Only the calls that the scripts make."""
+        test = self
+        torch = types.ModuleType("torch")
+        torch.__version__, torch.bfloat16, torch.float32 = "0-test", "bfloat16", "float32"
+        torch.seed = None
+        torch.manual_seed = lambda seed: setattr(torch, "seed", seed)
+        torch.set_num_threads = lambda count: None
+
+        def read(stream, dtype):
+            with wave.open(stream, "rb") as w:
+                pcm = w.readframes(w.getnframes())
+                return numpy.frombuffer(pcm, "<i2").astype(dtype) / 32768, w.getframerate()
+
+        def write(stream, samples, rate, format, subtype):
+            with wave.open(stream, "wb") as w:
+                w.setparams((1, 2, rate, 0, "NONE", "NONE"))
+                w.writeframes((samples * 32767).astype("<i2").tobytes())
+
+        soundfile = types.ModuleType("soundfile")
+        soundfile.__version__, soundfile.read, soundfile.write = "0-test", read, write
+
+        class Engine:
+            def create_voice_clone_prompt(self, **kwargs):
+                return [types.SimpleNamespace(ref_spk_embedding=None)]
+
+            def _merge_generate_kwargs(self, **kwargs):
+                return kwargs
+
+            def generate(self, **kwargs):
+                test.seen.append(dict(torch=torch.seed, numpy=numpy.random.random(),
+                                      python=random.random(),
+                                      offline=os.environ.get("HF_HUB_OFFLINE")))
+                test.during_render()
+                return [test.samples], 24000
+
+            generate_voice_clone = generate_voice_design = generate
+
+        class Model:
+            @staticmethod
+            def from_pretrained(folder, **kwargs):
+                test.loads.append(os.environ.get("HF_HUB_OFFLINE"))
+                return Engine()
+
+        qwen = types.ModuleType("qwen_tts")
+        qwen.Qwen3TTSModel = Model
+        return dict(torch=torch, soundfile=soundfile, qwen_tts=qwen)
+
+    def command(self, main, *args):
+        """Run one script with these arguments and return what it printed."""
+        out = io.StringIO()
+        with mock.patch.object(sys, "argv", ["script", *map(str, args)]):
+            with contextlib.redirect_stdout(out):
+                main()
+        return out.getvalue()
+
+    def refused(self, message, main, *args):
+        """The script must stop with this argument error."""
+        errors = io.StringIO()
+        with contextlib.redirect_stderr(errors), self.assertRaises(SystemExit):
+            self.command(main, *args)
+        self.assertIn(message, errors.getvalue())
+
+    def speak(self, *extra, folder=None):
+        return (profiles.main, folder or self.base, "--db", self.dbfile, "--text", "Goodbye.", *extra)
+
+    def cast(self, jobs, *extra, folder=None):
+        path = self.json_file("jobs.json", jobs)
+        return (qwen_cast.run, folder or self.base, path, "--db", self.dbfile, *extra)
+
+    def json_file(self, name, value):
+        path = self.folder / name
+        path.write_text(json.dumps(value), encoding="utf-8")
+        return path
+
+    def recipe(self, **overrides):
+        """A qualified profile that matches the checkpoint folder and the stand-ins."""
+        _, model, revision = qwen_cast.checkpoint(self.base)
+        recipe = profiles.build_recipe(self.db, {**self.spec, **overrides}, model, revision,
+                                       profiles.runtime_info(3))
+        key = profiles.key_for(recipe)
+        self.db.execute("INSERT INTO profiles VALUES (?,?,?,?)",
+                        (key, library.encode(recipe), self.anchor, model))
+        self.db.commit()
+        return key, recipe
+
+    def job(self, mode="base", **overrides):
+        job = dict(origin="Lab", profile="Actor", text="Goodbye.", language="English",
+                   usage="Trial", seed=7)
+        if mode == "base":
+            job.update(parent=self.anchor, reference_text="Hello.")
+        else:
+            job.update(direction="Calm")
+        return {**job, **overrides}
+
+    def count(self, table):
+        return self.db.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
+
+    def change_take(self, audio, keep_digest=True):
+        if keep_digest:
+            self.db.execute("UPDATE takes SET audio=? WHERE id=?", (audio, self.anchor))
+        else:
+            self.db.execute("UPDATE takes SET audio=?, digest=? WHERE id=?",
+                            (audio, hashlib.sha256(audio).hexdigest(), self.anchor))
+        self.db.commit()
+
+    def assert_private(self, path, mode=0o600):
+        self.assertEqual(path.stat().st_mode & 0o777, mode, path.name)
+
+
+class SpeechGateTests(CommandFixture):
+    """Refusals of the two speech scripts. None of them may load a model."""
+
+    def tearDown(self):
+        self.assertEqual(self.loads, [], "a model was loaded")
+
+    def test_base_needs_authorized_reference(self):
+        key, recipe = self.recipe()
+        self.refused("--authorized-reference", *self.speak("--profile", key, "--output", self.folder / "a.wav"))
+        bundle = self.json_file("bundle.json", dict(
+            id=key, recipe=recipe, inputs={"reference": library.attachment(self.db, self.anchor)}))
+        unused = self.folder / "unused.sqlite3"
+        self.refused("--authorized-reference", *self.speak(
+            "--bundle", bundle, "--output", self.folder / "a.wav", "--db", unused))
+        self.assertFalse(unused.exists(), "a bundle run must not open a database")
+        self.refused("--authorized-reference", *self.cast([self.job()]))
+
+    def test_output_is_never_an_existing_file(self):
+        key, _ = self.recipe()
+        output = self.folder / "old.wav"
+        output.write_bytes(b"precious")
+        self.refused("new output file", *self.speak(
+            "--profile", key, "--output", output, "--authorized-reference"))
+        self.assertEqual(output.read_bytes(), b"precious")
+        self.refused("new output file", *self.speak(
+            "--qualify", self.json_file("q.json", [self.spec]), "--output", self.folder / "new.wav",
+            "--authorized-reference"))
+
+    def test_incomplete_requests(self):
+        key, _ = self.recipe()
+        self.refused("Provide --output", *self.speak("--profile", key, "--authorized-reference"))
+        self.refused("positive thread count", *self.speak("--profile", key, "--threads", "0", "--check"))
+        self.refused("positive thread count", profiles.main, self.base, "--text", " ",
+                     "--profile", key, "--check")
+        self.refused("Base checkpoint is required", *self.speak(
+            "--profile", key, "--check", folder=self.design))
+        self.refused("No profile supplied", *self.speak(
+            "--qualify", self.json_file("q.json", []), "--authorized-reference"))
+        spec = dict(self.spec, transcript="goodbye.")
+        self.refused("new line", *self.speak(
+            "--qualify", self.json_file("q.json", [spec]), "--authorized-reference"))
+        for jobs, extra in (([], ()), ({}, ()), ([self.job()], ("--threads", "0"))):
+            self.refused("array of jobs", *self.cast(jobs, *extra))
+
+    def test_changed_input_stops_before_loading(self):
+        key, _ = self.recipe()
+        self.change_take(wav(9), keep_digest=False)
+        self.refused("Input mismatch", *self.speak("--profile", key, "--check"))
+
+    def test_every_job_is_checked_before_loading(self):
+        jobs = [self.job(), self.job(parent="missing")]
+        with self.assertRaisesRegex(ValueError, "Missing reference take"):
+            self.command(*self.cast(jobs, "--authorized-reference"))
+
+    def test_check_only_validates(self):
+        key, _ = self.recipe()
+        self.assertIn("1 profiles", self.command(*self.speak("--profile", key, "--check")))
+        self.assertIn("1 jobs", self.command(*self.cast([self.job()], "--check")))
+        self.assertEqual(self.count("takes"), 1)
+
+
+class ValidationTests(CommandFixture):
+    def test_jobs(self):
+        cases = [("Unknown job", dict(extra=1)), ("trimmed", dict(usage=" ")),
+                 ("uint32", dict(seed=-1)), ("uint32", dict(seed=2**32)), ("uint32", dict(seed=True)),
+                 ("Unsupported", dict(settings={"do_sample": 1})),
+                 ("Invalid temperature", dict(settings={"temperature": 0})),
+                 ("Invalid temperature", dict(settings={"temperature": float("inf")})),
+                 ("top_p <= 1", dict(settings={"top_p": 1.5})),
+                 ("Integer required", dict(settings={"top_k": 1.5})),
+                 ("Missing reference", dict(parent="missing"))]
+        for message, change in cases:
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, message):
+                qwen_cast.validate(self.job(**change), "base", self.db)
+
+    def test_recipes(self):
+        cases = [("trimmed", dict(usage="")), ("uint32", dict(seed=-1)), ("uint32", dict(seed=1.0)),
+                 ("Unexpected", dict(extra=1)), ("settings", dict(settings={"unknown": 1})),
+                 ("Invalid value", dict(settings={"top_k": 1.5})),
+                 ("Invalid value", dict(settings={"temperature": -1.0})),
+                 ("top_p", dict(settings={"top_p": 1.5}))]
+        for message, change in cases:
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, message):
+                profiles.build_recipe(self.db, {**self.spec, **change}, "Test", "R1", {})
+
+    def test_foreign_recipes_and_bundles(self):
+        recipe = profiles.build_recipe(self.db, self.spec, "Test", "R1", {})
+        inputs = {"reference": library.attachment(self.db, self.anchor)}
+        for field, value in (("model", "X"), ("revision", "X"), ("runtime", {"a": 1}), ("method", "X")):
+            other = dict(recipe, **{field: value})
+            key = profiles.key_for(other)
+            self.db.execute("INSERT INTO profiles VALUES (?,?,?,?)",
+                            (key, library.encode(other), self.anchor, "Test"))
+            with self.subTest(field=field):
+                with self.assertRaisesRegex(ValueError, "mismatch"):
+                    profiles.load_recipe(self.db, key, "Test", "R1", {})
+                with self.assertRaisesRegex(ValueError, "Incompatible"):
+                    profiles.unpack(dict(id=key, recipe=other, inputs=inputs), "Test", "R1", {})
+        # A recipe stored under an ID that does not belong to it.
+        self.db.execute("INSERT INTO profiles VALUES (?,?,?,?)",
+                        ("forged", library.encode(recipe), self.anchor, "Test"))
+        with self.assertRaisesRegex(ValueError, "mismatch"):
+            profiles.load_recipe(self.db, "forged", "Test", "R1", {})
+        short = dict(recipe, settings={})
+        with self.assertRaisesRegex(ValueError, "Unexpected bundle"):
+            profiles.unpack(dict(id=profiles.key_for(short), recipe=short, inputs=inputs), "Test", "R1", {})
+
+    def test_checkpoints(self):
+        config = json.loads((self.base / "config.json").read_text())
+        (self.base / "config.json").write_text(json.dumps(dict(config, tokenizer_type="other")))
+        with self.assertRaisesRegex(ValueError, "12 Hz"):
+            qwen_cast.checkpoint(self.base)
+        (self.design / "speech_tokenizer/model.safetensors").unlink()
+        with self.assertRaisesRegex(ValueError, "Missing checkpoint weights"):
+            qwen_cast.checkpoint(self.design)
+
+
+@unittest.skipUnless(numpy, "numpy is not installed, so no rendering can run")
+class RenderTests(CommandFixture):
+    def test_offline_seed_and_storage_with_a_profile(self):
+        key, _ = self.recipe(seed=7)
+        output = self.folder / "new.wav"
+        self.command(*self.speak("--profile", key, "--output", output, "--authorized-reference"))
+        self.assert_offline_and_seeded()
+        self.assertTrue(output.read_bytes().startswith(b"RIFF"))
+        self.assert_private(output)
+
+    def test_qualification_is_stored(self):
+        new = self.folder / "private" / "voices.sqlite3"
+        spec = self.json_file("q.json", [dict(self.spec, seed=7)])
+        self.command(*self.speak("--qualify", spec, "--authorized-reference"))
+        self.assert_offline_and_seeded()
+        self.assertEqual((self.count("takes"), self.count("profiles")), (2, 1))
+        self.assertIn("Already qualified",
+                      self.command(*self.speak("--qualify", spec, "--authorized-reference")))
+        self.assertEqual(self.count("takes"), 2)
+        # The later --db wins: a new database is private.
+        with self.assertRaisesRegex(ValueError, "Missing or damaged"):
+            self.command(*self.speak("--qualify", spec, "--authorized-reference", "--db", new))
+        self.assert_private(new)
+        self.assert_private(new.parent, 0o700)
+
+    def test_offline_seed_and_storage_with_jobs(self):
+        for mode, folder, extra in (("base", self.base, ["--authorized-reference"]),
+                                    ("voice_design", self.design, [])):
+            with self.subTest(mode=mode):
+                self.loads.clear()
+                self.seen.clear()
+                os.environ.pop("HF_HUB_OFFLINE", None)
+                before = self.count("takes")
+                self.command(*self.cast([self.job(mode)], *extra, folder=folder))
+                self.assert_offline_and_seeded()
+                self.assertEqual(self.count("takes"), before + 1)
+        new = self.folder / "private" / "voices.sqlite3"
+        self.command(*self.cast([self.job("voice_design")], "--db", new, folder=self.design))
+        self.assert_private(new)
+
+    def assert_offline_and_seeded(self):
+        self.assertEqual(self.loads, ["1"], "offline mode must be set before the model loads")
+        random.seed(7)
+        numpy.random.seed(7)
+        self.assertEqual(self.seen, [dict(torch=7, numpy=numpy.random.random(),
+                                          python=random.random(), offline="1")])
+
+    def test_file_appearing_during_rendering_is_kept(self):
+        key, _ = self.recipe()
+        output = self.folder / "late.wav"
+        self.during_render = lambda: output.write_bytes(b"precious")
+        with self.assertRaises(FileExistsError):
+            self.command(*self.speak("--profile", key, "--output", output, "--authorized-reference"))
+        self.assertEqual(output.read_bytes(), b"precious")
+
+    def bad_samples(self):
+        good = numpy.full(24000, 0.5, dtype="float32")
+        nan, infinite = good.copy(), good.copy()
+        nan[5], infinite[5] = numpy.nan, numpy.inf
+        return dict(silent=good * 0, nan=nan, infinite=infinite, short=good[:100])
+
+    def test_profiles_reject_bad_output(self):
+        key, _ = self.recipe()
+        spec = self.json_file("q.json", [dict(self.spec, seed=1)])
+        output = self.folder / "bad.wav"
+        good = numpy.full(24000, 0.5, dtype="float32")
+        bad = dict(self.bad_samples(), quiet=good * 0.0001, stereo=numpy.stack([good, good], axis=1))
+        for name, self.samples in bad.items():
+            for choice in (("--profile", key, "--output", output), ("--qualify", spec)):
+                with self.subTest(name=name, choice=choice[0]):
+                    with self.assertRaisesRegex(ValueError, "invalid output"):
+                        self.command(*self.speak(*choice, "--authorized-reference"))
+                    self.assertFalse(output.exists())
+                    self.assertEqual((self.count("takes"), self.count("profiles")), (1, 1))
+
+    def test_jobs_reject_bad_output(self):
+        for name, self.samples in self.bad_samples().items():
+            with self.subTest(name=name):
+                with self.assertRaisesRegex(ValueError, "Invalid generated audio"):
+                    self.command(*self.cast([self.job()], "--authorized-reference"))
+                self.assertEqual(self.count("takes"), 1)
+
+    def test_render_refuses_another_reference(self):
+        _, recipe = self.recipe()
+        self.change_take(wav(9), keep_digest=False)
+        with self.assertRaisesRegex(ValueError, "Wrong audio reference"):
+            profiles.render(self.db, mock.Mock(), recipe, "Goodbye.", sys.modules["torch"], numpy,
+                            sys.modules["soundfile"])
+
+
+class LibraryCommandTests(CommandFixture):
+    def library(self, *args, db=None):
+        return self.command(library.main, "--db", db or self.dbfile, *args)
+
+    def test_export_never_overwrites_and_is_private(self):
+        target = self.folder / "export"
+        self.library("export", self.anchor, target)
+        self.assert_private(target, 0o700)
+        for name in ("take.wav", "manifest.json"):
+            self.assert_private(target / name)
+        (target / "take.wav").write_bytes(b"precious")
+        with self.assertRaises(FileExistsError):
+            self.library("export", self.anchor, target)
+        self.assertEqual((target / "take.wav").read_bytes(), b"precious")
+        self.refused("Unknown take ID", library.main, "--db", self.dbfile,
+                     "export", "missing", self.folder / "none")
+        self.assertFalse((self.folder / "none").exists())
+
+    def test_export_folder_is_private_on_its_own(self):
+        with mock.patch.object(library.os, "umask"):
+            self.library("export", self.anchor, self.folder / "export")
+        self.assert_private(self.folder / "export", 0o700)
+
+    def test_database_and_page_are_private(self):
+        new = self.folder / "private" / "voices.sqlite3"
+        self.library("inputs", db=new)
+        self.assert_private(new)
+        self.assert_private(new.parent, 0o700)
+        self.qualify()
+        self.db.commit()
+        page = self.folder / "pages" / "page.html"
+        self.library("page", "--output", page)
+        self.assert_private(page)
+        self.assert_private(page.parent, 0o700)
+
+    def test_folders_are_private_without_the_command(self):
+        # Callers of the functions have no restrictive umask.
+        db = library.connect(self.folder / "direct" / "voices.sqlite3")
+        self.addCleanup(db.close)
+        self.assert_private(self.folder / "direct", 0o700)
+        self.qualify()
+        library.catalog(self.db, self.folder / "listen" / "page.html")
+        self.assert_private(self.folder / "listen", 0o700)
+
+    def test_page_target(self):
+        self.qualify()
+        self.db.commit()
+        # The database is named .html here, so only the database check can refuse it.
+        database = self.folder / "voices.html"
+        database.write_bytes(self.dbfile.read_bytes())
+        before = database.read_bytes()
+        link = self.folder / "link.html"
+        link.symlink_to(database)
+        for output in (database, link):
+            with self.assertRaisesRegex(ValueError, "differ from the database"):
+                self.library("page", "--output", output, db=database)
+            self.assertEqual(database.read_bytes(), before)
+        other = self.folder / "page.txt"
+        with self.assertRaisesRegex(ValueError, ".html path"):
+            self.library("page", "--output", other)
+        self.assertFalse(other.exists())
+        with self.assertRaisesRegex(ValueError, "--model"):
+            library.catalog(self.db, self.folder / "p.html", revision="R1")
+
+    def test_page_refuses_changed_attachments(self):
+        identity = library.store(self.db, self.meta, wav(2))
+        _, demo = self.qualify(identity=identity)
+        page = self.folder / "page.html"
+        for take in (demo, self.anchor, identity):
+            with self.subTest(take=take):
+                audio = self.db.execute("SELECT audio FROM takes WHERE id=?", (take,)).fetchone()[0]
+                self.db.execute("UPDATE takes SET audio=? WHERE id=?", (wav(9), take))
+                with self.assertRaisesRegex(ValueError, "damaged attachment"):
+                    library.catalog(self.db, page)
+                self.assertFalse(page.exists())
+                self.db.execute("UPDATE takes SET audio=? WHERE id=?", (audio, take))
+
+    def test_manifest_stays_in_its_folder(self):
+        folder = self.folder / "manifest"
+        folder.mkdir()
+        (folder / "in.wav").write_bytes(wav(4))
+        outside = self.folder / "out.wav"
+        outside.write_bytes(wav(5))
+        (folder / "link.wav").symlink_to(outside)
+        good = dict(self.meta, file="in.wav")
+        for name in ("../out.wav", str(outside), "link.wav"):
+            with self.subTest(name=name):
+                path = self.json_file("manifest/m.json", [good, dict(self.meta, file=name)])
+                with self.assertRaisesRegex(ValueError, "manifest directory"):
+                    self.library("import", path)
+                self.assertEqual(self.count("takes"), 1)
+        for items in ([], {}, ["in.wav"]):
+            with self.subTest(items=items), self.assertRaises(ValueError):
+                self.library("import", self.json_file("manifest/m.json", items))
+        self.library("import", self.json_file("manifest/m.json", [good]))
+        self.assertEqual(self.count("takes"), 2)
+
+    def test_malformed_reviews(self):
+        good = dict(id=self.anchor, favorite=True, notes="Clear")
+        for items in ({}, ["x"], [dict(good, favorite=1)], [dict(good, notes=None)],
+                      [dict(good, id=" ")], [good, {}]):
+            with self.subTest(items=items):
+                with self.assertRaises(ValueError):
+                    self.library("review", self.json_file("r.json", items))
+                self.assertEqual(self.count("reviews"), 0)
+        with self.assertRaises(library.sqlite3.IntegrityError):
+            self.library("review", self.json_file("r.json", [dict(good, id="missing")]))
+        self.assertEqual(self.count("reviews"), 0)
+
+    def test_stored_takes_are_complete(self):
+        stereo = io.BytesIO()
+        with wave.open(stereo, "wb") as w:
+            # 8-bit stereo has as many bytes per frame as PCM16 mono, so only
+            # the format check can refuse it.
+            w.setparams((2, 1, 24000, 0, "NONE", "NONE"))
+            w.writeframes(bytes([1, 1]) * 100)
+        cases = [(self.meta, stereo.getvalue()), (dict(self.meta, usage=""), wav(1)),
+                 (dict(self.meta, parent="missing"), wav(1))]
+        for meta, audio in cases:
+            with self.assertRaises(ValueError):
+                library.store(self.db, meta, audio)
+        self.assertEqual(self.count("takes"), 1)
