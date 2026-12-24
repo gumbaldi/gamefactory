@@ -49,6 +49,22 @@ class SkillPageTests(unittest.TestCase):
                 with self.subTest(page.stem):
                     self.assertIn(page.resolve(), {path.resolve() for path in named if path})
 
+    def test_roles_lead_to_the_pages_of_their_area(self):
+        text = (SKILL / "references/roles.md").read_text(encoding="utf-8")
+        sections = {part.split("\n")[0]: part for part in text.split("\n## ")[1:]}
+        needed = {
+            "Art": ["visual-review.md", "ui-design.md#create-and-check-ui-graphics"],
+            "UI/UX": ["visual-review.md", "design-library/view-and-scale.md"],
+            "Testing and Analysis": ["visual-review.md"],
+            "Level Design": ["progression.md#", "long-trips.md", "returning-to-a-place.md",
+                             "connection-map.md", "bases-and-chokes.md", "unlocks.md",
+                             "power-curve.md", "goal-horizons.md"],
+        }
+        for role, pages in needed.items():
+            for page in pages:
+                with self.subTest(role=role, page=page):
+                    self.assertIn(page, sections[role])
+
     def test_role_table_and_role_page_match(self):
         table = {anchor for _, _, path, anchor in local_links(SKILL / "SKILL.md")
                  if path and path.name == "roles.md" and anchor}

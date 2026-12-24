@@ -4,7 +4,7 @@ For the specialist who gets an assignment, and for the Game Director who writes 
 
 In the report name the pages you read and one thing you checked or changed because of each. A needed page that is missing here is a finding for the report.
 
-Everyone: how to test is in [Automated playtests](testing.md). If you make something players see, hear or have to understand, first read your areas' sections of the game's [quality page](quality-page.md), usually `.gamefactory/quality.md`; someone else [checks your work](independent-check.md) before it counts as finished. Tools and [outside guides](tools.md#outside-guides) are options; install nothing without consent.
+Everyone: how to test is in [Automated playtests](testing.md). If you make something players see, hear or have to understand, first read your areas' sections of the game's [quality page](quality-page.md), usually `.gamefactory/quality.md`; before you hand over, go through the pages named here for your kind of piece again. Someone else [checks your work](independent-check.md) before it counts as finished. Tools and [outside guides](tools.md#outside-guides) are options; install nothing without consent.
 
 ## Game Design
 
@@ -15,6 +15,7 @@ Rules, weapons, economy, difficulty.
 | When the task has | Read |
 |---|---|
 | Growth, unlocks, runs, crafting, currency | [Progression](progression.md) |
+| How an action feels: hits, shake, flash, sound | [Visual effects](art.md#visual-effects), [Sound design](experience.md#sound-design-and-foley) |
 | Difficulty modes, fairness, cost of defeat | [Difficulty modes and fairness](balance.md) |
 | A design problem or a genre | [Design library](design-library/index.md): the group that names it |
 | A judgment on an existing design | [Design checks](design-checks.md) |
@@ -23,15 +24,20 @@ Rules, weapons, economy, difficulty.
 
 ## Level Design
 
-Places and scenes: layout, routes, placement, triggers, pacing, also when they are made in data files or scripts.
+Every unit of play: a place or scene, and also a region of an open world, a round, chapter, era, board or puzzle. Layout, placement, triggers, pacing and order of choices, also when they are made in data files or scripts.
 
-**Always:** [Level design](design.md#level-design).
+**Always:** for places to walk through, [Level design](design.md#level-design). Without such places, design the course: what becomes possible when, what changes and what the player decides next, with [Tune progression](progression.md#tune-progression-across-sessions). Do not plan routes or landmarks there.
 
 | When the task has | Read |
 |---|---|
 | Talk, calls or events while the player walks | [Scenes along a route](design.md#scenes-along-a-route) |
 | Enemies or threats | [Encounter design](design.md#encounter-design) |
-| A new or rebuilt space, a fight area, exploration, a place used again | [Design library](design-library/index.md): the blocks that fit |
+| A new or rebuilt space, a fight area, exploration | [Design library](design-library/index.md): the blocks that fit |
+| A region or large world to travel | [Long trips](design-library/long-trips.md) |
+| A place used again | [Returning to a place](design-library/returning-to-a-place.md) |
+| Connected places: level, arena, town, map | [Connection map](design-library/connection-map.md); strategy maps also [Bases and chokes](design-library/bases-and-chokes.md) |
+| A chapter, era or stage of development | [Unlocks](design-library/unlocks.md), [Power against challenge](design-library/power-curve.md), [Goals near and far](design-library/goal-horizons.md) |
+| A round, match, board, puzzle or a set of them; a whole genre | [Design library](design-library/index.md): its genre card, then the blocks that fit |
 | A place that should feel lived in, or looks broken | [Bring the world to life](world.md) |
 | Generated maps | [Progression and procedural levels](progression.md) |
 | Conditions, switches, locks that could trap the player | [Route checks](playtesting.md) |
@@ -63,7 +69,8 @@ Pictures, models, materials, animation, light, effects.
 | A figure, face, rig, movement, generated model, shader | [Characters and surfaces](characters.md) |
 | Limits for triangles, textures, effects | [Performance budgets](budgets.md) |
 | A new look, or no written style yet | [Style guide](style-guide.md) |
-| A comparison with the approved look | [Visual review](visual-review.md) |
+| A picture, texture, figure or graphic to hand over, or to compare with the approved look | [Visual review](visual-review.md) |
+| A symbol, icon, frame or other graphic element | [UI graphics](ui-design.md#create-and-check-ui-graphics) |
 | A scene that looks empty or broken | [Bring the world to life](world.md) |
 | Tools for pictures and models | [Tools for art](tools.md#art), [Free tools](free-tools.md) |
 
@@ -75,7 +82,9 @@ HUD, menus, controls, accessibility, languages.
 
 | When the task has | Read |
 |---|---|
-| A new or changed look | [Design game visuals](visual.md), [Visual review](visual-review.md) |
+| A new or changed look | [Design game visuals](visual.md) |
+| A HUD, menu or graphic to hand over | [Visual review](visual-review.md) |
+| A first-person view: hands, weapon, crosshair | [Visual review](visual-review.md), [View, controls and scale](design-library/view-and-scale.md) |
 | Path from intention to action, accessibility, translation | [Interface and accessibility](experience.md) |
 | Input or UI code | [Programming](engineering.md) |
 | Tools | [Tools for UI/UX](tools.md#uiux) |
@@ -127,10 +136,11 @@ Deployment, maintenance and security of everything reachable over a network.
 
 Checks by someone who did not build it, measurements, player studies.
 
-**Always:** [Check by someone else](independent-check.md) for content, [Automated playtests](testing.md) for behavior. To check a piece, also read the **Always** pages of the role that made it and the [quality page](quality-page.md) sections of its areas, but only after your first free description of the piece.
+**Always:** [Check by someone else](independent-check.md) for content, [Automated playtests](testing.md) for behavior. To check a piece, also read the **Always** pages of the role that made it, its rows for this kind of piece and the [quality page](quality-page.md) sections of its areas, but only after your first free description of the piece.
 
 | When the task has | Read |
 |---|---|
+| A picture, texture, HUD, menu or first-person view to check | [Visual review](visual-review.md), after the free description |
 | Routes, bots, long sessions | [Playtesting](playtesting.md) |
 | A symptom without a known cause | [Playtests by symptom](symptoms.md) |
 | A story to be read blind | [Story check](story-check.md) |

@@ -38,7 +38,7 @@ Start alone as Game Director. Handle project management, priorities, and integra
 | Specialist role | When does a separate agent help? |
 |---|---|
 | [Game Design](references/roles.md#game-design) | A rule, weapon, economy or difficulty needs a testable alternative. |
-| [Level Design](references/roles.md#level-design) | A place or scene is planned, built or changed: layout, routes, placement of people, things and enemies, triggers, pacing, what is said along the way. Also when the work is done in data files or scripts. |
+| [Level Design](references/roles.md#level-design) | A unit of play is planned, built or changed: a place, scene, region, round, chapter, era or puzzle, with its layout, placement, triggers, pacing and order of choices. Also when the work is done in data files or scripts. |
 | [Story](references/roles.md#story) | Characters, story paths or scenes need a dedicated draft. |
 | [Art](references/roles.md#art) | A visual concept, asset or technical import can be evaluated independently. |
 | [UI/UX](references/roles.md#uiux) | An interaction needs to work from the first cue through the final action. |
@@ -47,7 +47,7 @@ Start alone as Game Director. Handle project management, priorities, and integra
 | [IT operations](references/roles.md#it-operations) | The game offers something over a network: at the concept and before each release. A small project does it as a step, not as an extra agent. |
 | [Testing and Analysis](references/roles.md#testing-and-analysis) | An independent check, measurement or player study could change the acceptance decision. |
 
-**Choose the role by what the player will notice, not by the file type.** Where someone stands, when they speak, what a trigger starts and how long a walk takes is Level Design, even if it is all written in code. Programming owns the logic, saved state, interfaces and tools behind it. A task often needs several roles: for a small one, one agent gets all of them; for a large one, Level Design decides and accepts the scene and Programming builds the logic. Never send a place or scene out as programming alone.
+**Choose the role by what the player will notice, not by the file type.** Where someone stands, when they speak, what a trigger starts and how long a walk takes, or what becomes possible when, is Level Design, even if it is all written in code. Programming owns the logic, saved state, interfaces and tools behind it. A task often needs several roles: for a small one, one agent gets all of them; for a large one, Level Design decides and accepts the scene and Programming builds the logic. Never send a unit of play out as programming alone.
 
 **Before delegating**
 
