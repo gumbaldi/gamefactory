@@ -44,6 +44,8 @@ Voices need a local speech model you set up yourself: [voice library](skills/gam
 
 You need Git, Python 3, Claude Code or Codex, and Linux (also WSL, Windows Subsystem for Linux). Other systems are not tried.
 
+**Image generation is optional.** New pictures, such as concept art or model templates, come from an image tool of your agent, from another program you agree to use, or from you. No particular subscription is required. Without any picture source the agent says what is missing and asks you for pictures or for your go to work without them; results are then usually weaker in look and proportions.
+
 ```bash
 git clone https://github.com/gumbaldi/gamefactory.git
 cd gamefactory
