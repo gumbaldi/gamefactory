@@ -9,3 +9,5 @@ Outside guides are linked or installed, not copied into this repository. `tools/
 Skills must work in any agent, such as Claude Code or Codex. Describe the ability that is needed, not a product's command, tool name or model name. Tested commands of one setup belong in `.gamefactory/field-notes.md`, with version and date.
 
 Local project data, such as field notes and feedback, lives in `.gamefactory/`; leave nothing of it loose elsewhere. Git ignores the folder here and a fresh clone does not have it, so no skill or tracked page may depend on it or link to it.
+
+Note what stands out about a skill in `.gamefactory/findings.md`, one entry per observation with its date. Findings are material for later revisions, not rules. Change a skill because of one only after it has shown up again or was checked on purpose, unless it is a plain error, and then change no more than the finding needs.
