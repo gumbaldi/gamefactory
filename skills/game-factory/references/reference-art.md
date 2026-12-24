@@ -25,7 +25,7 @@ If the user or project already has an approved design, start at step 3.
 9. **In the game.** Take pictures from the player's camera at the closest and the usual viewing distance. Check the file with [check_budget.py](../scripts/check_budget.py), and [the heaviest scene and first appearance](budgets.md#carry-the-budget-into-the-work).
 10. **Review**, as described under [Handover](#handover).
 
-**Stop rule.** A round is one correction of the detailed model followed by new pictures and numbers. Blockout tries do not count; repairs for a failed check or a fault seen in the game do. After five rounds, or when a round brings no visible gain, go back to the blockout or ask the user. The overlap number judges proportions in the blockout. Later it hardly moves, even when the model gets clearly better or worse, so the pictures decide.
+**Stop rule.** A round is one correction of the detailed model followed by new pictures and numbers. Blockout tries do not count; repairs for a failed check or a fault seen in the game do. After five rounds, or when a round brings no visible gain, go back to the blockout or ask the user. The overlap number judges proportions in the blockout. Later it hardly moves, even when the model gets clearly better or worse, so the pictures decide. A severe fault that survives [two corrections](independent-check.md#two-failed-corrections) goes to the user before that.
 
 ## Get the pictures
 
@@ -76,7 +76,7 @@ The artist and the modeler are separate assignments.
 - **The modeler returns, each round,** comparison pictures, the numbers from both scripts and the open conflicts.
 - **The reviewer** did not build the model. This look is required for an important object: a model can pass every script and still show holes, ragged seams and loose-looking parts. The reviewer looks at the chosen view, the sheet, the fact sheet and the in-game pictures, and names each deviation by its visible place, such as "rear wheel arch, left side: flat instead of round". When a build fails, write these places and the construction method to use into the next assignment before you choose a stronger model.
 
-With only one agent, do the same steps one after the other and say in the report that no independent check took place.
+This is the 3D case of the [check by someone else](independent-check.md), which says when a fault is severe, what the handover says and what applies with only one agent.
 
 ## Fact sheet template
 

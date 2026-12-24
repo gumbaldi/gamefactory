@@ -22,8 +22,8 @@ Every agent pays its start: instructions, tools and project pages before the fir
 - **Agree before the start.** Settle what two agents share, such as names, events, units and one sample file, in one place and give both the link. An interface found late is the most common reason for long exchanges.
 - **Keep the Game Director's context small.** Leave broad searches and long logs to a cheap agent that returns the answer with its location. Read reports, differences and pictures first, and whole files only for a reason. Do not repeat an agent's work, and do not poll for progress.
 - **Follow-up to the same agent, new subject to a new agent.** For a correction the existing one knows the files. A new subject in an old, long context costs more than a fresh start. End agents that are no longer needed.
-- **Batch.** Send all findings of a check together. After two failed corrections change the assignment, the model or the owner instead of sending a third.
-- **Do not save on the independent check.** What players see, hear or have to understand gets a look by someone who did not make it, once per stage and on finished results: pictures against the style, a story by a reader who knows only what players see, risky code by its tests. One checker can take several of these.
+- **Batch.** Send all findings of a check together. If a correction fails, the second try needs a changed assignment, model or owner; after [two failed corrections](independent-check.md#two-failed-corrections) of the same fault ask the user.
+- **Do not save on the independent check.** [Check by someone else](independent-check.md) says what needs it, who does it and when. Risky code is checked by its tests.
 - **Delegated approval** saves messages only when many similar requests are expected, for example material variants. Then name the specialist, the kind of work and the limit in the roster.
 - **Budget.** Agree with the user on a limit or a stopping point for larger work. At each milestone compare what was spent with what became playable. If the limit comes close, finish and secure the current part before starting another.
 

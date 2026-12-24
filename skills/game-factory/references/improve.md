@@ -54,8 +54,10 @@ For each improvement you implement, follow these steps.
 2. Make the smallest effective change at the editable source of the problem. Prefer existing or freely available tools. Keep references, expected values and test thresholds intact unless the brief explicitly changes the corresponding design.
 3. Repeat the baseline scenario and check a neighboring case. Compare benefits and side effects. If the result gets worse, correct or remove only your own unsuccessful change. Review the final diff.
 
+4. Get the result checked. New content that players see, hear or have to understand, even a single new picture or menu that you made yourself, needs [a check by someone who did not make it](independent-check.md), and so does a brief or script before you produce from it. A small correction you check yourself and note that. Severe faults are fixed before the user sees the result.
+
 ## Report
 
-Lead with the most important effect on players. For each finding, give the location and trigger, evidence, reason for priority, action and acceptance criterion. Distinguish observation, suspected cause and preference. For implementation work, include changed files, before and after results, tests run and any outstanding device checks or human assessments. If no defect has solid support, say so and name the largest gap in the evidence.
+Lead with the most important effect on players. For each finding, give the location and trigger, evidence, reason for priority, action and acceptance criterion. Distinguish observation, suspected cause and preference. For implementation work, include changed files, before and after results, tests run and any outstanding device checks or human assessments, and the [handover note](independent-check.md#report-and-handover-note) on what was checked and what is unchecked. If no defect has solid support, say so and name the largest gap in the evidence.
 
 Keep project evidence with the game. As needed, read about [models and textures](art.md#from-draft-to-game-object), [audio](audio-production.md), [looking inside a running game](analysis.md), [keeping features across sessions](feature-rules.md) or [which free tool fits](free-tools.md).
