@@ -1,3 +1,26 @@
+- batchNumber: 5
+  batch: 005-2026-12-24-guard-tests
+  branch: cfq/005-2026-12-24-guard-tests
+  base: 5814883d9
+  started: 2026-12-24
+  status: done
+  finished: 2026-12-24
+  phases:
+    - phase: "01-tests-for-the-guards-of-the-setup-program-m"
+      status: "green"
+      summary: "Never discard a folder outside the tool folder"
+    - phase: "02-tests-for-the-voice-scripts-m"
+      status: "green"
+      summary: "Test the gates and file protections of the voice scripts"
+    - phase: "03-tests-that-really-render-the-control-pictures-s"
+      status: "green"
+      summary: "Test that the control pictures are rendered correctly"
+    - phase: "04-source-register-and-pages-s"
+      status: "green"
+      summary: "Record micromamba in the source register and correct pages"
+    - phase: "05-register-the-other-downloaded-programs-s"
+      status: "green"
+      summary: "Name every downloaded program in the source register"
 - batchNumber: 3
   batch: 003-2026-12-23-overhaul
   branch: cfq/003-2026-12-23-overhaul
