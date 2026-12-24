@@ -4,7 +4,7 @@
 
 This page is for people who maintain Gamefactory.
 
-Gamefactory leads the work and keeps its own methods. Where others maintain specialist knowledge better, we use theirs. [sources.json](../sources.json), the register, names each outside project with its license, the exact version (a Git commit), what we use and where. Articles are cited where they are used.
+Gamefactory leads the work and keeps its own methods. Where others maintain specialist knowledge better, we use theirs. [sources.json](../sources.json), the register, names each outside project: its address, its license, what we use and where. A project that we install or read for ideas also has the exact version (a Git commit). One that we only link to (status `linked`, see [below](#status-values-in-the-register)) has none, and some of these say `see repository` or `see site` instead of a license name. Look the license up there before you use more than the link. Articles are cited where they are used.
 
 Outside guides are linked or installed, not copied into this repository. For example, this installs the [outside guides](../skills/game-factory/references/tools.md#outside-guides) into your storage place, a folder for large files that you [choose first](outside-tools.md#commands):
 

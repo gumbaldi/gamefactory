@@ -352,6 +352,24 @@
       ]
     },
     {
+      "id": "micromamba",
+      "repository": "https://github.com/mamba-org/mamba",
+      "license": "BSD-3-Clause",
+      "commit": "183a013562fe781b33059dec49aa6d0cb72652c5",
+      "reviewed": "2026-12-24",
+      "watch": [
+        "LICENSE",
+        "CHANGELOG.md"
+      ],
+      "stored": [],
+      "status": "setup",
+      "use": "Small package manager. tools/setup.py downloads the program micromamba 2.10.0-1 (Linux, from https://github.com/mamba-org/micromamba-releases, recorded SHA-256) and uses it to install programs from conda-forge that are built that way, at present FluidSynth for music-skill. The commit is the source tag 2.10.0, where the license is.",
+      "used_in": [
+        "tools/tools.json",
+        "tools/setup.py"
+      ]
+    },
+    {
       "id": "humanizer-de",
       "repository": "https://github.com/marmbiz/humanizer-de",
       "license": "MIT",
@@ -378,7 +396,7 @@
       ],
       "stored": [],
       "status": "noted",
-      "use": "English edit pass against signs of AI writing, for a later English version.",
+      "use": "English edit pass against signs of AI writing, required for English player-facing text.",
       "used_in": [
         "skills/game-factory/references/story.md"
       ]

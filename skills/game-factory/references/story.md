@@ -38,7 +38,7 @@ Avoid forcing the same surprise twice. If the evidence is already known, replace
 | Most content can be shared | Rejoin at a common task, retain the decision and spend it on a later affordance or reaction | A merge resets the decision or promises a difference that never appears |
 | Short scenes can occur in many orders | Give each scene prerequisites, effects, repeat policy and priority. Reserve a way to trigger required beats | A repeatable ambient line keeps winning over the next mandatory scene |
 
-For optional scenes, filter by eligibility first. Prefer overdue required beats, then context-specific reactions, then ambience. Resolve ties consistently for replay. If nothing qualifies, expose the next reachable action or a deliberate ending. Draw a dependency arrow from every required fact to a reachable source. Remove an optional source and walk the route again. See [Emily Short on storylets](https://emshort.blog/2019/11/29/storylets-you-want-them/) and [Choice of Games on intentional choices](https://www.choiceofgames.com/2016/12/how-to-write-intentional-choices/).
+For optional scenes, filter by eligibility first. Prefer overdue required beats, then context-specific reactions, then ambience. Resolve ties consistently for replay. If nothing qualifies, expose the next reachable action or a deliberate ending. Draw a dependency arrow from every required fact to a reachable source. Remove an optional source and walk the route again. See [Emily Short on storylets](https://emshort.blog/2019/11/29/storylets-you-want-them/) (read 2026-12-24).
 
 ## Preserve meaning across skips and saves
 
@@ -65,7 +65,7 @@ Nonsense is welcome when it follows rules the player can learn. Go through the j
 
 An allusion must work for players who do not recognize it: the scene has its own purpose and its own joke. Those who do recognize it get a bonus. A story that follows a list of references instead of a cause needs [its chain tested](story-check.md#4-test-the-chain). Use own names and designs; how close they may come to the original is the owner's decision and can be a legal question. Do not remove a tribute without asking the owner.
 
-**Writing jokes as an agent.** Language models tend to repeat familiar jokes and to explain convincingly why a weak one is funny ([study of an older model, 2023](https://aclanthology.org/2023.wassa-1.29)). So start from the contradiction in the person or situation, not from a pun. Write several clearly different versions, drop the first obvious ones, read them aloud in the scene, keep one or none. Few good jokes beat a constant stream. Never report that something *is* funny; say why it could work and who still has to laugh.
+**Writing jokes as an agent.** Language models tend to repeat familiar jokes and to explain convincingly why a weak one is funny ([study of an older model, 2023](https://aclanthology.org/2023.wassa-1.29), read 2026-12-24). So start from the contradiction in the person or situation, not from a pun. Write several clearly different versions, drop the first obvious ones, read them aloud in the scene, keep one or none. Few good jokes beat a constant stream. Never report that something *is* funny; say why it could work and who still has to laugh.
 
 ## Write the words
 

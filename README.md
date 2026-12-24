@@ -71,7 +71,9 @@ Then start a new session in your game's folder and type a call from the table. T
 
 ## What belongs where
 
-This repository owns reusable skills, methods, checks and known limits. Your game repository owns style, assets, licenses, tasks, measurements and decisions. What the skills write for themselves goes into its `.gamefactory/` folder; without the skills you can ignore it. Gamefactory does not own outside tools, AI models or agent programs. A game's own rules come first; its working instructions may point to `../gamefactory/README.md` (neighbor folder).
+This repository owns reusable skills, methods, checks and known limits. Your game repository owns style, assets, licenses, tasks, measurements and decisions. What the skills write for themselves goes into its `.gamefactory/` folder; without the skills you can ignore it. Gamefactory does not own outside tools, AI models or agent programs. A game's own rules come first. Its working instructions never require Gamefactory and never point to a neighboring folder, because that folder is missing on other computers. They may hold [one short hint](skills/game-factory/references/documentation.md#one-entry-point-in-the-game):
+
+> Only if a Gamefactory skill (`game-*`) is active: project details and settings for it are in `.gamefactory/`. Otherwise do not read that folder.
 
 ## How sure is this?
 

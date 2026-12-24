@@ -2,6 +2,8 @@
 
 Write every new or revised skill in English. This includes SKILL.md, metadata, invocation examples, instructions, references, filenames, code comments, diagnostics and sample data. Keep real external paths and identifiers intact. Respond to users in their language unless requested otherwise.
 
+This repository follows project rules version `0.2.0-draft`. Its documentation level is `BASIC`, the standard level.
+
 Keep reusable methods in Gamefactory. Keep game-specific design decisions, assets, test data and reports in the game repository.
 
 Outside guides are linked or installed, not copied into this repository. `tools/setup.py` installs them on request in the version recorded in `sources.json`. Never edit installed files. Put additions into our own guides and record every outside project in `sources.json`. Cite articles where they are used, with link and date read.
