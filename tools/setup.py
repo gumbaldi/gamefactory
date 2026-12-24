@@ -705,7 +705,7 @@ def build(tool, root, variant, add, active, python, minor):
                 raise Refused("the tool's setup left out: " + ", ".join(absent))
         if "discard" in step:
             doomed = Path(fill(step["discard"], values))
-            if root not in doomed.parents:
+            if root.resolve() not in doomed.resolve().parents:  # also through ".." and links
                 raise Refused("only folders inside the tool folder are discarded: " + str(doomed))
             shutil.rmtree(doomed, ignore_errors=True)
     if "check" in tool:

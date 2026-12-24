@@ -1,15 +1,18 @@
 """Check tools/setup.py with a small made-up tool from a local repository, without a network."""
 import hashlib
 import http.server
+import io
 import json
 import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import threading
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "tools/setup.py"
@@ -63,6 +66,13 @@ def cut(*args, **kwargs):
     raise OSError("cut")
 exec(sys.argv.pop(1))
 sys.exit(setup.main(sys.argv[2:]))
+"""
+# Stands for the Python the tool runs on, so that no real pip runs: it notes where pip was started,
+# what lay in that folder and the arguments. Everything else goes to the real Python.
+FAKE_PYTHON = """#!/bin/sh
+if [ "$1" = -c ]; then echo %s; exit 0; fi
+if [ "$1 $2" = "-m pip" ]; then { pwd; echo "files: $(ls -A)"; printf '%%s\\n' "$@"; } > '%s'; exit 0; fi
+exec '%s' "$@"
 """
 # Stands for a nearly full drive: FREE bytes are left.
 FULL = """
@@ -639,6 +649,175 @@ class SetupTests(unittest.TestCase):
         self.commit({"skill/SKILL.md": "new guide"})
         self.register()
         self.setup_tool(0, "update", "fake", "--yes", **full)
+
+    def snapshot(self, folder):
+        """Every file, folder and link below a folder, with its content."""
+        return {str(path.relative_to(folder)): os.readlink(path) if path.is_symlink()
+                else path.read_bytes() if path.is_file() else None
+                for path in folder.rglob("*")}
+
+    def assert_every_command_refuses(self, message, **env):
+        (self.tool / "photo").write_text("mine")
+        before = self.snapshot(self.tool)
+        other = self.root / "other"
+        for command in (["install", "fake"], ["move", "fake", other], ["remove", "fake"]):
+            with self.subTest(command=command[0]):
+                self.assertIn(message, self.setup_tool(1, *command, "--yes", **env))
+                self.assertEqual(self.snapshot(self.tool), before)
+                self.assertFalse(other.exists())
+
+    def test_a_marker_of_another_maker_or_tool_is_refused(self):
+        self.install()
+        good = self.marker()
+        for key, value in (("made_by", "someone else"), ("tool", "another tool")):
+            with self.subTest(key):
+                (self.tool / setup.MARKER).write_text(json.dumps(dict(good, **{key: value})))
+                self.assert_every_command_refuses("not made by this setup")
+
+    def test_the_home_folder_is_left_alone_even_with_a_marker(self):
+        self.install()
+        self.assert_every_command_refuses("home folder or a repository",
+                                          HOME=str(self.tool), USERPROFILE=str(self.tool))
+
+    def test_a_repository_is_left_alone_even_with_a_marker(self):
+        self.install()
+        (self.tool / ".git").mkdir()
+        self.assert_every_command_refuses("home folder or a repository")
+
+    @unittest.skipIf(os.name == "nt", "needs symbolic links")
+    def test_a_linked_marker_is_not_proof(self):
+        self.install()
+        outside = self.root / "marker.json"
+        (self.tool / setup.MARKER).rename(outside)
+        (self.tool / setup.MARKER).symlink_to(outside)
+        before = outside.read_bytes()
+        self.assert_every_command_refuses("not made by this setup")
+        self.assertEqual(outside.read_bytes(), before)
+
+    @unittest.skipIf(os.name == "nt", "needs symbolic links")
+    def test_a_linked_temporary_folder_is_refused(self):
+        self.install()
+        outside = self.root / "outside"
+        outside.mkdir()
+        (outside / "photo").write_text("mine")
+        (self.tool / "cache" / "tmp").symlink_to(outside)
+        output = self.setup_tool(1, "install", "fake", "--variant", "big", "--yes")
+        self.assertIn("nothing behind it is touched", output)
+        self.assertEqual(self.snapshot(outside), {"photo": b"mine"})
+
+    def test_only_folders_inside_the_tool_folder_are_discarded(self):
+        outside = self.root / "outside"
+        outside.mkdir()
+        (outside / "photo").write_text("mine")
+        self.install()
+        doomed = [str(outside), "{cache}/../../../outside"]
+        if os.name != "nt":
+            (self.tool / "cache" / "link").symlink_to(self.root)
+            doomed.append("{cache}/link/outside")
+        for path in doomed:
+            with self.subTest(path):
+                self.change(lambda tool: tool["variants"]["big"]["steps"][0].update(discard=path))
+                output = self.setup_tool(1, "install", "fake", "--variant", "big", "--yes")
+                self.assertIn("only folders inside the tool folder", output)
+                self.assertEqual(self.snapshot(outside), {"photo": b"mine"})
+
+    def fetch_prepared(self, member=None, gitlink=None):
+        """Run fetch_code on an archive or a file listing that a Git repository cannot easily hold."""
+        real_run, real_listing, real_fetch = setup.run, subprocess.run, setup.fetch_code
+
+        def run(command, env=None):
+            real_run(command, env)
+            if member and "archive" in command:
+                with tarfile.open(command[command.index("--output") + 1], "w") as tar:
+                    info = tarfile.TarInfo(member)
+                    info.size = 4
+                    tar.addfile(info, io.BytesIO(b"evil"))
+
+        def listing(command, **options):
+            result = real_listing(command, **options)
+            if gitlink and "ls-tree" in command:
+                result.stdout += "160000 commit %s\t%s\0" % (self.head, gitlink)
+            return result
+
+        if gitlink:
+            url = (self.root / "part").as_uri()
+            self.commit({".gitmodules": '[submodule "p"]\n\tpath = %s\n\turl = %s\n' % (gitlink, url)})
+        with mock.patch.object(setup, "run", run), mock.patch.object(setup.subprocess, "run", listing), \
+                mock.patch.object(setup, "fetch_code") as submodule:
+            with self.assertRaises(setup.Refused) as refused:
+                real_fetch(self.upstream.as_uri(), self.head, self.root / "code" / "target")
+        submodule.assert_not_called()
+        return str(refused.exception)
+
+    def test_archive_members_outside_the_target_are_refused(self):
+        for member in ("../escaped", str(self.root / "escaped")):
+            with self.subTest(member):
+                self.assertIn("unsafe path", self.fetch_prepared(member=member))
+                self.assertEqual(list(self.root.rglob("escaped")), [])
+
+    def test_a_submodule_path_that_leads_outside_is_refused(self):
+        self.assertIn("unexpected submodule", self.fetch_prepared(gitlink="../escaped"))
+
+    def test_a_submodule_of_another_url_scheme_is_refused(self):
+        self.add_build_tool(hashlib.sha256(b"weights").hexdigest())
+        # A plain path: Git could fetch it, but it is not the file:// scheme of the repository.
+        modules = (self.upstream / ".gitmodules").read_text()
+        self.commit({".gitmodules": modules.replace((self.root / "part").as_uri(), str(self.root / "part"))})
+        sources = json.loads((self.root / "sources.json").read_text())
+        sources["sources"][0]["commit"] = self.head
+        (self.root / "sources.json").write_text(json.dumps(sources))
+        self.setup_tool(0, "path", self.store)
+        self.assertIn("unexpected submodule", self.setup_tool(1, "install", "fake", "--yes"))
+        self.assertEqual(list(self.tool.rglob("lib.txt")), [])
+
+    @unittest.skipIf(os.name == "nt", "needs a shell script")
+    def test_pip_takes_only_hashed_wheels_and_starts_in_an_empty_folder(self):
+        python, log = self.root / "python", self.root / "pip.log"
+        python.write_text(FAKE_PYTHON % ("%d.%d" % sys.version_info[:2], log, sys.executable))
+        python.chmod(0o755)
+        self.change(lambda tool: tool.update(pip=["{skill}/requirements.txt"]))
+        self.install("--python", python)
+        folder, files, *arguments = log.read_text().splitlines()
+        self.assertEqual((Path(folder).name, files), ("empty", "files: "))
+        self.assertIn("--require-hashes", arguments)
+        self.assertEqual(arguments[arguments.index("--only-binary") + 1], ":all:")
+
+    def assert_move_refused(self, message, target):
+        before = self.snapshot(self.tool), target.exists() and self.snapshot(target)
+        for consent, code in (([], 1), (["--yes"], 1)):
+            self.assertIn(message, self.setup_tool(code, "move", "fake", target, *consent,
+                                                   wrapper=["-c", FULL], FREE="0"))
+            self.assertEqual((self.snapshot(self.tool), target.exists() and self.snapshot(target)), before)
+
+    def test_move_without_room_on_the_other_drive_is_refused(self):
+        target = self.second_drive()
+        self.install()
+        self.assert_move_refused("not enough space", target)
+
+    def test_move_into_the_tool_folder_is_refused(self):
+        self.install()
+        for target in (self.tool, self.tool / "inside"):
+            with self.subTest(target.name):
+                self.assert_move_refused("inside the tool folder", target)
+
+    def test_move_to_an_occupied_target_is_refused(self):
+        self.install()
+        target = self.root / "new drive"
+        shutil.copytree(self.tool, target / "fake")
+        (target / "fake" / "photo").write_text("mine")
+        self.assert_move_refused("already holds an installation", target)
+
+    def test_move_deletes_only_an_old_folder_of_this_setup(self):
+        self.install()
+        old = self.root / "not ours"
+        (old / "versions").mkdir(parents=True)
+        (old / "versions" / "photo").write_text("mine")
+        (old / setup.MARKER).write_text(json.dumps({"made_by": "someone else", "tool": "fake"}))
+        before = self.snapshot(old)
+        # The note of an unfinished move, pointing at a folder of someone else.
+        (self.tool / setup.MARKER).write_text(json.dumps(dict(self.marker(), moving_from=str(old))))
+        self.assertIn("not made by this setup", self.setup_tool(1, "move", "fake", self.store, "--yes"))
+        self.assertEqual(self.snapshot(old), before)
 
     def check_interrupted_move(self, target, code):
         self.install("--variant", "big")
