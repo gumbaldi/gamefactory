@@ -4,7 +4,7 @@
 
 **Use when:** A level holds a truth that changes how the player sees it. For the turn itself, its people and skipped scenes: [playable drama](../story.md#work-a-reversal-into-three-playable-beats).
 
-**How:**
+**How:** One row per secret.
 
 | Player believes before, and why | The proof | Where they stand and look | What differs after |
 |---|---|---|---|

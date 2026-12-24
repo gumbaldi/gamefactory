@@ -4,7 +4,7 @@
 
 **Use when:** One step opens the next, with things, knowledge or talk as keys. Not for one self-contained puzzle.
 
-**How:** Chart needs backwards from the goal.
+**How:** Chart needs backwards from the goal, one row per step.
 
 | Step | Needs | Where | Gives | Uses up or closes |
 |---|---|---|---|---|

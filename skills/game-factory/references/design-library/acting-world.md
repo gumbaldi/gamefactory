@@ -6,6 +6,8 @@
 
 **How:** Cross a few states (fire, wind, noise) with materials or creatures. One rule per cell, everywhere.
 
+*Example:* one row of such a table.
+
 | | Grass | Wood | Water |
 |---|---|---|---|
 | Fire | spreads | burns up | goes out |

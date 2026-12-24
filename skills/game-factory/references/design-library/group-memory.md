@@ -4,7 +4,7 @@
 
 **Use when:** Deeds should shift which factions help or hunt. Not for sides the story fixes. Single people: [inhabitants who remember](remembering-people.md). First: [what may adapt](adapting-rules.md).
 
-**How:**
+**How:** One row per group.
 
 | Group | Learns how | Likes | Hates | Steps | Way back |
 |---|---|---|---|---|---|
