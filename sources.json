@@ -350,6 +350,525 @@
         "skills/game-factory/references/tools.md",
         "skills/game-factory/references/audio-production.md"
       ]
+    },
+    {
+      "id": "humanizer-de",
+      "repository": "https://github.com/marmbiz/humanizer-de",
+      "license": "MIT",
+      "commit": "0d6f4f9e93ae6475eb4a7a7b3b2da8687ff12158",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "SKILL.md"
+      ],
+      "stored": [],
+      "status": "noted",
+      "use": "German edit pass against signs of AI writing.",
+      "used_in": [
+        "skills/game-factory/references/story.md"
+      ]
+    },
+    {
+      "id": "humanizer",
+      "repository": "https://github.com/blader/humanizer",
+      "license": "MIT",
+      "commit": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "SKILL.md"
+      ],
+      "stored": [],
+      "status": "noted",
+      "use": "English edit pass against signs of AI writing, for a later English version.",
+      "used_in": [
+        "skills/game-factory/references/story.md"
+      ]
+    },
+    {
+      "id": "story-skills",
+      "repository": "https://github.com/danjdewhurst/story-skills",
+      "license": "MIT",
+      "commit": "b00bc6f2400308919d63e2b311d17371b1100a04",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "skills/genre-craft/references/comedy.md",
+        "skills/line-editing"
+      ],
+      "stored": [],
+      "status": "noted",
+      "use": "Comedy structure and sentence timing for authors.",
+      "used_in": [
+        "skills/game-factory/references/story.md"
+      ]
+    },
+    {
+      "id": "comic-builder",
+      "repository": "https://github.com/MgtyQUINN/comic-builder",
+      "license": "CC-BY-4.0",
+      "commit": "de876afc258667697f46b2b7571a3d2b89648b6d",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "SKILL.md",
+        "references"
+      ],
+      "stored": [],
+      "status": "noted",
+      "use": "Comic script: page rhythm and balloon limits.",
+      "used_in": [
+        "skills/game-factory/references/story.md"
+      ]
+    },
+    {
+      "id": "game-narrative-skills",
+      "repository": "https://github.com/LocalGore/Game-Narrative-Skills",
+      "license": "none stated",
+      "commit": "9075dd93718e71e2eea6f9eee00b7cf6a2833387",
+      "reviewed": "2026-12-23",
+      "watch": [
+        "plugin/skills/game-narrative-craft"
+      ],
+      "stored": [],
+      "status": "noted",
+      "use": "Writing for game text surfaces; read and link only.",
+      "used_in": [
+        "skills/game-factory/references/story.md"
+      ]
+    },
+    {
+      "id": "ace-step-ace-step-1.5",
+      "repository": "https://github.com/ACE-Step/ACE-Step-1.5",
+      "license": "MIT",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/free-tools.md"
+      ]
+    },
+    {
+      "id": "ardour-ardour",
+      "repository": "https://github.com/Ardour/ardour",
+      "license": "see repository",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/free-tools.md"
+      ]
+    },
+    {
+      "id": "assetripper-assetripper",
+      "repository": "https://github.com/AssetRipper/AssetRipper",
+      "license": "GPL-3.0",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/analysis.md"
+      ]
+    },
+    {
+      "id": "coding-solo-godot-mcp",
+      "repository": "https://github.com/Coding-Solo/godot-mcp",
+      "license": "MIT",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/analysis.md"
+      ]
+    },
+    {
+      "id": "coplaydev-unity-mcp",
+      "repository": "https://github.com/CoplayDev/unity-mcp",
+      "license": "MIT",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/engine-choice.md"
+      ]
+    },
+    {
+      "id": "khronosgroup-gltf-validator",
+      "repository": "https://github.com/KhronosGroup/glTF-Validator",
+      "license": "Apache-2.0",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/art.md"
+      ]
+    },
+    {
+      "id": "lmms-lmms",
+      "repository": "https://github.com/LMMS/lmms",
+      "license": "GPL-2.0",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/free-tools.md"
+      ]
+    },
+    {
+      "id": "ohf-voice-piper1-gpl",
+      "repository": "https://github.com/OHF-Voice/piper1-gpl",
+      "license": "GPL-3.0",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/free-tools.md"
+      ]
+    },
+    {
+      "id": "tencent-hunyuan-hunyuan3d-2",
+      "repository": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2",
+      "license": "see repository",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/free-tools.md"
+      ]
+    },
+    {
+      "id": "ahujasid-blender-mcp",
+      "repository": "https://github.com/ahujasid/blender-mcp",
+      "license": "GPL-3.0",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/analysis.md"
+      ]
+    },
+    {
+      "id": "anthropics-skills",
+      "repository": "https://github.com/anthropics/skills",
+      "license": "none stated",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/feature-rules.md"
+      ]
+    },
+    {
+      "id": "aquasecurity-trivy",
+      "repository": "https://github.com/aquasecurity/trivy",
+      "license": "Apache-2.0",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/operations.md"
+      ]
+    },
+    {
+      "id": "baldurk-renderdoc",
+      "repository": "https://github.com/baldurk/renderdoc",
+      "license": "MIT",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/analysis.md"
+      ]
+    },
+    {
+      "id": "bevyengine-bevy",
+      "repository": "https://github.com/bevyengine/bevy",
+      "license": "Apache-2.0",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/engine-choice.md"
+      ]
+    },
+    {
+      "id": "blender-blender",
+      "repository": "https://github.com/blender/blender",
+      "license": "see repository",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/free-tools.md"
+      ]
+    },
+    {
+      "id": "godot-gdunit-labs-gdunit4",
+      "repository": "https://github.com/godot-gdunit-labs/gdUnit4",
+      "license": "MIT",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/engine-choice.md"
+      ]
+    },
+    {
+      "id": "godotengine-godot",
+      "repository": "https://github.com/godotengine/godot",
+      "license": "MIT",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/engine-choice.md"
+      ]
+    },
+    {
+      "id": "jexerdai-renderdoc-mcp",
+      "repository": "https://github.com/jexerdai/RenderDoc-MCP",
+      "license": "none stated",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/analysis.md"
+      ]
+    },
+    {
+      "id": "microsoft-trellis.2",
+      "repository": "https://github.com/microsoft/TRELLIS.2",
+      "license": "MIT",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/free-tools.md"
+      ]
+    },
+    {
+      "id": "microsoft-playwright-mcp",
+      "repository": "https://github.com/microsoft/playwright-mcp",
+      "license": "Apache-2.0",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/analysis.md"
+      ]
+    },
+    {
+      "id": "mrdoob-three.js",
+      "repository": "https://github.com/mrdoob/three.js",
+      "license": "MIT",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/engine.md"
+      ]
+    },
+    {
+      "id": "musescore-musescore",
+      "repository": "https://github.com/musescore/MuseScore",
+      "license": "see repository",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/free-tools.md"
+      ]
+    },
+    {
+      "id": "openai-skills",
+      "repository": "https://github.com/openai/skills",
+      "license": "none stated",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/feature-rules.md"
+      ]
+    },
+    {
+      "id": "phaserjs-phaser",
+      "repository": "https://github.com/phaserjs/phaser",
+      "license": "MIT",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/engine-choice.md"
+      ]
+    },
+    {
+      "id": "slangwald-godot-mcp",
+      "repository": "https://github.com/slangwald/godot-mcp",
+      "license": "MIT",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/analysis.md"
+      ]
+    },
+    {
+      "id": "surge-synthesizer-surge",
+      "repository": "https://github.com/surge-synthesizer/surge",
+      "license": "GPL-3.0",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/free-tools.md"
+      ]
+    },
+    {
+      "id": "ucupumar-ucupaint",
+      "repository": "https://github.com/ucupumar/ucupaint",
+      "license": "GPL-3.0",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/free-tools.md"
+      ]
+    },
+    {
+      "id": "qwen-qwen3-tts-12hz-1.7b-base",
+      "repository": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+      "license": "Apache-2.0",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/audio-production.md",
+        "skills/game-voice-production/references/voice-design.md"
+      ]
+    },
+    {
+      "id": "qwen-qwen3-tts-12hz-1.7b-voicedesign",
+      "repository": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "license": "Apache-2.0",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/audio-production.md",
+        "skills/game-factory/references/free-tools.md",
+        "skills/game-voice-production/references/voice-design.md"
+      ]
+    },
+    {
+      "id": "facebook-musicgen-small",
+      "repository": "https://huggingface.co/facebook/musicgen-small",
+      "license": "CC-BY-NC-4.0 (weights)",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/free-tools.md"
+      ]
+    },
+    {
+      "id": "kenney",
+      "repository": "https://kenney.nl/support",
+      "license": "CC0 (game assets)",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/free-tools.md"
+      ]
+    },
+    {
+      "id": "polyhaven",
+      "repository": "https://polyhaven.com/license",
+      "license": "CC0 (assets)",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/free-tools.md"
+      ]
+    },
+    {
+      "id": "sfxr",
+      "repository": "https://sfxr.me/",
+      "license": "see site",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/audio-production.md",
+        "skills/game-factory/references/free-tools.md"
+      ]
+    },
+    {
+      "id": "audacity",
+      "repository": "https://www.audacityteam.org/",
+      "license": "see site",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/audio-production.md",
+        "skills/game-factory/references/free-tools.md"
+      ]
+    },
+    {
+      "id": "material-maker",
+      "repository": "https://www.materialmaker.org/",
+      "license": "see site",
+      "reviewed": "2026-12-23",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a tool or reference; nothing of it is taken over.",
+      "used_in": [
+        "skills/game-factory/references/free-tools.md"
+      ]
+    },
+    {
+      "id": "library-of-slopandria",
+      "repository": "https://github.com/Sulphix/Library-Of-Slopandria",
+      "license": "No license identified. Link only.",
+      "reviewed": "2026-12-24",
+      "stored": [],
+      "status": "linked",
+      "use": "Optional symptom search and interactive comparisons to suggest hypotheses for in-game tests.",
+      "used_in": [
+        "skills/game-factory/references/improve.md"
+      ]
     }
   ]
 }

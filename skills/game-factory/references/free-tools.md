@@ -72,6 +72,10 @@ Before choosing a local model, check operating system, graphics card, graphics m
 
 For casting and dialogue use [Voice direction](audio-production.md#voice-direction-and-qwen3-tts).
 
+## Text and language
+
+Writing guides for authors, including the edit pass that is required before the user sees player text, are listed in [Write the words](story.md#write-the-words).
+
 ## Tests and delivery
 
 | Task | Tool | Status and check |

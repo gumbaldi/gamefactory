@@ -44,6 +44,8 @@ For performance problems or a costly style, compare with the budgets in [Perform
 
 Use the relevant rows in [playtests](symptoms.md). For each one, identify what the player perceives, which action becomes harder and how to distinguish the suspected cause from an alternative.
 
+If you can reproduce the symptom but would otherwise be guessing which technique to try, consider searching the offline [Library of Slopandria](https://github.com/Sulphix/Library-Of-Slopandria) by symptom before changing the game. The Game Director can point the relevant specialist there. For example, if jumps fail just after leaving a ledge, hold the input timing fixed and vary only coyote time in the demo. Test that hypothesis in the game against the baseline. Check that slightly late jumps work and deliberately late ones still fail.
+
 Within the brief, prioritize blocked progress and data loss first, frequent problems with core mechanics next, and polish last. Explain the ranking in terms of reach, strength of evidence, effort and regression risk. If the cause is uncertain, run a small test that distinguishes alternatives. Avoid invented scores and defect quotas.
 
 For each improvement you implement, follow these steps.

@@ -54,6 +54,10 @@ class UpdateCheckTests(unittest.TestCase):
     def test_unchanged_source(self):
         self.assertIn("no news", self.run_check(0))
 
+    def test_linked_source_is_not_fetched(self):
+        output = self.run_check(0, {"id": "tool", "status": "linked", "repository": "https://example.invalid/tool"})
+        self.assertNotIn("tool", output)
+
     def test_incomplete_entry_does_not_stop_the_others(self):
         broken = self.source(id="broken")
         del broken["stored"]
@@ -109,9 +113,13 @@ class RegisterTests(unittest.TestCase):
         self.assertEqual(len({s["id"] for s in self.sources}), len(self.sources))
         for source in self.sources:
             with self.subTest(source["id"]):
-                self.assertRegex(source["commit"], r"^[0-9a-f]{40}$")
                 self.assertTrue(source["repository"].startswith("https://"))
-                for field in ("license", "watch", "use", "status"):
+                if source["status"] == "linked":
+                    self.assertTrue(source["used_in"])
+                else:
+                    self.assertRegex(source["commit"], r"^[0-9a-f]{40}$")
+                    self.assertTrue(source["watch"])
+                for field in ("license", "use", "status"):
                     self.assertTrue(source[field], field)
                 for path in source["used_in"] + [s["local"] for s in source["stored"]]:
                     self.assertTrue((ROOT / path).exists(), path)

@@ -223,6 +223,19 @@ class SetupTests(unittest.TestCase):
         if setup.keeps_permissions(self.store):  # else the setup sets a variable of its own
             self.assertNotIn("environment variables", where)
 
+    def test_without_packages_another_python_will_do(self):
+        def plain(tool):
+            del tool["env"], tool["steps"]
+
+        self.change(plain)
+        self.install()
+        marker = self.store / "fake" / setup.MARKER
+        data = json.loads(marker.read_text())
+        data["active"]["python_version"] = "3.1"  # a Python that is gone
+        marker.write_text(json.dumps(data))
+        self.assertNotIn("was not found", self.setup_tool(0, "where", "fake"))
+        self.assertIn("Nothing to do", self.install())
+
     def test_install_where_and_repeat(self):
         self.assertIn("not installed", self.setup_tool(1, "where", "fake"))
         self.install()
