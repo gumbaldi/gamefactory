@@ -337,13 +337,35 @@ class SpeechGateTests(CommandFixture):
 
     def test_every_job_is_checked_before_loading(self):
         jobs = [self.job(), self.job(parent="missing")]
-        with self.assertRaisesRegex(ValueError, "Missing reference take"):
+        with self.assertRaisesRegex(ValueError, "Missing or damaged"):
             self.command(*self.cast(jobs, "--authorized-reference"))
 
     def test_check_only_validates(self):
         key, _ = self.recipe()
         self.assertIn("1 profiles", self.command(*self.speak("--profile", key, "--check")))
         self.assertIn("1 jobs", self.command(*self.cast([self.job()], "--check")))
+        self.assertEqual(self.count("takes"), 1)
+
+
+class DamagedTakeTests(CommandFixture):
+    def test_export_refuses_a_damaged_take(self):
+        self.change_take(wav(9))
+        target = self.folder / "out"
+        with self.assertRaisesRegex(ValueError, "damaged"):
+            self.command(library.main, "--db", self.dbfile, "export", self.anchor, target)
+        self.assertFalse(target.exists())
+
+    def test_damaged_parent_stops_before_loading(self):
+        self.change_take(wav(9))
+        with self.assertRaisesRegex(ValueError, "damaged"):
+            self.command(*self.cast([self.job()], "--authorized-reference"))
+        self.assertEqual(self.loads, [])
+
+    @unittest.skipUnless(numpy, "numpy is not installed, so no rendering can run")
+    def test_near_silent_audition_is_not_stored(self):
+        self.samples = numpy.full(24000, 0.00005, dtype="float32")
+        with self.assertRaisesRegex(ValueError, "Invalid generated audio"):
+            self.command(*self.cast([self.job("voice_design")], folder=self.design))
         self.assertEqual(self.count("takes"), 1)
 
 
@@ -356,7 +378,7 @@ class ValidationTests(CommandFixture):
                  ("Invalid temperature", dict(settings={"temperature": float("inf")})),
                  ("top_p <= 1", dict(settings={"top_p": 1.5})),
                  ("Integer required", dict(settings={"top_k": 1.5})),
-                 ("Missing reference", dict(parent="missing"))]
+                 ("Missing or damaged", dict(parent="missing"))]
         for message, change in cases:
             with self.subTest(change=change), self.assertRaisesRegex(ValueError, message):
                 qwen_cast.validate(self.job(**change), "base", self.db)

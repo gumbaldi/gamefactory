@@ -104,11 +104,15 @@ def review(db, path):
                    (required(item, "id"), item["favorite"], item["notes"]))
 
 
-def attachment(db, key):
-    row = db.execute("SELECT digest,audio FROM takes WHERE id=?", (key,)).fetchone()
+def take(db, key):
+    row = db.execute("SELECT * FROM takes WHERE id=?", (key,)).fetchone()
     if not row or hashlib.sha256(row["audio"]).hexdigest() != row["digest"]:
         raise ValueError(f"Missing or damaged attachment {key}")
-    return base64.b64encode(row["audio"]).decode("ascii")
+    return row
+
+
+def attachment(db, key):
+    return base64.b64encode(take(db, key)["audio"]).decode("ascii")
 
 
 def catalog(db, output, model=None, revision=None):
@@ -170,9 +174,9 @@ def main():
                     FROM profiles p JOIN takes t ON p.demo=t.id LEFT JOIN reviews ON take_id=t.id ORDER BY t.model,revision,origin,profile"""):
                 print(*row, sep="\t")
         else:
-            row = db.execute("SELECT * FROM takes WHERE id=?", (args.id,)).fetchone()
-            if not row:
+            if not db.execute("SELECT 1 FROM takes WHERE id=?", (args.id,)).fetchone():
                 parser.error("Unknown take ID")
+            row = take(db, args.id)
             args.directory.mkdir(mode=0o700, parents=True, exist_ok=False)
             (args.directory/"take.wav").write_bytes(row["audio"])
             meta = dict(json.loads(row["metadata"]), file="take.wav")

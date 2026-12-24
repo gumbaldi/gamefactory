@@ -10,20 +10,13 @@ from pathlib import Path
 import platform
 import random
 
-from library import HOME, connect, store, required, encode
+from library import HOME, connect, store, required, encode, take
 from qwen_cast import checkpoint, configure_inference
 
 DEFAULTS = dict(do_sample=True, top_k=50, top_p=1.0, temperature=0.9,
                 repetition_penalty=1.05, subtalker_dosample=True, subtalker_top_k=50,
                 subtalker_top_p=1.0, subtalker_temperature=0.9, max_new_tokens=160,
                 non_streaming_mode=False)
-
-
-def take(db, key):
-    row = db.execute("SELECT * FROM takes WHERE id=?", (key,)).fetchone()
-    if not row or hashlib.sha256(row["audio"]).hexdigest() != row["digest"]:
-        raise ValueError(f"Missing or damaged input {key}")
-    return row
 
 
 def build_recipe(db, spec, model, revision, runtime):

@@ -11,7 +11,7 @@ import platform
 import random
 import tempfile
 
-from library import HOME, connect, store, required
+from library import HOME, connect, store, required, take
 
 
 def configure_inference():
@@ -65,8 +65,8 @@ def validate(job, mode, db):
             raise ValueError("Expected top_p <= 1")
         if (key.endswith("top_k") or key == "max_new_tokens") and type(value) is not int:
             raise ValueError(f"Integer required for {key}")
-    if mode == "base" and not db.execute("SELECT id FROM takes WHERE id=?", (job["parent"],)).fetchone():
-        raise ValueError("Missing reference take")
+    if mode == "base":
+        take(db, job["parent"])
 
 
 def run():
@@ -115,11 +115,12 @@ def run():
         if mode == "voice_design":
             waves, rate = engine.generate_voice_design(instruct=job["direction"], **inputs)
         else:
-            row = db.execute("SELECT audio FROM takes WHERE id=?", (job["parent"],)).fetchone()
+            row = take(db, job["parent"])
             ref = sf.read(io.BytesIO(row["audio"]), dtype="float32")
             waves, rate = engine.generate_voice_clone(ref_audio=ref, ref_text=job["reference_text"], **inputs)
         samples = np.asarray(waves[0])
-        if not np.isfinite(samples).all() or len(samples) < rate * 0.25 or not np.any(samples):
+        if (not np.isfinite(samples).all() or len(samples) < rate * 0.25
+                or np.sqrt(np.mean(samples ** 2)) < .0001):
             raise ValueError("Invalid generated audio")
         peak = float(np.max(np.abs(samples)))
         gain = min(1.0, 0.98 / peak)
