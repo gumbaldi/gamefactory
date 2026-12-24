@@ -18,6 +18,12 @@ Use movement metrics, sightlines, and travel times to build a playable blockout 
 
 Check large areas for emptiness. A decision is a moment that changes what the player does: a choice of route, a threat, a find or a new target in view. Walk the critical path at normal speed and write down the time of each decision. Report the longest time between two decisions and where it happens. Take the limit from a stretch of this game that plays well. Fill, shorten or cut anything longer. Then draw the walked routes on the map. Floor that no route enters needs a reason to visit, or it can go.
 
+### Scenes along a route
+
+When people talk, call or act while the player walks on, calculate before building: the length of the route divided by the real speed, at a walk and at a sprint, against the summed length of all lines and pauses on it. Do it for every route to the goal, the shortest first. If it does not fit, shorten or move lines, lengthen the stay with something to do, or make lines optional; do not let the player wait for a queue of lines.
+
+Then go through it as a player: every necessary line and sign is noticed while running, none starts in a fight, each speaker is visible or clearly heard from somewhere, and whatever is needed later has been seen before. Try skipping, turning back and dying in between.
+
 ## Encounter design
 
 Arrange enemy roles, telegraphs, cover, escape options, and breathers in the blockout. Use a spawn table, timeline, and replay. Give AI and gameplay programmers triggers with reset rules. Test a slow approach, an aggressive one, and an interrupted attempt. Explain what players could perceive and avoid before taking a hit. For warnings, turns and positions use [Readable intention](design-library/readable-intention.md), [Taking turns](design-library/taking-turns.md) and [Fight positions](design-library/fight-positions.md). For shooter fights and weapon numbers the `fps-shooter` [outside guide](tools.md#outside-guides) goes deeper.

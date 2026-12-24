@@ -1,6 +1,6 @@
 # Improve an existing game
 
-Use this to review or improve a game that already exists. Work alone for focused work; staff specialists only when the task needs them.
+Use this to review or improve a game that already exists. Work alone for focused work; staff specialists only when the task needs them. Either way find the roles the change touches in [Roles and their pages](roles.md) and read what they name for it.
 
 ## Set the scope
 

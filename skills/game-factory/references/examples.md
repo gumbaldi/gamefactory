@@ -18,13 +18,24 @@ A small research vessel needs an exterior deck with a working winch and a recogn
 
 The three modelers work independently using the same role guide and placeholder material. Only the integration owner replaces it centrally. With two free slots, start with the deck and winch, then assign the buoy and material. Check whether the crank remains recognizable when approaching and backing away. If the mechanism is the only uncertainty, a winch sample and the Game Director are enough.
 
+## A walk through town with a phone call
+
+The package says: a phone rings at the door, a brother explains the bet while the player walks to the pier, a guard waves them in, and all of it survives saving. It is written in a data file and two scripts, so it looks like programming.
+
+| Agent | Roles | Owned area | Acceptance criteria |
+|---|---|---|---|
+| town_walk | Level Design and Programming | Scene data, triggers, their tests | The call fits the shortest route at a sprint; the guard is seen before he speaks; loading in the middle repeats nothing |
+| check_walk | Testing and Analysis, for a piece of Level Design | Read-only | Walks both routes without the plan, then compares |
+
+A second builder would touch the same files, so one agent takes both roles. For a whole district, Level Design would deliver a blockout with trigger places first and Programming the logic behind them.
+
 ## A cooperative music puzzle
 
 Two players must sustain notes with staggered starts. The Game Director and Audio agent set the rhythm and timing tolerance. Programming and Audio receive the same timestamped event sequence. The Programming agent specializing in networking determines who confirms input. Audio designs the local attack and the shared resolution. Testing and Analysis then checks both perspectives under latency. A correct server result alone cannot show whether players understand how their actions fit together. Omit the networking task for a local-only version.
 
 ## Background and further reading
 
-The eight specialist roles are a Gamefactory selection for small AI teams. The guides preserve the underlying professional specialties. Tool examples are suggestions. Install only what the project needs.
+The nine specialist roles are a Gamefactory selection for small AI teams. The guides preserve the underlying professional specialties. Tool examples are suggestions. Install only what the project needs.
 
 A date says when we last opened the page. Pages without one refused our automated request.
 

@@ -38,6 +38,27 @@ class SkillPageTests(unittest.TestCase):
             with self.subTest(name):
                 self.assertIn(SKILL / "references" / (name + ".md"), near)
 
+    def test_every_guide_belongs_to_a_role_or_to_the_director(self):
+        """A guide that no role names is knowledge nobody uses."""
+        director = {"roles", "team", "examples", "concept", "concept-template", "documentation",
+                    "knowledge-template", "improve"}
+        roles = SKILL / "references/roles.md"
+        named = {path for _, _, path, _ in local_links(roles)}
+        for page in sorted((SKILL / "references").glob("*.md")):
+            if page.stem not in director:
+                with self.subTest(page.stem):
+                    self.assertIn(page.resolve(), {path.resolve() for path in named if path})
+
+    def test_role_table_and_role_page_match(self):
+        table = {anchor for _, _, path, anchor in local_links(SKILL / "SKILL.md")
+                 if path and path.name == "roles.md" and anchor}
+        text = (SKILL / "references/roles.md").read_text(encoding="utf-8")
+        sections = text.split("\n## ")[1:]
+        self.assertEqual(len(table), len(sections))
+        for section in sections:
+            with self.subTest(section.splitlines()[0]):
+                self.assertIn("**Always:**", section)
+
 
 if __name__ == "__main__":
     unittest.main()

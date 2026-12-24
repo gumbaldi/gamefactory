@@ -9,14 +9,15 @@ A **piece** is one thing you can judge by itself, such as a picture, a menu, a s
 | What was made | Who checks | When |
 |---|---|---|
 | New content or a series that players see, hear or have to understand, also a single new picture or menu | Someone who did not make it: a second agent or a person. The Game Director does not count for own work. | Before the user sees it as a result |
-| A brief or script that something will be produced from: picture prompt, scene plan, script | The same kind of checker | Before anything is produced from it |
+| A brief or script that something will be produced from: picture prompt, scene plan, level plan, work packages with levels or scenes, script | The same kind of checker | Before anything is produced from it |
 | A small correction: content and meaning stay as they were, such as a typo, a shifted label or a color value | The Game Director, who notes that | Before handover |
 
 This holds on every path, also for a small task without a team. One checker takes many pieces, so hand them over together, finished, once per stage. Code is checked by its tests.
 
-Two cases have their own detailed procedure; follow it:
+Three cases have their own detailed procedure; follow it:
 
 - **Story:** the reader goes [station by station without the plans](story-check.md#2-read-it-blind).
+- **Level or scene, planned or built:** the checker also gets [level design](design.md#level-design) with [scenes along a route](design.md#scenes-along-a-route) and, with enemies, [encounter design](design.md#encounter-design), and recalculates times and distances. In a package plan it also reports each package whose [roles](roles.md) are missing or do not fit the work. A missing entry is filled in before that package starts.
 - **3D object:** the [reviewer in the handover](reference-art.md#handover).
 
 ## Order

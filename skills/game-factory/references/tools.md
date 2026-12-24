@@ -95,21 +95,25 @@ Here `python3.12` stands for that Python, and `$SFX` and `$MUSIC` for the two sk
 
 ## Game Design
 
-- Level: [Level design](design.md#level-design); deeper: `level-design` [outside guide](#outside-guides).
 - Shooter weapon or fight: [Game mechanics](design.md#game-mechanics) and [Encounter design](design.md#encounter-design); deeper: `fps-shooter` [outside guide](#outside-guides).
-- Generated map, terrain or drop table: [Procedural levels](progression.md) and [Levels, tasks and rewards from parts](design-library/assembled-content.md); deeper: `procedural-gen` [outside guide](#outside-guides).
 - Platformer jump and movement feel: [Game mechanics](design.md#game-mechanics) and the [platformer card](design-library/genres/platformer.md); deeper: `platformer` [outside guide](#outside-guides).
 - Character growth, runs, crafting, cards, tower defense, board puzzles and visual novels: [progression](progression.md), the [design blocks](design-library/index.md#progress-over-hours) and the [genre cards](design-library/index.md#genre-cards); deeper: the genre [outside guides](#outside-guides) `rpg`, `roguelike`, `survival-crafting`, `card-game`, `tower-defense`, `puzzle` and `visual-novel`.
+
+### Python for balance
+
+Build a small table of state, possible actions, costs, rewards and observed outcomes. Compare the same set of scenarios for each strategy. In Python, isolate [random generators](https://docs.python.org/3/library/random.html) per subsystem and record the runtime and seeds. If strategies consume different numbers of draws, replay the same external events by turn instead of assuming equal seeds imply equal conditions. Include guaranteed bad openings. Report failures, recovery time and extreme cases alongside medians. Replay a surprising case in the actual game before tuning it.
+
+## Level Design
+
+- Level: [Level design](design.md#level-design); deeper: `level-design` [outside guide](#outside-guides).
+- Fights in a level: [Encounter design](design.md#encounter-design).
+- Generated map, terrain or drop table: [Procedural levels](progression.md) and [Levels, tasks and rewards from parts](design-library/assembled-content.md); deeper: `procedural-gen` [outside guide](#outside-guides).
 
 ### Godot CSG for layout and encounter timing
 
 - Start from the controller's actual capsule, acceleration, jump, turning radius and camera. Set a reference door, step, cover height and sightline. Build a route from additive boxes with subtractive openings in a small [CSG scene](https://docs.godotengine.org/en/stable/tutorials/3d/csg_tools.html). Check the order of boolean operations and enable collision where the controller needs it.
 - Run the same route at walking speed, in a sprint and while retreating. Mark the first frame where a threat is legible, the last frame to react and the time it takes to reach safety. Move one wall or cue, then repeat. Separate movement difficulty from failure to see the route.
 - Preserve the editable blockout. Recheck collision, navigation, cover height and lines of fire after the art pass.
-
-### Python for balance
-
-Build a small table of state, possible actions, costs, rewards and observed outcomes. Compare the same set of scenarios for each strategy. In Python, isolate [random generators](https://docs.python.org/3/library/random.html) per subsystem and record the runtime and seeds. If strategies consume different numbers of draws, replay the same external events by turn instead of assuming equal seeds imply equal conditions. Include guaranteed bad openings. Report failures, recovery time and extreme cases alongside medians. Replay a surprising case in the actual game before tuning it.
 
 ## Story
 

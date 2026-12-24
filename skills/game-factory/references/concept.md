@@ -96,7 +96,7 @@ Before content is produced in series, make one small part as it shall ship (look
 
 An ordered list of milestones. Each has: the vision point it serves, the **playable or visible** result, what it depends on, acceptance, rough effort (marked as a guess), and **what is cut first**. Usual order: risk tests, sample in final quality, series production, finishing and release. Plan the far ones roughly.
 
-The roadmap says what a milestone needs. Break only the next one into work packages, in the project's own planning or task system. Keep no second task list here.
+The roadmap says what a milestone needs. Break only the next one into work packages, in the project's own planning or task system, each with its [roles](roles.md). Keep no second task list here.
 
 ## Along the way
 

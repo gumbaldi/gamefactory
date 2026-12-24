@@ -47,6 +47,7 @@ A header of three lines helps to pick pages: `type` (what the page is about), `t
 
 The Game Director looks up the task in the index, follows the Affects lines and puts into [the assignment](../SKILL.md#4-assign-specialists):
 
+- the roles of the task and the full path to [Roles and their pages](roles.md), where the specialist finds the guides for them,
 - one or two sentences on the project and its state,
 - the exact pages or sections,
 - the neighbours that matter for this task, with the reason,

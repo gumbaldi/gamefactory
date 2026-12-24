@@ -41,6 +41,7 @@ Use existing project tasks or small isolated exercises. Scope the conclusion to 
 | Art | A rigged or mechanical asset with close and distant views, a motion test, reimport and target scene |
 | Audio | A short directed sequence with an interruption and an in-game listening check |
 | Game Design | Compare two strategies with matched resources and playtime. Replay an unintended advantage or a difficult recovery in the game. |
+| Level Design | Walk the shortest and the longest route at a walk and at a sprint. Compare measured times with the lines, threats and decisions on them. |
 | Story | Play an early and a late reveal through a shared scene. Skip and restore at the decision. Verify the later consequence of each choice exactly once. |
 | UI/UX | Complete a task with one input device, interrupt it and recover focus. Check the hardest supported locale and repeat a timed cue with one channel removed. |
 | Testing and Analysis | Demonstrate a known failure and a passing control, preserve the shortest reproducible trace and state what the test cannot establish. |

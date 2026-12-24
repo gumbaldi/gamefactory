@@ -2,9 +2,11 @@
 
 [Overview](../README.md)
 
-Two things were compared: the [design library](../skills/game-factory/references/design-library/index.md) (short pages on design problems) and the level (model and effort) of the Game Director, the agent that leads the work. Effort means how long a model thinks. "Blind" means that the judges did not know which plan was which.
+The first two comparisons below concern the [design library](../skills/game-factory/references/design-library/index.md) (short pages on design problems) and the level (model and effort) of the Game Director, the agent that leads the work. Effort means how long a model thinks. "Blind" means that the judges did not know which plan was which.
 
-All of this was judged on paper on 2026-12-23. The samples are small. Nobody built or played any of the planned games, so it shows nothing about fun.
+A third, smaller one checks whether specialists [read their guides](#do-specialists-read-their-guides). It was not judged blind.
+
+The first two were judged on paper on 2026-12-23. The samples are small. Nobody built or played any of the planned games, so it shows nothing about fun.
 
 ## Design library: first six pages
 
@@ -55,3 +57,19 @@ Agents wrote the same concept and roadmap for a deduction and repair game with t
 - Every concept had a hole in its core rules that a reader found by playing one round on paper. This led to the step [Attack the rules](../skills/game-factory/references/concept.md#attack-the-rules).
 
 Limits: one run per level, judges from the same model family. Codex was not tested.
+
+## Do specialists read their guides?
+
+In a real project a Game Director in a long session gave level packages to builders without any level design guide. On 2026-12-24 this was examined with Sonnet 5.6 at medium effort, on paper, reading the session logs instead of trusting the reports.
+
+| Question | Runs | Result |
+|---|---|---|
+| Fresh Game Director, finished plan without roles, skill before the change | 2 | Both named level design guides in their assignments; neither wrote roles into the plan |
+| The same with the changed skill (two successive versions) | 4 | All four named the guides and wrote the roles into the plan |
+| Short assignment, plan names the role and [the role page](../skills/game-factory/references/roles.md) | 9, one per role | All nine opened the pages their role always reads, and further ones that fit |
+| Short assignment for the level package, plan without roles | 1 | Opened no guide |
+
+- The failure did not come back in a fresh session. It is tied to long sessions and finished plans, which this test does not recreate. That is why the roles now stand in the plan, where they survive a shortened context.
+- Reading is not yet better work: the level plan made without guides also found the planted fault (73 seconds of talk on a 22 second walk). The one made with them also calculated the sprint.
+
+Limits: one to two runs per case and version, one model, nothing built or played.
