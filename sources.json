@@ -857,6 +857,18 @@
       "used_in": [
         "skills/game-factory/references/free-tools.md"
       ]
+    },
+    {
+      "id": "library-of-slopandria",
+      "repository": "https://github.com/Sulphix/Library-Of-Slopandria",
+      "license": "No license identified. Link only.",
+      "reviewed": "2026-12-24",
+      "stored": [],
+      "status": "linked",
+      "use": "Optional symptom search and interactive comparisons to suggest hypotheses for in-game tests.",
+      "used_in": [
+        "skills/game-factory/references/improve.md"
+      ]
     }
   ]
 }
