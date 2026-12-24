@@ -29,6 +29,7 @@ More: [index](<path of the index>) · [concept, roadmap, decisions, later list](
 
 - [Current state](<path of the state page>): read first.
 - [<Concept and roadmap>](<path of the concept>): vision, milestones, decisions; read for direction and scope.
+- [Quality page](<path of the quality page>): what counts as good enough; read before making or checking content.
 
 ## <Characters, places, systems, topics>
 

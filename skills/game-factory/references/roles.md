@@ -4,7 +4,7 @@ For the specialist who gets an assignment, and for the Game Director who writes 
 
 In the report name the pages you read and one thing you checked or changed because of each. A needed page that is missing here is a finding for the report.
 
-Everyone: how to test is in [Automated playtests](testing.md). If you make something players see, hear or have to understand, someone else [checks it](independent-check.md) before it counts as finished. Tools and [outside guides](tools.md#outside-guides) are options; install nothing without consent.
+Everyone: how to test is in [Automated playtests](testing.md). If you make something players see, hear or have to understand, first read your areas' sections of the game's [quality page](quality-page.md), usually `.gamefactory/quality.md`; someone else [checks your work](independent-check.md) before it counts as finished. Tools and [outside guides](tools.md#outside-guides) are options; install nothing without consent.
 
 ## Game Design
 
@@ -127,7 +127,7 @@ Deployment, maintenance and security of everything reachable over a network.
 
 Checks by someone who did not build it, measurements, player studies.
 
-**Always:** [Check by someone else](independent-check.md) for content, [Automated playtests](testing.md) for behavior. To check a piece, also read the **Always** pages of the role that made it, but only after your first free description of the piece.
+**Always:** [Check by someone else](independent-check.md) for content, [Automated playtests](testing.md) for behavior. To check a piece, also read the **Always** pages of the role that made it and the [quality page](quality-page.md) sections of its areas, but only after your first free description of the piece.
 
 | When the task has | Read |
 |---|---|

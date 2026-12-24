@@ -6,6 +6,7 @@ Three skills that let an AI (artificial intelligence) coding agent make, improve
 
 - **Checked in the game.** The agent is told to test changes the way a player meets them.
 - **Checked or unchecked.** "Checked" means that someone who did not make a new picture, text or menu has looked at it, and the handover says who and how. Small corrections the lead checks itself and says so. Everything else is called "unchecked", so you know what still needs your eyes or ears.
+- **Good enough for this game.** Before new content the agent writes a short page that says what counts as good enough, and you confirm it once. A piece below that level goes back to be corrected before you see it. After two failed corrections the agent asks you. What stays open is named at the piece.
 - **You decide.** A review lists findings. You adopt, discuss or reject each one.
 - **Knowledge at hand.** Guides and check scripts, read only when a task needs them.
 - **Not tied to one model.** The skills name strength classes, not products.

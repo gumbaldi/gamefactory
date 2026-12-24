@@ -4,7 +4,7 @@ Keep skill files and their examples in English. Use the project's documentation 
 
 ## Keep Gamefactory files in one folder
 
-Everything the Gamefactory skills write for themselves or may need again goes into `.gamefactory/` of the project: vision, concept and roadmap, state page, index and pages, style guide, observations, decisions, experience, review reports and benchmark records. Put nothing of this loose in the root or other folders. The test: someone who works without the skills ignores this folder and misses nothing.
+Everything the Gamefactory skills write for themselves or may need again goes into `.gamefactory/` of the project: vision, concept and roadmap, state page, index and pages, style guide, quality page, check notes, observations, decisions, experience, review reports and benchmark records. Put nothing of this loose in the root or other folders. The test: someone who works without the skills ignores this folder and misses nothing.
 
 So what the project needs without them stays outside, in its usual place: code, assets and their sources, asset rights and credits, player instructions, the operations page and the rules for all contributors. If the project already keeps a document, such as a concept or a documentation index, link it and keep using it; do not move or copy it.
 
@@ -51,7 +51,7 @@ The Game Director looks up the task in the index, follows the Affects lines and 
 - one or two sentences on the project and its state,
 - the exact pages or sections,
 - the neighbours that matter for this task, with the reason,
-- the parts of topic pages whose rules apply (style for a visible asset, sound for audio), because Affects lines do not lead there,
+- the parts of topic pages whose rules apply (style for a visible asset, sound for audio) and the [quality page](independent-check.md#the-level-what-counts-as-good-enough) sections for the areas of the task, because Affects lines do not lead there,
 - where to look further or whom to ask.
 
 Point to a fact instead of copying it into the brief. Do not hand over the whole plan or "read all documents". The specialist reports what was missing and what was superfluous; correct the page, the Affects line or the next brief.

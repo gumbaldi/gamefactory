@@ -25,7 +25,7 @@ If the user or project already has an approved design, start at step 3.
 9. **In the game.** Take pictures from the player's camera at the closest and the usual viewing distance. Check the file with [check_budget.py](../scripts/check_budget.py), and [the heaviest scene and first appearance](budgets.md#carry-the-budget-into-the-work).
 10. **Review**, as described under [Handover](#handover).
 
-**Stop rule.** A round is one correction of the detailed model followed by new pictures and numbers. Blockout tries do not count; repairs for a failed check or a fault seen in the game do. After five rounds, or when a round brings no visible gain, go back to the blockout or ask the user. The overlap number judges proportions in the blockout. Later it hardly moves, even when the model gets clearly better or worse, so the pictures decide. A severe fault that survives [two corrections](independent-check.md#two-failed-corrections) goes to the user before that.
+**Stop rule.** A round is one correction of the detailed model followed by new pictures and numbers. Blockout tries do not count; repairs for a failed check or a fault seen in the game do. After five rounds, or when a round brings no visible gain, go back to the blockout or ask the user. The overlap number judges proportions in the blockout. Later it hardly moves, even when the model gets clearly better or worse, so the pictures decide. A severe fault or a finding [below the level](independent-check.md#below-the-level) that survives [two corrections](independent-check.md#two-failed-corrections) goes to the user before that.
 
 ## Get the pictures
 
@@ -74,9 +74,9 @@ The artist and the modeler are separate assignments.
 
 - **The modeler receives** the chosen three-quarter view, the model sheet, the fact sheet, the job file, the export target and the paths to write. The modeler must look at the pictures, not only read the text.
 - **The modeler returns, each round,** comparison pictures, the numbers from both scripts and the open conflicts.
-- **The reviewer** did not build the model. This look is required for every new object players see, and matters most for an important one: a model can pass every script and still show holes, ragged seams and loose-looking parts. The reviewer first looks at the in-game pictures alone and says what they see, then at the chosen view, the sheet and the fact sheet, and names each deviation by its visible place, such as "rear wheel arch, left side: flat instead of round". When a build fails, write these places and the construction method to use into the next assignment before you choose a stronger model.
+- **The reviewer** did not build the model. This look is required for every new object players see, and matters most for an important one: a model can pass every script and still show holes, ragged seams and loose-looking parts. The reviewer first looks at the in-game pictures alone and says what they see, then at the chosen view, the sheet and the fact sheet, last at the quality page, and names each deviation by its visible place, such as "rear wheel arch, left side: flat instead of round". When a build fails, write these places and the construction method to use into the next assignment before you choose a stronger model.
 
-This is the 3D case of the [check by someone else](independent-check.md), which says when a fault is severe, what the handover says and what applies with only one agent.
+This is the 3D case of the [check by someone else](independent-check.md), which says when a piece goes back, what the handover says and what applies with only one agent.
 
 ## Fact sheet template
 

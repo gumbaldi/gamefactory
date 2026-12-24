@@ -127,7 +127,7 @@ If the user does not answer, continue only with work that stays useful either wa
 
 ## Ask the user little
 
-Read what exists first. Then ask **one bundled round** of at most about six numbered questions, each with your recommendation, about direction only: what matters most, audience and device, time and money, what stays, what they decide personally. Fill in the rest yourself and mark it **(assumed)**. The user decides the direction: an assumption about it stays visible until confirmed, and nothing that is hard to undo is built on it. If no answer can be had, continue with the recommendations. Before content production, show the user the document and let them confirm or change the direction.
+Read what exists first. Then ask **one bundled round** of at most about six numbered questions, each with your recommendation, about direction only: what matters most, audience and device, time and money, what stays, what they decide personally. Fill in the rest yourself and mark it **(assumed)**. The user decides the direction: an assumption about it stays visible until confirmed, and nothing that is hard to undo is built on it. If no answer can be had, continue with the recommendations. Before content production, show the user the document and let them confirm or change the direction. Show the [quality page](independent-check.md#the-level-what-counts-as-good-enough) with it, so that one answer covers both.
 
 ## Keep it small
 

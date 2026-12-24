@@ -19,7 +19,7 @@ Leave out design documents, internal names and code comments. A line that exists
 
 ## 2. Read it blind
 
-This is the story case of the [check by someone else](independent-check.md), which also says when a fault is severe and what the handover says.
+This is the story case of the [check by someone else](independent-check.md), which also says when a fault sends a piece back and what the handover says.
 
 Give only this list to a reader who does not know the project: a person, or a fresh agent without the plans. If you know the plans, you cannot be that reader. Without a second reader, say so and use step 3 instead. Start with what every player receives, one station at a time, then add what can be missed or skipped. Hand over one station at a time, because a reader with the whole list can read ahead. After each station the reader answers before going on: What do I want now, and why? Who is against me, and why? What do I believe has happened? What confuses me? At the end: tell the story in three sentences.
 
