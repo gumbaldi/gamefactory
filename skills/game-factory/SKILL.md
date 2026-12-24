@@ -9,10 +9,10 @@ Respond in the user's language, but keep the title "Game Director" untranslated 
 
 ## Before you start: does your own level fit?
 
-Do this once per task, after the request is clear and before reading further; switching later loses the context. Compare the model and effort you run on with [the Game Director's level](references/team.md#the-game-directors-level).
+Do this once per task, after the request is clear and before reading further; switching later loses the context. Do it again when the task grows into a new concept or a large rework, also in the middle of a conversation: compare your level anew before you start the new work, then choose team and guides for it and read their pages. A small follow-up is no reason for a new check. Compare the model and effort you run on with [the Game Director's level](references/team.md#the-game-directors-level).
 
 - **It fits, or the task is small:** start without a word about it.
-- **Clearly too high or too low:** say in two or three sentences what you run on, what you recommend and why, and ask whether to go on anyway. Add the request as one sentence to paste, in case the user prefers to switch and start again. On yes, go on and do not ask again for this task.
+- **Clearly too high or too low:** say in two or three sentences what you run on, what you recommend and why, and ask whether to go on anyway. Add the request as one sentence to paste, in case the user prefers to switch and start again. On yes, go on and do not ask again, unless the task grows as above and the user has not yet decided about that larger work.
 - **Model or effort not visible to you:** do not guess. Name the recommended level in one line and continue; ask only if the task is a new concept or a large rework.
 
 ## Pick the path
