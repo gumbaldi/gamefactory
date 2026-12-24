@@ -2,7 +2,7 @@
 
 ## A short sorting game
 
-The last free slot should force a deliberate choice. The Game Director builds a small rules prototype alone and tests whether saving that slot is worthwhile. Someone who did not build it then [checks the new prototype](independent-check.md): here a UI/UX agent, who also handles the correction if the first misplaced item remains puzzling. An unaided first playthrough with people remains a separate check.
+The last free slot should force a deliberate choice. The Game Director builds a small rules prototype alone and tests whether saving that slot is worthwhile. Someone who did not build it then [checks the new prototype](independent-check.md): here a UI/UX agent. If the first misplaced item remains puzzling, the Game Director corrects it and the same agent checks the corrected piece. An unaided first playthrough with people remains a separate check.
 
 ## Several agents in the same Art role
 

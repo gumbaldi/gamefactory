@@ -51,10 +51,10 @@ Within the brief, prioritize blocked progress and data loss first, frequent prob
 For each improvement you implement, follow these steps.
 
 1. Define an observable success criterion and a property to preserve. Reproduce the issue and add a regression test when the logic can be checked reliably.
-2. Make the smallest effective change at the editable source of the problem. Prefer existing or freely available tools. Keep references, expected values and test thresholds intact unless the brief explicitly changes the corresponding design.
+2. If you will produce new content from a brief or script, have [someone else check it](independent-check.md) first. Make the smallest effective change at the editable source of the problem. Prefer existing or freely available tools. Keep references, expected values and test thresholds intact unless the brief explicitly changes the corresponding design.
 3. Repeat the baseline scenario and check a neighboring case. Compare benefits and side effects. If the result gets worse, correct or remove only your own unsuccessful change. Review the final diff.
 
-4. Get the result checked. New content that players see, hear or have to understand, even a single new picture or menu that you made yourself, needs [a check by someone who did not make it](independent-check.md), and so does a brief or script before you produce from it. A small correction you check yourself and note that. Severe faults are fixed before the user sees the result.
+4. Get the result checked. New content that players see, hear or have to understand, even a single new picture or menu that you made yourself, needs [a check by someone who did not make it](independent-check.md) (a brief or script before it, see step 2). A small correction you check yourself and note that. Severe faults are fixed before the user sees the result.
 
 ## Report
 

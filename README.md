@@ -5,7 +5,7 @@ Three skills that let an AI (artificial intelligence) coding agent make, improve
 **The problem:** an agent can write code that runs, while the game still plays, looks or sounds wrong.
 
 - **Checked in the game.** The agent is told to test changes the way a player meets them.
-- **Checked or unchecked.** "Checked" means that someone who did not make a new picture, text or menu has looked at it, and the handover says who and how. Everything else is called "unchecked", so you know what still needs your eyes or ears.
+- **Checked or unchecked.** "Checked" means that someone who did not make a new picture, text or menu has looked at it, and the handover says who and how. Small corrections the lead checks itself and says so. Everything else is called "unchecked", so you know what still needs your eyes or ears.
 - **You decide.** A review lists findings. You adopt, discuss or reject each one.
 - **Knowledge at hand.** Guides and check scripts, read only when a task needs them.
 - **Not tied to one model.** The skills name strength classes, not products.

@@ -74,7 +74,7 @@ The artist and the modeler are separate assignments.
 
 - **The modeler receives** the chosen three-quarter view, the model sheet, the fact sheet, the job file, the export target and the paths to write. The modeler must look at the pictures, not only read the text.
 - **The modeler returns, each round,** comparison pictures, the numbers from both scripts and the open conflicts.
-- **The reviewer** did not build the model. This look is required for an important object: a model can pass every script and still show holes, ragged seams and loose-looking parts. The reviewer looks at the chosen view, the sheet, the fact sheet and the in-game pictures, and names each deviation by its visible place, such as "rear wheel arch, left side: flat instead of round". When a build fails, write these places and the construction method to use into the next assignment before you choose a stronger model.
+- **The reviewer** did not build the model. This look is required for every new object players see, and matters most for an important one: a model can pass every script and still show holes, ragged seams and loose-looking parts. The reviewer first looks at the in-game pictures alone and says what they see, then at the chosen view, the sheet, the fact sheet, and names each deviation by its visible place, such as "rear wheel arch, left side: flat instead of round". When a build fails, write these places and the construction method to use into the next assignment before you choose a stronger model.
 
 This is the 3D case of the [check by someone else](independent-check.md), which says when a fault is severe, what the handover says and what applies with only one agent.
 
