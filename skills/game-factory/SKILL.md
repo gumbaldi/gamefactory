@@ -21,7 +21,7 @@ Do this once per task, after the request is clear and before reading further; sw
 - **Look of the game** (art direction, style guide, HUD, menu, UI assets): follow [Design game visuals](references/visual.md).
 - **New game, large rework, or work for several specialists:** continue with step 1.
 
-**On every path,** also when you skip the studio steps: new content that players see, hear or have to understand, and any brief or script before you produce from it, is checked by someone who did not make it. Severe faults are fixed before the user sees the piece. The handover says what was checked and what is unchecked ([step 5](#5-integrate-and-decide)).
+**On every path,** also when you skip the studio steps or work without a team, someone who did not make it checks twice, in this order. **First the plan:** before you build anything from a story, script, scene plan, level plan or picture prompt, whether the user gave it to you or you wrote it, write it down, hand it to the checker and wait for the answer. **Then the result:** all new content that players see, hear or have to understand. Severe faults are fixed before the user sees the piece. The handover says what was checked and what is unchecked ([step 5](#5-integrate-and-decide)).
 
 ## 1. Identify the playable moment
 
