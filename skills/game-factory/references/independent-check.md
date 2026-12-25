@@ -9,7 +9,7 @@ A **piece** is one thing you can judge by itself, such as a picture, a menu, a s
 | What was made | Who checks | When |
 |---|---|---|
 | New content or a series that players see, hear or have to understand, also a single new picture or menu | Someone who did not make it: a second agent or a person. The Game Director does not count for own work. | Before the user sees it as a result |
-| A brief or script that something will be produced from: picture prompt, scene plan, level plan, work packages with levels or scenes, script | The same kind of checker | Before anything is produced from it |
+| A brief or script that something will be produced from: picture prompt, scene plan, level plan, work packages with levels or scenes, script | The same kind of checker, with the [questions for a description](#check-a-description-before-it-is-produced) | Before anything is produced from it |
 | A small correction: content and meaning stay as they were, such as a typo, a shifted label or a color value | The Game Director, who notes that | Before handover |
 
 This holds on every path, also for a small task without a team. One checker takes many pieces, so hand them over together, finished, in [bundles](#how-closely-three-efforts). Code is checked by its tests.
@@ -48,10 +48,18 @@ A series of small pieces follows both rows. For example, a batch has one main ch
 
 1. Give the checker only the piece, as the player gets it and next to its neighbours: the picture at full size and among the pictures around it, the object in its scene, the line in its conversation. No script, no plan, no quality page, no explanation. Whoever checks a result has not read its description before, so it is not the agent or person who checked the brief.
 2. Ask first for a free description: what is there, what happens, what would you do now? Do not add a tick list or area questions; the checker then looks only for what is listed.
-3. Then give the script or description and ask where the piece differs from it or contradicts itself. A brief is compared this way with the script or background it comes from.
+3. Then give the script or description and go through it point by point: which point is missing in the piece or differs? Also ask where the piece contradicts itself. A brief is compared this way with the script or background it comes from.
 4. Last give the sections of the quality page for the piece's areas. Each entry is answered with **met**, **not met** or **cannot be judged**, and with the place.
 
 **Sound:** agents cannot hear. Their check covers the cue sheet (which sound plays when), the brief and measured values such as loudness and length. How it sounds stays unchecked until a person has listened; an entry about it is answered with cannot be judged.
+
+## Check a description before it is produced
+
+A wrong [description](descriptions.md) is cheaper to mend than what was made from it. Check it in the [order](#order) above: free first (what would come out of this text?), then against the script, then against the quality page. Add to the second part of the assignment:
+
+> These are descriptions; nothing is produced from them yet. Answer for each: Is it possible: can all of it exist, happen and be seen at that place and moment? Is it free of contradictions, also between an old instruction and its correction? Count the people, hands and things: do the numbers agree, and is there room and a place for each? Does it fit the script and the quality page? Does it ask one picture or panel for several main points of attention? Quote the sentence for each fault.
+
+A fault found by these questions sends the description back before anything is produced, like a severe fault. A wish for other wording or more detail is taste. A correction replaces the old wording; check the corrected text again. A series is checked once: its shared part with all the differences.
 
 ## Severe faults
 
@@ -123,4 +131,4 @@ Send the first part with the pieces. Send the second part after the first answer
 
 > You did not make these pieces and you check them. Here they are, each where the player meets it: [paths or how to start the game]. Do not open plans, scripts or other project files yet. For each piece describe freely what you see, what happens and what you would do as a player. Say how you viewed it: full size and one by one, listened or not, played or only read.
 
-> Here is what the pieces are meant to be: [script or description]. First compare: where does a piece differ from it or contradict itself? Then take these entries of the quality page: [sections for these pieces]. Answer each entry that applies to a piece with met, not met or cannot be judged, with the place. Report for each piece "no finding" or each finding with its place. Mark a finding "severe" if a player would notice it and it breaks sense, use or progress: something impossible or contradicting itself, a person knowing what they cannot know, a needed thing never introduced, words and picture that disagree, a step or control that cannot be used, a rule that can be won or broken trivially. Mark it "below the level" if it misses an entry, and name the entry. Do so however small the miss seems, also when the piece is a sample or a placeholder. Everything else is taste: name it as taste. Change nothing.
+> Here is what the pieces are meant to be: [script or description]. First go through it point by point: which point is missing in a piece or differs, and where does a piece contradict itself? Then take these entries of the quality page: [sections for these pieces]. Answer each entry that applies to a piece with met, not met or cannot be judged, with the place. Report for each piece "no finding" or each finding with its place. Mark a finding "severe" if a player would notice it and it breaks sense, use or progress: something impossible or contradicting itself, a person knowing what they cannot know, a needed thing never introduced, words and picture that disagree, a step or control that cannot be used, a rule that can be won or broken trivially. Mark it "below the level" if it misses an entry, and name the entry. Do so however small the miss seems, also when the piece is a sample or a placeholder. Everything else is taste: name it as taste. Change nothing.

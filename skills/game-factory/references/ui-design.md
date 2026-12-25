@@ -24,6 +24,6 @@ For symbols, font characters and sprite atlases (many small pictures in one imag
 
 1. Check the components, fonts, atlas data and imports in use. For each needed element list ID, function, target size and existing variants. Keep variants that serve their own purpose, such as better readability at small sizes.
 2. Separate symbol, frame, focus and state when they change independently. Draw variable connections from the layout data. Set numbers, names, costs, translations and key hints at run time. Check whether fixed word marks need translation too.
-3. For an atlas, plan order, empty cells and spacing. When you generate images, use the approved reference and name each part you need. Then check every symbol and every character, including needed accented letters, punctuation and digits.
+3. For an atlas, plan order, empty cells and spacing. When you generate images, [describe them](descriptions.md#graphic-element), use the approved reference and name each part you need. Then check every symbol and every character, including needed accented letters, punctuation and digits.
 4. Check real transparency on light and dark backgrounds. Measure the rectangles on the original image. At the target size, check for clipped outlines and pixels from neighbor cells. Correct faulty entries one by one.
 5. Load the graphic through the real import path. Check each affected state at original size. When you merge graphics, switch all users over and check for remaining references before removing old files.

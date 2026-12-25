@@ -4,7 +4,7 @@ For the specialist who gets an assignment, and for the Game Director who writes 
 
 In the report name the pages you read and one thing you checked or changed because of each. A needed page that is missing here is a finding for the report.
 
-Everyone: how to test is in [Automated playtests](testing.md). If you make something players see, hear or have to understand, first read your areas' sections of the game's [quality page](quality-page.md), usually `.gamefactory/quality.md`; before you hand over, go through the pages named here for your kind of piece again. Someone else [checks your work](independent-check.md) before it counts as finished. Tools and [outside guides](tools.md#outside-guides) are options; install nothing without consent.
+Everyone: how to test is in [Automated playtests](testing.md). If you make something players see, hear or have to understand, first read your areas' sections of the game's [quality page](quality-page.md), usually `.gamefactory/quality.md`; before you hand over, go through the pages named here for your kind of piece again. Before you write the text a piece is generated or ordered from, such as a picture or sound prompt, read [Describe a piece](descriptions.md). Someone else [checks your work](independent-check.md) before it counts as finished. Tools and [outside guides](tools.md#outside-guides) are options; install nothing without consent.
 
 ## Game Design
 

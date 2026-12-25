@@ -65,6 +65,13 @@ class SkillPageTests(unittest.TestCase):
                 with self.subTest(role=role, page=page):
                     self.assertIn(page, sections[role])
 
+    def test_descriptions_are_led_to_their_guide(self):
+        """Where a description is written or checked, the guide to it is one link away."""
+        for name in ("independent-check", "visual", "improve", "reference-art", "audio-production"):
+            page = SKILL / "references" / (name + ".md")
+            with self.subTest(name):
+                self.assertIn("descriptions.md", {path.name for _, _, path, _ in local_links(page) if path})
+
     def test_role_table_and_role_page_match(self):
         table = {anchor for _, _, path, anchor in local_links(SKILL / "SKILL.md")
                  if path and path.name == "roles.md" and anchor}

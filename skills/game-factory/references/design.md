@@ -38,7 +38,7 @@ Tie motives, knowledge, conflict, and consequences to player actions. Map the br
 
 ## Storyboards and cinematics
 
-Turn story beats into shots with perspective, gaze direction, duration, sound, and timing for returning control. Use Krita or Blender for a sequence of panels or a timed animatic. Deliver numbered panels, camera notes, and event markers. Check eye guidance, reading time, and the return to gameplay in the target frame, including after skipping.
+Turn story beats into shots with perspective, gaze direction, duration, sound, and timing for returning control. Use Krita or Blender for a sequence of panels or a timed animatic. A panel that is generated or ordered needs a [full description](descriptions.md#picture-or-comic). Deliver numbered panels, camera notes, and event markers. Check eye guidance, reading time, and the return to gameplay in the target frame, including after skipping.
 
 ## Dialogue and character voice
 

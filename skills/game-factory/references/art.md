@@ -45,7 +45,7 @@ Give each agent a specialty such as characters, vehicles, or props. For a new ob
 
 ## Textures and materials
 
-Differentiate surfaces through texture, sheen, and wear at plausible contact points. Use Blender, Krita, or Material Maker for samples. Specify tiling, texel density, color spaces, and channel assignments for base color, normals, and roughness. Check seams, visible repetition, distant views, and grazing light with the actual shader. Test the export before producing a batch. An unattended export tool can hang, crash or end without output: export into an empty folder, set a time limit, check the exit status and load the files in the engine.
+Differentiate surfaces through texture, sheen, and wear at plausible contact points. Use Blender, Krita, or Material Maker for samples. Before you generate or order one, [describe it](descriptions.md#texture). Specify tiling, texel density, color spaces, and channel assignments for base color, normals, and roughness. Check seams, visible repetition, distant views, and grazing light with the actual shader. Test the export before producing a batch. An unattended export tool can hang, crash or end without output: export into an empty folder, set a time limit, check the exit status and load the files in the engine.
 
 ## Environment art
 
