@@ -4,6 +4,8 @@ Do not build an important object from a text description alone. Text leaves shap
 
 ## Choose the path
 
+Build simple shapes directly in code when a few measurements define them. Prefer [Blender](blender.md) for detailed objects, especially where the player sees how parts fit or move. For a demanding close-up, use the [worker selection guide](team.md) when assigning the modeling. A measured change to an existing object can stay with its original method.
+
 | Request | Path |
 |---|---|
 | Change to an existing model, such as "make this crate 10 cm taller" | No artist, no new sheet, no team. If a fact sheet or job file exists, change the value there first. Edit the model's source or build script, [check the parts and size](blender.md#check-that-all-parts-hold-together), then check the look and collision in the game. |
@@ -20,8 +22,8 @@ If the user or project already has an approved design, start at step 3.
 4. **Fact sheet.** Fill in the [template](#fact-sheet-template) and the job file.
 5. **Blockout.** Model the main shapes only. Forms that flow into each other in the picture, such as a fender and its headlight brow, belong to one continuous surface. Do not place them against each other as separate pieces.
 6. **Compare and check.** [Compare with the model sheet](blender.md#compare-the-model-with-its-model-sheet) ([compare_views.py](../scripts/compare_views.py)). [Check floating parts and size](blender.md#check-that-all-parts-hold-together) ([check_parts.py](../scripts/check_parts.py)). Fix the blockout first, then [judge the bare surface](blender.md#judge-the-bare-surface).
-7. **Details.** Add secondary shapes, materials and small features.
-8. **Compare and check again** with both scripts.
+7. **Details.** Add secondary shapes, materials and small features. Match the reference's surface finish and state of repair. Where the style calls for wear, place it [where the object gets handled or damaged](blender.md#uvs-baking-and-materials).
+8. **Compare and check again** with both scripts. Inspect the export from the front, side and a rear three-quarter angle. Look along each mounting surface, from above or from the side, to see whether braces and fittings sit flush where intended. A part can touch the body and still stick out on the wrong side. Check the measured size even when the object fills the frame.
 9. **In the game.** Take pictures from the player's camera at the closest and the usual viewing distance. Check the file with [check_budget.py](../scripts/check_budget.py), and [the heaviest scene and first appearance](budgets.md#carry-the-budget-into-the-work).
 10. **Review**, as described under [Handover](#handover).
 

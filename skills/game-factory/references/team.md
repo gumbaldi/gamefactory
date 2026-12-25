@@ -41,7 +41,8 @@ The worker runs on the cheapest model that does the task reliably. Choose the mo
 |---|---|---|
 | Fetch, search, rename, pass a finished prompt to an image tool | cheapest | low |
 | Clear assignment: prop, text, small script | cheapest or middle | medium |
-| Demanding assignment: vehicle, character, network code | middle | high |
+| Demanding assignment such as network code | middle | high |
+| Model a detailed 3D object seen up close, such as a vehicle, character or handheld prop | strongest | medium |
 | Brief check of finished pictures or results | middle or strongest | low to medium |
 | Security, stubborn fault, one hard decision | strongest | medium to high |
 

@@ -87,6 +87,24 @@ class PartsTests(unittest.TestCase):
         self.assertIn("main body", output)
         self.assertIn("PASSED", output)
 
+    def test_partial_size_checks_only_supplied_axes_in_model_orientation(self):
+        output = self.check("good.glb", "--partial-size", forward="-Y", dimensions_m={"width": 2.1})
+        self.assertIn("size width  passed", output)
+        self.assertIn("size length NOT CHECKED", output)
+        self.assertIn("size height NOT CHECKED", output)
+        self.assertIn("PASSED (partial size check)", output)
+        output = self.check("good.glb", "--partial-size", code=6,
+                            dimensions_m={"length": 2.1, "height": 1.3})
+        self.assertIn("size height WRONG", output)
+        self.assertIn("FAILED (partial size check)", output)
+
+    def test_partial_size_requires_explicit_opt_in_and_valid_targets(self):
+        self.check("good.glb", code=2, dimensions_m={"width": 1})
+        self.check("good.glb", "--partial-size", code=2)
+        for size in ({}, {"width": 1, "heigth": 1}, {"width": True}, {"length": 0}):
+            with self.subTest(size=size):
+                self.check("good.glb", "--partial-size", code=2, dimensions_m=size)
+
     def test_one_centimetre_gap_is_named(self):
         output = self.check("apart.blend", code=6)
         self.assertIn("gap 10.0 mm from knob to body", output)

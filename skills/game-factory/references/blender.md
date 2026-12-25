@@ -79,6 +79,8 @@ python3 path/to/game-factory/scripts/check_parts.py car.glb --job car.json
 
 It lists every part or group of parts that does not reach the main body, with the distance to the nearest other part and the centre of each part in metres (Blender axes). Surfaces that intersect or are at most 1 mm apart touch (`--gap 0.001`, in metres). A part inside a closed part is connected to it. The main body is the connected group with the largest bounding box diagonal. With `--job` it also compares the model's size with `dimensions_m` and allows 2 percent (`--tolerance`, in percent). Without `--job` the output says that the size was not checked.
 
+If only some dimensions are known, keep the forward axis and supply just those targets, for example `"dimensions_m": {"width": 1.0}`. Add `--partial-size` to the parts check above. It still checks every part and reports each missing target as **NOT CHECKED**. Record those gaps in the handover. The full model sheet comparison still needs all three dimensions.
+
 Some parts stand apart on purpose, such as a hovering light or a separate projectile. Name them in the job file:
 
 ```json

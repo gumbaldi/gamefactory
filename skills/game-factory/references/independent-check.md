@@ -48,7 +48,10 @@ A series of small pieces follows both rows. For example, a batch has one main ch
 
 1. Give the checker only the piece, as the player gets it and next to its neighbours: the picture at full size and among the pictures around it, the object in its scene, the line in its conversation. No script, no plan, no quality page, no explanation. Whoever checks a result has not read its description before, so it is not the agent or person who checked the brief.
 2. Ask first for a free description: what is there, what happens, what would you do now? Do not add a tick list or area questions; the checker then looks only for what is listed.
-3. Then give the script or description and go through it point by point: which point is missing in the piece or differs? Also ask where the piece contradicts itself. A brief is compared this way with the script or background it comes from.
+3. Then give the script or description and go through it point by point: which point is missing in the piece or differs? Also ask where the piece contradicts itself. A brief is compared this way with the script or background it comes from. For people, objects and places, check how they work in the game's world, even where the piece follows the brief exactly.
+   - Can a player tell what each thing is and what it is for?
+   - Who uses it? Follow that person step by step. How do they get there, get on or in, pass through, use it and leave? Can they do so safely where they need to?
+   - Would it be in this spot, on this side, at this time? Can each person be here, and why are they here?
 4. Last give the sections of the quality page for the piece's areas. Each entry is answered with **met**, **not met** or **cannot be judged**, and with the place.
 
 **Sound:** agents cannot hear. Their check covers the cue sheet (which sound plays when), the brief and measured values such as loudness and length. How it sounds stays unchecked until a person has listened; an entry about it is answered with cannot be judged.
@@ -66,6 +69,7 @@ A fault found by these questions sends the description back before anything is p
 A fault is **severe** when a player would notice it and it breaks sense, use or progress:
 
 - something is impossible or contradicts itself
+- a place, object or person cannot serve its purpose or cannot be where it is, unless the game explains this or explicitly makes it intentional
 - a person knows what they cannot know
 - a needed thing is never introduced
 - words and picture disagree

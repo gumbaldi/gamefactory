@@ -27,7 +27,7 @@
 
 """List parts of a model that do not touch the rest, and compare its size with the fact sheet.
 
-python3 check_parts.py MODEL.glb|MODEL.blend [--job JOB.json] [--forward +X] [--gap 0.001]
+python3 check_parts.py MODEL.glb|MODEL.blend [--job JOB.json [--partial-size]] [--forward +X] [--gap 0.001]
                        [--tolerance 2] [--blender PATH]
 
 A part is one connected piece of mesh, not one object. Vertices at the same place are joined
@@ -37,12 +37,14 @@ The main body is the connected group with the largest bounding box diagonal.
 
 With --job the size is compared with dimensions_m (--tolerance in percent) and the parts in
 separate_parts may stand apart. The job file is described in render_views.py.
+Use --partial-size when only some dimensions are specified. Omitted axes are reported as unchecked.
 
 Exit codes: 0 passed, 2 bad input (also an unknown name in separate_parts), 3 Blender not
 found, 4 Blender failed or the model has no mesh, 6 floating parts or wrong size.
 """
 import argparse
 import json
+import math
 from pathlib import Path
 import sys
 import tempfile
@@ -59,6 +61,8 @@ def main(argv):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("model")
     parser.add_argument("--job", help="job file; supplies size, forward and separate_parts")
+    parser.add_argument("--partial-size", action="store_true",
+                        help="allow a job with only one or two known dimensions")
     parser.add_argument("--forward", help="+X, -X, +Y or -Y; overrides the job file; write --forward=-Y")
     parser.add_argument("--gap", type=float, default=0.001, help="largest gap that still touches, metres")
     parser.add_argument("--tolerance", type=float, default=2, help="allowed size deviation, percent")
@@ -66,6 +70,8 @@ def main(argv):
     args = parser.parse_args(argv)
 
     model = check_model(args.model)
+    if args.partial_size and not args.job:
+        raise Failure(BAD_INPUT, "--partial-size requires --job")
     if not (args.gap >= 0 and args.tolerance >= 0):
         raise Failure(BAD_INPUT, "--gap and --tolerance must not be negative")
     job = read_json(args.job) if args.job else {}
@@ -73,11 +79,16 @@ def main(argv):
     if not isinstance(separate, list) or not all(isinstance(n, str) for n in separate):
         raise Failure(BAD_INPUT, "separate_parts must be a list of names")
     real, forward = job.get("dimensions_m"), args.forward or job.get("forward")
+    axes = {"length", "width", "height"}
     if args.job:
-        if not isinstance(real, dict) or not all(
-                type(real.get(k)) in (int, float) and real[k] > 0
-                for k in ("length", "width", "height")):
+        if args.partial_size and (not isinstance(real, dict) or not real or not real.keys() <= axes):
+            raise Failure(BAD_INPUT, "dimensions_m needs one or more of length, width and height")
+        if not isinstance(real, dict) or (not args.partial_size and not axes <= real.keys()):
             raise Failure(BAD_INPUT, "dimensions_m needs length, width and height above 0")
+        for key in axes.intersection(real):
+            value = real[key]
+            if type(value) not in (int, float) or not 0 < value < math.inf:
+                raise Failure(BAD_INPUT, "dimensions_m.%s must be a positive finite number" % key)
         if forward not in FORWARD:
             raise Failure(BAD_INPUT, "forward axis must be +X, -X, +Y or -Y, got %r" % forward)
 
@@ -111,12 +122,20 @@ def main(argv):
         along = next(i for i, v in enumerate(FORWARD[forward]) if v)
         size = report["size"]
         for key, value in (("length", size[along]), ("width", size[1 - along]), ("height", size[2])):
+            if key not in real:
+                print("size %-6s NOT CHECKED: model %.3f m, no target" % (key, value))
+                continue
             percent = (value / real[key] - 1) * 100
             wrong = abs(percent) > args.tolerance + 1e-6
             failed |= wrong
             print("size %-6s %s: model %.3f m, real %.3f m, deviation %+.1f %% (allowed %g %%)" % (
                 key, "WRONG" if wrong else "passed", value, real[key], percent, args.tolerance))
-    print("FAILED" if failed else "PASSED" if args.job else "PASSED (parts only)")
+    status = "FAILED" if failed else "PASSED"
+    if args.partial_size and len(real) < len(axes):
+        status += " (partial size check)"
+    elif not args.job and not failed:
+        status += " (parts only)"
+    print(status)
     return FINDINGS if failed else OK
 
 

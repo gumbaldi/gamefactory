@@ -6,6 +6,10 @@ Write what is needed, not as much as possible. A longer text easily contradicts 
 
 ## Every description
 
+Read the relevant scene or script first, if there is one. Give the maker or generator the facts needed for this moment, including what has already happened and what must still stay hidden. Spell out anything it cannot see in the supplied references.
+
+For people, places and objects, ask who belongs here now and why. Walk through how someone reaches, uses and leaves the place or object. Describe the details that make its purpose clear and its use possible in this world.
+
 | Point | What to write |
 |---|---|
 | Purpose and place | why the game needs it, where and when the player meets it |
@@ -60,8 +64,9 @@ The chosen pictures and the fact sheet are the description: follow [Reference pi
 ### Sound
 
 - the event that starts it
-- material and force
-- distance and room
+- for a physical source, its size, weight and material
+- how it moves and how hard it strikes or stops, where relevant
+- listener distance and surroundings, including which echoes or reverberation belong in the clip and which the game adds
 - length, start and end
 - number of variants
 - what it must be heard over
