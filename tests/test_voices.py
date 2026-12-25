@@ -637,3 +637,13 @@ class LibraryCommandTests(CommandFixture):
             with self.assertRaises(ValueError):
                 library.store(self.db, meta, audio)
         self.assertEqual(self.count("takes"), 1)
+
+
+class AuditionPageTests(unittest.TestCase):
+    def test_every_model_language_marks_its_text(self):
+        """Screen readers and hyphenation need the language of each audition, not only German."""
+        page = (SCRIPTS / "audition.html").read_text(encoding="utf-8")
+        for pair in ("chinese:'zh'", "english:'en'", "japanese:'ja'", "korean:'ko'", "german:'de'",
+                     "french:'fr'", "russian:'ru'", "portuguese:'pt'", "spanish:'es'", "italian:'it'"):
+            with self.subTest(pair):
+                self.assertIn(pair, page)

@@ -75,6 +75,18 @@ class SkillPageTests(unittest.TestCase):
             with self.subTest(section.splitlines()[0]):
                 self.assertIn("**Always:**", section)
 
+    def test_project_documents_are_english_by_default(self):
+        """No page leaves the language of a game's documents open."""
+        for page in sorted((ROOT / "skills").rglob("*.md")):
+            with self.subTest(page.relative_to(ROOT).as_posix()):
+                text = page.read_text(encoding="utf-8")
+                self.assertNotRegex(text, r"project's documentation language|in the project's language")
+        for name in ("concept", "concept-template", "style-guide", "knowledge-template",
+                     "operations-template", "quality-page"):
+            with self.subTest(name):
+                text = (SKILL / "references" / (name + ".md")).read_text(encoding="utf-8")
+                self.assertIn("documentation.md#language", text)
+
 
 if __name__ == "__main__":
     unittest.main()

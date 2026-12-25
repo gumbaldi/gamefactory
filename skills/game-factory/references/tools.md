@@ -44,7 +44,7 @@ Rules for reading them:
 
 ## Installed outside tools
 
-Some outside skills need gigabytes of programs and recordings, so they are not stored in the repository. (The [outside guides](#outside-guides) are small and use the same setup.) `tools/setup.py` in the Gamefactory repository installs them into a storage place that the user chose, and shows their sizes first. Run it from the repository root.
+Some outside skills need gigabytes of programs and recordings, so they are not stored in the repository. (The [outside guides](#outside-guides) and the English edit pass `humanizer`, under 10 MB, are small and use the same setup.) `tools/setup.py` in the Gamefactory repository installs them into a storage place that the user chose, and shows their sizes first. Run it from the repository root.
 
 | Tool | Use | Strong at | Weak at | Load |
 |---|---|---|---|---|

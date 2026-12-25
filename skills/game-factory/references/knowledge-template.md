@@ -1,6 +1,6 @@
 # Page templates
 
-Use these only where the project has no form of its own; [the documentation rules](documentation.md#find-what-the-task-needs) say when. Write in the project's documentation language. Delete sections that do not apply and the text in angle brackets.
+Use these only where the project has no form of its own; [the documentation rules](documentation.md#find-what-the-task-needs) say when. Write in English ([language rule](documentation.md#language)). Delete sections that do not apply and the text in angle brackets.
 
 ## State page: `.gamefactory/state.md`
 

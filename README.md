@@ -70,7 +70,7 @@ ln -s "$PWD"/skills/* ~/.codex/skills/
 
 `ls -l` shows what is already there: a link looks like `game-factory -> /some/folder`, a real folder has no arrow. For both, `ln` says `File exists` and keeps them; the other skills are still linked. To switch an old link to this clone, remove it (`rm ~/.claude/skills/game-factory`, for Codex under `~/.codex`) and run `ln` again. Move a real folder away first.
 
-Then start a new session in your game's folder and type a call from the table. The skills reply in your language. `git pull` in the clone updates them.
+Then start a new session in your game's folder and type a call from the table. The skills reply in your language. Code comments, project documentation, agent instructions and `.gamefactory/` files are written in English, unless your project's own instructions [name another language](skills/game-factory/references/documentation.md#language). Game text is in the language you ask for. `git pull` in the clone updates them.
 
 ## What belongs where
 

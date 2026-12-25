@@ -18,7 +18,7 @@ Related: [design previews and comparison](visual.md), [review visual design](vis
 
 ## Template
 
-Copy into the game repository, in the project's documentation language. Delete rows that do not apply and the text in square brackets.
+Copy into the game repository, in English ([language rule](documentation.md#language)). Delete rows that do not apply and the text in square brackets.
 
 ```markdown
 # Visual style of [Game]

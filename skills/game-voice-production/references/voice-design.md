@@ -26,13 +26,13 @@ This is a version-sensitive experiment using the prompt object's fields. The act
 
 ## Audition the hardest line first
 
-Pick the German line most likely to expose a flat reading or a break in character. Ask Story what the listener should do, what makes that difficult and what the speaker wants to conceal. Agree with the Game Director on the word that gives it away and the scene in which to judge it. This extends the playable actions in [Performance Direction](https://github.com/calesthio/generative-media-skills/blob/main/skills/production/creative-direction/performance-direction/SKILL.md) (read 2026-12-24).
+Pick the line, in the game's text language, most likely to expose a flat reading or a break in character. Ask Story what the listener should do, what makes that difficult and what the speaker wants to conceal. Agree with the Game Director on the word that gives it away and the scene in which to judge it. This extends the playable actions in [Performance Direction](https://github.com/calesthio/generative-media-skills/blob/main/skills/production/creative-direction/performance-direction/SKILL.md) (read 2026-12-24).
 
 For example, the group is about to run. Keep them walking so nobody falls. Hide the danger until the word meaning “immediately.” Start low and even, rush into that word with a brief pitch lift, then regain control on the last phrase. A shout throughout loses the attempt to reassure.
 
-Record two dry readings of a different short German sentence with the same authorized voice and wording. Give it a comparable stressed word and room to recover. Read once evenly and once with the turn above. Check that the turn is audible in the cue itself. If it sounds mechanical, retry with one change, such as a shorter pause before the stress. Transcribe each take exactly. VoiceDesign accepts an instruction when creating a cue. In the [Base runner](../scripts/profiles.py), direction is metadata. Editing it alone cannot change the sound.
+Record two dry readings of a different short sentence in the same language with the same authorized voice and wording. Give it a comparable stressed word and room to recover. Read once evenly and once with the turn above. Check that the turn is audible in the cue itself. If it sounds mechanical, retry with one change, such as a shorter pause before the stress. Transcribe each take exactly. VoiceDesign accepts an instruction when creating a cue. In the [Base runner](../scripts/profiles.py), direction is metadata. Editing it alone cannot change the sound.
 
-Render the unseen target three ways with German selected and the same checkpoint, seed and sampling settings.
+Render the unseen target three ways with that language selected and the same checkpoint, seed and sampling settings.
 
 | Take | Reference and matching transcript | Speaker embedding |
 |---|---|---|

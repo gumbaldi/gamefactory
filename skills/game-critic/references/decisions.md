@@ -16,7 +16,7 @@ Read the file only after all critics have delivered, so that it does not steer t
 
 ## Store the answer
 
-Each entry carries the whole finding, so that it can be implemented in a later session without the report. Copy the fields from the report. This example shows the form:
+Write entries in English unless the project's own instructions name another documentation language. Each entry carries the whole finding, so that it can be implemented in a later session without the report. Copy the fields from the report. This example shows the form:
 
 ```markdown
 ## shop-autosort-fills-last-slot

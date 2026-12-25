@@ -465,10 +465,11 @@
         "SKILL.md"
       ],
       "stored": [],
-      "status": "noted",
-      "use": "English edit pass against signs of AI writing, required for English player-facing text.",
+      "status": "setup",
+      "use": "English edit pass against signs of AI writing, required for English player-facing text. tools/setup.py installs it on request.",
       "used_in": [
-        "skills/game-factory/references/story.md"
+        "skills/game-factory/references/story.md",
+        "tools/tools.json"
       ]
     },
     {

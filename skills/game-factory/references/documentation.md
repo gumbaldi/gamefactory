@@ -1,6 +1,15 @@
 # Documentation for a game team
 
-Keep skill files and their examples in English. Use the project's documentation language for project files and the user's language in conversation. Respect the request's scope. A read-only review delivers notes in the response. A planning request does not authorize implementation. During implementation update affected instructions, examples and tests within the assigned area.
+Keep skill files and their examples in English; the [language rule](#language) covers the game project and the conversation. Respect the request's scope. A read-only review delivers notes in the response. A planning request does not authorize implementation. During implementation update affected instructions, examples and tests within the assigned area.
+
+## Language
+
+Talk with the user in their language. Write what a game gets for its makers in English, whatever language the user talks in: code comments, project documentation, agent instructions (such as `AGENTS.md`) and every file in `.gamefactory/`. Then agents, tools and later contributors can all read it. Text that the player reads or hears is in the language the user asked for; quote it unchanged.
+
+- **The project's own instructions name another language,** for example "Write documentation in French": they win. Tell the user once that the default would be English.
+- **The user asks for another language:** follow that.
+- **A page that already exists in another language** is not translated unasked. Add to it in its language; new pages are in English.
+- **The user has to confirm an English document:** summarize it and ask the questions in their language.
 
 ## Keep Gamefactory files in one folder
 
@@ -86,7 +95,7 @@ Index first, one maintained page per thing and a regular health check follow And
 
 ## One entry point in the game
 
-The game's `AGENTS.md` (or the instruction file it already uses) stays the only entry point. People may work on the game without these skills, so never make them a requirement there and keep every rule that all contributors need in that file. Add one short hint, in the project's language:
+The game's `AGENTS.md` (or the instruction file it already uses) stays the only entry point. People may work on the game without these skills, so never make them a requirement there and keep every rule that all contributors need in that file. Add one short hint, in [the language of the other instructions](#language):
 
 > Only if a Gamefactory skill (`game-*`) is active: project details and settings for it are in `.gamefactory/`. Otherwise do not read that folder.
 

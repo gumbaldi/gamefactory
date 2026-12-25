@@ -4,7 +4,7 @@
 
 Some outside skills and local sound generators bring gigabytes (GB) of sound banks, recordings, models or programs, up to about 13 GB each. [tools/setup.py](../tools/setup.py) installs them into a folder of your choice, also on another drive. This folder is called the storage place. The tools are not linked into the skill folders: the agent reads them when a task needs them.
 
-The small [outside guides](../skills/game-factory/references/tools.md#outside-guides) (about 10 MB) use the same setup. What each large tool is good at: [installed outside tools](../skills/game-factory/references/tools.md#installed-outside-tools).
+The small [outside guides](../skills/game-factory/references/tools.md#outside-guides) (about 10 MB) use the same setup, and so does `humanizer` (under 10 MB), the edit pass for English game text ([when it runs](../skills/game-factory/references/story.md#write-the-words)). What each large tool is good at: [installed outside tools](../skills/game-factory/references/tools.md#installed-outside-tools).
 
 ## Commands
 

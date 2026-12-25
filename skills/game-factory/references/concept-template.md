@@ -1,6 +1,6 @@
 # Concept template
 
-Copy into the game repository, in the project's documentation language. Fill it with [From vision to roadmap](concept.md). Delete headings that do not apply and the text in angle brackets. Mark unconfirmed statements **(assumed)**.
+Copy into the game repository, in English ([language rule](documentation.md#language)); put the questions to the user in their language. Fill it with [From vision to roadmap](concept.md). Delete headings that do not apply and the text in angle brackets. Mark unconfirmed statements **(assumed)**.
 
 ```markdown
 # <Game>: concept and roadmap

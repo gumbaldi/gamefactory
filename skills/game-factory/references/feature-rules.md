@@ -27,6 +27,7 @@ Run the project commands recorded here for import, tests and the target build.
 Compare with the same seed, input sequence, camera point and audio level.
 Change approved target values and references only with an explicit design decision.
 Report deviations and untested platforms. Update the state page.
+Write code comments, documentation and these instructions in English.
 ```
 
 Below it, add only commands that really ran in this project ([Godot example](engine-choice.md#godot-as-starting-point)). In a fresh session, have each agent name the relevant rules and the test command. Put conditions a machine can check into CI (tests that run on every push), so they still apply when an agent overlooks a line.

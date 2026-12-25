@@ -74,6 +74,7 @@ for(const t of data){
  if(saved&&typeof saved.favorite==='boolean'&&typeof saved.notes==='string'){t.favorite=saved.favorite;t.notes=saved.notes}
  }catch{}
 }
+const LANGS={chinese:'zh',english:'en',japanese:'ja',korean:'ko',german:'de',french:'fr',russian:'ru',portuguese:'pt',spanish:'es',italian:'it'}
 const filters={model,origin:t=>t.meta.origin,status:t=>t.meta.identity?'Split identity and delivery':'Single reference'}
 for(const [id,get] of Object.entries(filters)){
  const select=$(id);select.add(new Option('All',''))
@@ -88,7 +89,7 @@ function card(t){
  element('div',el,concise(t)+' · '+m.language+' · '+m.duration.toFixed(2)+' s','meta').title=model(t)
  element('small',el,'ID '+m.recipe_id+' · '+filters.status(t))
  if(m.direction)element('div',el,m.direction,'meta').style.marginTop='10px'
- element('p',el,m.text).lang=m.language==='German'?'de':''
+ element('p',el,m.text).lang=LANGS[m.language.toLowerCase()]||''
  const a=element('audio',el);a.controls=true;a.preload='none';a.src='data:audio/wav;base64,'+t.wav
  a.onplay=()=>{if(playing!==a)stop();playing=a;el.classList.add('playing')}
  a.onpause=()=>el.classList.remove('playing')

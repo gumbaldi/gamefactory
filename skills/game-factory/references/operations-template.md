@@ -1,6 +1,6 @@
 # Operations page template
 
-Copy into the game repository as `docs/operations.md`, unless the project has its own form, and link it from `AGENTS.md` or the index. [Deployment, maintenance and security](operations.md) explains the choices. The page must work for an agent that knows only the repository, so keep the routine on it. Write in the project's documentation language. Replace the text in angle brackets and delete what does not apply. Try every command once on a separate test copy, never on the live game; mark one you could not run.
+Copy into the game repository as `docs/operations.md`, unless the project has its own form, and link it from `AGENTS.md` or the index. [Deployment, maintenance and security](operations.md) explains the choices. The page must work for an agent that knows only the repository, so keep the routine on it. Write in English ([language rule](documentation.md#language)). Replace the text in angle brackets and delete what does not apply. Try every command once on a separate test copy, never on the live game; mark one you could not run.
 
 ````markdown
 # Operations: deployment, updates, security

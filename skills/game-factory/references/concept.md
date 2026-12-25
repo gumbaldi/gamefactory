@@ -133,7 +133,7 @@ Read what exists first. Then ask **one bundled round** of at most about six numb
 
 For a small game: at most one page for vision and concept, one for the checklist. Risks, roadmap and lists follow, as short. A prototype or jam fits on one page altogether: experience, audience, one or two principles, the checklist in grouped rows, one test, the milestones. Leave out unique points, comparisons, later releases and support unless the question is about them. Leave out any heading you have nothing real to say under.
 
-The document lives in the game repository, in the project's documentation language, where the project keeps its plans, otherwise in [`.gamefactory/`](documentation.md#keep-gamefactory-files-in-one-folder).
+The document lives in the game repository, in English ([language rule](documentation.md#language)), where the project keeps its plans, otherwise in [`.gamefactory/`](documentation.md#keep-gamefactory-files-in-one-folder).
 
 ---
 

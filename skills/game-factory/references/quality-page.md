@@ -10,7 +10,7 @@ The quality page says what counts as good enough for one game. Makers read it be
 - Each entry can be checked at a place. "Looks good" settles nothing. "Every enemy stands out from the wall behind it at the usual distance" does.
 - Say what this game wants, never one look. Blocky is no defect in a block game. Write down what is intended and could be taken for a defect. Such a line only protects a piece: it has no number, and nothing is sent back for not matching it. Where a section is only meant for some pieces, such as game views and not character screens, say which.
 - The look itself stays in the [style guide](style-guide.md). Link it; do not repeat it.
-- Write the page in English, unless the project's own instructions name another documentation language. Put the question to the user in their language.
+- Write the page in English ([language rule](documentation.md#language)). Put the question to the user in their language.
 
 ## Template
 
