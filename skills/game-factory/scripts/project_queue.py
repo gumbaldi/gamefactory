@@ -86,19 +86,24 @@ def validate(item, scopes):
     require(isinstance(item.get("returns", []), list), "Invalid return history")
 
 
+def check_links(items):
+    graph = TopologicalSorter()
+    for uid, item in items.items():
+        graph.add(uid, *item["needs"])
+        for child in item["needs"]:
+            if child in items:
+                require(set(item["scopes"]) <= set(items[child]["scopes"]),
+                        f"Include the parent scopes on {child} first")
+    graph.prepare()
+
+
 def validate_queue(queue):
     check_scopes(queue["scopes"])
     require(isinstance(queue["items"], dict), "Expected work items by ID")
-    graph = TopologicalSorter()
     for uid, item in queue["items"].items():
         label(uid)
         validate(item, queue["scopes"])
-        graph.add(uid, *item["needs"])
-        for child in item["needs"]:
-            if child in queue["items"]:
-                require(set(item["scopes"]) <= set(queue["items"][child]["scopes"]),
-                        f"Include the parent scopes on {child} first")
-    graph.prepare()
+    check_links(queue["items"])
     return queue
 
 
@@ -116,7 +121,8 @@ def check_closure(record, uid, scopes):
     require(record["original_result"] == record["neighbor_result"] == "PASS",
             "Both checks must pass. Use return for a failed retest.")
     require(isinstance(record["verified_cycles"], dict) and
-            set(record["verified_cycles"]) == set(record["needs"]),
+            set(record["verified_cycles"]) == set(record["needs"]) and
+            all(type(n) is int and n > 0 for n in record["verified_cycles"].values()),
             f"{uid}: missing dependency evidence")
     require(record["original"] != record["neighbor"], f"Missing distinct neighbor result: {uid}")
 
@@ -140,6 +146,12 @@ def audit(root, current, base):
     require(set(previous["scopes"]) <= set(current["scopes"]), "Missing registered scope")
     history = root / "archive"
     require(not history.is_symlink(), "Invalid archive folder")
+    # A rollback can remove both a reopened cycle and its receipt. Old proofs
+    # are immutable. New files are checked against the plan and active IDs.
+    diff = subprocess.run(["git", "--literal-pathspecs", "diff", "--quiet", "--no-ext-diff",
+                           "--no-textconv", "--no-renames", "--diff-filter=DMT", commit,
+                           "--", history.as_posix()])
+    require(diff.returncode == 0, f"Check {history}: prior records changed or unreadable since {base}")
     for uid, before in previous["items"].items():
         after = current["items"].get(uid)
         if after:
@@ -173,8 +185,8 @@ def verified(root, uid, scopes):
     return proof
 
 
-def check_expected(root, queue, scopes, expected):
-    """Trace promised results to the exact child cycles accepted with them."""
+def dependencies(root, queue, expected):
+    """Fetch only the named items and their dependency graph, including archived links."""
     pending = list(expected)
     seen = {}
     while pending:
@@ -184,15 +196,34 @@ def check_expected(root, queue, scopes, expected):
         item = queue["items"].get(uid)
         if item is None:
             item = verified(root, uid, queue["scopes"])
-        require(scopes == ["all"] or set(scopes).intersection(item["scopes"]),
-                f"{uid}: outside requested scope")
         seen[uid] = item
         pending.extend(item["needs"])
+    check_links(seen)
+    return seen
+
+
+def check_expected(root, queue, scopes, expected, *, closing=None):
+    """A gate reports active work as pending. Closing needs every descendant done."""
+    promises = [entry.partition(":") for entry in expected]
+    seen = dependencies(root, queue, [label(uid) for uid, _, _ in promises])
+    for uid, separator, child in promises:
+        if separator:
+            require(label(child) in seen[uid]["needs"], f"{uid}: missing required dependency {child}")
     for uid, item in seen.items():
-        if item["state"] == "DONE":
-            for child, cycle in item["verified_cycles"].items():
-                require(seen[child]["state"] != "DONE" or seen[child]["cycle"] == cycle,
+        require(scopes == ["all"] or set(scopes).intersection(item["scopes"]),
+                f"{uid}: outside requested scope")
+        if item["state"] != "DONE" and uid != closing:
+            continue
+        for child in item["needs"]:
+            proof = seen[child]
+            if proof["state"] != "DONE":
+                require(closing is None, f"{uid}: unfinished dependency {child}")
+                continue
+            if uid != closing:
+                require(proof["cycle"] == item["verified_cycles"][child],
                         f"{uid}: review changed dependency {child}")
+            require(proof["kind"] != "test" or proof["build"] == item["build"],
+                    f"{child}: required test covers a different revision than {uid}")
     return seen
 
 
@@ -254,9 +285,11 @@ def change(root, queue, args):
     require(action == "close" or not path.exists(), "Retry interrupted close before changing this ID")
     if action == "include":
         item["scopes"].extend(args.scopes)
+        dependencies(root, queue, [uid])
     elif action == "require":
         require(args.child in items, "Register the child task first")
         item["needs"].append(args.child)
+        dependencies(root, queue, [uid])
     elif action == "start":
         require(state == "OPEN", "Only open items can be claimed")
         item.update(state="ACTIVE", owner=detail(args.owner))
@@ -281,14 +314,8 @@ def change(root, queue, args):
     elif action == "close":
         require(state in ("RETEST", "VERIFY") and args.build == item["build"],
                 "Verify the assigned revision first")
-        verified_cycles = {}
-        checked = check_expected(root, queue, item["scopes"], item["needs"])
-        for child in item["needs"]:
-            require(child not in items, f"Unfinished dependency: {child}")
-            proof = checked[child]
-            require(proof["kind"] != "test" or proof["build"] == item["build"],
-                    f"{child}: required test covers a different revision")
-            verified_cycles[child] = proof["cycle"]
+        checked = check_expected(root, queue, item["scopes"], [uid], closing=uid)
+        verified_cycles = {child: checked[child]["cycle"] for child in item["needs"]}
         record = dict(item, id=uid, state="DONE", verified_cycles=verified_cycles,
                       reviewer=detail(args.reviewer), original=detail(args.original),
                       original_result=args.original_result, neighbor_result=args.neighbor_result,
@@ -327,7 +354,8 @@ def main():
         if action == "show":
             command.add_argument("--cycle", type=int)
         if action == "gate":
-            command.add_argument("--expect", nargs="+", help="IDs from the approved plan or review")
+            command.add_argument("--expect", nargs="+", action="extend",
+                                 help="IDs or PARENT:CHILD links from the plan or review")
             command.add_argument("--base", help="Also reconcile active IDs at a previous Git revision")
     args = parser.parse_args()
     root = args.dir
@@ -347,7 +375,7 @@ def main():
                 record = read(archive(root, uid, args.cycle))
                 check_closure(record, uid, queue["scopes"])
                 require(record["cycle"] == args.cycle, "Wrong closure cycle")
-            print(json.dumps(record, ensure_ascii=False, indent=2))
+            print(json.dumps(record, ensure_ascii=False, separators=(",", ":")))
             return 0
         if args.action == "gate" and args.base:
             audit(root, queue, args.base)
@@ -355,6 +383,8 @@ def main():
         require(offset >= 0, "Invalid offset")
         if args.action == "gate" and args.expect:
             check_expected(root, queue, args.scopes, args.expect)
+        if args.action == "gate" and not args.expect:
+            print("Plan unchecked. Use --expect for promised IDs and dependencies.")
         pending = report(queue, args.scopes, offset, getattr(args, "owner", None),
                          getattr(args, "state", None))
         return int(args.action == "gate" and pending)

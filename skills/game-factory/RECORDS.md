@@ -73,9 +73,7 @@ Exit 1 shows the first five gaps and, if there are more, the total. Use `--all` 
 
 ## Shared queue for a game without a tracker
 
-Use [project_queue.py](scripts/project_queue.py) from the game root with Python 3.9 or newer. Follow [queue ownership and checks](QUEUE.md). It stores ordinary versionable JSON under `docs/work-queue/`. Select another approved relative folder with `--dir PATH` before the command. Do not initialize a second queue over an existing process. Confirm the location is shared and allowed. Store no secrets or personal data.
-
-Append these example arguments to the script. Use stable IDs and role names. Register the actual scope names from the plan once. The sample targets two packages. Only use the commands that fit the work.
+Use the [read-only queries](QUEUE.md#before-choosing-work) for takeover. For a game without a tracker, confirm a shared, approved location before initializing [project_queue.py](scripts/project_queue.py). It stores versionable JSON in `docs/work-queue/` by default. Keep secrets and personal data out. Register the actual scopes from the plan once. Example arguments for two packages follow.
 
 ```text
 init board route
@@ -88,7 +86,7 @@ retest F01 web7
 block F01 "Tablet offline" "Test unit connected"
 resume F01
 close F01 web7 tester PASS "Last digit readable in motion" PASS "Next value still fits" "Turn 3 replay at 12 seconds"
-gate board route
+gate board route --expect F01
 show F01 --cycle 1
 reopen F01 1 "New typeface clips the last digit"
 ```
@@ -104,8 +102,9 @@ submit T1 web8
 status board
 ```
 
-- `require PARENT CHILD` prevents closure until that child is accepted. Register both first. Include parent scopes on the child. A required test must cover the parent revision. Recheck and reopen affected parents when a child changes. `submit ID REVISION` marks a return for verification. For a task the two results in `close` cover the goal and its consumer or protected case.
-- `register SCOPE ...` adds scopes. `include ID SCOPE ...` adds consumers. `return ID REASON` releases an interrupted claim or failed retest back to OPEN. Check ownership before recovery.
-- `status [SCOPE ...] [--owner ROLE] [--state STATE] [--offset N]` reads only active records and prints counts and up to three rows for that selection. Filters are for triage only. A gate always checks the whole requested scope. `show ID` reads one active finding. Closing moves its results into `archive/ID/CYCLE.json`. Use `show ID --cycle N` only for deliberate lookup. Keep prior cycles and reopen receipts in Git. Each PASS is a separate attestation by the checker. Give the observed outcome and a precise evidence location.
-- `gate SCOPE ...` or `gate all` checks the complete selection despite short output. Supply `--expect T1 T2` from the agreed plan to catch omissions and changed child results. This looks up only specified IDs and their dependencies. Without it a gate checks active items only. For a shared handoff add `--base REV` using the previous agreed revision containing this queue. This compares its active IDs and any corresponding new closures and checks reopen receipts for missing cycles. Check the initial import against original reports. Verify the active file and new archives in the delivered commit.
-- Exit 0 means the command succeeded, 1 means unresolved items at a gate, 2 means invalid input or a failed operation. A successful status query grants no approval. The helper cannot identify omissions from all inputs, verify observations, infer authorization or synchronize clones. Inspect claims manually. If interrupted, check for a live writer before clearing an abandoned empty `.writing` directory. Retry an interrupted close with the same evidence.
+- `register SCOPE ...` adds scopes. `include ID SCOPE ...` adds consumers. Include all parent scopes on the child first. Link active items with `require PARENT CHILD`. A required test must cover its direct parent's revision.
+- `submit ID REVISION` marks a return for verification. `return ID REASON` releases an interrupted claim or failed check to OPEN. Check outstanding work before retrying.
+- For `close` give a separate PASS and observed outcome for each check, then a precise evidence location. For tasks check the goal and its consumer. For findings check the original case and a protected neighbor. Every dependency must be accepted, including those behind archived items. Reopen affected consumers and recheck in dependency order.
+- Closing saves `archive/ID/CYCLE.json`. Keep past cycles and reopen receipts unchanged in Git. For deliberate lookup use `show ID --cycle N`. After interruption check for a live writer before clearing an abandoned empty `.writing` directory. Retry an interrupted close with identical evidence.
+- `status` reads only active items. Optional filters are `--owner ROLE` and `--state STATE`. `gate SCOPE ...` or `gate all` checks all active items in the selection. Add `--expect` for promised IDs and links. This follows only their dependencies and checks the accepted cycles. Add `--base REV` for a shared handoff to check prior active IDs, new closures for those IDs, earlier archive integrity and reopen receipts. Verify the files in the delivered commit.
+- Exit 0 means the requested checks succeeded. The helper cannot discover omissions from every input, verify observations, infer authorization or coordinate clones. Follow [the Director's acceptance checks](QUEUE.md#before-leaving-or-accepting).

@@ -127,9 +127,123 @@ class ProjectTests(unittest.TestCase):
         self.q("gate", "map", "--expect", "P1")
 
     def test_missing_promised_test_even_with_empty_active_queue(self):
-        self.q("gate", "map")
+        self.assertIn("--expect", self.q("gate", "map"))
         self.q("gate", "map", "--expect", "missing-test", code=2)
         self.q("gate", "map", "--expect", "../outside", code=2)
+        self.retest()
+        self.q(*CLOSE)
+        self.q("gate", "map", "--expect", "missing-test", "--expect", "F1", code=2)
+
+    def test_present_ids_do_not_establish_a_planned_dependency(self):
+        for uid, kind, build in [("P1", "task", "b2"), ("T1", "test", "b1")]:
+            self.q("add", uid, "team", "plan", "Arrival " + uid, "Check arrival", "map",
+                   "--kind", kind)
+            self.q("start", uid, "team")
+            self.q("submit", uid, build)
+            self.q("close", uid, build, *CLOSE[3:])
+        self.q("gate", "map", "--expect", "P1", "T1")
+        self.q("gate", "map", "--expect", "P1:T1", code=2)
+        self.q("reopen", "P1", "1", "Check mandatory test")
+        self.q("reopen", "T1", "1", "Test new build")
+        self.q("require", "P1", "T1")
+        self.q("gate", "map", "--expect", "P1:T1", code=1)
+        self.accept_again("T1")
+        self.accept_again("P1")
+        self.q("gate", "map", "--expect", "P1:T1", "P1")
+        self.q("gate", "map", "--expect", "T1:P1", code=2)
+        self.q("gate", "map", "--expect", "P1:", code=2)
+        self.q("gate", "map", "--expect", "P1:T1:extra", code=2)
+
+    def prepare_chain(self):
+        for uid, kind in [("P1", "task"), ("D1", "delivery"), ("T1", "test")]:
+            self.q("add", uid, "team", "plan", "Arrival " + uid, "Check arrival", "map",
+                   "--kind", kind)
+            self.q("start", uid, "team")
+            self.q("submit", uid, "b2")
+        self.q("require", "P1", "D1")
+        self.q("require", "D1", "T1")
+        self.q("close", "T1", *CLOSE[2:])
+        self.q("close", "D1", *CLOSE[2:])
+
+    def accept_again(self, uid):
+        self.q("start", uid, "team")
+        self.q("submit", uid, "b2")
+        self.q("close", uid, *CLOSE[2:])
+
+    def test_open_grandchild_blocks_closure_through_archived_delivery(self):
+        self.prepare_chain()
+        self.q("reopen", "T1", "1", "Missed a route")
+        before = self.active.read_bytes()
+        self.q("close", "P1", *CLOSE[2:], code=2)
+        self.assertEqual(self.active.read_bytes(), before)
+        self.assertFalse((self.queue / "archive/P1").exists())
+        self.q("gate", "map", "--expect", "P1", code=1)
+        self.accept_again("T1")
+        self.q("close", "P1", *CLOSE[2:], code=2)
+        self.q("reopen", "D1", "1", "Check added route")
+        self.accept_again("D1")
+        self.q("close", "P1", *CLOSE[2:])
+        self.q("gate", "map", "--expect", "P1")
+
+    def test_repeated_test_invalidates_archived_consumers_even_on_same_build(self):
+        self.prepare_chain()
+        self.q("close", "P1", *CLOSE[2:])
+        self.q("reopen", "T1", "1", "Missed a route")
+        self.q("gate", "map", "--expect", "P1", code=1)
+        self.accept_again("T1")
+        self.q("gate", "map", "--expect", "P1", code=2)
+        self.q("gate", "sound")
+        self.q("gate", "map", "--expect", "T1")
+        self.q("reopen", "D1", "1", "Check new test")
+        self.accept_again("D1")
+        self.q("gate", "map", "--expect", "P1", code=2)
+        self.q("reopen", "P1", "1", "Check new delivery")
+        self.accept_again("P1")
+        self.q("gate", "map", "--expect", "P1")
+
+    def test_cycle_through_archived_delivery_rejected_before_save(self):
+        self.prepare_chain()
+        self.q("reopen", "T1", "1", "Missed a route")
+        before = self.active.read_bytes()
+        self.q("require", "T1", "P1", code=2)
+        self.assertEqual(self.active.read_bytes(), before)
+
+    def test_archived_dependencies_must_cover_every_consumer_scope(self):
+        self.prepare_chain()
+        self.q("include", "P1", "travel", code=2)
+        data = json.loads(self.active.read_text())
+        data["items"]["P1"]["scopes"].append("travel")
+        self.active.write_text(json.dumps(data))
+        self.q("close", "P1", *CLOSE[2:], code=2)
+        self.q("gate", "all", "--expect", "P1", code=2)
+
+    def test_check_archived_edges_against_actual_test_revision_and_cycle(self):
+        self.prepare_chain()
+        self.q("close", "P1", *CLOSE[2:])
+        test = self.queue / "archive/T1/1.json"
+        original = test.read_bytes()
+        test.write_text(json.dumps(dict(json.loads(original), build="other")))
+        self.q("gate", "map", "--expect", "P1", code=2)
+        test.write_bytes(original)
+        proof = self.queue / "archive/D1/1.json"
+        data = json.loads(proof.read_text())
+        data["verified_cycles"]["T1"] = True
+        proof.write_text(json.dumps(data))
+        self.q("gate", "map", "--expect", "P1", code=2)
+
+    def test_base_catches_replaced_proof_and_rollback_to_earlier_approval(self):
+        self.retest()
+        self.q(*CLOSE)
+        self.q("reopen", "F1", "1", "More cases")
+        self.accept_again("F1")
+        base = self.commit()
+        self.q("gate", "map", "--expect", "F1", "--base", base)
+        proof = self.closed.with_name("2.json")
+        proof.write_text(json.dumps(dict(json.loads(proof.read_text()), evidence="Different clip")))
+        self.q("gate", "map", "--expect", "F1", "--base", base, code=2)
+        proof.unlink()
+        proof.with_suffix(".reopen").unlink()
+        self.q("gate", "map", "--expect", "F1", "--base", base, code=2)
 
     def test_scoped_gates_cross_package_and_unknown(self):
         self.add()
