@@ -2,6 +2,10 @@
 
 For shared work use [the project plan and shared queue](QUEUE.md).
 
+## On-demand project report
+
+On request, copy the four [report files](assets/) once into the game's `.gamefactory/`. Run `report.bat` or `report.sh` with Python 3.9+ for the current plan, remaining tasks and decisions. Keep the local report files including `report-current.html` out of Git and releases. Preserve tracked records in the same folder. For manual selection, [report.html](assets/report.html) works alone. Never schedule updates or maintain a second status record.
+
 ## Private task steps
 
 These private records cannot carry a handoff to another checkout. For work spanning sessions without a suitable tracker, one writer can run `python3 <skill>/scripts/work.py` from the game root. Use a distinct task ID. Check that the project allows local files under `.gamefactory/work/` and keeps them private before writing. Otherwise use the [handoff](WORKFLOW.md#handoff-and-recovery) directly. Do not store private data in evidence.

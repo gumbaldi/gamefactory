@@ -57,6 +57,19 @@ Calls for Claude Code. In Codex, write `$` instead of `/`.
 
 Voices need a local speech model you set up yourself: [voice library](skills/game-voice-production/references/library.md).
 
+## View project status offline
+
+For automatic selection, copy `report.html`, `report.py`, `report.bat` and `report.sh` from [the skill assets](skills/game-factory/assets/) into the game's private `.gamefactory/` folder once. With Python 3.9+ available, double-click `report.bat` on Windows or run `sh .gamefactory/report.sh` from the game root on Linux or WSL. Both launchers accept `--no-open` to skip opening the browser.
+
+Both launchers replace and open the game's `.gamefactory/report-current.html`. To generate the same snapshot without copying the launchers, run `python3 -I -B skills/game-factory/assets/report.py --project <game-root>` from this repository. Keep the snapshot private, out of Git and out of published builds. If the game tracks some files in `.gamefactory/`, exclude only the local report files. Run the launcher again to pick up changes.
+
+For manual selection, open [report.html](skills/game-factory/assets/report.html) directly in a browser. This file works alone without Python. Use **Open folder** or **Select files** to include other locations. Use **Refresh** while the browser retains folder access, otherwise reselect the source. Both modes run on demand with no model calls, server or background updates.
+
+- Start with the project's state page (`state.md`, `STAND.md`, `status.md` or `type: State`). It can link to the current roadmap, package index, tasks and findings. Keep these links in the existing documentation. No extra report record is needed.
+- The overview shows the documented focus, work in progress, next steps and decisions. Expand a stage for outstanding tasks, prerequisites, associated findings and completed tasks. A linked package index takes precedence over old milestone lists. Stages without task evidence remain unscored.
+- An outlined stage can show a planned step count and a `Batch | Package order` sequence from the roadmap. A preceding sentence beginning with “Provisional” can explain when detailed planning starts. Only actual task records enter the totals.
+- The viewer recognizes Markdown checkboxes, labeled work IDs and status tables. It can connect a `Batch | Outcome | Gate` roadmap to a `File | Batch | State` index and `Package | Status | Prerequisite` tables. Counts apply to listed tasks only. Activity outside those sources, external boards, the optional JSON queue and build quality are unknown.
+
 ## Install
 
 You need Git, Python 3, Claude Code or Codex, and Linux (also WSL, Windows Subsystem for Linux). Other systems are not tried.

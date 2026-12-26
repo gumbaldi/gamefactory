@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Gamefactory · Project status</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e36;--muted:#52666e;--line:#d6e0de;--accent:#006951;--paper:#f3f6f5;--mono:ui-monospace,Consolas,monospace}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.5 system-ui,sans-serif}
+main,header>div,footer{width:min(1160px,93%);margin:auto}
+header{background:#122c34;color:white}
+header>div,.row,.tools,.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header>div,.row{justify-content:space-between}
+header>div{padding:16px 0}
+.brand{font-size:18px;font-weight:720;letter-spacing:-.4px}
+.brand small,.label{font:600 11px/1.4 var(--mono);letter-spacing:1.35px;text-transform:uppercase}
+.brand small{color:#afd3ce;border-left:1px solid #47606b;padding-left:13px}
+button{font:inherit;color:inherit;background:white;border:1px solid #bccbc9;border-radius:8px;padding:9px 13px;max-width:100%}
+button{cursor:pointer;font-size:14px;font-weight:600}
+button:hover{border-color:var(--accent);box-shadow:0 2px 6px #002a2410}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #e7a02f;outline-offset:3px}
+header button{background:#213e47;border-color:#496069}
+.primary{color:#10352e;background:#81f2be;border-color:transparent}
+header button:hover{border-color:#81f2be}
+main{padding:32px 0;min-height:75vh}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,4vw,36px);line-height:1.2;letter-spacing:-1.1px;overflow-wrap:anywhere}
+h2{font-size:19px;letter-spacing:-.35px}
+.label{color:var(--accent)}
+.muted,footer{color:var(--muted);font-size:13px}
+#progress:empty{display:none}
+#progress,#issues{padding:12px 0}
+#issues{color:#873813;white-space:pre-wrap;overflow-wrap:anywhere}
+.panel,details{background:white;border:1px solid var(--line);border-radius:14px}
+#welcome{margin:7vh auto;padding:clamp(25px,6vw,65px);max-width:800px;background:linear-gradient(120deg,#fff 60%,#dbfaed)}
+#welcome h1{margin:14px 0}#welcome p{max-width:535px;color:var(--muted)}
+#welcome .tools{margin:24px 0 16px}
+#welcome .primary{background:var(--accent);color:white}
+#snapshot{margin:18px 0 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:16px}
+.fact{border-left:3px solid #68c7ac;padding-left:13px}
+.fact p{margin-top:5px;white-space:pre-line}
+#summary{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin:20px 0 30px}
+#summary>div,.pad{padding:19px 22px}
+#now{border-top:4px solid #087c62}
+#nextSteps{border-top:4px solid #d5a155}
+h3{font-size:14px;color:var(--muted);margin:14px 0 5px}
+ul{padding-left:20px;margin:7px 0}
+li+li{margin-top:6px}
+li::marker{color:#408b79}
+#summary .row{margin-bottom:10px}
+#summary p+p,.stage p+p{margin-top:6px}
+#summary .link{margin-top:12px}
+#dashboard{overflow-wrap:anywhere}
+#aside:empty,#snapshot:empty,#checks:empty{display:none}
+#roadmap,#checks,#aside{margin-top:14px}
+#roadmap{display:grid;gap:8px}
+summary{cursor:pointer;font-weight:650;padding:13px 18px}
+summary:hover{color:var(--accent)}
+summary:focus-visible{outline-offset:0}
+.stage[open]>summary{border-bottom:1px solid var(--line)}
+.stage.current{border-color:#57af99;box-shadow:inset 4px 0 #139375}
+.stage.current>summary{color:#075947}
+.stage .metrics{float:right;font-weight:500;font-size:13px;color:var(--muted);margin-left:10px}
+.metrics b{color:var(--accent);margin-right:12px}
+.stage .pad{padding-top:12px;padding-bottom:14px}
+.outline{color:#785217}
+.sequence{display:flex;flex-wrap:wrap;gap:7px;align-items:baseline;margin-top:8px}
+.sequence span{background:var(--paper);border-radius:6px;padding:5px 9px;font-size:14px}
+.details{border:0;border-top:1px solid var(--line);border-radius:0}
+.details>summary{color:var(--muted);font-size:14px}
+.item{display:grid;grid-template-columns:105px minmax(0,1fr);align-items:start;gap:12px;border-top:1px solid var(--line);padding:11px 18px}
+.item p{font-size:13px;color:var(--muted);margin-top:4px}
+.item .details{margin-top:6px;border:0}
+.item .details>summary{padding:0;font-size:13px}
+.item strong{font-weight:560}
+#summary .details{margin-top:14px}
+#summary summary{padding:10px 0 0}
+.pill{display:inline-block;justify-self:start;color:var(--text);background:var(--fill);padding:4px 8px;border-radius:6px;font:650 12px/1.45 var(--mono)}
+.blocked{--text:#902612;--fill:#ffe6df}
+.active{--text:#135894;--fill:#e2f0ff}
+.review{--text:#834b00;--fill:#fff0c8}
+.open,.waiting{--text:#495a69;--fill:#edf1f5}
+.done{--text:#07634c;--fill:#d7f6ec}
+.other{--text:#654396;--fill:#f4eaff}
+.link{border:0;background:transparent;padding:0;text-align:left;color:var(--accent);font-weight:650}
+.link:hover{text-decoration:underline;box-shadow:none}
+footer{padding:16px 0 32px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+@media(max-width:720px){
+  header>div{gap:15px}.tools{gap:7px}.tools button{padding:8px 10px}
+  #summary,.item{grid-template-columns:1fr}
+  .item{gap:6px;padding:13px}
+  .stage .metrics{float:none;display:block;margin:4px 0 0 15px}
+  #summary>div,.pad,summary{padding:14px}
+  #welcome{margin:2vh 0}main{padding:20px 0}
+}
+</style>
+</head>
+<body>
+<header><div>
+  <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#81f2be" d="M1 29V13l9 5v-6l9 5V3h8v15l4 2v9z"/><path stroke="#122c34" stroke-width="4" d="M6 24h4m4 0h4m4 0h4"/></svg>Gamefactory <small>Project status</small></div>
+  <div class="tools" id="controls" hidden><button id="refresh">Refresh</button><button data-files>Select files</button><button class="primary" data-folder>Open folder</button></div>
+</div></header>
+<main>
+  <input hidden id="folder" type="file" webkitdirectory multiple>
+  <input hidden id="files" type="file" accept=".md,.markdown" multiple>
+  <p id="progress" role="status"></p>
+  <section id="welcome" class="panel">
+    <div class="label">Local Markdown viewer</div>
+    <h1>Where does the project stand?</h1>
+    <p>Open the game’s documentation folder to see the current focus, planned stages and remaining tasks. Include the state page and linked package tables.</p>
+    <div class="tools"><button class="primary" data-folder>Open folder</button><button data-files>Select files</button></div>
+    <span class="muted">Read only · No uploads · No background updates</span>
+  </section>
+  <section id="dashboard" hidden>
+    <h1 id="title"></h1>
+    <p class="muted" id="subtitle"></p>
+    <p id="issues" hidden></p>
+    <div id="snapshot"></div>
+    <div id="summary">
+      <div class="panel" id="now"></div>
+      <div class="panel" id="nextSteps"></div>
+    </div>
+    <div class="row"><h2>Project plan</h2><span class="muted" id="totals"></span></div>
+    <section id="roadmap" aria-label="Project plan"></section>
+    <div id="checks"></div>
+    <div id="aside"></div>
+  </section>
+</main>
+<footer>Gamefactory · Status as recorded in the project plan. Counts describe listed tasks. They do not measure effort or verify the build.</footer>
+
+<script type="application/json" id="snapshot-data"></script>
+<script id="parser">
+"use strict";
+const states = ["active","blocked","review","open","waiting","other","done"];
+const names = {blocked:"Blocked", active:"In progress", review:"To verify", open:"Open", waiting:"Waiting", done:"Done", other:"Recorded"};
+const aliases = [
+  ["blocked","blocked|blocked by|blockiert|gesperrt"],
+  ["waiting","on hold|paused|waiting|pausiert|wartet|zurückgestellt"],
+  ["active","active|in progress|ongoing|doing|aktiv|läuft|in arbeit|in bearbeitung"],
+  ["review","verify|verification|retest|review|in review|to verify|prüfen|in prüfung|nachtest"],
+  ["open","open|todo|to do|pending|planned|ready|not started|offen|ausstehend|geplant|bereit"],
+  ["done","done|complete|completed|closed|finished|verified|erledigt|fertig|abgeschlossen|geprüft"]
+];
+const statusNames = new Map(aliases.flatMap(([k, values]) => values.split("|").map(v => [v,k])));
+const order = (a,b) => a < b ? -1 : a > b ? 1 : 0;
+const plain = s => s.replace(/!?\[([^\]]*)\]\([^)]*\)/g,"$1").replace(/\*\*|__|\x60/g,"").trim();
+const normalized = s => plain(s).toLowerCase().replace(/[-_ ]+/g," ").trim();
+const statusOf = s => statusNames.get(normalized(s)) || (/^(wartet auf|waiting for)\s/.test(normalized(s))?"waiting":"other");
+const splitRow = s => s.trim().replace(/^\||\|$/g,"").split(/(?<!\\)\|/).map(x=>plain(x.replace(/\\\|/g,"|")));
+const filePattern = /\.(?:md|markdown)$/i;
+const excluded = /^(?:node_modules|vendor|third_party|build|dist|target|coverage|archive|archives|archiv|\.git|\.godot|\.venv|__pycache__)$/i;
+function skipDir(name) {
+  return excluded.test(name) || (name.startsWith(".") && name !== ".gamefactory");
+}
+function tableHeader(line, divider) {
+  if (!line.includes("|") || !divider?.includes("|")) return null;
+  const cols = splitRow(line);
+  const keys = cols.map(normalized);
+  const borders = splitRow(divider);
+  if (borders.length !== cols.length || !borders.every(s=>/^:?-+:?$/.test(s))) return null;
+  const col = pattern => keys.findIndex(k=>pattern.test(k));
+  const status = col(/^(state|status|stand|zustand|fortschritt)$/);
+  const stage = col(/^(batch|stage|phase|milestone|etappe|meilenstein)$/);
+  const outcome = col(/^(outcome|goal|result|observable outcome|ziel|ergebnis|beobachtbares ergebnis)$/);
+  const gate = col(/^(gate|tor|abnahme)$/);
+  const steps = col(/^(steps|planned steps|schritte|geplante schritte)$/);
+  const sequence = col(/^(package order|package sequence|planned sequence|reihenfolge der pakete|paketreihenfolge)$/);
+  const file = col(/^(file|datei)$/);
+  if(stage>=0 && file>=0 && status>=0) return {cols,kind:"index",stage,status,file};
+  if(stage>=0 && sequence>=0 && status<0) return {cols,kind:"sequence",stage,sequence};
+  if(stage>=0 && (outcome>=0 || gate>=0) && col(/^(task|package|aufgabe|paket|arbeitspaket)$/)<0)
+    return {cols,kind:"stage",stage,outcome,gate,status,steps};
+  if (status < 0) return null;
+  const id = col(/^(id|key|nr\.?|#)$/);
+  let title = col(/^(task|item|work|action|issue|finding|failure|failure and next check|description|title|name|aufgabe|titel|beschreibung|befund|arbeitspaket|punkt)$/);
+  if (title < 0) title = col(/^(milestone|package|work package|phase|paket|meilenstein)$/);
+  const workTable = title >= 0 || id >= 0;
+  if (title < 0) title = keys.findIndex((_,i)=>i!==id && i!==status);
+  const pack=col(/^(package|work package|paket|arbeitspaket)$/);
+  const kind=col(/^(issue|finding|failure|failure and next check|befund)$/)>=0 ? "finding":
+    pack>=0 && pack===title ? "package":"task";
+  return {cols,status,id,title,workTable,kind,pack,need:col(/^(depends on|prerequisites?|voraussetzung|abhängig von)$/),
+    reason:col(/^(evidence or blocker|blocker|reason|grund)$/)};
+}
+function parse(path, text) {
+  const lines = text.replace(/^\uFEFF/,"").split(/\r\n?|\n/);
+  const doc = {path,lines,items:[],facts:[],warnings:[],heading:"",stages:[],index:[],sequences:[],decisions:[],notes:[]};
+  let start=0, fence="", comment=false, table=null, section="", stateType=false;
+  if (lines[0]?.trim()==="---") {
+    const end=lines.findIndex((s,i)=>i>0 && s.trim()==="---");
+    if (end>0) {
+      stateType=lines.slice(1,end).some(s=>/^type:\s*["']?state["']?\s*$/i.test(s));
+      start=end+1;
+    }
+  }
+  doc.state=stateType || /(^|\/)(state|status|stand|current|resume)\.(md|markdown)$/i.test(path);
+  const add=(line,status,title,extra,fields={})=>doc.items.push({path,line,key:statusOf(status),status,title,extra,section,kind:"task",...fields});
+  let capture=null;
+  for(let i=start;i<lines.length;i++) {
+    let line=lines[i];
+    if(fence) {
+      if(line.trim().startsWith(fence) && !line.trim().split(fence[0]).join("")) fence="";
+      continue;
+    }
+    const opening = line.match(/^\s*(\x60{3,}|~{3,})/);
+    if(!comment && opening) { fence=opening[1]; table=null; continue; }
+    if(comment) {
+      if(!line.includes("-->")) continue;
+      line=line.slice(line.indexOf("-->")+3); comment=false;
+    }
+    line=line.replace(/<!--.*?-->/g,"");
+    if(line.includes("<!--")) { comment=true; line=line.split("<!--")[0]; }
+    if(doc.state && /^\*\*[^*]*\b\d{4}\b[^*]*\*\*$/.test(line)) doc.date ||= plain(line);
+    const heading=line.match(/^ {0,3}(#{1,6})\s+(.+)/);
+    if(heading) {
+      section=plain(heading[2]); table=null; capture=null;
+      if(heading[1]==="#") doc.heading ||= section;
+      if(doc.state && /^(now|next( steps?)?|blocked|blockers|findings|current|focus|aktuell|nächste schritte|blockiert|offen)$/i.test(section)) {
+        capture={key:section,value:""};doc.facts.push(capture);
+      }
+      continue;
+    }
+    if(table && line.includes("|")) {
+      const row=splitRow(line);
+      const {cols,id,status,title}=table;
+      if(row.length!==cols.length) {doc.warnings.push("Check table row at "+path+":"+(i+1)); continue;}
+      if(table.kind==="stage") {
+        doc.stages.push({title:row[table.stage],outcome:row[table.outcome],gate:row[table.gate],status:row[status],steps:row[table.steps]});
+        continue;
+      }
+      if(table.kind==="sequence") {
+        doc.sequences.push({title:row[table.stage],text:row[table.sequence],condition:table.condition});
+        continue;
+      }
+      if(table.kind==="index") {
+        doc.index.push({id:row[table.stage],status:row[status],target:line.match(/\]\(([^)#]+)/)?.[1]||row[table.file]});
+        continue;
+      }
+      // A column named State can also describe a scene, timing sample or animation.
+      if(!table.workTable && statusOf(row[status])==="other") continue;
+      const label=[row[id],row[title]].filter(Boolean).join(" · ");
+      const extra=row.map((v,k)=>v && ![id,status,title].includes(k) ? cols[k]+" · "+v : "").filter(Boolean);
+      add(i+1,row[status]||"Unspecified",label||section||"Untitled",extra.join("  /  "),
+        {kind:table.kind,pack:row[table.pack],need:row[table.need],reason:row[table.reason]});
+      continue;
+    }
+    table=tableHeader(line,lines[i+1]);
+    if(table?.kind==="sequence") {
+      let prev=i-1;
+      while(prev>=start && !lines[prev].trim()) prev--;
+      table.condition=plain(lines[prev]||"").match(/^(?:provisional|vorläufig)\b.*?(?:[.!?](?=\s|$)|$)/i)?.[0];
+    }
+    if(table) {i++; continue;}
+    const task=line.match(/^\s*(?:[-+*]|\d+[.)])\s+\[([ xX!~])\]\s+(.+)/);
+    if(task) {
+      add(i+1,({"x":"Done"," ":"Open","!":"Blocked","~":"Active"})[task[1].toLowerCase()],plain(task[2]),"");
+      continue;
+    }
+    const bullet=plain(line.replace(/^\s*(?:[-+*]|\d+[.)])\s+/,""));
+    const entry=bullet.match(/^([A-Z][A-Z0-9._-]*\d[A-Z0-9._-]*)\s*[:·–-]?\s+(OPEN|ACTIVE|BLOCKED|VERIFY|RETEST|DONE)\b\s*[:·–-]?\s*(.*)$/);
+    if(entry) add(i+1,entry[2],[entry[1],entry[3]].filter(Boolean).join(" · "),"");
+    if(doc.state) {
+      if(/^(?:pending (?:user )?decisions|decisions needed|open decisions|offene entscheidungen|entscheidungsbedarf)/i.test(section)
+          && /^\s*[-+*]\s/.test(line)) {doc.decisions.push(bullet);continue;}
+      const fact=bullet.match(/^(now|focus|current|first|next(?: steps?)?|blocked|blockers|findings|aktuell|jetzt|nächste schritte|blockiert|befunde|quality (?:decision|target)|qualitätsziel)\s*(?::\s*|\s+)(.+)$/i);
+      const label=line.match(/^\s*[-+*]\s+\*\*([^*]+)\*\*[: ]+(.+)$/);
+      if(fact && (/^\s*[-+*]/.test(line) || line.includes(":"))) {
+        doc.facts.push({key:fact[1],value:fact[2]}); capture=null;
+      } else if(label) {
+        const collection=/^(quality (decision|target)|qualitätsziel)/i.test(label[1])?doc.facts:doc.notes;
+        collection.push({key:label[1],value:plain(label[2])});
+      } else if(capture && bullet) capture.value+=(capture.value?"\n":"")+bullet;
+    }
+  }
+  doc.facts=doc.facts.filter(f=>f.value);
+  return doc;
+}
+function analyse(data) {
+  const docs=data.map(({path,text})=>parse(path,text)).sort((a,b)=>order(a.path,b.path));
+  const rows=docs.flatMap(d=>d.items).sort((a,b)=>states.indexOf(a.key)-states.indexOf(b.key)||order(a.path,b.path)||a.line-b.line);
+  const rank=d=> (/(^|\/)resume\./i.test(d.path)?10:0) + (/^docs\/[^/]+$/i.test(d.path)?0:!d.path.includes("/")?1:/^\.gamefactory\/[^/]+$/.test(d.path)?2:3);
+  const pages=docs.filter(d=>d.state && !/^\.gamefactory\/.+\//i.test(d.path))
+    .sort((a,b)=>rank(a)-rank(b)||order(a.path,b.path));
+  return {docs,rows,pages};
+}
+function target(path,link) {
+  const parts=path.split("/");parts.pop();
+  for(const name of link.replace(/%20/g," ").split("/")) {
+    if(name==="..") parts.pop();
+    else if(name && name!==".") parts.push(name);
+  }
+  return parts.join("/");
+}
+function project({docs,pages},explicit=false) {
+  const state=pages[0], links=new Set();
+  if(state) for(const m of state.lines.join("\n").matchAll(/\]\(([^)#]+\.(?:md|markdown))(?:#[^)]*)?\)/gi)) {
+    links.add(target(state.path,m[1]));
+  }
+  const direct=docs.filter(d=>links.has(d.path));
+  const indexes=(state?direct:docs).filter(d=>d.index.length);
+  const index=indexes.flatMap(d=>d.index.map(i=>({...i,path:target(d.path,i.target)})));
+  const indexed=new Set(index.map(i=>i.path));
+  const named=d=>/^(?:(?:docs|\.gamefactory)\/)?(?:plan|roadmap|tasks|todo|backlog|findings|queue)\.(?:md|markdown)$/i.test(d.path);
+  const related=docs.filter(d=>!d.state && (links.has(d.path)||indexed.has(d.path)||named(d)||explicit||docs.length===1));
+  const roadmap=[...direct,...related].find(d=>d.stages.length);
+  const stages=(roadmap?.stages||[]).map(s=>({...s,items:[]}));
+  const prefix=text=>text.trim().split(/[\s·:]+/)[0].toLowerCase();
+  for(const entry of roadmap?.sequences||[]) {
+    const matches=stages.filter(s=>prefix(s.title)===prefix(entry.title));
+    const stage=matches.find(s=>s.title===entry.title)||(matches.length===1 && /\d/.test(prefix(entry.title)) && matches[0]);
+    if(stage && entry.text) stage.outline=entry;
+  }
+  const checks=[], tasks=[];
+  for(const doc of [state,...related].filter(Boolean)) {
+    const queue=/(^|\/)(?:findings|issues|befunde|queue)\./i.test(doc.path);
+    for(const row of doc.items) {
+      if(queue || row.kind==="finding") {checks.push(row);continue;}
+      // The package index supersedes old milestones and examples elsewhere in the plan.
+      if(index.length && doc!==state && !indexed.has(doc.path) && !/(^|\/)(?:tasks|todo|backlog)\./i.test(doc.path)) continue;
+      const heading=row.section||doc.heading||doc.path;
+      const entry=index.find(i=>i.path===doc.path);
+      const ids=[prefix(heading),prefix(doc.heading)];
+      if(entry && !/\s/.test(entry.id)) ids.unshift(entry.id.toLowerCase());
+      let stage;
+      for(const id of ids) {
+        stage=stages.find(s=>!s.group && id && prefix(s.title)===id);
+        if(stage) break;
+      }
+      if(!stage) {
+        stage=stages.find(s=>s.group===doc.path);
+        if(!stage) {
+          stage={group:doc.path,title:doc.heading||"Task list",items:[]};
+          stages.push(stage);
+        }
+      }
+      if(entry) stage.summary=entry.status;
+      stage.items.push(row);
+      tasks.push(row);
+    }
+  }
+  const missing=index.filter(i=>!docs.some(d=>d.path===i.path && d.items.length)).map(i=>i.id);
+  const plan=docs.find(d=>/^(?:docs\/)?plan\.md$/i.test(d.path));
+  const name=state?.heading.match(/^(.+?)\s*[:–-]\s*(?:current state|project status|projektstand)\b/i)?.[1]
+    ||plan?.heading.match(/^(.+?)\s*[:–-]\s*(?:project plan|projektplan)\b/i)?.[1];
+  return {state,stages,tasks,checks,missing,name};
+}
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const countLabel=(n,label)=>n+" "+label+(n===1?"":"s");
+function make(tag, label, cls) {
+  const el=document.createElement(tag);
+  if(label!==undefined) el.textContent=label;
+  if(cls) el.className=cls;
+  return el;
+}
+function action(label,fn,cls="link") {
+  const el=make("button",label,cls);
+  el.onclick=fn;
+  return el;
+}
+let directory=null;
+const unfinished=items=>items.filter(i=>i.key!=="done");
+const active=items=>items.filter(i=>i.key==="active");
+const counts=items=>states.map(k=>{
+  const n=items.filter(i=>i.key===k).length;
+  return n?n+" "+names[k].toLowerCase():"";
+}).filter(Boolean).join(" · ");
+function details(label) {
+  const box=make("details",undefined,"details");
+  box.append(make("summary",label));
+  return box;
+}
+function list(parent,labels) {
+  if(!labels.length) return;
+  const ul=make("ul");
+  for(const label of labels) ul.append(make("li",label));
+  parent.append(ul);
+}
+function taskRow(row,checks=[]) {
+  const article=make("div",undefined,"item"), text=make("div");
+  const tag=make("span",names[row.key],"pill "+row.key);
+  text.append(make("strong",row.title));
+  if(!statusNames.has(normalized(row.status)) || normalized(row.status)==="zurückgestellt") text.append(make("p",row.status));
+  if(row.need && !/^[-–—]$/.test(row.need) && row.key!=="done") text.append(make("p","Requires "+row.need));
+  if(row.reason && row.key!=="done") text.append(make("p",row.reason));
+  if(checks.length) {
+    const more=details(countLabel(checks.length,"unresolved finding")+" · "+counts(checks));
+    list(more,checks.map(c=>c.status+" · "+c.title+(c.key==="blocked"&&c.reason?" — "+c.reason:"")));
+    text.append(more);
+  }
+  article.append(tag,text);
+  return article;
+}
+function present(data,title,warnings,type) {
+  const report=analyse(data);
+  const {name,state,stages,tasks,checks,missing}=project(report,type==="files");
+  $("title").textContent=name||title;
+  $("subtitle").textContent=[state?.date,type==="snapshot"?"Snapshot · Run the launcher again to refresh":"Local project status"].filter(Boolean).join(" · ");
+  if(!state) warnings.push("No current state page found. Open the project or its documentation folder for the full plan.");
+  if(missing.length) warnings.push("Missing package tables for "+missing.join(", ")+". Open the folder containing the plan and its linked files.");
+  const used=new Set([state?.path,...tasks.map(t=>t.path),...checks.map(t=>t.path)]);
+  for(const d of report.docs) if(used.has(d.path)) warnings.push(...d.warnings);
+  $("issues").textContent=warnings.join("\n"); $("issues").hidden=!warnings.length;
+  for(const id of ["snapshot","now","nextSteps","roadmap","checks","aside"]) $(id).replaceChildren();
+
+  const facts=state?.facts||[];
+  if(state && !facts.length && !state.notes.length && !/(^|\/)resume\./i.test(state.path)) {
+    const text=state.lines.filter(s=>s.trim()&&!/^(#|\||---|[-*] \[)/.test(s)).slice(0,3).map(plain).join("\n");
+    if(text) facts.push({key:"Current",value:text});
+  }
+  const byKey=pattern=>facts.filter(f=>pattern.test(f.key));
+  for(const f of byKey(/^(now|focus|current|aktuell|jetzt|quality|qualitätsziel)/i)) {
+    const box=make("div",undefined,"fact");
+    box.append(make("span",f.key,"label"),make("p",f.value));
+    $("snapshot").append(box);
+  }
+  const now=$("now"), next=$("nextSteps"), running=active(tasks);
+  now.append(make("h2","In progress"));
+  next.append(make("h2","Next steps and decisions"));
+  const unresolved=unfinished(checks);
+  const attached=new Set();
+  const stepFacts=byKey(/^(next|nächste|block|first)/i).filter(f=>!/^first$/i.test(f.key)||!/^run (?:python3?|node|sh)\s/i.test(f.value));
+  for(const f of stepFacts) next.append(make("h3",f.key),make("p",f.value));
+  list(next,state?.decisions||[]);
+  const roadmap=$("roadmap");
+  for(const stage of stages) {
+    const items=stage.items, current=active(items), pending=unfinished(items);
+    const group=make("details",undefined,"stage"+(current.length?" current":""));
+    const heading=make("summary",stage.title);
+    const metrics=make("span",undefined,"metrics");
+    if(current.length) metrics.append(make("b",current.length+" in progress"));
+    const outline=!items.length && stage.outline;
+    if(outline) {
+      metrics.classList.add("outline");
+      metrics.append(stage.status||"Outline only");
+      if(/^\d+$/.test(stage.steps)) metrics.append(" · "+countLabel(Number(stage.steps),"planned step"));
+    } else metrics.append(items.length?(items.length-pending.length)+" / "+items.length+" done":stage.status||"No task status");
+    heading.append(metrics);group.append(heading);
+    const about=make("div",undefined,"pad");
+    if(stage.summary) about.append(make("p",stage.summary));
+    if(stage.outcome) about.append(make("p",stage.outcome));
+    if(stage.gate) about.append(make("p","Gate · "+stage.gate,"muted"));
+    if(outline) {
+      about.append(make("h3","Planned sequence"));
+      if(outline.condition) about.append(make("p",outline.condition,"outline"));
+      about.append(make("p","No individual task statuses yet. This outline is excluded from task totals.","muted"));
+      const flow=make("div",undefined,"sequence");
+      for(const part of outline.text.split("→").map(s=>s.trim()).filter(Boolean)) {
+        if(flow.childElementCount) flow.append("→");
+        flow.append(make("span",part));
+      }
+      about.append(flow);
+    }
+    if(about.childElementCount) group.append(about);
+    if(current.length) {
+      now.append(make("h3",stage.title));list(now,current.map(r=>r.title));
+      now.append(action("View remaining tasks →",()=>{group.open=true;group.scrollIntoView({block:"start"});heading.focus({preventScroll:true});}));
+      const waiting=items.find(r=>["waiting","open"].includes(r.key) && !/^(?:zurückgestellt|paused|pausiert|on hold)$/.test(normalized(r.status)));
+      if(waiting) {
+        next.append(make("h3","Pending in "+stage.title),make("p",waiting.title));
+        if(waiting.need && !/^[-–—]$/.test(waiting.need)) next.append(make("p","Requires "+waiting.need,"muted"));
+      }
+    }
+    const done=details(countLabel(items.length-pending.length,"completed task"));
+    for(const row of [...current,...items.filter(r=>r.key!=="active")]) {
+      const id=row.title.split(/\s/)[0];
+      const related=unresolved.filter(c=>c.pack && c.pack===id);
+      related.forEach(c=>attached.add(c));
+      (row.key==="done"?done:group).append(taskRow(row,related));
+    }
+    if(done.childElementCount>1) group.append(done);
+    if(!items.length && !about.childElementCount && !stage.status) continue;
+    roadmap.append(group);
+  }
+  if(!running.length) now.append(make("p","No task is explicitly marked in progress in this selection. Activity outside this plan is unknown.","muted"));
+  if(active(checks).length) {
+    const panel=details(countLabel(active(checks).length,"active check"));
+    list(panel,active(checks).map(c=>c.title));now.append(panel);
+  }
+  if(next.childElementCount===1) next.append(make("p","No next step is specified. Expand a stage to see its outstanding tasks.","muted"));
+  $("totals").textContent=tasks.length?(tasks.length-unfinished(tasks).length)+" of "+countLabel(tasks.length,"listed task")+" marked done":"";
+  if(!roadmap.childElementCount) roadmap.append(make("p","No plan or task table found. Include the current plan and linked package files.","muted"));
+  if(unresolved.length) {
+    const box=details(countLabel(unresolved.length,"unresolved finding")+" · "+counts(unresolved));
+    box.className="panel";
+    for(const c of unresolved.filter(c=>c.key==="blocked"||c.key==="active")) box.append(taskRow(c));
+    const other=unresolved.filter(c=>!attached.has(c)&&!["active","blocked"].includes(c.key));
+    if(other.length) {
+      const rest=details(countLabel(other.length,"other finding")+" outside listed tasks");
+      for(const row of other) rest.append(taskRow(row));
+      box.append(rest);
+    }
+    $("checks").append(box);
+  }
+  if(state?.notes.length) {
+    const notes=details("More from the current status");notes.className="panel";
+    const text=make("div",undefined,"pad");
+    for(const f of state.notes) text.append(make("h3",f.key),make("p",f.value));
+    notes.append(text);$("aside").append(notes);
+  }
+  $("welcome").hidden=true; $("controls").hidden=false; $("dashboard").hidden=false;
+  $("refresh").hidden=!directory;
+  document.querySelector("#controls [data-files]").textContent=type==="files"?"Reselect files":"Select files";
+  document.querySelector("#controls [data-folder]").textContent=!directory && type==="folder"?"Reselect folder":"Open folder";
+}
+
+async function scan(dir,prefix,files,warnings) {
+  try {
+    for await(const entry of dir.values()) {
+      const path=prefix+entry.name;
+      if(entry.kind==="directory") {
+        if(!skipDir(entry.name)) await scan(entry,path+"/",files,warnings);
+      } else if(filePattern.test(path)) files.push({path,get:()=>entry.getFile()});
+    }
+  } catch(e) { warnings.push("Cannot read "+(prefix||dir.name)+" ("+e.name+")."); }
+}
+async function loadFiles(handle,selection,type) {
+  directory=handle;
+  $("progress").textContent="Reading local Markdown…";
+  $("dashboard").hidden=true;
+  document.querySelectorAll("button").forEach(el=>el.disabled=true);
+  try {
+    const files=[], warnings=[], data=[];
+    let title=handle?.name || "Selected files";
+    if(handle) await scan(handle,"",files,warnings);
+    else for(const file of selection) {
+      const parts=(file.webkitRelativePath||file.name).split("/");
+      if(parts.length>1) title=parts.shift();
+      if(filePattern.test(file.name) && !parts.slice(0,-1).some(skipDir)) files.push({path:parts.join("/"),get:()=>file});
+    }
+    files.sort((a,b)=>order(a.path,b.path));
+    const seen=new Set();
+    for(const {path,get} of files) {
+      if(seen.has(path)) { warnings.push("Ambiguous name "+path+". Select its parent folder instead."); continue; }
+      seen.add(path);
+      try { data.push({path:title===".gamefactory"?title+"/"+path:path,text:await (await get()).text()}); }
+      catch(e) { warnings.push("Cannot read "+path+" ("+e.name+")."); }
+    }
+    if(!handle && data.length===1 && type==="files") title=data[0].path;
+    $("progress").textContent="";
+    present(data,title,warnings.sort(order),type);
+  } catch(e) {
+    $("progress").textContent="Could not load the selection ("+e.name+"). Try selecting fewer files.";
+    $("welcome").hidden=false; $("dashboard").hidden=true;
+  } finally {
+    document.querySelectorAll("[data-files],[data-folder],#refresh").forEach(el=>el.disabled=false);
+  }
+}
+async function pickFolder() {
+  if(typeof window.showDirectoryPicker==="function") {
+    try {
+      const handle=await window.showDirectoryPicker({mode:"read",id:"gamefactory"});
+      return loadFiles(handle,null,"folder");
+    } catch(e) { if(e.name==="AbortError") return; }
+  }
+  $("folder").click();
+}
+for(const type of ["files","folder"]) {
+  document.querySelectorAll("[data-"+type+"]").forEach(b=>b.onclick=type==="folder"?pickFolder:()=>$("files").click());
+  $(type).onchange=()=>{
+    const selection=Array.from($(type).files);
+    $(type).value="";
+    if(selection.length) loadFiles(null,selection,type);
+  };
+}
+$("refresh").onclick=()=>loadFiles(directory,null,"folder");
+const embedded=$("snapshot-data").textContent;
+if(embedded) {
+  const snapshot=JSON.parse(embedded);
+  present(snapshot.files,snapshot.title,snapshot.warnings,"snapshot");
+}
+</script>
+</body>
+</html>
