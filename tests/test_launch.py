@@ -10,6 +10,29 @@ SCRIPT = SKILLS / "game-factory/scripts/check_launch.py"
 
 
 class LaunchTests(unittest.TestCase):
+    def test_subscription_windows_are_independent_and_inclusive(self):
+        settings = {"model": "middle", "effort": "medium"}
+        cases = [
+            ({"5h": 79.99}, 0), ({"7d": 96.99}, 0),
+            ({"5h": 80}, 1), ({"7d": 97}, 1),
+            ({"7d": 25, "5h": 80}, 1), ({"5h": 0, "7d": 97}, 1),
+            ({"5h": 100, "7d": 99}, 1),
+            ({"5h": 0, "7d": None}, 2),
+            ({"5h": 0, "7d": 0}, 0),
+            ({"5d": 75}, 2), ({"7d": True}, 2), ({"5h": -1}, 2),
+            ({"7d": 101}, 2), ({"5h": "80"}, 2), ({}, 2), (None, 2),
+        ]
+        for usage, expected in cases:
+            with self.subTest(usage=usage):
+                result = subprocess.run(
+                    [sys.executable, str(SCRIPT)], capture_output=True, text=True,
+                    input=json.dumps({"plan": settings, "request": settings, "usage": usage}))
+                self.assertEqual(result.returncode, expected, result.stderr)
+                if expected == 1:
+                    for window, percent in usage.items():
+                        if percent >= {"5h": 80, "7d": 97}[window]:
+                            self.assertIn(window, result.stderr)
+
     def test_launch(self):
         plan = {"model": "middle", "effort": "medium"}
         for request, expected in [

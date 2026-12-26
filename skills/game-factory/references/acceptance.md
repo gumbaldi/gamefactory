@@ -23,6 +23,8 @@ Before **every playable handoff**, including playtests and samples, and for a co
 
 Hold a build with unresolved coverage or blockers. Continue repairs and checks within scope. If a smaller preview is permitted, physically limit it to checked content and verify the new boundary, or offer a checked standalone excerpt. Identify agreed provisional properties beside the question. An agreed preview placeholder still needs inspection for its actual use and cannot pass final acceptance. For read-only or blocked work return the gaps without claiming readiness.
 
+Reuse evidence only where it still proves the specific property. For example, compare an unchanged model's exported geometry with the measured version. Cite that comparison and the original measurements for the current build. Check each placement in the running build. A new light or camera can change readability even when the mesh is identical. Never just replace the build label.
+
 ### Inspect each use
 
 | Subject | Evidence to collect after the free response |
@@ -31,6 +33,12 @@ Hold a build with unresolved coverage or blockers. Continue repairs and checks w
 | Text in the world or interface | Read **each line** against its surface at player scale. Check edges, spacing, contrast, angle, occlusion and time to read during approach and use. Compare meaning, names, prices, units and instructions with nearby text, story and actual rules. A fitting line can still be wrong. |
 | Equipment and actions | Exercise **every** selectable item and mode at normal speed. Follow equip, grip, aim, use, hit and miss, depletion, reload, interruption, recovery and switch where applicable. Inspect hand anatomy, wrist and arm motion, support, scale, contact and HUD clearance. Can the player identify the object, its purpose and the effect? Match visible and audible feedback to the actual target, timing and resource change. Stills and screen coverage cannot establish this. |
 | Sound and voices | Trace each cue and speaker to the approved source across recorded, generated, cached and fallback paths. Compare old and new lines in sequence. Check warm playback and a clean restart after a change. [Listen in the actual mix](independent-check.md#order) for identity, timing and clarity. A file match alone leaves listening open. |
+
+## Close a package
+
+Compare the **original request and latest decisions** with the actual change and evidence. Check each constraint, exception, protected behavior, required test and independent review, including items a worker omitted. Inspect the result for each ID in a bundle. Resolve omissions within scope or keep the affected work open. [Account for residuals](../QUEUE.md#when-attention-shifts) before moving on.
+
+For each reliably testable logic fix, locate the regression test in the change or existing suite. Verify that it detects the original failure and passes on the repaired version. If automation is unsuitable, give the reason and repeatable manual check. Missing access leaves the check open. Complete integration below, then [save the verified package](documentation.md#save-a-recovery-point). A saved revision alone clears no review or playable handoff.
 
 ## Integrate and report
 

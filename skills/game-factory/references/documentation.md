@@ -106,6 +106,14 @@ The game's `AGENTS.md` (or the instruction file it already uses) stays the only 
 
 For a template of the rules in that file, a worked feature example and checks as small skills, see [Keep features and design across sessions](feature-rules.md).
 
+## Save a recovery point
+
+Use the game's version control rules and existing permissions. The Game Director coordinates one writer for shared commits. Before a risky rework verify that the last good state is recoverable. Inspect staged changes and outgoing history before committing. Preserve unrelated work. If the outgoing history includes private commits, keep the package local and flag the push as pending. Do not fork or rewrite the branch to bypass that hold.
+
+After each [verified package](acceptance.md#close-a-package), update its status and inspect the exact changes to save. With commit authority, commit only that package, its tests and relevant shared records together. One bundle can have one commit. Exclude secrets, private notes and local artifacts.
+
+With push authority, push to the agreed work branch and confirm the exact commit on the actual remote. Reuse standing permission. Never force a push or publish other people's pending commits. If the destination changed or the push failed, preserve the local commit, report what remains local and resolve the discrepancy before claiming delivery. Continue independent work. A push grants no release permission.
+
 ## Verify a shared handoff
 
 For a project continued across checkouts, keep the current plan, decisions, tasks, [pending commitments and closure records](../QUEUE.md), and reproducible acceptance evidence in the game's versioned project locations. Use its existing structure. A short tracked status points to the current milestone, next eligible task, dependencies, blockers and last reconciled review. Replace outdated entries. Move finished plans and tasks to the project's history at acceptance, keeping stable references. Avoid copying details into the overview.

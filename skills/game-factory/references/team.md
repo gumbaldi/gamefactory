@@ -4,16 +4,17 @@ Agents that talk to each other read only [Rules for everyone](#rules-for-everyon
 
 ## Rules for everyone
 
+- Observe [subscription limits](../WORKFLOW.md#subscription-limits). On a threshold alert or Director pause, save partial progress within scope and stop. Report the pending step to the Director, who alone coordinates resumption.
 - Own small decisions within the assignment. Check the named sources. If guessing would cost more than asking, send one set of questions with proposed answers and continue independent work.
 - Contact only those affected. Exchange advice, results and agreed contributions directly. Use the Game Director as relay when needed. Never invent an exchange.
 - Ask the Game Director before extra work, touching another owner's files or changing an interface, format, budget, priority or goal. Escalate conflicts unresolved after two messages. State the reason, effort, files and proposed resolution. Wait for authorization.
-- Report blockers immediately and the result once. For staged checks return the free observation first. Aim for 200 words. Include location, revision, decisions, checks, outcome, open issues and missing inputs. Link agreed files or return evidence directly for read-only work.
+- Report blockers immediately and the result once. For staged checks return the free observation first. Aim for 200 words. Include location, revision, decisive constraints, checks, outcome, open issues and missing inputs. Link detailed evidence per item. Return it directly for read-only work. Never drop exceptions or failed checks to fit a length target.
 
 ## What costs money
 
 - Budget for setup, context, calls and correction rounds. For larger tasks agree on a limit or stopping point. At milestones compare spending with what became playable. Secure completed work before exceeding the limit.
 - Keep small corrections with the Game Director. Use the [smallest team](studio.md#2-choose-the-team) that can deliver and check the work. Test risky code. Bundle [independent checks](independent-check.md#how-closely-three-efforts) where allowed.
-- Delegate research only when a concise answer with sources justifies another start. Read reports, diffs and previews first. Verify the integrated result without repeating every worker step. Skip routine acknowledgments and progress polling.
+- Prefer fresh contexts for separable work. Send only the relevant project facts, sources, obligations and affected neighbors. Delegate research only when a concise answer with sources justifies another start. Keep raw logs with their owner. Read the decision and relevant excerpts first, then inspect the required evidence and integrated result. Skip routine acknowledgments and progress polling.
 - Send related findings together to the same worker. Reconsider context for unrelated work. Release unused workers. After a failed repair, change the assignment, model or owner on the next attempt.
 
 ## Run the team
@@ -41,7 +42,7 @@ Respect explicit choices and the game's settings. Otherwise choose the least cos
 - After a miss, repair missing access, sources or checks first. If the worker misapplied known constraints, switch that decision to a more capable model when permitted. Increase effort for a sound approach that ran out of reasoning time. Retest the original failure and preserve the [repair limit](independent-check.md#two-failed-corrections).
 - Check which models, effort levels and context options the current session permits. If sharing conversation history forces inheritance, use a fresh context with a self-contained assignment when permitted. Set both values explicitly where allowed, even when they match the Director. If a control is unavailable or restricted, state which and why, use the default for that setting only where allowed and set the other where possible. If a required level cannot be met, hold that assignment.
 
-Where a mandatory pre-launch check can inspect the outgoing request and at least one control is selectable, use [check_launch.py](../scripts/check_launch.py) or its equivalent. Pass one JSON object with `plan` from the agreed assignment and `request` from the pending launch, with [these fields](../RECORDS.md#worker-settings). Map native field names without filling missing values. Block on any nonzero exit. Send that same request. Never derive both inputs from the plan. Otherwise check available settings manually and disclose unconfirmed runtime settings.
+Where a mandatory pre-launch check can inspect the outgoing request and at least one control is selectable, use [check_launch.py](../scripts/check_launch.py) or its equivalent. Pass one JSON object with `plan` from the agreed assignment, `request` from the pending launch and live `usage` when available, with [these fields](../RECORDS.md#worker-settings). Map native field names without filling missing values. Block on any nonzero exit. Send that same request. Never derive both inputs from the plan. Otherwise check available settings manually and disclose unconfirmed runtime settings.
 
 ## The Game Director's level
 
@@ -60,4 +61,4 @@ The Game Director runs longest and its context is processed again at every step,
 
 Assess only the Director's own decisions here. Choose each worker separately, including replacements. If an earlier launch inherited settings by mistake, verify the affected work and correct the next launch. Changing the Director cannot fix a missing worker setting.
 
-If the Director's level is fixed or the user rules out changes or questions, keep it and skip recommendations. Otherwise, if the level clearly mismatches the task, briefly explain the current and recommended levels and why. Ask once whether to continue and offer a one-sentence restart request. Respect the answer for that scope. If the level is unknown, avoid guessing. State the recommendation and continue, asking only for a new concept or large rework. For small tasks or a suitable level, proceed silently.
+Respect a fixed level and delegated choices. For routine work proceed silently. If a mismatch threatens the result, assign that decision to a suitable specialist within permission and budget. Ask once only if a required capability or budget needs user action. Keep other work moving. An unknown setting alone is no reason to stop.

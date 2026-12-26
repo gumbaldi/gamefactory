@@ -32,6 +32,8 @@ The helper compares labels and order. It cannot verify identities, source change
 
 ## Worker settings
 
+For a live [launch check](scripts/check_launch.py) with [subscription limits](WORKFLOW.md#subscription-limits), the launcher supplies current percentages used as a separate top-level field alongside `plan` and `request`, for example `"usage": {"5h": 42, "7d": 71}`. Include each applicable window. Omit the field for settings-only checks. Keep usage out of saved records and worker messages. The helper rejects a supplied threshold breach or invalid reading. The caller must enforce the result, check freshness and confirm resets before resuming.
+
 For an optional `assignment` record use independent JSON inputs on standard input. For `prepare` supply the approved plan, for `launch` the pending request. Use real identifiers. Example shape: `{"model":"middle","effort":"medium"}`. When only one control is available the **plan alone** may explain the other, for example `{"model":"middle","unavailable":{"effort":"fixed by runtime"}}`. The outgoing request must omit the restricted field. When neither control or the outgoing request can be inspected, use the [manual fallback](references/team.md#choose-model-and-effort) instead of this route.
 
 ```sh
@@ -105,6 +107,7 @@ status board
 - `register SCOPE ...` adds scopes. `include ID SCOPE ...` adds consumers. Include all parent scopes on the child first. Link active items with `require PARENT CHILD`. A required test must cover its direct parent's revision.
 - `submit ID REVISION` marks a return for verification. `return ID REASON` releases an interrupted claim or failed check to OPEN. Check outstanding work before retrying.
 - For `close` give a separate PASS and observed outcome for each check, then a precise evidence location. For tasks check the goal and its consumer. For findings check the original case and a protected neighbor. Every dependency must be accepted, including those behind archived items. Reopen affected consumers and recheck in dependency order.
-- Closing saves `archive/ID/CYCLE.json`. Keep past cycles and reopen receipts unchanged in Git. For deliberate lookup use `show ID --cycle N`. After interruption check for a live writer before clearing an abandoned empty `.writing` directory. Retry an interrupted close with identical evidence.
+- Closing saves `archive/ID/CYCLE.json`. Keep past cycles and reopen receipts unchanged in Git. For deliberate lookup use `show ID --cycle N`.
+- After interruption check for a live writer before clearing an abandoned empty `.writing` directory. Retry an interrupted reopen with the reason in its receipt. Retry an interrupted close with identical evidence if inputs still match. For changed inputs use `reopen ID CYCLE REASON` on the matching closure and verify the new cycle from the changed input outward.
 - `status` reads only active items. Optional filters are `--owner ROLE` and `--state STATE`. `gate SCOPE ...` or `gate all` checks all active items in the selection. Add `--expect` for promised IDs and links. This follows only their dependencies and checks the accepted cycles. Add `--base REV` for a shared handoff to check prior active IDs, new closures for those IDs, earlier archive integrity and reopen receipts. Verify the files in the delivered commit.
 - Exit 0 means the requested checks succeeded. The helper cannot discover omissions from every input, verify observations, infer authorization or coordinate clones. Follow [the Director's acceptance checks](QUEUE.md#before-leaving-or-accepting).

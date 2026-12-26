@@ -56,10 +56,34 @@ class SkillPageTests(unittest.TestCase):
                 links = {(path.name, anchor) for _, _, path, anchor in local_links(page) if path}
                 self.assertIn(("QUEUE.md", "before-choosing-work"), links)
                 self.assertIn(("design-checks.md", "look-for-blind-spots"), links)
+                if name == "SKILL":
+                    self.assertIn(("roles.md", "roles-and-their-pages"), links)
+                    self.assertIn(("roles.md", "role-boundaries"), links)
                 if name != "WORKFLOW":
                     self.assertIn(("testing.md", "verify-an-action"), links)
                 else:
                     self.assertIn(("documentation.md", "verify-a-shared-handoff"), links)
+
+    def test_subscription_pause_is_reachable_before_work_and_delegation(self):
+        for name in ("SKILL", "references/team", "references/studio"):
+            with self.subTest(page=name):
+                links = {(path, anchor) for _, _, path, anchor in local_links(SKILL / (name + ".md"))}
+                self.assertIn((SKILL / "WORKFLOW.md", "subscription-limits"), links)
+
+    def test_package_checks_are_reachable_at_assignment_and_acceptance(self):
+        for name in ("SKILL", "WORKFLOW", "QUEUE", "references/improve", "references/roles", "references/studio"):
+            with self.subTest(page=name):
+                page = SKILL / (name + ".md")
+                links = {(path.name, anchor) for _, _, path, anchor in local_links(page) if path}
+                if name != "QUEUE":
+                    self.assertIn(("acceptance.md", "close-a-package"), links)
+                if name in ("SKILL", "QUEUE", "references/studio"):
+                    self.assertIn(("WORKFLOW.md", "work-in-packages"), links)
+        for name in ("SKILL", "references/acceptance"):
+            with self.subTest(page=name):
+                links = {(path.name, anchor) for _, _, path, anchor in local_links(SKILL / (name + ".md")) if path}
+                self.assertIn(("documentation.md", "save-a-recovery-point"), links)
+                self.assertIn(("QUEUE.md", "when-attention-shifts"), links)
 
     def test_key_pages_are_within_two_links(self):
         near, queue = set(), [SKILL / "SKILL.md"]

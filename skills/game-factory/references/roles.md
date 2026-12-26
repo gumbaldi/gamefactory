@@ -12,7 +12,7 @@ For a first core interaction or uncertain convention [challenge what the tests m
 
 For new content read the relevant entries in the game's [quality page](quality-page.md), including shared constraints. Before writing a production brief use [Describe a piece](descriptions.md). Wait for its [independent check](independent-check.md) before producing. Use [tests](testing.md) suited to the claim. Install nothing without consent.
 
-For a runnable fix or proposal, test the exact returned change within permissions. Compare the actual player outcome with the goal and a protected case. A successful command can still show a broken result. Recheck edits or mark the test open.
+For a runnable fix or proposal, test the exact returned change within permissions. Compare the actual player outcome with the goal and a protected case. For implemented logic fixes include [regression evidence](acceptance.md#close-a-package). A successful command can still show a broken result. Recheck edits or mark the test open.
 
 Return the revision, decisive sources, observed results, gaps and proposed interface or documentation changes. Report each new issue to the owner, including minor findings and residuals after fixes. Flag [problems caused by Gamefactory](documentation.md#skill-feedback) to the owner. Leave the owner's record to the owner.
 

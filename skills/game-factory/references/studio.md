@@ -26,7 +26,7 @@ Start alone as Game Director. Own priorities and integration. Use [production an
 
 For a unit of play include Level Design for placement, pacing and triggers even in scripts. Programming owns implementation, interfaces and saves. Use [role boundaries](roles.md#role-boundaries) for mixed work. Give each decision one owner. A fixed input needs a reference and check, not another worker.
 
-Keep related edits and their test with one owner. Split only for independently verifiable work or a needed second opinion. A worker can cover several roles. Several workers can cover one role with separate outputs. Skip delegation for minor corrections and role lists. Justify costly duplication. See [staffing examples](examples.md).
+[Bundle related edits and tests](../WORKFLOW.md#work-in-packages) with one owner. Split only for independently verifiable work or a needed second opinion. A worker can cover several roles. Several workers can cover one role with separate outputs. Skip delegation for minor corrections and role lists. Justify costly duplication. See [staffing examples](examples.md).
 
 ## 3. Prepare the specialists and their collaboration
 
@@ -82,9 +82,9 @@ For makers and planners adapt the package into a direct message. Omit supplied d
 
 > You own [decision]. Use [role sections] and [current source and rule]. Follow [permissions, limits, dependencies]. Return [result, revision, evidence, gaps and documentation changes] to [owner]. Check [failure and protected case] through [consumer]. Wait for independent brief clearance before production. Do not recruit.
 
-For runnable corrections include the [exact-change test](../SKILL.md#before-handover) in the message itself. A later owner check does not replace it.
+For runnable corrections include the [exact-change test](../SKILL.md#before-handover) in the message itself. For implemented logic fixes request the [regression test and both outcomes](acceptance.md#close-a-package). A later owner check does not replace them.
 
-Before launch, [track the expected return](../QUEUE.md#when-attention-shifts) on the existing work item. After a return verify its result and consumers before closure.
+Before launch, check [subscription limits](../WORKFLOW.md#subscription-limits) and [track the expected return](../QUEUE.md#when-attention-shifts) on the existing work item. After a return verify its result and consumers before closure.
 
 Before **every launch**, including a replacement, compare the actual message with the package for its phase. Can a fresh worker locate the inputs and know which decisions it owns? Check the pending [model and effort](team.md#choose-model-and-effort) separately. After launch compare any reported settings with the request and resolve mismatches before relying on the result. Keep this check in the assignment itself unless a [separate record](../RECORDS.md) helps.
 

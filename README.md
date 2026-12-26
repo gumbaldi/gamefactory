@@ -30,6 +30,8 @@ flowchart TD
 
 Keep the three folders together. The [Game Director](skills/game-factory/SKILL.md) selects the roles, sources, protected decisions and tests for each [work package](skills/game-factory/references/studio.md#prepare-the-work-package). One worker can cover several disciplines. A new scene written in code needs the same review as other new scenes. A typo needs a correction and a test.
 
+[Group related changes](skills/game-factory/WORKFLOW.md#work-in-packages) when they can be tested and rolled back together. Check each outcome and the interaction. With the game's permission [save each verified package](skills/game-factory/references/documentation.md#save-a-recovery-point) in version control and confirm any authorized push on the remote.
+
 Keep decisions, [tasks, outstanding checks and findings](skills/game-factory/QUEUE.md) in the game’s existing versioned records. A short scoped query keeps archived details out of routine work. If the game has no tracker, the optional queue helper supports assignments, retests and automatic archiving after acceptance. [Check the shared revision](skills/game-factory/references/documentation.md#verify-a-shared-handoff) before another checkout takes over.
 
 For a new core interaction [test what could slip through](skills/game-factory/references/design-checks.md#look-for-blind-spots). Compare a real outcome and a near miss. Use genre examples only where they help identify missing player needs. Preserve original choices that work.

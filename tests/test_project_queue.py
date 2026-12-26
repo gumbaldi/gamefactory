@@ -154,7 +154,7 @@ class ProjectTests(unittest.TestCase):
         self.q("gate", "map", "--expect", "P1:", code=2)
         self.q("gate", "map", "--expect", "P1:T1:extra", code=2)
 
-    def prepare_chain(self):
+    def prepare_chain(self, *, close_delivery=True):
         for uid, kind in [("P1", "task"), ("D1", "delivery"), ("T1", "test")]:
             self.q("add", uid, "team", "plan", "Arrival " + uid, "Check arrival", "map",
                    "--kind", kind)
@@ -163,7 +163,8 @@ class ProjectTests(unittest.TestCase):
         self.q("require", "P1", "D1")
         self.q("require", "D1", "T1")
         self.q("close", "T1", *CLOSE[2:])
-        self.q("close", "D1", *CLOSE[2:])
+        if close_delivery:
+            self.q("close", "D1", *CLOSE[2:])
 
     def accept_again(self, uid):
         self.q("start", uid, "team")
@@ -335,6 +336,65 @@ class ProjectTests(unittest.TestCase):
         self.q(*CLOSE)
         self.assertEqual(self.closed.read_bytes(), proof)
         self.q("gate", "all")
+
+    def test_interrupted_reopen_takes_priority_over_retrying_a_close(self):
+        self.retest()
+        previous = self.active.read_bytes()
+        self.q(*CLOSE)
+        self.active.write_bytes(previous)
+        self.q("reopen", "F1", "1", "New input")
+        # A second interruption left the reopen marker and the old active row.
+        self.active.write_bytes(previous)
+        self.q(*CLOSE, code=2)
+        self.q("gate", "map", code=1)
+        self.q("reopen", "F1", "1", "Different reason", code=2)
+        self.q("reopen", "F1", "1", "New input")
+        self.accept_again("F1")
+        self.q("gate", "map", "--expect", "F1")
+
+    def test_interrupted_close_after_test_reran_needs_a_fresh_cycle(self):
+        self.prepare_chain(close_delivery=False)
+        before = self.active.read_bytes()
+        self.q("close", "D1", *CLOSE[2:])
+        # D1 has a durable receipt but its removal from the active file was lost.
+        proof = self.queue / "archive/D1/1.json"
+        original = proof.read_bytes()
+        self.active.write_bytes(before)
+        base = self.commit()
+        self.q("reopen", "T1", "1", "Recheck new route")
+        self.accept_again("T1")
+        self.q("close", "D1", *CLOSE[2:], code=2)
+        self.q("gate", "map", "--expect", "P1:D1", "D1:T1", code=1)
+        self.q("reopen", "D1", "1", "Required test ran again")
+        active = json.loads(self.q("show", "D1"))
+        self.assertEqual((active["cycle"], active["state"], active["needs"]), (2, "OPEN", ["T1"]))
+        self.q("close", "P1", *CLOSE[2:], code=2)
+        self.accept_again("D1")
+        self.assertEqual(proof.read_bytes(), original)
+        self.assertEqual(json.loads(self.q("show", "D1", "--cycle", "2"))["verified_cycles"], {"T1": 2})
+        self.q("close", "P1", *CLOSE[2:])
+        self.q("gate", "map", "--expect", "P1:D1", "D1:T1", "--base", base)
+
+    def test_interrupted_retest_cannot_reopen_from_a_conflicting_receipt(self):
+        self.retest()
+        before = self.active.read_bytes()
+        self.q("reopen", "F1", "1", "No receipt", code=2)
+        self.q(*CLOSE)
+        self.active.write_bytes(before)
+        proof = self.closed.read_bytes()
+        for key, value in [("build", "other"), ("owner", "new owner"), ("issue", "Other issue"),
+                           ("neighbor_result", "FAIL"), ("cycle", 2)]:
+            with self.subTest(field=key):
+                self.closed.write_text(json.dumps(dict(json.loads(proof), **{key: value})))
+                self.q("reopen", "F1", "1", "Changed input", code=2)
+                self.assertEqual(self.active.read_bytes(), before)
+                self.assertFalse(self.closed.with_name("2.reopen").exists())
+        self.closed.write_bytes(proof)
+        self.q("reopen", "F1", "1", "Changed input")
+        self.q("gate", "map", "--expect", "F1", code=1)
+        self.q("reopen", "F1", "1", "Already open", code=2)
+        self.accept_again("F1")
+        self.q("gate", "map", "--expect", "F1")
 
     def test_writer_guard_and_paths(self):
         self.retest()

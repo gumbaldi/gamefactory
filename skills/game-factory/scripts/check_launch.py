@@ -8,6 +8,7 @@ import sys
 
 
 CONTROLS = ("model", "effort")
+PAUSE_AT = {"5h": 80, "7d": 97}
 
 
 def validate_plan(plan):
@@ -42,10 +43,25 @@ def check_launch(plan, request):
     return failures
 
 
+def check_usage(usage):
+    """Check current percentages supplied by the launcher, outside saved settings."""
+    if not isinstance(usage, dict) or not usage or set(usage).difference(PAUSE_AT):
+        raise ValueError("Supply current subscription usage for 5h, 7d or both")
+    failures = []
+    for window, used in usage.items():
+        if type(used) not in (int, float) or not 0 <= used <= 100:
+            raise ValueError(f"{window}: expected percentage used from 0 to 100")
+        if used >= PAUSE_AT[window]:
+            failures.append(f"Pause for {window} reset ({used}% used)")
+    return failures
+
+
 def main():
     try:
         data = json.load(sys.stdin)
         failures = check_launch(data["plan"], data["request"])
+        if "usage" in data:
+            failures.extend(check_usage(data["usage"]))
     except (KeyError, TypeError, ValueError) as error:
         print(f"Invalid launch input: {error}", file=sys.stderr)
         return 2

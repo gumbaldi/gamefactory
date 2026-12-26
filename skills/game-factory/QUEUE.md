@@ -27,8 +27,9 @@ Track a commitment if it can outlive the task, needs a separate owner or can blo
 
 ## When attention shifts
 
+- **Decision or changed permission.** Update the affected plan line immediately, before the next dependent action. Preserve the source, exact limit, exceptions and what it supersedes. Notify affected owners. Do not rely on a warning before a summary.
 - **Promise or launch.** Record who owes what before dispatch or switching tasks. Keep the interrupted ID active with its current step.
-- **Incoming message.** Before moving on, resolve and verify it, attach the return for verification or capture the source and next check. Account for each residual even if the worker reports completion.
+- **Incoming message.** Match each result to the original assignment. Verify it or keep it pending. Give every residual, even an out-of-scope issue, an ID, owner, source and next check. Propose that line in the return if writes are restricted. Recording a finding does not authorize its repair.
 - **End of detour.** Check new returns and unanswered requests. Resume the interrupted ID, explicitly reassign it or record the blocker before unrelated work, even within one session.
 
 Batch changed facts. Skip polling, duplicate diaries, commits per message and agents for bookkeeping.
@@ -39,7 +40,7 @@ Confirm one writer across checkouts and one owner per item. A local lock covers 
 
 | State | Action |
 |---|---|
-| OPEN → ACTIVE | Claim one eligible item at a time per owner. Before retrying or replacing a worker check the original job, outstanding deliveries and partial work. |
+| OPEN → ACTIVE | Claim one eligible [package](WORKFLOW.md#work-in-packages) at a time per owner. Retain the individual IDs in a bundle. Before retrying or replacing a worker check the original job, outstanding deliveries and partial work. |
 | BLOCKED | Give the reason and observable trigger. Preserve the previous state, especially a retest. Take another eligible task. |
 | VERIFY or RETEST | Verify a return and its consumer in the candidate build. For a fix replay the failure and a protected neighbor on that same build. Apply [independent review](references/independent-check.md) when required. Return failures for repair and keep the [attempt count](references/independent-check.md#two-failed-corrections). |
 | DONE | The Director checks the actual evidence, reviewer, revision and both outcomes. Verify integration or delivery before archiving. For a superseded rule verify removal of the old path and operation of its replacement. Reopen the same ID for recurrence. |

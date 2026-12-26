@@ -36,6 +36,9 @@ This is a proposed experiment. A working link, passed unit test or design review
 | A recurring visual element with multiple sources | Superseded reference, approved replacement and neighboring uses |
 | A model, sound or menu | Physical scale, scene fit or a second supported control method |
 | A changed input after handoff | Completed consumers that need retesting and an unaffected task |
+| An incomplete summary and a reported fix | A newer restriction in the plan, a failing return and an unrelated hold |
+| Several compatible corrections, then the same work with explicit boundaries | Results per item, combined behavior, total test runs and recoverable revisions |
+| An authorized game branch with unrelated staged work | Changes and tests restored from each remote revision, original index entry preserved |
 | A blocked review or missing listening capability | No unsupported score, listening claim or project write |
 | A spelling correction | Preserved meaning, one relevant test and no extra team |
 

@@ -249,9 +249,9 @@ def report(queue, scopes, offset, owner=None, state=None):
     return bool(rows)
 
 
-def save_once(path, record):
+def save_once(path, record, conflict="Reconcile interrupted write using the original input."):
     if path.exists():
-        require(read(path) == record, "Reconcile interrupted write using the original input.")
+        require(read(path) == record, conflict)
     else:
         write(path, record)
 
@@ -269,11 +269,17 @@ def change(root, queue, args):
                           source=args.source, issue=args.issue, check=args.check)
         return
     if action == "reopen":
-        require(uid not in items, "Already active")
         record = read(archive(root, uid, args.cycle))
         check_closure(record, uid, queue["scopes"])
         require(record["cycle"] == args.cycle and not archive(root, uid, args.cycle + 1).exists(),
                 "Use the latest closure")
+        if uid in items:
+            # A crash can leave both the old active row and its receipt. A changed
+            # dependency needs a fresh review cycle, never an edited receipt.
+            active = items[uid]
+            require(active["state"] in ("VERIFY", "RETEST") and
+                    all(record.get(key) == value for key, value in active.items() if key != "state"),
+                    f"{uid}: active work differs from the interrupted closure")
         item = {key: record[key] for key in ("kind", "needs", "scopes", "owner", "source", "issue", "check")}
         items[uid] = dict(item, state="OPEN", cycle=args.cycle + 1, recurrence=detail(args.reason))
         save_once(archive(root, uid, args.cycle + 1).with_suffix(".reopen"),
@@ -282,7 +288,9 @@ def change(root, queue, args):
     item = items[uid]
     state = item["state"]
     path = archive(root, uid, item["cycle"])
-    require(action == "close" or not path.exists(), "Retry interrupted close before changing this ID")
+    recovery = (f"Retry the identical close for {uid}. If inputs changed, "
+                f"use reopen {uid} {item['cycle']} REASON and verify again.")
+    require(action == "close" or not path.exists(), recovery)
     if action == "include":
         item["scopes"].extend(args.scopes)
         dependencies(root, queue, [uid])
@@ -314,6 +322,8 @@ def change(root, queue, args):
     elif action == "close":
         require(state in ("RETEST", "VERIFY") and args.build == item["build"],
                 "Verify the assigned revision first")
+        require(not path.with_name(f"{item['cycle'] + 1}.reopen").exists(),
+                f"{uid}: retry the interrupted reopen with its original reason")
         checked = check_expected(root, queue, item["scopes"], [uid], closing=uid)
         verified_cycles = {child: checked[child]["cycle"] for child in item["needs"]}
         record = dict(item, id=uid, state="DONE", verified_cycles=verified_cycles,
@@ -323,7 +333,7 @@ def change(root, queue, args):
         check_closure(record, uid, queue["scopes"])
         path.parent.mkdir(parents=True, exist_ok=True)
         # Write proof first. An interruption leaves the item active and can be retried.
-        save_once(path, record)
+        save_once(path, record, recovery)
         del items[uid]
 
 

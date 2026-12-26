@@ -20,14 +20,28 @@ Stop at the requested deliverable. Use the existing plan or a few lines in conte
 
 Name owner, inputs, limits, acceptance test and protected properties. Check [worker settings](references/team.md#choose-model-and-effort) at launch and production briefs before use. Approve a sample before a series. Link mixed work under one owner. Test the combined scene in play. For a core interaction [check for blind spots](references/design-checks.md#look-for-blind-spots) before committing to a solution. Before any playable handover or complete verdict [reconcile expected, observed and reviewed uses](references/acceptance.md#verify-playable-coverage), including existing content. Hold incomplete builds. Leave failed or unavailable checks open.
 
+## Subscription limits
+
+Use the active subscription's live **percentage used** for each available window. Identify windows by duration, regardless of order. Convert remaining percentages to usage. Check at start, on resume, before each package or launch, between long steps and whenever usage updates. A subscription pause takes precedence over continuing other work.
+
+- **Pause the team** if 5-hour usage reaches or exceeds 80% **or** 7-day usage reaches or exceeds 97%. Either window can exist alone. Stop new work and retries. Bring running work to a safe pause. Keep the hold, interrupted ID, outstanding workers and unchecked results in the [handoff](#handoff-and-recovery). Record which windows triggered and their reported reset times privately. Leave unfinished packages open.
+- **Resume once.** Only the Director arranges continuation. Use a supported reset notification or one wake-up at the latest blocking reset. Avoid polling. Recheck all applicable windows with fresh data. Each triggering window must have reset and all readings must be below threshold. If still blocked, wait for the next relevant reset. A timer alone cannot clear a hold. Recover the interrupted work without repeating launches or asking for renewed approval.
+- **Missing support.** Skip limits that do not apply. If usage is unavailable, disclose the monitoring gap once. Never infer usage from context size, token counts or missing data. Preserve any known hold until verified. If automatic wake-up is unavailable, report the pause and next check, then recheck on the next invocation.
+
+## Work in packages
+
+Combine small changes with the same owner, compatible permissions, a shared test setup and a sensible common rollback. Implement them together, then replay each failure and protected case in the same run and test their interaction. Record a result per item. One failing item keeps the package open. Split it off only if the rest can be isolated and reverified.
+
+Respect explicit package boundaries, prerequisite checks and sample approval before a series. Bundle [independent reviews](references/independent-check.md#how-closely-three-efforts) within each stage. Keep brief and result checks separate. [Close each package](references/acceptance.md#close-a-package) before starting dependent work.
+
 ## Handoff and recovery
 
-At a milestone, interruption or owner change, update the existing project task or return these details directly for read-only work:
+Keep [current status](references/documentation.md#find-what-the-task-needs) short. At a milestone, interruption or owner change, refresh the existing task with these facts or return them directly for read-only work:
 
 - Goal, accepted decisions, current build and local changes, sources and dependent packages.
 - Completed work, who checked which version, how, evidence locations, coverage by use and gaps.
 - [Open task, test, assignment and finding IDs](QUEUE.md#before-leaving-or-accepting), attempts made, blockers, responsible role and next permitted action. Link to the active list. Skip the archive in routine reads.
 
-For a remote handoff [verify the exact shared revision](references/documentation.md#verify-a-shared-handoff).
+Recheck [subscription limits](#subscription-limits) before resuming. For a remote handoff [verify the exact shared revision](references/documentation.md#verify-a-shared-handoff). At a package boundary, if old material crowds out current work and automatic continuation is available, resume from this record in a fresh context. Keep working otherwise. Never require a manual restart for routine work.
 
-On takeover or after a summary, [reconcile prior reviews with open work](QUEUE.md#before-choosing-work) and compare the actual checkout, instructions and inputs with the handoff. Recheck roles and source access. Reopen the earliest affected step and repeat dependent checks, including completed consumers. Keep unrelated evidence. Resolve outstanding launches or orders before repeating them.
+On takeover or after a summary, [reconcile prior reviews with open work](QUEUE.md#before-choosing-work). Check the latest instructions, permissions, actual branch, local changes and inputs against the handoff. An omission in a summary cannot cancel a hold or restore an old permission. Recheck roles and source access. Reopen the earliest affected step and repeat dependent checks, including completed consumers. Keep unrelated evidence. Resolve outstanding launches or orders before repeating them. Continue from the first eligible step.
