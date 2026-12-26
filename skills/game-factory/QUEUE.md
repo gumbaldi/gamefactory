@@ -5,7 +5,7 @@ Use one shared tracker, preferably the game's existing plan or board. Link commi
 ## Before choosing work
 
 - **Director.** Read current status and the active milestone. Match promised IDs, dependencies and assignments to owners and returns. Check interruptions, unverified results, changed blockers and user notes due for this step. Start with counts and relevant rows. Skip archives on routine startup.
-- **Order.** Respect priorities and prerequisites. Resume eligible work first. During [final verification](#finish-the-review) prioritize outstanding retests. Break ties with the smallest check that resolves a costly risk or unlocks other work. Mark the next package in the existing plan.
+- **Order.** Respect explicit priorities, permissions and dependencies. [Rank by impact](#priority-in-play) before resuming eligible work. Within a priority finish outstanding retests first, then resolve the risk that unlocks the route. Mark the next package in the existing plan.
 - **Specialist.** Fetch only the assigned ID, decision, failure, protected neighbor and test. Return evidence against that ID. Keep findings from blind observers until their free response is saved.
 - **First use or missing history.** Reconcile past reviews including minor findings, later fixes, user reports and handoffs by section. Mark where you stopped and track the remainder. A severe-only review settles only what it tested. Later process just the changes.
 
@@ -18,6 +18,19 @@ If the game uses [project_queue.py](scripts/project_queue.py), run it from the g
 | Handoff | `gate board --expect P1:T1 A1 --base REV` checks the scope, the planned link from P1 to its required test T1, separate assignment A1 and changes since the agreed checkpoint. |
 
 Use the real scopes and derive expectations independently from the plan and reports. Plain IDs check presence and recorded dependencies. Name each required link to catch missing links. Omit `--base` if no prior queue revision exists. Exit 1 means pending work at a gate, 2 a failed check or operation. Neither clears the handoff. See [setup and updates](RECORDS.md#shared-queue-for-a-game-without-a-tracker) only when needed.
+
+## Priority in play
+
+Use the game's equivalent priorities where available. Rank by the consequence for players. For uncertain impact run the smallest check that can change the ranking.
+
+| Priority | Effect | When to act |
+|---|---|---|
+| P0 | A crash, lost progress or a blocked required path | Interrupt affected work and restore the path first. |
+| P1 | The route works but a core action, story event or player decision breaks | Address immediately after P0. Keep blocked items with their next check and continue eligible work. |
+| P2 | A substantial improvement to play, clarity or presentation | Build with the affected [section](WORKFLOW.md#work-in-packages). |
+| P3 | Local polish with little impact on play | Group by owner for the planned polish pass. Avoid refining a prototype beyond the decision it serves. |
+
+Priority schedules work. [Acceptance](#decide-what-blocks-acceptance) still depends on requirements, evidence and coverage. Keep the same ID when the impact changes. A tiny label hiding the only exit can be P0. A required finish detail can be P3 and still block final delivery. Never open a new workstream just to keep a worker busy.
 
 ## What earns a row
 
@@ -39,7 +52,7 @@ If evidence changes the decision, update the same ID and reopen affected approva
 
 After planned checks, work through required repairs, retests and missing evidence. Follow the [affected uses](references/acceptance.md#verify-playable-coverage) and a protected neighbor. [Classify incidental findings](#decide-what-blocks-acceptance). Skip another general search for improvements. [Close the package](references/acceptance.md#close-a-package) when the agreed checks pass and no blocker remains. Report follow-ups separately.
 
-At existing checkpoints compare pending required IDs in the same scope. Count entries and verified closures separately. Retests and blocked items remain pending. If the count keeps growing or stalls across repair rounds, check for duplicates, shared causes and needless repeats. Group compatible fixes and finish outstanding retests. If progress still stalls, stop repeating that work and present the blocker and options for a scope or budget decision. Keep the [two failed corrections rule](references/independent-check.md#two-failed-corrections) for each fault.
+At [checkpoints](WORKFLOW.md#progress-and-cost) compare pending required IDs in the same scope. Separate closures from the old backlog, issues opened and closed during the interval and new pending work. Retests and blocked items remain pending. For a growing or stalled backlog check duplicates, shared causes and needless repeats. Group compatible fixes and finish outstanding retests. If progress still stalls, stop repeating that work and present the blocker and options for a scope or budget decision. Keep the [two failed corrections rule](references/independent-check.md#two-failed-corrections) for each fault.
 
 ## When attention shifts
 

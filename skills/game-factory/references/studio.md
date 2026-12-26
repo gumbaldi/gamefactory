@@ -70,7 +70,7 @@ The Director [selects the inputs](documentation.md#hand-knowledge-to-a-specialis
 
 Use the existing task. Supply only what a fresh worker lacks. For each risk name the required project and craft sections by path and heading, including for informed reviewers. Keep dependencies, interfaces, protected behavior, limits and a discriminating case. A small task can fit in a sentence and a test.
 
-For a central interaction pass along the [possible blind spot](design-checks.md#look-for-blind-spots), known evidence and what makes this game distinctive. Ask the maker how a technically correct result could still fail the player. Keep findings and references out of a blind first impression.
+Before dividing design work, [challenge the intended effect](design-checks.md#look-for-blind-spots). Give affected makers the same decision and the reason it matters. Keep findings and references out of a blind first impression.
 
 For a plan that will drive production, the [brief checker](independent-check.md#check-a-description-before-it-is-produced) also challenges missing roles, inputs and downstream effects. Use that review for the whole plan. Avoid a separate reviewer for routine assignments.
 
@@ -93,6 +93,6 @@ Delegate selected independent tasks when permitted and available. Planning-only 
 ### Coordinate
 
 - Agree on units, axes, filenames, events, ownership, and a small sample handoff before parallel production. Follow stricter project rules for branches, separate checkouts, ports, assets, and approvals. Work sequentially when adequate isolation is unavailable. Preserve others' work.
-- Assign exactly one writer to each shared file, scene, export, registry, or protocol. Others supply separate sources or proposals. Start independent tasks together. For a dependency, identify the input that must be stable and test one handoff first. Parallelize only work that can survive an unresolved choice. If an input changes, notify consumers, pause affected work and repeat dependent checks.
-- As each specialist finishes, check the return and assign the next independent task that fits the available capacity and budget. Keep doing integration checks while others work. If two tests need the same device, schedule those runs in sequence while preparation and review proceed in parallel.
+- Default to **at most two producing specialists at once** across the team, subject to tighter limits or an explicit staffing decision. Required independent checkers stay separate and do no production. Start another maker only for a separable result that advances the current [priority](../QUEUE.md#priority-in-play). Count delegated work too.
+- Give each shared file, scene, export, registry or protocol one writer. Test a handoff before dependent work. On return, verify the result in context and release the worker unless the same need continues. Reassess [cost and role](team.md#choose-model-and-effort) when duties change. Schedule shared devices in sequence while independent preparation continues. If an input changes, notify consumers, pause affected work and repeat dependent checks.
 - Verify tools, permissions, versions, and the import path before use. Tools in the role guides are options. Prefer working project workflows. If a capability is missing, deliver a verifiable intermediate result and name the gap. Never invent renders, recordings, or tests. For a new visual direction, evaluate one sample in context and follow project approval rules before producing a series.

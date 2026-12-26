@@ -30,7 +30,9 @@ flowchart TD
 
 Keep the three folders together. The [Game Director](skills/game-factory/SKILL.md) selects the roles, sources, protected decisions and tests for each [work package](skills/game-factory/references/studio.md#prepare-the-work-package). One worker can cover several disciplines. A new scene written in code needs the same review as other new scenes. A typo needs a correction and a test.
 
-[Group related changes](skills/game-factory/WORKFLOW.md#work-in-packages) when they can be tested and rolled back together. Check each outcome and the interaction. With the game's permission [save each verified package](skills/game-factory/references/documentation.md#save-a-recovery-point) in version control and confirm any authorized push on the remote.
+Develop one [playable section](skills/game-factory/WORKFLOW.md#work-in-packages) at a time. [Prioritize by player impact](skills/game-factory/QUEUE.md#priority-in-play), group related changes and replay the whole route against the baseline. The Director normally uses up to two producing specialists plus required independent checks and [reviews progress](skills/game-factory/WORKFLOW.md#progress-and-cost) every five percentage points of weekly usage.
+
+With the game's permission [save each verified package](skills/game-factory/references/documentation.md#save-a-recovery-point) in version control and confirm any authorized push on the remote.
 
 Keep decisions, [tasks, outstanding checks and findings](skills/game-factory/QUEUE.md) in the game’s existing versioned records. A short scoped query keeps archived details out of routine work. If the game has no tracker, the optional queue helper supports assignments, retests and automatic archiving after acceptance. [Check the shared revision](skills/game-factory/references/documentation.md#verify-a-shared-handoff) before another checkout takes over.
 

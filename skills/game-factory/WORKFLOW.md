@@ -28,9 +28,17 @@ Use the active subscription's live **percentage used** for each available window
 - **Resume once.** Only the Director arranges continuation. Use a supported reset notification or one wake-up at the latest blocking reset. Avoid polling. Recheck all applicable windows with fresh data. Each triggering window must have reset and all readings must be below threshold. If still blocked, wait for the next relevant reset. A timer alone cannot clear a hold. Recover the interrupted work without repeating launches or asking for renewed approval.
 - **Missing support.** Skip limits that do not apply. If usage is unavailable, disclose the monitoring gap once. Never infer usage from context size, token counts or missing data. Preserve any known hold until verified. If automatic wake-up is unavailable, report the pause and next check, then recheck on the next invocation.
 
+## Progress and cost
+
+For ongoing work, keep the starting weekly percentage and next checkpoint in the existing [budget](references/team.md#project-budget). At each rise of **five percentage points** from that baseline, compare the section with the previous checkpoint. Use the readings above. Carry the next mark across handoffs, rebase on a verified reset and use package boundaries when weekly usage is unavailable. A shared account reading is a signal to review spending. It cannot price a task.
+
+What can players now do, understand or enjoy? What evidence changed a decision? What still blocks the route? If only detail work advanced, stop optional work, shrink the team and choose the shortest test or change that advances the section. Record the decision in one line and continue within authority. This internal check never lifts a pause or requests routine approval.
+
 ## Work in packages
 
-Before work starts, fix the scope, observable acceptance criteria, protected behavior and required checks in the existing task. A line suffices for a small fix. Keep that agreement through retests and handoffs. Update it for authorized changes. Correct omissions against the original requirements. Suggestions alone cannot change the standard.
+For larger playable changes choose a continuous section with an entry, a player decision and an observable consequence. Fit the existing packages to it. Keep one owner responsible for the route across disciplines. Play from the normal entry through the transition into the next section on the baseline, if available, and on the integrated result. Use shortcuts to isolate failures. A collection of checkpoint starts cannot establish continuity.
+
+Before work starts, fix the scope, observable outcome, protected behavior and required checks in the existing task. For improvements identify the problem and preserve a comparable baseline for [acceptance](references/acceptance.md#close-a-package). A line suffices for a small fix. Keep the agreement through retests and handoffs. Update it for authorized changes. Correct omissions against the original requirements.
 
 Combine small changes with the same owner, compatible permissions, a shared test setup and a sensible common rollback. Implement them together, then replay each failure and protected case in the same run and test their interaction. Record a result per item. One failing item keeps the package open. Split it off only if the rest can be isolated and reverified.
 

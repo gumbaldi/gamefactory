@@ -20,7 +20,7 @@ At existing package and launch checks, subtract team usage (Director, workers, r
 
 ## What costs money
 
-- Include setup, context and calls in the [project budget](#project-budget). Compare spending with playable progress at milestones. Secure completed work within the limit.
+- Include setup, context, calls and retests in the [project budget](#project-budget). At [progress checks](../WORKFLOW.md#progress-and-cost) distinguish fresh input, cached input and output where available. Secure completed work within the limit.
 - Keep small corrections with the Game Director. Use the [smallest team](studio.md#2-choose-the-team) that can deliver and check the work. Test risky code. Bundle [independent checks](independent-check.md#how-closely-three-efforts) where allowed.
 - Prefer fresh contexts for separable work. Send only the relevant project facts, sources, obligations and affected neighbors. Delegate research only when a concise answer with sources justifies another start. Keep raw logs with their owner. Read the decision and relevant excerpts first, then inspect the required evidence and integrated result. Skip routine acknowledgments and progress polling.
 - Send related findings together to the same worker. Reconsider context for unrelated work. Release unused workers. After a failed repair, change the assignment, model or owner on the next attempt.

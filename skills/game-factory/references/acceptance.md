@@ -38,6 +38,10 @@ For example, after a menu edit compare the exported geometry of a prop with the 
 
 ## Close a package
 
+For improvements replay the same situation on the baseline and candidate. Show the player benefit and check what already worked. If the change adds no demonstrated benefit or causes a regression, withhold acceptance. Revise within the agreed limits or discard only your own isolated candidate. Preserve other work. Keep inconclusive results open.
+
+On the [continuous route](../WORKFLOW.md#work-in-packages), compare what the player can perceive and do with the [intent behind the design](design-checks.md#look-for-blind-spots). Check the consequence in the next situation. Individual results alone cannot establish that the pieces work together.
+
 Compare the **original request and latest decisions** with the actual change and evidence. Check each constraint, exception, protected behavior, required test and independent review, including items a worker omitted. Inspect the result for each ID in a bundle. Resolve omissions within scope or keep the affected work open. [Account for residuals](../QUEUE.md#when-attention-shifts). [Finish the review](../QUEUE.md#finish-the-review) with every blocker resolved and remaining follow-ups disclosed.
 
 For each reliably testable logic fix, locate the regression test in the change or existing suite. Verify that it detects the original failure and passes on the repaired version. If automation is unsuitable, give the reason and repeatable manual check. Missing access leaves the check open. Complete integration below, then [save the verified package](documentation.md#save-a-recovery-point). A saved revision alone clears no review or playable handoff.

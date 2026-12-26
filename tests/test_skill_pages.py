@@ -70,6 +70,20 @@ class SkillPageTests(unittest.TestCase):
                 links = {(path, anchor) for _, _, path, anchor in local_links(SKILL / (name + ".md"))}
                 self.assertIn((SKILL / "WORKFLOW.md", "subscription-limits"), links)
 
+    def test_priority_and_cost_checks_are_reachable_at_decision_points(self):
+        routes = {
+            ("references/design-checks.md", "look-for-blind-spots"): (
+                "SKILL", "references/studio", "references/descriptions", "references/acceptance"),
+            ("QUEUE.md", "priority-in-play"): ("SKILL", "references/improve", "references/studio"),
+            ("WORKFLOW.md", "progress-and-cost"): ("SKILL", "QUEUE", "references/team"),
+            ("WORKFLOW.md", "work-in-packages"): ("QUEUE", "references/acceptance"),
+        }
+        for (page, section), callers in routes.items():
+            for name in callers:
+                with self.subTest(caller=name, section=section):
+                    links = {(path, anchor) for _, _, path, anchor in local_links(SKILL / (name + ".md"))}
+                    self.assertIn((SKILL / page, section), links)
+
     def test_project_budget_and_exploration_have_direct_routes(self):
         budget = (SKILL / "references/team.md", "project-budget")
         explore = (SKILL / "references/design.md", "explore-player-actions")

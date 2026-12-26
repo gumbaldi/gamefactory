@@ -4,9 +4,12 @@ Use these questions as heuristics. Choose them to suit the audience, genre and i
 
 ## Look for blind spots
 
-Use the existing brief and result checks for a new core interaction or the first representative sample before a costly series. Also use them after a repeated miss. Skip routine fixes. Spend more only on an unanswered question that could change the decision.
+Before assigning or building a design, play through one moment from the player's perspective. What should they understand, feel or do? What might happen instead, even if every part works? Check one plausible conflict against the surrounding game and what already exists. Resolve it in the existing brief before dividing the work. Skip routine fixes.
 
-- **Before production**, imagine one clearly bad result that still meets the proposed tests. Which important property did the brief leave out? Add a failure case and a protected good case. Reuse them across the series where applicable.
+For example, a rescue mission promises a hard choice between two routes. If the player can see only one exit when they must decide, move the decision or reveal the other route earlier.
+
+For a new core interaction, a costly series or a repeated miss, use the existing brief and result checks. Carry the failure case and a protected good case into the first sample. Spend more only on an unanswered question that could change the decision.
+
 - **At the result**, save the unprompted response to the actual scene first. Then ask what stood out, what went unnoticed, what changed and what the observer would do next. Compare with the intended focus, outcome and the next decision in play. Treat an omission as a lead. Confirm it before calling it a defect.
 - **Try a cheap contrast.** Use the same moment with one variable changed. Hide the explanatory label, isolate the subject from its surroundings, inspect at actual size, or compare success with a near miss. Restore normal conditions for the verdict. A controlled contrast shows what a cue contributes. It cannot certify the whole scene.
 

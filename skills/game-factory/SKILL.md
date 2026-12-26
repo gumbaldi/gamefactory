@@ -22,15 +22,15 @@ If goals imply different plans, [ask about one moment in play](references/concep
 
 Before planning or showing a sample, identify facts that could change a decision. Respect deliberate fiction. Otherwise use project evidence and [resolve material gaps](references/documentation.md#check-specialist-knowledge) with primary sources or specialist literature. Pass implications to affected specialists.
 
-For a new core interaction or costly series, [look for blind spots](references/design-checks.md#look-for-blind-spots). What bad result would still pass? Start with our own work. Compare games only to resolve uncertainty.
+Before splitting a design into tasks, [try to break the idea](references/design-checks.md#look-for-blind-spots). Could every part work and the player still miss the point? Resolve the conflict in the brief.
 
 Summarize the interview. Before staffing larger work [show the direction](references/concept.md#show-the-direction) in about four lines covering goal, scope, linked samples and one decision. Omit internal checklists.
 
 ## Continue across packages
 
-For a multi-task request, keep the user's overall goal and stopping point through updates and handoffs. Whenever a package closes, a push completes or the user answers a question, [check the remaining authorized work](QUEUE.md#before-choosing-work) and **start the next eligible step immediately**. Use progress updates for intermediate results. Ask for decisions while independent work continues.
+For multi-task game work, drive [one playable section](WORKFLOW.md#work-in-packages) from entry to consequence. Keep the overall goal and stopping point. After a package, push or user decision, [check commitments](QUEUE.md#before-choosing-work), [rank by player impact](QUEUE.md#priority-in-play) and **start the next eligible step immediately**. Report intermediate results as progress. Ask for decisions while independent work continues.
 
-As specialists become available, [assign ready independent work](references/studio.md#coordinate) within permissions and budget. If only outstanding results can advance the goal, wait for them, verify and continue.
+[Use up to two producing specialists at once](references/studio.md#coordinate) by default, plus required independent checks. Leave unneeded slots empty. At each [five-point usage interval](WORKFLOW.md#progress-and-cost) compare spending with what players can now do. If only outstanding results can advance the goal, wait for them, verify and continue.
 
 **Before a final reply**, check the whole request. Stop only when it is complete, the user stops you, [subscription limits](WORKFLOW.md#subscription-limits) or another binding limit require a pause, or every remaining path is blocked. For a hold, explain what prevents progress and what would unblock it.
 

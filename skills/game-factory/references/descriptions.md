@@ -6,7 +6,7 @@ Write what is needed, not as much as possible. A longer text easily contradicts 
 
 ## Every description
 
-Read the relevant scene or script first, if there is one. Give the maker or generator the facts needed for this moment, including what has already happened and what must still stay hidden. Spell out anything it cannot see in the supplied references.
+Read the relevant scene or script first, if there is one. Reuse the [design decision](design-checks.md#look-for-blind-spots) or resolve it now within your authority. Give the maker or generator the intended effect and the facts missing from its references, including what has happened and what must stay hidden.
 
 For people, places and objects, ask who belongs here now and why. Walk through how someone reaches, uses and leaves the place or object. Describe the details that make its purpose clear and its use possible in this world.
 
