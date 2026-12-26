@@ -1,10 +1,31 @@
 # Roles and their pages
 
-For the specialist who gets an assignment, and for the Game Director who writes it. Find each role of your task below. Read its **Always** pages before you start, then every row whose need occurs in your task, and only those. If the assignment names no role, choose by what the player will notice in the result and say so in the report. Pages the assignment names come on top.
+**Checking blind?** Start with the [free observation](independent-check.md#order). Defer the rest of this guide, project background and craft questions until that observation is returned.
 
-In the report name the pages you read and one thing you checked or changed because of each. A needed page that is missing here is a finding for the report.
+Read this introduction and your assigned entries. Use **Always** for the relevant work and only the rows that apply. Follow named sections from the assignment. A worker handles its assigned phase and returns evidence to the owner. If working alone, own the [workflow](../WORKFLOW.md).
 
-Everyone: how to test is in [Automated playtests](testing.md). If you make something players see, hear or have to understand, first read your areas' sections of the game's [quality page](quality-page.md), usually `.gamefactory/quality.md`; before you hand over, go through the pages named here for your kind of piece again. Before you write the text a piece is generated or ordered from, such as a picture or sound prompt, read [Describe a piece](descriptions.md). Someone else [checks your work](independent-check.md) before it counts as finished. Tools and [outside guides](tools.md#outside-guides) are options; install nothing without consent.
+On takeover or resume compare the assigned revisions, open findings and decisions with current inputs. Flag affected approvals to the owner before relying on them.
+
+**Before planning or making a change**, match the decision to the roles below, even if the package is missing a role. For mixed or uncertain work identify the controlling input, what must stay true and how to test it. Verify the named sources against the current game. If something material is missing or conflicts, check the project index or the actual consumer, then ask the owner with a proposal. Continue independent work. Do not silently change a decision or expand write access.
+
+For new content read the relevant entries in the game's [quality page](quality-page.md), including shared constraints. Before writing a production brief use [Describe a piece](descriptions.md). Wait for its [independent check](independent-check.md) before producing. Use [tests](testing.md) suited to the claim. Install nothing without consent.
+
+For a runnable fix or proposal, test the exact returned change within permissions. Compare the actual player outcome with the goal and a protected case. A successful command can still show a broken result. Recheck edits or mark the test open.
+
+Return the revision, decisive sources, observed results, gaps and proposed interface or documentation changes. Leave the owner's record to the owner.
+
+### Role boundaries
+
+Add a role when you decide that part of the result. For a fixed constraint use the named source and check it.
+
+| Decision spans | Consider |
+|---|---|
+| Moving, talking, skipping or reloading a scene | [Level Design](#level-design) for pace, [Story](#story) for knowledge and payoffs, [Audio](#audio) for actual timing, [Programming](#programming) for triggers and saves |
+| A weapon, character or interactive object | [Game Design](#game-design) for rules, [Art](#art) for shape and movement, [Programming](#programming) for collision, [UI/UX](#uiux) for aim and feedback |
+| Menus, prompts or spoken warnings | [UI/UX](#uiux) for controls, alternatives and languages, [Audio](#audio) for masking, [Programming](#programming) for state |
+| A shared game or service | [Programming](#programming) for synchronization, [IT operations](#it-operations) for deployment and recovery |
+
+For independent evaluation use [Testing and Analysis](#testing-and-analysis) and the disciplines behind the work.
 
 ## Game Design
 
@@ -30,7 +51,7 @@ Every unit of play: a place or scene, and also a region of an open world, a roun
 
 | When the task has | Read |
 |---|---|
-| Talk, calls or events while the player walks | [Scenes along a route](design.md#scenes-along-a-route) |
+| Talk, calls or events during travel | [Scenes along a route](design.md#scenes-along-a-route) |
 | Enemies or threats | [Encounter design](design.md#encounter-design) |
 | A new or rebuilt space, a fight area, exploration | [Design library](design-library/index.md): the blocks that fit |
 | A region or large world to travel | [Long trips](design-library/long-trips.md) |
@@ -48,14 +69,14 @@ Every unit of play: a place or scene, and also a region of an open world, a roun
 
 Plot, characters, scenes, dialogue.
 
-**Always:** [Story](story.md), and [Story check](story-check.md) before you hand over.
+**Always:** For a specific contradiction in existing play, trace [story paths](story-paths.md). For writing use [Story](story.md). For new content, major changes or unclear storytelling use the [story check](story-check.md) before handover.
 
 | When the task has | Read |
 |---|---|
 | Replies in a point-and-click adventure | [Replies to wrong tries](design-library/wrong-tries.md) |
 | Lines to be spoken | [Dialogue and character voice](design.md#dialogue-and-character-voice) and [Voice direction](experience.md#voice-direction) |
 | Comic pages, storyboards, cutscenes | [Storyboards and cinematics](design.md#storyboards-and-cinematics) |
-| Lines spoken while the player walks | [Scenes along a route](design.md#scenes-along-a-route) |
+| Lines spoken during travel | [Scenes along a route](design.md#scenes-along-a-route) |
 | Branches, quests, suspected plot holes | [Story paths](story-paths.md) |
 | Branching tools | [Tools for story](tools.md#story) |
 
@@ -81,7 +102,7 @@ Pictures, models, materials, animation, light, effects.
 
 HUD, menus, controls, accessibility, languages.
 
-**Always:** [HUD, menus and UI graphics](ui-design.md) and [Interaction](interaction.md).
+**Always:** the relevant sections of [HUD, menus and UI graphics](ui-design.md) and [Interaction](interaction.md). For timed cues go to [information and response time](interaction.md#match-the-information-and-time-to-act).
 
 | When the task has | Read |
 |---|---|
@@ -97,7 +118,7 @@ HUD, menus, controls, accessibility, languages.
 
 Sound effects, music, voices, mix.
 
-**Always:** [Audio production](audio-production.md) and the section of [Audio](experience.md#music-and-composition) for the kind of work.
+**Always:** the relevant section of [Audio production](audio-production.md) and the matching practice for [music](experience.md#music-and-composition), [effects](experience.md#sound-design-and-foley), [voice](experience.md#voice-direction) or [mixing](experience.md#audio-programming-and-mixing).
 
 | When the task has | Read |
 |---|---|
@@ -123,7 +144,7 @@ Logic, saved state, rendering code, network, tools, builds.
 | A rule that later sessions must not break | [Feature rules](feature-rules.md) |
 | Engine not chosen yet | [Choose an engine](engine-choice.md) |
 
-If your files also decide where someone stands, what the player hears or how long a walk takes, you do Level Design as well: read that role too.
+If your files decide placement, route timing or the order of scene events, use [Level Design](#level-design) too. Check the [other boundaries](#role-boundaries) for changes to controls, rules or feedback.
 
 ## IT operations
 

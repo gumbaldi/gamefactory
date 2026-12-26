@@ -1,6 +1,6 @@
 # Improve an existing game
 
-Use this to review or improve a game that already exists. Work alone for focused work; staff specialists only when the task needs them. Either way find the roles the change touches in [Roles and their pages](roles.md) and read what they name for it.
+Use this to review or improve a game that already exists. Work alone for focused work; staff specialists only when the task needs them. For a mechanical correction use the [short path](../SKILL.md#start-with-the-requested-outcome). Otherwise read the affected [role sections](roles.md) and the guidance for the decision at hand.
 
 ## Set the scope
 
@@ -21,7 +21,7 @@ Before storing an answer or a result, follow [Decisions about findings](../../ga
 
 ## Establish a baseline
 
-1. Read local instructions and check version control status. Identify the engine, target platform and how to start and test the game from project files. Preserve work in progress and use test profiles in place of personal saves.
+1. Confirm local instructions and version status once. Identify the engine, target platform and how to start and test the game from project files. Preserve work in progress and use test profiles in place of personal saves.
 2. Identify what must remain intact from the design brief, feature tests and approved references. Where guidance is missing, state assumptions based on existing scenes. Consider deliberate stylization, difficulty and pace as possible design choices.
 3. Choose a specific scene and repeatable input sequence. Record starting state, seed, camera, build, device and relevant settings. Capture the baseline before changes. If you cannot run the game, use code, tests or existing recordings and state what they can establish.
 
@@ -42,7 +42,7 @@ For performance problems or a costly style, compare with the budgets in [Perform
 
 ## Decide and verify
 
-Use the relevant rows in [playtests](symptoms.md). For each one, identify what the player perceives, which action becomes harder and how to distinguish the suspected cause from an alternative.
+For unexplained symptoms use the relevant rows in [playtests](symptoms.md). For each one, identify what the player perceives, which action becomes harder and how to distinguish the suspected cause from an alternative.
 
 If you can reproduce the symptom but would otherwise be guessing which technique to try, consider searching the offline [Library of Slopandria](https://github.com/Sulphix/Library-Of-Slopandria) by symptom before changing the game. The Game Director can point the relevant specialist there. For example, if jumps fail just after leaving a ledge, hold the input timing fixed and vary only coyote time in the demo. Test that hypothesis in the game against the baseline. Check that slightly late jumps work and deliberately late ones still fail.
 
@@ -53,7 +53,6 @@ For each improvement you implement, follow these steps.
 1. Define an observable success criterion and a property to preserve. Reproduce the issue and add a regression test when the logic can be checked reliably.
 2. New content needs the game's [quality page](independent-check.md#the-level-what-counts-as-good-enough) first; a small correction does not. If you will produce new content from a [brief](descriptions.md) or script, have [someone else check it](independent-check.md#check-a-description-before-it-is-produced) before production. Make the smallest effective change at the editable source of the problem. Prefer existing or freely available tools. Keep references, expected values and test thresholds intact unless the brief explicitly changes the corresponding design.
 3. Repeat the baseline scenario and check a neighboring case. Compare benefits and side effects. If the result gets worse, correct or remove only your own unsuccessful change. Review the final diff.
-
 4. Get the result checked. New content that players see, hear or have to understand, even a single new picture or menu that you made yourself, needs [a check by someone who did not make it](independent-check.md) (a brief or script before it, see step 2). A small correction you check yourself and note that. Severe faults and pieces [below the level](independent-check.md#below-the-level) are fixed before the user sees the result.
 
 ## Report

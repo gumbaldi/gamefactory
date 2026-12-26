@@ -1,6 +1,6 @@
 # Deployment, maintenance and security
 
-Use this when a game offers anything over a network. New security holes are found every day. The goal: one command deploys the game, and one sentence to any agent ("please fix all current security issues") gets it patched, tested and reported.
+Use this for networked games. For a plan or read-only review use existing records and return gaps and proposed checks. Change files or services only within the authorized scope.
 
 | Game | What is needed |
 |---|---|
@@ -19,7 +19,7 @@ IT operations is asked at the concept: where does the game run, which data does 
 
 ## The operations page
 
-Copy the [template](operations-template.md) into the game as `docs/operations.md`, unless the project has its own form. It holds the inventory, the exact commands and the patch routine, for an agent that does not have these skills. Link it from the game's entry point (`AGENTS.md` or the file it already uses) with a line such as "Deployment, updates and security fixes: `docs/operations.md`". Without this link the one-sentence request does not work. Try every command once on a separate test copy with its own name, port and data, or mark it as not run. On the live host, start, restore, stop and roll back only with the owner's permission.
+When documentation is in scope, update the existing operations page or use the [template](operations-template.md) for a new `docs/operations.md`. It holds the inventory, the exact commands and the patch routine, for an agent that does not have these skills. Link it from the game's entry point (`AGENTS.md` or the file it already uses) with a line such as "Deployment, updates and security fixes: `docs/operations.md`". Without this link the one-sentence request does not work. Try every command once on a separate test copy with its own name, port and data, or mark it as not run. On the live host, start, restore, stop and roll back only with the owner's permission.
 
 ## Deploy
 

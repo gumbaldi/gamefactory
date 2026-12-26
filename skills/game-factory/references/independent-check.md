@@ -12,7 +12,7 @@ A **piece** is one thing you can judge by itself, such as a picture, a menu, a s
 | A brief or script that something will be produced from: picture prompt, scene plan, level plan, work packages with levels or scenes, script | The same kind of checker, with the [questions for a description](#check-a-description-before-it-is-produced) | Before anything is produced from it |
 | A small correction: content and meaning stay as they were, such as a typo, a shifted label or a color value | The Game Director, who notes that | Before handover |
 
-This holds on every path, also for a small task without a team. One checker takes many pieces, so hand them over together, finished, in [bundles](#how-closely-three-efforts). Code is checked by its tests.
+This holds on every path, also for a small task without a team. Without a required brief review, pause dependent production and return the brief for review. Continue unrelated work. One checker takes many pieces, so hand them over together, finished, in [bundles](#how-closely-three-efforts). Use tests for code and review any new player-facing behavior it creates.
 
 Three cases have their own detailed procedure; follow it:
 
@@ -26,7 +26,7 @@ Each game has a short **quality page**. It says what counts as good enough for t
 
 - **Who:** the Game Director drafts it from the user's wish and reference works. The user confirms it once, and again when the style changes. Ask it together with the other questions about direction, not piece by piece.
 - **New game:** draft it before the first content.
-- **Existing game without the page:** draft it before the next new content, from the look and the statements that exist. A small correction needs no page and no question. Finished content is not checked again.
+- **Existing game without the page:** draft it before the next new content, from the look and the statements that exist. A small correction needs no page and no question. Only reopen earlier work when a changed input affects it.
 - **No answer yet:** work and check with the draft. The handover calls the level **unconfirmed**.
 - **Where:** `.gamefactory/quality.md`, or where the game keeps such pages. Link it from `.gamefactory/project.md`, the page that points to the project's sources; create that page if it is missing. Makers and checkers get the sections of their areas, not the whole page.
 
@@ -46,21 +46,36 @@ A series of small pieces follows both rows. For example, a batch has one main ch
 
 ## Order
 
+Distinguish three claims. **Independent** means the checker did not make the work. **Blind** means they have no prior explanation, intended answer or suspected faults. **Qualified** means they can apply the relevant methods and inspect the evidence. Verify context inheritance and access before launch. A new name alone proves none of these. If messages cannot be staged to the same worker, preserve the free response and pass it to a separate informed specialist. Label both contributions. Follow mandatory project instructions even if they reveal context.
+
+**Only inherited contexts available?** Seek a fresh person or independent session for the free response. For useful technical checks you can send an independent informed checker only the [second message](#assignment-for-the-checker). Include the piece, access instructions, mandatory rules and limits. Flag prior exposure and ask for verifiable findings. An informed pass alone cannot clear the brief for production or the result for acceptance. Keep the missing review open. Continue unrelated work.
+
 1. Give the checker only the piece, as the player gets it and next to its neighbours: the picture at full size and among the pictures around it, the object in its scene, the line in its conversation. No script, no plan, no quality page, no explanation. Whoever checks a result has not read its description before, so it is not the agent or person who checked the brief.
 2. Ask first for a free description: what is there, what happens, what would you do now? Do not add a tick list or area questions; the checker then looks only for what is listed.
 3. Then give the script or description and go through it point by point: which point is missing in the piece or differs? Also ask where the piece contradicts itself. A brief is compared this way with the script or background it comes from. For people, objects and places, check how they work in the game's world, even where the piece follows the brief exactly.
    - Can a player tell what each thing is and what it is for?
    - Who uses it? Follow that person step by step. How do they get there, get on or in, pass through, use it and leave? Can they do so safely where they need to?
    - Would it be in this spot, on this side, at this time? Can each person be here, and why are they here?
-4. Last give the sections of the quality page for the piece's areas. Each entry is answered with **met**, **not met** or **cannot be judged**, and with the place.
+4. Last give the sections of the quality page for the piece's areas and “Fits together”. Each entry is answered with **met**, **not met** or **cannot be judged**, and with the place.
 
-**Sound:** agents cannot hear. Their check covers the cue sheet (which sound plays when), the brief and measured values such as loudness and length. How it sounds stays unchecked until a person has listened; an entry about it is answered with cannot be judged.
+**Sound:** verify listening access. A cue sheet and measured values establish timing and levels only. Name who actually listened and in what mix. Leave audible qualities open without listening. Preserve any requirement for human approval.
+
+### Test the premise
+
+Would this serve the player even if the brief were followed exactly? Trace one likely failure through the source and its consequence. Use the matching [role sections](roles.md#testing-and-analysis) after the free response. Choose checks that can disprove the claim:
+
+- Story or dialogue: for a secret or payoff, trace who witnessed what, when each person could know it and what remains after a skip. Check the later payoff after a local edit.
+- Scene or rule: try the shortest route, an alternative, an interruption and an older save where relevant. Recompute the time available using actual movement and recorded durations.
+- Picture or model: inspect individual images at full size, then the actual view. Check use, scale, support and contact against the reference. Framing can hide wrong dimensions.
+- Controls or feedback: try a second supported input, competing cues and recovery. Check intelligibility in the busiest mix.
 
 ## Check a description before it is produced
 
 A wrong [description](descriptions.md) is cheaper to mend than what was made from it. Check it in the [order](#order) above: free first (what would come out of this text?), then against the script, then against the quality page. Add to the second part of the assignment:
 
-> These are descriptions; nothing is produced from them yet. Answer for each: Is it possible: can all of it exist, happen and be seen at that place and moment? Is it free of contradictions, also between an old instruction and its correction? Count the people, hands and things: do the numbers agree, and is there room and a place for each? Does it fit the script and the quality page? Does it ask one picture or panel for several main points of attention? Quote the sentence for each fault.
+> Describe any conflict with the script, the quality page or another instruction. Can this happen here and now? For visual work check the space, people, hands and objects and the main point of attention. For scripted behavior trace the input, state change and later effect. Try a case that should behave differently. Quote the source of each fault.
+
+For a package plan trace the player action to its later effect. Flag missing disciplines, unavailable inputs, unprotected decisions or an acceptance test that a broken result could pass. Require the missing source or decision before dependent work.
 
 A fault found by these questions sends the description back before anything is produced, like a severe fault. A wish for other wording or more detail is taste. A correction replaces the old wording; check the corrected text again. A series is checked once: its shared part with all the differences.
 
@@ -93,7 +108,7 @@ For example, the page says "P1: drawn edges are crisp". A wall texture is soft, 
 
 ## Send it back
 
-A severe fault and a finding below the level go back and are fixed **before the user sees the piece**, also when the Game Director disagrees. Then check the corrected piece again.
+A severe fault and a finding below the level go back and are fixed **before the user sees the piece**, also when the Game Director disagrees. Then repeat the failing case on the corrected version and check an affected neighbor. Record the cause and attempt against the finding. A returning checker can verify the fix but cannot give a second blind first impression.
 
 - Skip only a finding about something that is demonstrably not in the piece, and still show it to the user as open, with the reason in half a sentence.
 - A correction that needs new reference pictures, paid services or a larger scope goes to the user at once.
@@ -131,8 +146,10 @@ Each **open defect** and each thing **nobody could judge** stands at its piece i
 
 ## Assignment for the checker
 
-Send the first part with the pieces. Send the second part after the first answer, to the same checker.
+Separate the two phases. Use the same checker when available. For a story follow the [station sequence](story-check.md#2-read-it-blind). Retain the first response before releasing the second message. For a brief, the text being checked is the piece.
 
-> You did not make these pieces and you check them. Here they are, each where the player meets it: [paths or how to start the game]. Do not open plans, scripts or other project files yet. For each piece describe freely what you see, what happens and what you would do as a player. Say how you viewed it: full size and one by one, listened or not, played or only read.
+> You are [ID], an independent observer. Follow [mandatory rules, access and time limits]. Change nothing and do not delegate. Here is [piece and neutral way to view or play it]. For each piece describe freely what you perceive, what happens and what you would do next. For a proposed piece describe what would result. Say how you inspected it and what you already knew. Return this observation now. Wait before consulting any background.
 
-> Here is what the pieces are meant to be: [script or description]. First go through it point by point: which point is missing in a piece or differs, and where does a piece contradict itself? Then take these entries of the quality page: [sections for these pieces]. Answer each entry that applies to a piece with met, not met or cannot be judged, with the place. Report for each piece "no finding" or each finding with its place. Mark a finding "severe" if a player would notice it and it breaks sense, use or progress: something impossible or contradicting itself, a person knowing what they cannot know, a needed thing never introduced, words and picture that disagree, a step or control that cannot be used, a rule that can be won or broken trivially. Mark it "below the level" if it misses an entry, and name the entry. Do so however small the miss seems, also when the piece is a sample or a placeholder. Everything else is taste: name it as taste. Change nothing.
+For sound, if the free response omits the apparent source, ask “What do you think made that sound?” before disclosure or leave it unknown.
+
+> Now use [resolved role guide, Testing and Analysis and relevant craft sections], [source, version, decisions and neighbors] and [quality entries]. Follow [resolved path to this guide, Order and Test the premise]. Compare each point with the source, test whether the source itself works, then answer each applicable quality entry with met, not met or cannot be judged and the location. For a brief include [description questions]. Return one line per piece including method, evidence, severe faults, missed entries, taste and gaps, or “no finding”. Change nothing and do not delegate.

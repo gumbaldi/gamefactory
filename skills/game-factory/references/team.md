@@ -4,52 +4,44 @@ Agents that talk to each other read only [Rules for everyone](#rules-for-everyon
 
 ## Rules for everyone
 
-- **Work from the assignment.** It names goal, inputs, interface, write area and checks. Make small decisions inside it yourself and list them in the report.
-- **Ask when a wrong guess would cost more than the answer.** Look in the named pages first. Collect open questions into one message, each with your proposal, so that a "yes" is enough. Carry on with whatever does not depend on the answer.
-- **Write to the one who needs it**, using the address in the roster. Deliver results and answer questions directly. No messages to all, no thanks, no "received", no progress reports nobody asked for.
-- **Put content into files.** The message names path, version, what changed for the recipient and what they must do, in a few sentences. Do not paste files or logs.
-- **Free to agree among yourselves:** questions, advice, existing results and contributions that the assignments already cover.
-- **The Game Director decides first** about additional work, another agent's write area, a changed interface, format, budget, priority or goal, and any conflict two messages did not settle. Send one request: what, why, effort, files touched, your proposal. Wait for the decision; silence is not approval, and nobody approves their own request.
-- **Report once, at the end:** result and location, checks with their outcome, own decisions, what is unproven, what was missing in the assignment. About 200 words; details go into a file. A blocker is reported at once.
-
-If agents cannot reach each other, the Game Director relays the message and names the sender. Never invent an exchange that did not happen.
+- Own small decisions within the assignment. Check the named sources. If guessing would cost more than asking, send one set of questions with proposed answers and continue independent work.
+- Contact only those affected. Exchange advice, results and agreed contributions directly. Use the Game Director as relay when needed. Never invent an exchange.
+- Ask the Game Director before extra work, touching another owner's files or changing an interface, format, budget, priority or goal. Escalate conflicts unresolved after two messages. State the reason, effort, files and proposed resolution. Wait for authorization.
+- Report blockers immediately and the result once. For staged checks return the free observation first. Aim for 200 words. Include location, revision, decisions, checks, outcome, open issues and missing inputs. Link agreed files or return evidence directly for read-only work.
 
 ## What costs money
 
-Every agent pays its start: instructions, tools and project pages before the first useful step. After that, every message and every tool call makes the recipient process its context again. So the number of agents and round trips weighs more than the length of a guide. Quality comes from a good assignment and an independent check, not from conversation.
-
-- **Smallest team that works.** One agent for a connected change, one more to check it where a mistake is expensive, and always one for new content ([check by someone else](independent-check.md), which says how to [bundle pieces](independent-check.md#how-closely-three-efforts)). Another agent only for a part that can be finished and tested separately. Small corrections travel with a neighboring task or stay with the Game Director.
-- **Agree before the start.** Settle what two agents share, such as names, events, units and one sample file, in one place and give both the link. An interface found late is the most common reason for long exchanges.
-- **Keep the Game Director's context small.** Leave broad searches and long logs to a cheap agent that returns the answer with its location. Read reports, differences and pictures first, and whole files only for a reason. Do not repeat an agent's work, and do not poll for progress.
-- **Follow-up to the same agent, new subject to a new agent.** For a correction the existing one knows the files. A new subject in an old, long context costs more than a fresh start. End agents that are no longer needed.
-- **Batch.** Send all findings of a check together. If a correction fails, the second try needs a changed assignment, model or owner; after [two failed corrections](independent-check.md#two-failed-corrections) of the same fault ask the user.
-- **Do not save on the independent check.** [Check by someone else](independent-check.md) says what needs it, who does it and when. Risky code is checked by its tests.
-- **Delegated approval** saves messages only when many similar requests are expected, for example material variants. Then name the specialist, the kind of work and the limit in the roster.
-- **Budget.** Agree with the user on a limit or a stopping point for larger work. At each milestone compare what was spent with what became playable. If the limit comes close, finish and secure the current part before starting another.
+- Budget for setup, context, calls and correction rounds. For larger tasks agree on a limit or stopping point. At milestones compare spending with what became playable. Secure completed work before exceeding the limit.
+- Keep small corrections with the Game Director. Use the [smallest team](studio.md#2-choose-the-team) that can deliver and check the work. Test risky code. Bundle [independent checks](independent-check.md#how-closely-three-efforts) where allowed.
+- Delegate research only when a concise answer with sources justifies another start. Read reports, diffs and previews first. Verify the integrated result without repeating every worker step. Skip routine acknowledgments and progress polling.
+- Send related findings together to the same worker. Reconsider context for unrelated work. Release unused workers. After a failed repair, change the assignment, model or owner on the next attempt.
 
 ## Run the team
 
-The roster has one line per agent: address, assignment, write area, whom it delivers to. Some agent programs only make agents reachable that got a name when they were started, so name those that shall talk. Give it only to agents that depend on each other.
+Check available settings, fresh contexts, contacts, write areas, viewers and runtime tests before dependent work or when capabilities change. Flag missing evidence. Agree on shared names, events, units and a sample before parallel work. Verify the sample before others depend on it.
 
-For open requests keep owner, decision and next step in the current context; no log for routine questions. If agents wait for each other, decide with a sample or reassign the work. A result counts as accepted when its check has passed, not when it was delivered. Name what is unresolved before closing.
+Share only the relevant roster entries with collaborators. Give each worker an address, assignment, write area and recipient. Name agents at launch if needed for contact. When delegating recurring approvals, name the approver, scope and limit. Nobody approves their own request.
+
+Resolve a deadlock with a sample or reassign work. Accept only after verification. Carry open decisions and dependencies into the [milestone handoff](../WORKFLOW.md#handoff-and-recovery).
 
 ## Choose model and effort
 
-The worker runs on the cheapest model that does the task reliably. Choose the model and its effort (how long it thinks) together. Names belong into the game's `.gamefactory/settings.md`, per agent program. Without an entry choose by this table from what is available. It is a starting point, not a measurement. *Cheapest*, *middle* and *strongest* mean the classes of the provider in use.
+Respect explicit choices and the game's settings. Otherwise choose the least costly **reliable** model and effort available for each decision, including checks. Use local results on comparable work when available. Compare cost through a correct, verified result, including retries. Class names below are relative to the provider. Keep actual identifiers in the game's settings.
 
-| Task | Model | Effort |
+| Decision | Model | Effort |
 |---|---|---|
-| Fetch, search, rename, pass a finished prompt to an image tool | cheapest | low |
-| Clear assignment: prop, text, small script | cheapest or middle | medium |
-| Demanding assignment such as network code | middle | high |
-| Model a detailed 3D object seen up close, such as a vehicle, character or handheld prop | strongest | medium |
-| Brief check of finished pictures or results | middle or strongest | low to medium |
-| Security, stubborn fault, one hard decision | strongest | medium to high |
+| Exact retrieval, rename, conversion or approved prompt with a simple check | cheapest | low |
+| Bounded craft work with known criteria or one observable check | middle | low |
+| Interacting conditions, timing, priorities, saves, hidden state or a change crossing systems | middle | medium |
+| Demanding implementation with known interfaces, such as network synchronization | middle | high |
+| Detailed close-up 3D modeling | strongest | medium |
+| Ambiguous evidence, hard design trade-offs or costly failure such as data loss or security risk | strongest for that decision | medium to high |
 
-- After a failed result, improve the assignment first. If it was right, go up one step: more effort, then the stronger model, and only for the part that failed. Long thinking costs tokens too.
-- The highest levels need a reason.
-- Check more thoroughly where a mistake is expensive: security, saves, shared interfaces.
-- If effort or model cannot be set, use the default and say so.
+- Classify by what the worker must infer, even for one line. If a counterexample needs several facts at once, start with at least the middle class. Reserve the strongest class for a specific risk and name it.
+- After a miss, repair missing access, sources or checks first. If the worker misapplied known constraints, switch that decision to a more capable model when permitted. Increase effort for a sound approach that ran out of reasoning time. Retest the original failure and preserve the [repair limit](independent-check.md#two-failed-corrections).
+- Check which models, effort levels and context options the current session permits. If sharing conversation history forces inheritance, use a fresh context with a self-contained assignment when permitted. Set both values explicitly where allowed, even when they match the Director. If a control is unavailable or restricted, state which and why, use the default for that setting only where allowed and set the other where possible. If a required level cannot be met, hold that assignment.
+
+Where a mandatory pre-launch check can inspect the outgoing request and at least one control is selectable, use [check_launch.py](../scripts/check_launch.py) or its equivalent. Pass one JSON object with `plan` from the agreed assignment and `request` from the pending launch, with [these fields](../RECORDS.md#worker-settings). Map native field names without filling missing values. Block on any nonzero exit. Send that same request. Never derive both inputs from the plan. Otherwise check available settings manually and disclose unconfirmed runtime settings.
 
 ## The Game Director's level
 
@@ -61,7 +53,9 @@ The Game Director runs longest and its context is processed again at every step,
 | Task or milestone with an agreed concept | middle | medium |
 | New concept, large rework | middle | high, then one [attack on the rules](concept.md#attack-the-rules) by the strongest class at medium effort |
 
-- A Game Director on the middle class hands single hard decisions to one agent of the strongest class, with the question, the facts and the options, instead of running everything on it.
+- A middle-class Game Director can assign one hard decision to a stronger worker. Supply the question, facts and options. Keep connected routine work with its owner.
 - **Too high:** the strongest class for work whose concept is agreed, the strongest at high effort for a new concept, or any effort above high. **Too low:** the cheapest class for a task with several parts, or low effort for a new concept.
 - **No mismatch:** the middle class with one effort step more or less, and the strongest class at low or medium effort for a new concept or a large rework.
 - In a small blind comparison of concepts, the middle class at high effort and the strongest at medium came out level; more effort on the strongest did not show a gain.
+
+If the Director's level clearly mismatches the task, briefly explain the current and recommended levels and why. Ask once whether to continue and offer a one-sentence restart request. Respect the answer for that scope. If the level is unknown, avoid guessing. State the recommendation and continue, asking only for a new concept or large rework. For small tasks or a suitable level, proceed silently.

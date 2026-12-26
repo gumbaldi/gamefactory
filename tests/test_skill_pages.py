@@ -28,6 +28,11 @@ class SkillPageTests(unittest.TestCase):
                     if anchor and path.suffix == ".md":
                         self.assertIn(anchor, check_docs.anchors(path))
 
+    def test_all_entries_reach_the_same_workflow(self):
+        for page in [*SKILL.parent.glob("*/SKILL.md"), SKILL / "references/roles.md"]:
+            with self.subTest(page=page):
+                self.assertIn(SKILL / "WORKFLOW.md", {path for _, _, path, _ in local_links(page)})
+
     def test_key_pages_are_within_two_links(self):
         near, queue = set(), [SKILL / "SKILL.md"]
         for _ in range(2):
@@ -41,7 +46,7 @@ class SkillPageTests(unittest.TestCase):
     def test_every_guide_belongs_to_a_role_or_to_the_director(self):
         """A guide that no role names is knowledge nobody uses."""
         director = {"roles", "team", "examples", "concept", "concept-template", "documentation",
-                    "knowledge-template", "improve"}
+                    "knowledge-template", "improve", "studio", "acceptance"}
         roles = SKILL / "references/roles.md"
         named = {path for _, _, path, _ in local_links(roles)}
         for page in sorted((SKILL / "references").glob("*.md")):
@@ -73,11 +78,19 @@ class SkillPageTests(unittest.TestCase):
                 self.assertIn("descriptions.md", {path.name for _, _, path, _ in local_links(page) if path})
 
     def test_role_table_and_role_page_match(self):
-        table = {anchor for _, _, path, anchor in local_links(SKILL / "SKILL.md")
-                 if path and path.name == "roles.md" and anchor}
+        studio = SKILL / "references/studio.md"
+        self.assertIn(studio, {path for _, _, path, _ in local_links(SKILL / "SKILL.md")})
+        rows = [line for line in studio.read_text(encoding="utf-8").splitlines()
+                if line.startswith("| [") and "](roles.md#" in line]
+        table = {line.split("](", 1)[0][3:]: line.split("roles.md#", 1)[1].split(")", 1)[0]
+                 for line in rows}
         text = (SKILL / "references/roles.md").read_text(encoding="utf-8")
         sections = text.split("\n## ")[1:]
-        self.assertEqual(len(table), len(sections))
+        titles = {section.splitlines()[0] for section in sections}
+        self.assertEqual(set(table), titles)
+        self.assertEqual(len(rows), len(titles))
+        for title, anchor in table.items():
+            self.assertEqual(anchor, title.lower().replace("/", "").replace(" ", "-"))
         for section in sections:
             with self.subTest(section.splitlines()[0]):
                 self.assertIn("**Always:**", section)

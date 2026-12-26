@@ -54,16 +54,11 @@ A header of three lines helps to pick pages: `type` (what the page is about), `t
 
 ### Hand knowledge to a specialist
 
-The Game Director looks up the task in the index, follows the Affects lines and puts into [the assignment](../SKILL.md#4-assign-specialists):
+For [each assignment](studio.md#4-assign-specialists), start with the decision the specialist must make. Find the affected entry in the project index. Follow the relevant Affects links in both directions. Where these are missing, trace the real producer and consumer in the scene, code, assets or tests. Check accepted decisions, what must survive, topic rules and [quality entries](quality-page.md) including “Fits together”. A local page alone may omit all of these.
 
-- the roles of the task and the full path to [Roles and their pages](roles.md), where the specialist finds the guides for them,
-- one or two sentences on the project and its state,
-- the exact pages or sections,
-- the neighbours that matter for this task, with the reason,
-- the parts of topic pages whose rules apply (style for a visible asset, sound for audio) and the [quality page](independent-check.md#the-level-what-counts-as-good-enough) sections for the areas of the task, because Affects lines do not lead there,
-- where to look further or whom to ask.
+Name exact sections and why they matter. Give one short binding constraint with its source where a wrong guess would be costly. Distinguish an approved decision from a proposal, a current observation and an obsolete example. If an approved target differs from the build, record both and resolve intent before changing it. Preserve the source of truth. Give a generator the facts it cannot look up itself.
 
-Point to a fact instead of copying it into the brief. Do not hand over the whole plan or "read all documents". The specialist reports what was missing and what was superfluous; correct the page, the Affects line or the next brief.
+Check that the worker can reach the sources from its checkout. For a blind review hold this material until the second phase. Fix a bad link or missing dependency at its source when authorized. Add a new page only when [reuse warrants it](#grow-only-when-needed).
 
 ### After a task
 

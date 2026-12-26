@@ -4,7 +4,7 @@ Use this before voices, cutscenes and levels are produced, again after each larg
 
 Writers know the intention, so they read it into the text. A plan can be convincing while the game never says the decisive sentence. Therefore check what the game delivers, not what the documents claim.
 
-**The way of telling belongs to the project.** Cutscenes, dialogue, text, objects in the world, rules of play or almost no words: each can work. Look up in the project file or concept which means this game uses, how much, what players may skip and the intended tone. If nothing is written, name what the game does today, ask the owner once if it matters, and record the answer there. The check does not prefer a style. It asks whether the chosen one delivers the story consistently.
+**The way of telling belongs to the project.** Cutscenes, dialogue, text, objects in the world, rules of play or almost no words: each can work. Look up in the project file or concept which means this game uses, how much, what players may skip and the intended tone. If unclear, state what the game does today and ask once if the choice matters. Record the decision where authorized or return it directly. The check does not prefer a style. It asks whether the chosen one delivers the story consistently.
 
 **Size.** One quest or a short game: steps 1, 3 and 4 on half a page. Whatever the size, new story content and its script still get the [check by someone else](independent-check.md); a short piece makes that reading short, not optional. Hardly any story: check only that the player knows the goal and why it matters. Deliberate mystery and dream logic are fine; then check that players notice the question and know what to do next.
 
@@ -21,7 +21,9 @@ Leave out design documents, internal names and code comments. A line that exists
 
 This is the story case of the [check by someone else](independent-check.md), which also says when a fault sends a piece back and what the handover says.
 
-Give only this list to a reader who does not know the project: a person, or a fresh agent without the plans. If you know the plans, you cannot be that reader. Without a second reader, say so and use step 3 instead. Start with what every player receives, one station at a time, then add what can be missed or skipped. Hand over one station at a time, because a reader with the whole list can read ahead. After each station the reader answers before going on: What do I want now, and why? Who is against me, and why? What do I believe has happened? What confuses me? At the end: tell the story in three sentences.
+Use a fresh reader without the plans. Show only what every player receives, one station at a time, then add optional material. Save a free description at each stop. Clarify unclear goals, obstacles, motives or beliefs without leading the reader before showing the next station. If sequential delivery is impossible, disclose that limit. Without a fresh reader, continue with step 3 and keep the blind check open.
+
+At the end ask for the story in three sentences. Only then reveal the intent.
 
 Compare the answers with the intention. Guesses that are wrong in the same place show a missing sentence. An agent finds gaps cheaply but fills some of them with goodwill and genre knowledge, so a correct retelling by an agent is no proof. Then compare the content that can be missed with the rest: they must not contradict each other, and a discovery fails if an optional object gave it away.
 

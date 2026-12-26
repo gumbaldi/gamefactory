@@ -7,7 +7,7 @@ The quality page says what counts as good enough for one game. Makers read it be
 - Draft it from the user's wish and reference works. For an existing game use its look, its pages and what the user has said.
 - Make one section per area the game has: pictures and textures, 3D objects and movement, HUD (on-screen display) and menus, sound and music, voices, story and dialogue, levels, game rules and feel. Add "Fits together" for what all pieces share.
 - At most eight entries per area. A missed entry is a defect. Number the entries, so that a finding can name one.
-- Each entry can be checked at a place. "Looks good" settles nothing. "Every enemy stands out from the wall behind it at the usual distance" does.
+- Each entry can be checked at a place. For a disputed or costly criterion name a reference that passes and a plausible failure the test would catch. "Looks good" settles nothing. "Every enemy stands out from the wall behind it at the usual distance" does.
 - Say what this game wants, never one look. Blocky is no defect in a block game. Write down what is intended and could be taken for a defect. Such a line only protects a piece: it has no number, and nothing is sent back for not matching it. Where a section is only meant for some pieces, such as game views and not character screens, say which.
 - The look itself stays in the [style guide](style-guide.md). Link it; do not repeat it.
 - Write the page in English ([language rule](documentation.md#language)). Put the question to the user in their language.

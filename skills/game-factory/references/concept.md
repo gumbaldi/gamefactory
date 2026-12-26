@@ -1,6 +1,6 @@
 # From vision to roadmap
 
-Use this when a game project starts or changes its size or direction. It ends in one short document: vision, concept, checked list, risks and roadmap. Copy the [template](concept-template.md). A small change (a fix, one asset, one tuning value) needs none of this.
+Use this when a game project starts or changes its size or direction. Use the [template](concept-template.md) to cover vision, concept, checks, risks and roadmap. Return a read-only proposal directly. Update the existing plan when authorized. A small change (a fix, one asset, one tuning value) needs none of this.
 
 ## Choose the situation
 
@@ -112,7 +112,7 @@ For a new concept or a new core rule, before anything is built on it: give the r
 - a state that cannot be solved or left, or a promise the rules do not keep when the player interferes
 - a number that does not add up, such as time, cost or distance
 
-Close the holes, then decide. It is one short assignment, and cheaper than a prototype of a broken rule.
+A qualified [brief checker](independent-check.md#check-a-description-before-it-is-produced) can do this for the same version after the free description and before seeing the intent. Resolve issues and recheck changed rules before building. Use a different fresh checker for the result.
 
 ## Course check with the user
 

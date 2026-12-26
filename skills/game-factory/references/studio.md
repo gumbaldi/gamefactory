@@ -1,0 +1,93 @@
+# Studio assignments
+
+## 1. Identify the playable moment
+
+A new project, a large rework or a large addition starts with [From vision to roadmap](concept.md): tell the situation apart, then agree on vision, checked concept and roadmap. A small task does not. At each milestone and before expensive series production, let the user try the game in a short [course check](concept.md#course-check-with-the-user).
+
+Use the game's [current sources and settings](documentation.md#use-one-set-of-facts) and normal project process. Verify branch, runtime, mode and tests against the intended game. Clarify ambiguous targets. Keep durable references usable from a fresh clone. Missing profiles need not block work.
+
+Name the player, intended experience, action and scene. Set scope, quality to preserve, device, budget and an observable success criterion. Set [performance budgets](budgets.md) before committing to a style. Test the riskiest design assumption with the cheapest playable experiment that can resolve it.
+
+## 2. Choose the team
+
+Start alone as Game Director. Own priorities and integration. Use [production and testing](production.md) for milestones and releases. Choose disciplines by player impact. Consult relevant [role entries](roles.md) and leave detailed craft reading to the worker unless a decision depends on it.
+
+| Specialist role | When does a separate agent help? |
+|---|---|
+| [Game Design](roles.md#game-design) | A rule, weapon, economy or difficulty needs a testable alternative. |
+| [Level Design](roles.md#level-design) | A unit of play is planned, built or changed: a place, scene, region, round, chapter, era or puzzle, with its layout, placement, triggers, pacing and order of choices. Also when the work is done in data files or scripts. |
+| [Story](roles.md#story) | Characters, story paths or scenes need a dedicated draft. |
+| [Art](roles.md#art) | A visual concept, asset or technical import can be evaluated independently. |
+| [UI/UX](roles.md#uiux) | An interaction needs to work from the first cue through the final action. |
+| [Audio](roles.md#audio) | A sequence of sounds, score, voice sample or mix has a specific listening goal. |
+| [Programming](roles.md#programming) | A technical change has a clear interface and can be tested in isolation. |
+| [IT operations](roles.md#it-operations) | The game offers something over a network: at the concept and before each release. A small project does it as a step, not as an extra agent. |
+| [Testing and Analysis](roles.md#testing-and-analysis) | An independent check, measurement or player study could change the acceptance decision. |
+
+For a unit of play include Level Design for placement, pacing and triggers even in scripts. Programming owns implementation, interfaces and saves. Use [role boundaries](roles.md#role-boundaries) for mixed work. Give each decision one owner. A fixed input needs a reference and check, not another worker.
+
+Keep related edits and their test with one owner. Split only for independently verifiable work or a needed second opinion. A worker can cover several roles. Several workers can cover one role with separate outputs. Skip delegation for minor corrections and role lists. Justify costly duplication. See [staffing examples](examples.md).
+
+## 3. Prepare the specialists and their collaboration
+
+- Before the first launch use [team guidance](team.md) to check capabilities, budget and communication. For each assignment choose [model and effort](team.md#choose-model-and-effort) by decision complexity. Observe slot limits. Give interdependent workers the shared interface, contacts and [communication rules](team.md#rules-for-everyone).
+- Plan separate brief and result checkers for new content. Flag untested capabilities and outstanding human tests or approvals.
+- Use project methods first. Select [tools by role](tools.md) only as needed. For 3D work choose the [reference path](reference-art.md#choose-the-path) and use the [Blender workshop](blender.md) where applicable. Supply the [chosen storage location](documentation.md#put-large-files-in-the-storage-place) for large files and [measure one sample](production.md#long-computations) before slow series work.
+- Point visual specialists to [visual design](visual.md) and targeted fixes to [improvement](improve.md). For independent criticism use game-critic. Resolve paths from available installations or adjacent skills. If optional help is missing, use the relevant role guidance and name the gap. A skill grants no extra permissions.
+
+### Select a technical guide by risk
+
+Use the relevant row when the [role guide](roles.md) needs a more specific method. Outside guides are optional. Check [availability and consent](tools.md#outside-guides) before offering or installing one.
+
+| Need | Read |
+|---|---|
+| New game, prototype, takeover, port, rework or release: vision, concept checklist, risks, roadmap | [From vision to roadmap](concept.md) |
+| Mix, buses, ducking, loudness, adaptive music | [Godot for the mix](tools.md#godot-for-the-mix) and [Audio production](audio-production.md); deeper: `audio-design` [outside guide](tools.md#outside-guides) |
+| Making sound effects or music | [Installed outside tools](tools.md#installed-outside-tools) with [Audio production](audio-production.md) |
+| Hit feedback: shake, hit-stop, flash, knockback | [Visual effects](art.md#visual-effects) (Art) or [Godot simulation, animation and rendering](tools.md#godot-simulation-animation-and-rendering) (Programming); deeper: `game-feel` [outside guide](tools.md#outside-guides) |
+| Shooter weapon: shot model, time to kill, recoil, spread | [Game mechanics](design.md#game-mechanics) and [Encounter design](design.md#encounter-design); deeper: `fps-shooter` [outside guide](tools.md#outside-guides) |
+| Level layout, pacing, gating, empty areas; structure of a space, track, fight area or exploration | [Level design](design.md#level-design); more than a small fix: also the blocks that fit, from the [design library index](design-library/index.md); deeper: `level-design` [outside guide](tools.md#outside-guides) |
+| A design problem, a whole genre or a mix of genres: dragging middle, unlocks, power growth, unspent currency, first minutes, failure, replay; strategy, tower defense or building games: map, hidden information, runaway lead, production, crises, too many decisions; players stuck on puzzles or clues; a past or secret told in a level; rhythm timing and note charts; multiplayer; runs that differ, a reacting story or world, adapting difficulty or offers | [Design library](design-library/index.md): the group that names the problem; for progress over hours also [progression](progression.md), for a genre also the [genre guides](tools.md#game-design) |
+| Enemies, companions, inhabitants or a computer opponent that feel stupid, unfair or annoying | [Explain a pursuit](agents-and-saves.md#explain-a-pursuit); what plays well: the [design library](design-library/index.md#characters-the-game-controls); deeper: `game-ai` [outside guide](tools.md#outside-guides) |
+| Frame time, memory, loading and download budgets; limits per asset; a style that fits them | [Performance budgets and style](budgets.md) |
+| New 3D object, or a change to one: designs, model sheet, fact sheet, modeler, reviewer | [Reference pictures and handover for 3D objects](reference-art.md) |
+| Flat-looking Godot 3D scene | [Light a flat-looking Godot scene](art.md#light-a-flat-looking-godot-scene) |
+| Engine choice and architecture, GDScript, TypeScript, Godot web exports, Three.js and WebGPU | [Choose an engine](engine-choice.md), [Engine programming](engine.md) |
+| Server or web deployment, containers, hardening, security patches, backup and rollback | [Deployment, maintenance and security](operations.md) |
+| Prediction, authoritative state, WebSocket, WebRTC, recovery | [Network and multiplayer](network.md) |
+| Frame pacing, server ticks, shader warm-up, GPU and browser profiling | [Performance and timing analysis](performance.md); deeper on profilers and fixes in Godot, Unity or Unreal: `performance-optimization` [outside guide](tools.md#outside-guides) |
+| Character sculpting, generated models, retargeting, facial rigs, VFX, PBR and shaders | [Characters and surfaces](characters.md) |
+| Voice performance, Qwen3-TTS, adaptive music, spatial mixing, effects and Web Audio | [Audio production](audio-production.md). For casting and reusable voice profiles, have Audio use game-voice-production when available. |
+| Godot, Node and browser tests, evidence of proficiency | [Testing and acceptance](testing.md), [Examine a running game](analysis.md) |
+
+## 4. Assign specialists
+
+Before a batch and on takeover or resume, check inherited roles, settings and evidence against the game. Update only gaps in the current plan. Keep private settings and temporary addresses out of the plan. Use project-relative paths. Only supply an absolute path after verifying it in the worker's environment.
+
+### Prepare the work package
+
+The Director [selects the inputs](documentation.md#hand-knowledge-to-a-specialist). Trace the change through the player action to the later consequence. What could break even if the local test passes? Check that source. Give the worker its location and revision, the decisive fact and any exception. Identify writable inputs separately from consumers to verify.
+
+Use the existing task. Supply only what a fresh worker lacks. Include the relevant method for each risk, dependencies and interfaces, protected behavior, approval limits and a discriminating case. A small task can fit in a sentence and a test.
+
+For a plan that will drive production, the [brief checker](independent-check.md#check-a-description-before-it-is-produced) also challenges missing roles, inputs and downstream effects. Use that review for the whole plan. Avoid a separate reviewer for routine assignments.
+
+### Launch
+
+For a blind check use the [staged messages](independent-check.md#assignment-for-the-checker) alone. Check [context inheritance](independent-check.md#order) first. Hold the background and craft questions for the second message.
+
+For makers and planners adapt the package into a direct message. Omit supplied details.
+
+> You own [decision]. Use [role sections] and [current source and rule]. Follow [permissions, limits, dependencies]. Return [result, revision, evidence, gaps and documentation changes] to [owner]. Check [failure and protected case] through [consumer]. Wait for independent brief clearance before production. Do not recruit.
+
+For runnable corrections include the [exact-change test](../SKILL.md#before-handover) in the message itself. A later owner check does not replace it.
+
+Before **every launch**, including a replacement, compare the actual message with the package for its phase. Can a fresh worker locate the inputs and know which decisions it owns? Check the pending [model and effort](team.md#choose-model-and-effort) separately. After launch compare any reported settings with the request and resolve mismatches before relying on the result. Keep this check in the assignment itself unless a [separate record](../RECORDS.md) helps.
+
+Delegate selected independent tasks when permitted and available. Planning-only assignments are read-only. When working solo, perform the roles sequentially and disclose the limits. Without another checker report “not checked by anyone else” and leave new content unfinished.
+
+### Coordinate
+
+- Agree on units, axes, filenames, events, ownership, and a small sample handoff before parallel production. Follow stricter project rules for branches, separate checkouts, ports, assets, and approvals. Work sequentially when adequate isolation is unavailable. Preserve others' work.
+- Assign exactly one writer to each shared file, scene, export, registry, or protocol. Others supply separate sources or proposals. Start independent tasks together. For a dependency, identify the input that must be stable and test one handoff first. Parallelize only work that can survive an unresolved choice. If an input changes, notify consumers, pause affected work and repeat dependent checks. Work in stages when slots are limited. Wait for required results and use available time for your own integration checks.
+- Verify tools, permissions, versions, and the import path before use. Tools in the role guides are options. Prefer working project workflows. If a capability is missing, deliver a verifiable intermediate result and name the gap. Never invent renders, recordings, or tests. For a new visual direction, evaluate one sample in context and follow project approval rules before producing a series.

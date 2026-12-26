@@ -14,17 +14,17 @@ Build simple shapes directly in code when a few measurements define them. Prefer
 
 ## Steps for an important object
 
-If the user or project already has an approved design, start at step 3.
+Reuse approved inputs. Start at the first missing step and verify that the sheets and brief are current and cleared before modeling.
 
 1. **Designs.** Make two or three different designs, each as a three-quarter view (front and one side visible).
 2. **Choice.** The user chooses one. If the user told you to decide alone, choose, give the reason and record it.
-3. **More views.** Give the chosen picture to the image generator as input. Derive side, front, back and, if needed, top view from it.
+3. **More views.** Check side, front, back and any needed top view. Derive only missing views from the chosen picture.
 4. **Fact sheet.** Fill in the [template](#fact-sheet-template) and the job file.
 5. **Blockout.** Model the main shapes only. Forms that flow into each other in the picture, such as a fender and its headlight brow, belong to one continuous surface. Do not place them against each other as separate pieces.
 6. **Compare and check.** [Compare with the model sheet](blender.md#compare-the-model-with-its-model-sheet) ([compare_views.py](../scripts/compare_views.py)). [Check floating parts and size](blender.md#check-that-all-parts-hold-together) ([check_parts.py](../scripts/check_parts.py)). Fix the blockout first, then [judge the bare surface](blender.md#judge-the-bare-surface).
 7. **Details.** Add secondary shapes, materials and small features. Match the reference's surface finish and state of repair. Where the style calls for wear, place it [where the object gets handled or damaged](blender.md#uvs-baking-and-materials).
 8. **Compare and check again** with both scripts. Inspect the export from the front, side and a rear three-quarter angle. Look along each mounting surface, from above or from the side, to see whether braces and fittings sit flush where intended. A part can touch the body and still stick out on the wrong side. Check the measured size even when the object fills the frame.
-9. **In the game.** Take pictures from the player's camera at the closest and the usual viewing distance. Check the file with [check_budget.py](../scripts/check_budget.py), and [the heaviest scene and first appearance](budgets.md#carry-the-budget-into-the-work).
+9. **Check the export.** Check the file with [check_budget.py](../scripts/check_budget.py). For a standalone preview inspect renders at target scale and leave game placement and runtime checks open. For integration take pictures from the player's camera at the closest and usual viewing distances and check [the heaviest scene and first appearance](budgets.md#carry-the-budget-into-the-work).
 10. **Review**, as described under [Handover](#handover).
 
 **Stop rule.** A round is one correction of the detailed model followed by new pictures and numbers. Blockout tries do not count; repairs for a failed check or a fault seen in the game do. After five rounds, or when a round brings no visible gain, go back to the blockout or ask the user. The overlap number judges proportions in the blockout. Later it hardly moves, even when the model gets clearly better or worse, so the pictures decide. A severe fault or a finding [below the level](independent-check.md#below-the-level) that survives [two corrections](independent-check.md#two-failed-corrections) goes to the user before that.
@@ -37,7 +37,7 @@ If the game's `.gamefactory/settings.md` names a source, use that one when it is
 2. Another installed agent or program that the user has agreed to use.
 3. Pictures from the user.
 
-If the task asks only for pictures, stop after the views. Before an order at an outside service, check its scope, which data you hand over and what it costs. If the status of an order is unclear, look it up by its order ID before you order again, or you may pay twice. Ask for consent before you use another subscription or paid service. When another agent only passes a finished prompt to an image generator, give it no further tasks. Set its cheapest suitable model and low effort explicitly. Do not rely on its defaults. Model names change, so pick from the installed version: the cheapest model that can call the image tool.
+If the task asks only for pictures, stop after the views. Before an order at an outside service, check its scope, which data you hand over and what it costs. If the status of an order is unclear, look it up by its order ID before you order again, or you may pay twice. Ask for consent before you use another subscription or paid service. When another agent only passes a finished prompt to an image generator, give it no further tasks. Request the cheapest suitable model at low effort under the [available controls](team.md#choose-model-and-effort). Model names change, so pick from the installed version: the cheapest model that can call the image tool.
 
 To let another agent or program make a picture:
 
@@ -74,11 +74,11 @@ The modeler reports a conflict. The modeler does not average the two versions.
 
 ## Handover
 
-The artist and the modeler are separate assignments.
+Separate design from modeling. Reuse an approved design without a new art assignment.
 
 - **The modeler receives** the chosen three-quarter view, the model sheet, the fact sheet, the job file, the export target and the paths to write. The modeler must look at the pictures, not only read the text.
 - **The modeler returns, each round,** comparison pictures, the numbers from both scripts and the open conflicts.
-- **The reviewer** did not build the model. This look is required for every new object players see, and matters most for an important one: a model can pass every script and still show holes, ragged seams and loose-looking parts. The reviewer first looks at the in-game pictures alone and says what they see, then at the chosen view, the sheet and the fact sheet, last at the quality page, and names each deviation by its visible place, such as "rear wheel arch, left side: flat instead of round". When a build fails, write these places and the construction method to use into the next assignment before you choose a stronger model.
+- **The reviewer** did not build the model. This look is required for every new object players see, and matters most for an important one: a model can pass every script and still show holes, ragged seams and loose-looking parts. The reviewer first looks only at the in-game pictures or standalone export views and says what they see, then at the chosen view, the sheet and the fact sheet, last at the quality page, and names each deviation by its visible place, such as "rear wheel arch, left side: flat instead of round". When a build fails, write these places and the construction method to use into the next assignment before you choose a stronger model.
 
 This is the 3D case of the [check by someone else](independent-check.md), which says when a piece goes back, what the handover says and what applies with only one agent.
 

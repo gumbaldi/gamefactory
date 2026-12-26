@@ -1,0 +1,29 @@
+# Choose the work by its effect
+
+Stop at the requested deliverable. Use the existing plan or a few lines in context. The [local helper](RECORDS.md) is optional. No extra file or worker for bookkeeping.
+
+| Route | Steps in order |
+|---|---|
+| plan | scope proposal |
+| change | scope implement test handover |
+| asset | scope quality brief brief-review produce test result-review handover |
+| content | scope quality brief brief-review produce integrate test result-review handover |
+| review | scope access criteria observations verdict report |
+| partial | scope limitation criteria observations verdict report |
+| line | scope authorization script script-review render listen handover |
+| cast | scope authorization trials audition qualify handover |
+| assignment | scope prepare launch verify |
+
+**Content** includes new scenes, behavior and rules even in code. **Change** covers technical work and small corrections preserving meaning. **Asset** stops at the tested standalone piece or preview. A plan ends at the proposal. When production is authorized, use the applicable route and reuse checks only for matching input versions and scope. For a new core rule [challenge it](references/concept.md#attack-the-rules) before building.
+
+Name owner, inputs, limits, acceptance test and protected properties. Check [worker settings](references/team.md#choose-model-and-effort) at launch and production briefs before use. Approve a sample before a series. Link mixed work under one owner. Test the combined scene in play. Leave failed or unavailable checks open.
+
+## Handoff and recovery
+
+At a milestone, interruption or owner change, update the existing project task or return these details directly for read-only work:
+
+- Goal, accepted decisions, current build and local changes, sources and dependent packages.
+- Completed work, who checked which version, how, evidence locations and gaps.
+- Open findings, attempts made, blockers, responsible role and next permitted action.
+
+On takeover or after a summary, find open work and compare the actual checkout, instructions and inputs with the handoff. Recheck roles and source access. Reopen the earliest affected step and repeat dependent checks, including completed consumers. Keep unrelated evidence. Resolve outstanding launches or orders before repeating them.

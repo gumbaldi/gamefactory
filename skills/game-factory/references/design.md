@@ -22,7 +22,7 @@ Check large areas for emptiness. A decision is a moment that changes what the pl
 
 ### Scenes along a route
 
-When people talk, call or act while the player walks on, calculate before building: the length of the route divided by the real speed, at a walk and at a sprint, against the summed length of all lines and pauses on it. Do it for every route to the goal, the shortest first. If it does not fit, shorten or move lines, lengthen the stay with something to do, or make lines optional; do not let the player wait for a queue of lines.
+For speech or events during travel, measure the usable window from cue to cutoff on each route, including fast rides and skips. On foot calculate before building: the length of the route divided by the real speed, at a walk and at a sprint, against the summed length of all lines and pauses on it. Do it for every route to the goal, the shortest first. If it does not fit, shorten or move lines, lengthen the stay with something to do, or make lines optional; do not let the player wait for a queue of lines.
 
 Then go through it as a player: every necessary line and sign is noticed while running, none starts in a fight, each speaker is visible or clearly heard from somewhere, and whatever is needed later has been seen before. Try skipping, turning back and dying in between.
 

@@ -25,6 +25,14 @@ flowchart TD
 
 [game-critic](skills/game-critic/SKILL.md) only judges. [game-factory](skills/game-factory/SKILL.md) leads the work as "Game Director". [game-voice-production](skills/game-voice-production/SKILL.md) designs voices and speaks new lines.
 
+## Keeping track of work
+
+Keep the three folders together. The [Game Director](skills/game-factory/SKILL.md) selects the roles, sources, protected decisions and tests for each [work package](skills/game-factory/references/studio.md#prepare-the-work-package). One worker can cover several disciplines. A new scene written in code needs the same review as other new scenes. A typo needs a correction and a test.
+
+At a milestone use the [handoff](skills/game-factory/WORKFLOW.md#handoff-and-recovery) in the game's existing task plan. For read-only work return it directly. The optional [local recorder](skills/game-factory/RECORDS.md) uses Python 3 to compare submitted steps, reviewer IDs and version labels. It cannot verify the evidence or intercept actions. A launcher with a mandatory check can [reject a settings mismatch](skills/game-factory/references/team.md#choose-model-and-effort) before sending a request.
+
+See [how the handoffs work and how to compare revisions](docs/architecture.md) for the risks and test protocol.
+
 ## I want to ...
 
 Calls for Claude Code. In Codex, write `$` instead of `/`.

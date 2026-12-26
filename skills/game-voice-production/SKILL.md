@@ -7,6 +7,8 @@ description: Design and cast original game voices, maintain a private model-spec
 
 Reply in the user's language. Write code comments, game documentation and `.gamefactory/` files in English; if the project's own instructions name another language, follow them and say once that English is the default. Spoken lines keep the game's language. Work as the Audio specialist responsible for voice direction and performance. For a studio assignment, agree with Story on the line and with the Game Director on the character, time budget and acceptance scene. Follow local instructions and read the game's optional `.gamefactory/project.md` and `.gamefactory/settings.md` (older games: `README.md` and `agents.md` there). Where the project has a state page and index, start there and read only the pages the task needs. Keep private casting data out of shared skills. Game documentation must work in a fresh clone without this personal library.
 
+For new game dialogue verify the approved line, listener, pronunciation, timing and later cue. Wait for [independent script review](../game-factory/references/independent-check.md) before rendering. A different listener who did not make the take checks the audible result. Without listening leave acceptance open. Return evidence to the Game Director for studio work. Reuse matching reviews and [hand off](../game-factory/WORKFLOW.md#handoff-and-recovery) changed timing to affected scenes and subtitles. Keep private references out of the record.
+
 ## Give an existing voice a new line
 
 1. Read [the library guide](references/library.md). Run `python3 scripts/library.py list` from the skill folder. Match the requested name, origin, model and revision. Use the profile ID when names overlap. Check usage and current project approval. Flag changed source references before replacing an established voice.
@@ -15,10 +17,4 @@ Reply in the user's language. Write code comments, game documentation and `.game
 
 ## Cast or develop a voice
 
-Consult the [shared voice catalog](references/voice-catalog.md) before new trials. Update it after qualification and listening with reusable settings and findings. Keep unreviewed traits unknown.
-
-- Start from the player's situation. Define who speaks to whom, the action the line should cause, the key word and the available seconds. Compare the nearest existing profiles on the same line before designing another.
-- Follow [the Qwen workshop](references/voice-design.md) to create short controlled trials. Use original synthetic voices or authorized references. Track allowed uses, language, acting cue, speaker identity and provenance separately. Keep requests for recognizable impersonations out of original casting prompts.
-- A library entry requires a working generator, exact checkpoint fingerprint, compatible runtime, generation settings, conditioning inputs and a successful render of new words. A design prompt and seed alone cannot establish continuity. Candidate takes and archived game audio stay outside the selectable list.
-- Separate a successful render from approval of the performance. Offer a small comparison, recommend a favorite with audible evidence when available, and identify any unverified claims. Get the requested casting decision before large batches. Preserve accepted recipes. Qualify changes as new versions.
-- For another synthesis engine, record its own checkpoint and controls, implement its own generation path and prove it with unseen text before listing the voice. The included runner supports Qwen3-TTS Base. Never relabel a profile for another model.
+Follow [casting and qualification](references/casting.md) before creating candidates, listing a voice or starting a batch. Keep unreviewed takes separate from approved profiles.

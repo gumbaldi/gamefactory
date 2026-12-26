@@ -2,7 +2,7 @@
 
 ## A short sorting game
 
-The last free slot should force a deliberate choice. The Game Director builds a small rules prototype alone and tests whether saving that slot is worthwhile. Someone who did not build it then [checks the new prototype](independent-check.md): here a UI/UX agent. If the first misplaced item remains puzzling, the Game Director corrects it and the same agent checks the corrected piece. An unaided first playthrough with people remains a separate check.
+The last free slot should force a choice. An independent brief checker describes the proposed rule freely, [plays a paper round](concept.md#attack-the-rules) and checks the brief against the intent and agreed quality. After clearance the Game Director builds the prototype alone and tests whether saving that slot is worthwhile. A fresh UI/UX checker [checks the result](independent-check.md). If the first misplaced item remains puzzling, correct and retest it. Unaided play with people remains a separate check.
 
 ## Several agents in the same Art role
 
@@ -20,12 +20,16 @@ The three modelers work independently using the same role guide and placeholder 
 
 ## A walk through town with a phone call
 
-The package says: a phone rings at the door, a brother explains the bet while the player walks to the pier, a guard waves them in, and all of it survives saving. It is written in a data file and two scripts, so it looks like programming.
+The scene plan, including the route and call, has independent clearance. The package says: a phone rings at the door, a brother explains the bet while the player walks to the pier, a guard waves them in, and all of it survives saving. It is written in a data file and two scripts, so it looks like programming.
 
 | Agent | Roles | Owned area | Acceptance criteria |
 |---|---|---|---|
 | town_walk | Level Design and Programming | Scene data, triggers, their tests | The call fits the shortest route at a sprint; the guard is seen before he speaks; loading in the middle repeats nothing |
 | check_walk | Testing and Analysis, for a piece of Level Design | Read-only | Walks both routes without the plan, then compares |
+
+The Director supplies the approved call and its later payoff, the actual clip lengths, the movement settings and the save format, each with a revision and location. The worker uses [scenes along a route](design.md#scenes-along-a-route) to compare the shortest sprint with the sum of clips and pauses, then [resumes a save](engineering.md#saves-and-persistence) during the call. If the call runs long, ask Story which lines can move without losing the payoff. A new recording reopens timing and subtitle checks.
+
+The checker sees only the playable route first. After the free response, supply the call, the expected payoff, route and save requirements and the applicable quality entries.
 
 A second builder would touch the same files, so one agent takes both roles. For a whole district, Level Design would deliver a blockout with trigger places first and Programming the logic behind them.
 

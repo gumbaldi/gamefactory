@@ -30,6 +30,10 @@ Then someone else [checks the description](independent-check.md#check-a-descript
 
 ## Add for its kind
 
+### Rule or scripted behavior
+
+Give the starting state, player input or trigger, visible response and what persists. Trace the effect into the next decision. Include one case where the effect must not fire, such as a repeated input after loading. See the [locked door](feature-rules.md#example-f01-a-locked-door) and [behavior tests](testing.md).
+
 ### Picture or comic
 
 - the exact moment, not a course of events

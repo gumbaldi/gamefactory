@@ -6,6 +6,10 @@ Start with the exact scene, duration window, player decision and competing sound
 
 Which speech tool: [free tools](free-tools.md#speech). For a casting or dialogue assignment, use game-voice-production when available. Identify the generator and profile before recording. Verify a new line with the exact checkpoint, reference inputs and settings. Give Story the text and pronunciation decisions, and the Game Director a playable comparison with profile IDs and any listening checks still open. Keep personal library paths out of game documentation.
 
+**One line with an approved voice.** Reuse the authorized profile and settings. Check the [script and line](../WORKFLOW.md) on their actual revisions. Get independent script clearance before recording, then a different listener for identity, words, delivery and timing. Keep untested mix or runtime claims open. Reopen casting only if the voice decision changes.
+
+**Casting and system checks.** Use the relevant steps for a new profile, changed generator or runtime system.
+
 1. Create a voice sheet per character. Record desired age impression, register, texture, accent, rhythm, default energy, emotional range, articulation and contrasts with the rest of the cast. Use an original voice or an authorized reference. Record provenance, approved uses and any transfer restrictions. Never treat a public recording as permission.
 2. Direct an action toward a listener. For example, “warn your partner across a noisy room before the gate shuts” gives a playable intention. Mark the stressed word, breath, pace, intended final syllable and time window. Distinguish intensity from playback gain. Compare equal-loudness takes and listen for a natural finish.
 3. Check installed model, language, dependency revision, available memory and expected latency. With [VoiceDesign](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign), use the local workflow for an original short voice sample. Change one aspect of the direction per variation. Choose a clean approved reference only after hearing contrasting lines. Avoid a full batch until the anchor is accepted.

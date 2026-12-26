@@ -28,7 +28,7 @@ Connect material, distance, and gameplay meaning. Layer original recordings or s
 
 ## Voice direction
 
-Turn dialogue IDs into a recording list with situation, relationship, intent, pronunciation, time window, and the next line. Use a table and a synchronized visual reference. Request a short reference take and a focused variation for each character. Compare at matched levels in the scene mix. Deliver the selected takes, reasons, and specific pickup notes.
+Turn dialogue IDs into a recording list with situation, relationship, intent, pronunciation, time window, and the next line. Use a table and a synchronized visual reference. For casting request a reference take and focused variation per character. For an approved voice use the [single-line procedure](audio-production.md#voice-direction-and-qwen3-tts). Compare at matched levels in the scene mix. Deliver the selected takes, reasons, and specific pickup notes.
 
 ## Voice acting
 
