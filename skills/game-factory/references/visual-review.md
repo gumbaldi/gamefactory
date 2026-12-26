@@ -12,4 +12,8 @@ Open an approved reference and the matching in-game view. Compare at the same ta
 | Where does implementation diverge? | Place the design and capture side by side. Compare spacing, cropping, contrast, layers and obscured actions. Distinguish necessary aspect ratio adaptations from defects. |
 | Are variants redundant? | Trace similar assets to the components using them. Check when they load, how they scale and which states they represent before merging them. |
 
+Check whether a limit can be met by making the important part harder to recognize. For held objects, compare subject, hands and sleeves separately in matched views. Inspect silhouette, apparent size, lower-edge crop and perspective through use at play speed. Test recognition without the name, then restore the normal interface. Keep visible hands where they support the design or communicate an action. If the standard remains uncertain, [compare framing](design-checks.md#when-another-game-helps) without importing a universal size or pose.
+
+For world text, props and equipment [inspect each use](acceptance.md#inspect-each-use). Include the entire action at speed and compare its cues with what actually happens.
+
 A generic-looking interface alone does not establish a usability defect. Describe the specific confusion. For instance, a new border might resemble the established selection marker and make two options appear active. After correction, check that the real focus indicator still stands out.

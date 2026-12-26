@@ -14,7 +14,7 @@ The quality page says what counts as good enough for one game. Makers read it be
 
 ## Template
 
-Copy into the game repository as `.gamefactory/quality.md`. Delete the areas the game does not have and replace the text in square brackets.
+Use the existing tracked quality page or the game’s [shared project documentation](documentation.md#verify-a-shared-handoff). Delete the areas the game does not have and replace the text in square brackets.
 
 ```markdown
 # What counts as good enough in [Game]

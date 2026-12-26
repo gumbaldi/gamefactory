@@ -13,14 +13,14 @@ Talk with the user in their language. Write what a game gets for its makers in E
 
 ## Keep Gamefactory files in one folder
 
-Everything the Gamefactory skills write for themselves or may need again goes into `.gamefactory/` of the project: vision, concept and roadmap, state page, index and pages, style guide, quality page, check notes, observations, decisions, experience, review reports and benchmark records. Put nothing of this loose in the root or other folders. The test: someone who works without the skills ignores this folder and misses nothing.
+Keep skill-specific profiles, local notes and optional work records in the game’s `.gamefactory/`. Keep [shared work needed for a fresh checkout](#verify-a-shared-handoff) in the game’s maintained, versioned locations. Use versioned pages under `.gamefactory/` only where the project uses them for shared work.
 
 So what the project needs without them stays outside, in its usual place: code, assets and their sources, asset rights and credits, player instructions, the operations page and the rules for all contributors. If the project already keeps a document, such as a concept or a documentation index, link it and keep using it; do not move or copy it.
 
 ## Use one set of facts
 
 1. Read the game's local instructions and existing documentation index. Open `.gamefactory/project.md` and `.gamefactory/settings.md` when present (older games: `README.md` and `agents.md` in the same folder). Then read the [state page and index](#find-what-the-task-needs), and follow only the links the task needs. If an old profile conflicts with the active code, report the discrepancy. Confirm intended behavior from accepted requirements before changing anything.
-2. Keep both files short. `project.md` is the technical map: responsible modules, sources and checks. `settings.md` holds choices for the skills only, such as the languages of the game's text, the image source, where pictures are stored, or [which model and effort](team.md#choose-model-and-effort) each kind of task gets. The user's words and the game's own instructions outrank it. Write no credentials or personal paths into it. For a new project with an authorized documentation task, create missing profiles only when they help. Where a maintained page already answers a question, link to it. Do not copy issue queues, decisions, test histories or installation catalogs into profiles. [Vision, concept and roadmap](concept.md), with the decisions and the later list, stay where the game keeps its plans, otherwise in `.gamefactory/`. Profile and index link to them.
+2. Keep both files short. `project.md` is the technical map: responsible modules, sources and checks. `settings.md` holds choices for the skills only, such as the languages of the game's text, the image source, where pictures are stored, or [which model and effort](team.md#choose-model-and-effort) each kind of task gets. The user's words and the game's own instructions outrank it. Write no credentials or personal paths into it. For a new project with an authorized documentation task, create missing profiles only when they help. Where a maintained page already answers a question, link to it. Do not copy issue queues, decisions, test histories or installation catalogs into profiles. [Vision, concept and roadmap](concept.md), with the decisions and the later list, stay where the game keeps its plans, otherwise in a tracked project plan. Profile and index link to them.
 3. Choose one writer for each shared page. The agent making a change supplies its evidence and suggested documentation. A relevant specialist checks technical claims, the Game Director checks the player-facing explanation and closes any unresolved decisions. Use [the team rules](team.md) for additional work. Keep ordinary coordination messages ephemeral.
 
 ### Check specialist knowledge
@@ -44,7 +44,7 @@ The user can choose one storage place for everything large, often on another dri
 
 ## Find what the task needs
 
-Knowledge lives in plain Markdown pages in the game repository. Keep the folders, names and documents the project has: link them, do not rewrite them. Without a form of its own, use [`.gamefactory/`](#keep-gamefactory-files-in-one-folder) and the [page templates](knowledge-template.md). There are three layers:
+Knowledge lives in plain Markdown pages in the game repository. Keep the folders, names and documents the project has: link them, do not rewrite them. Without a form of its own, use a tracked documentation folder and the [page templates](knowledge-template.md). There are three layers:
 
 1. **State page** (`state.md`): what the game is, where it stands, what is next, what is blocked. At most about 300 words. Replace old text; never append.
 2. **Index** (`index.md`): one line per page with what it holds and when to read it. An index or README that already does this stays the index.
@@ -105,6 +105,17 @@ The game's `AGENTS.md` (or the instruction file it already uses) stays the only 
 > Only if a Gamefactory skill (`game-*`) is active: project details and settings for it are in `.gamefactory/`. Otherwise do not read that folder.
 
 For a template of the rules in that file, a worked feature example and checks as small skills, see [Keep features and design across sessions](feature-rules.md).
+
+## Verify a shared handoff
+
+For a project continued across checkouts, keep the current plan, decisions, tasks, [pending commitments and closure records](../QUEUE.md), and reproducible acceptance evidence in the game's versioned project locations. Use its existing structure. A short tracked status points to the current milestone, next eligible task, dependencies, blockers and last reconciled review. Replace outdated entries. Move finished plans and tasks to the project's history at acceptance, keeping stable references. Avoid copying details into the overview.
+
+Keep machine settings, private review decisions, personal notes, transient worker addresses, caches and temporary recordings out of shared records. Carry the approved consequence of a private decision into the canonical requirement when authorized. Never rely on ignored files for resumption.
+
+1. Compare the active plan, queue and source changes with the actual branch. Account for files that are modified, untracked, ignored or only present in another checkout. Resolve conflicting instructions against the latest authorized decision.
+2. Include related sources and records together when permitted. Commit and push only under the project's and user's authority. Verify the intended remote branch and commit before reporting availability elsewhere. If unpublished or inaccessible, name what remains local.
+3. Check required paths in that commit, including the decisive plan sections, pending IDs, new closures, tests and referenced evidence. [check_handoff.py](../scripts/check_handoff.py) compares selected regular files with a local Git revision, for example `python3 path/to/check_handoff.py HEAD docs/state.md docs/plan.md`. It cannot find omitted paths, check the remote or judge meaning. Inspect linked inputs separately.
+4. At a handoff to another checkout, verify from the delivered revision without chat, private notes or generated caches. Can the next owner identify the goal, constraints, next permitted action and open checks? Run the scoped query and a representative test there when feasible. Report any remaining gap.
 
 ## Keep project profiles portable
 

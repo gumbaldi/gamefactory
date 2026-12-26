@@ -5,6 +5,7 @@ Three skills that let an AI (artificial intelligence) coding agent make, improve
 **The problem:** an agent can write code that runs, while the game still plays, looks or sounds wrong.
 
 - **Checked in the game.** The agent is told to test changes the way a player meets them.
+- **Playable previews.** Before sharing a build the Game Director [compares planned content, actual uses and individual reviews](skills/game-factory/references/acceptance.md#verify-playable-coverage), including reused elements. The [optional checker](skills/game-factory/RECORDS.md#playable-coverage) flags gaps in supplied records.
 - **Checked or unchecked.** "Checked" means that someone who did not make a new picture, text or menu has looked at it, and the handover says who and how. Small corrections the lead checks itself and says so. Everything else is called "unchecked", so you know what still needs your eyes or ears.
 - **Described before made.** Before a picture, sound or voice is generated or ordered, the agent [writes down what it must be](skills/game-factory/references/descriptions.md), and someone else checks that text for sense.
 - **Good enough for this game.** Before new content the agent writes a short page that says what counts as good enough, and you confirm it once. A piece below that level goes back to be corrected before you see it. After two failed corrections the agent asks you. What stays open is named at the piece.
@@ -28,6 +29,10 @@ flowchart TD
 ## Keeping track of work
 
 Keep the three folders together. The [Game Director](skills/game-factory/SKILL.md) selects the roles, sources, protected decisions and tests for each [work package](skills/game-factory/references/studio.md#prepare-the-work-package). One worker can cover several disciplines. A new scene written in code needs the same review as other new scenes. A typo needs a correction and a test.
+
+Keep decisions, [tasks, outstanding checks and findings](skills/game-factory/QUEUE.md) in the game’s existing versioned records. A short scoped query keeps archived details out of routine work. If the game has no tracker, the optional queue helper supports assignments, retests and automatic archiving after acceptance. [Check the shared revision](skills/game-factory/references/documentation.md#verify-a-shared-handoff) before another checkout takes over.
+
+For a new core interaction [test what could slip through](skills/game-factory/references/design-checks.md#look-for-blind-spots). Compare a real outcome and a near miss. Use genre examples only where they help identify missing player needs. Preserve original choices that work.
 
 At a milestone use the [handoff](skills/game-factory/WORKFLOW.md#handoff-and-recovery) in the game's existing task plan. For read-only work return it directly. The optional [local recorder](skills/game-factory/RECORDS.md) uses Python 3 to compare submitted steps, reviewer IDs and version labels. It cannot verify the evidence or intercept actions. A launcher with a mandatory check can [reject a settings mismatch](skills/game-factory/references/team.md#choose-model-and-effort) before sending a request.
 

@@ -70,6 +70,8 @@ The Director [selects the inputs](documentation.md#hand-knowledge-to-a-specialis
 
 Use the existing task. Supply only what a fresh worker lacks. Include the relevant method for each risk, dependencies and interfaces, protected behavior, approval limits and a discriminating case. A small task can fit in a sentence and a test.
 
+For a central interaction pass along the [possible blind spot](design-checks.md#look-for-blind-spots), known evidence and what makes this game distinctive. Ask the maker how a technically correct result could still fail the player. Keep findings and references out of a blind first impression.
+
 For a plan that will drive production, the [brief checker](independent-check.md#check-a-description-before-it-is-produced) also challenges missing roles, inputs and downstream effects. Use that review for the whole plan. Avoid a separate reviewer for routine assignments.
 
 ### Launch
@@ -81,6 +83,8 @@ For makers and planners adapt the package into a direct message. Omit supplied d
 > You own [decision]. Use [role sections] and [current source and rule]. Follow [permissions, limits, dependencies]. Return [result, revision, evidence, gaps and documentation changes] to [owner]. Check [failure and protected case] through [consumer]. Wait for independent brief clearance before production. Do not recruit.
 
 For runnable corrections include the [exact-change test](../SKILL.md#before-handover) in the message itself. A later owner check does not replace it.
+
+Before launch, [track the expected return](../QUEUE.md#when-attention-shifts) on the existing work item. After a return verify its result and consumers before closure.
 
 Before **every launch**, including a replacement, compare the actual message with the package for its phase. Can a fresh worker locate the inputs and know which decisions it owns? Check the pending [model and effort](team.md#choose-model-and-effort) separately. After launch compare any reported settings with the request and resolve mismatches before relying on the result. Keep this check in the assignment itself unless a [separate record](../RECORDS.md) helps.
 

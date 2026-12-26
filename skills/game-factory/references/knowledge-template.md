@@ -2,7 +2,7 @@
 
 Use these only where the project has no form of its own; [the documentation rules](documentation.md#find-what-the-task-needs) say when. Write in English ([language rule](documentation.md#language)). Delete sections that do not apply and the text in angle brackets.
 
-## State page: `.gamefactory/state.md`
+## State page in the tracked project documentation
 
 ```markdown
 ---
@@ -18,11 +18,12 @@ description: Read first, to know where the project stands.
 - Now: <milestone, what already runs>
 - Next: <one to three steps>
 - Blocked: <what, waiting for whom> (or "nothing")
+- Findings: <link to the active list, last reconciled review and next check>
 
 More: [index](<path of the index>) · [concept, roadmap, decisions, later list](<path of the concept>)
 ```
 
-## Index: `.gamefactory/index.md`
+## Index in the same folder
 
 ```markdown
 # Pages

@@ -7,7 +7,7 @@ Use this to review or improve a game that already exists. Work alone for focused
 - For requests such as “check this,” “what could be better?” or a review only, provide findings without changing project files. Use an isolated copy for imports, builds or saves that write files, or stick to read-only analysis.
 - For requests to improve, optimize or implement a change, respect explicit limits on areas, work packages and counts. If different player goals would change the solution, [clarify the direction](concept.md#clarify-the-direction) first. Make and test the relevant changes. For open-ended optimization within the agreed goal, first resolve one well-supported bottleneck end to end.
 - For a large rework, first agree on vision, concept and roadmap with [From vision to roadmap](concept.md).
-- For focused work, examine the affected gameplay sequence directly. For a broad review, follow the loop from entry through the first important decision to success, failure and retry.
+- For focused work, examine the affected gameplay sequence directly. For a broad review, start with the loop from entry through the first important decision to success, failure and retry. For a complete review or playable handoff [account for every use in scope](acceptance.md#verify-playable-coverage). Label partial reviews with the actual boundary.
 
 ## Work from a review
 

@@ -2,7 +2,7 @@
 
 Whoever made a piece knows what it is meant to show and reads that into it. So a picture, scene or rule can look right to its maker and still make no sense to a player, or be clearly weaker than this game needs. This page says who else looks at it, when, against what, and what the user is told.
 
-A **piece** is one thing you can judge by itself, such as a picture, a menu, a scene, a line of dialogue, a level or a rule.
+A **piece** is one thing you can judge by itself, such as a picture, a menu, a scene, a line of dialogue, a level or a rule. The Game Director [checks coverage](acceptance.md#verify-playable-coverage) beyond the pieces supplied. A scene verdict cannot clear its contents or their other placements.
 
 ## Who and when
 
@@ -26,9 +26,9 @@ Each game has a short **quality page**. It says what counts as good enough for t
 
 - **Who:** the Game Director drafts it from the user's wish and reference works. The user confirms it once, and again when the style changes. Ask it together with the other questions about direction, not piece by piece.
 - **New game:** draft it before the first content.
-- **Existing game without the page:** draft it before the next new content, from the look and the statements that exist. A small correction needs no page and no question. Only reopen earlier work when a changed input affects it.
+- **Existing game without the page:** draft it before the next new content, from the look and the statements that exist. A small correction needs no page and no question. Reuse earlier evidence only for matching requirements, versions and uses. A new quality target counts as a changed input.
 - **No answer yet:** use the draft for permitted checks and reversible work that holds across the open choices. Mark the level **unconfirmed**. Keep work that depends on an [open direction](concept.md#show-the-direction) on hold.
-- **Where:** `.gamefactory/quality.md`, or where the game keeps such pages. Link it from `.gamefactory/project.md`, the page that points to the project's sources; create that page if it is missing. Makers and checkers get the sections of their areas, not the whole page.
+- **Where:** Use the game’s [tracked project documentation](documentation.md#verify-a-shared-handoff) and link the quality criteria from the existing project index. Makers and checkers get the sections of their areas, not the whole page.
 
 ## How closely: three efforts
 
@@ -62,7 +62,7 @@ Distinguish three claims. **Independent** means the checker did not make the wor
 
 ### Test the premise
 
-Would this serve the player even if the brief were followed exactly? Trace one likely failure through the source and its consequence. Use the matching [role sections](roles.md#testing-and-analysis) after the free response. Choose checks that can disprove the claim:
+Would this serve the player even if the brief were followed exactly? After the free response, look for [untested assumptions](design-checks.md#look-for-blind-spots) and [evidence of the outcome](testing.md#verify-an-action). Trace one likely failure through the source and its consequence. Use the matching [role sections](roles.md#testing-and-analysis) after the free response. Choose checks that can disprove the claim:
 
 - Story or dialogue: for a secret or payoff, trace who witnessed what, when each person could know it and what remains after a skip. Check the later payoff after a local edit.
 - Scene or rule: try the shortest route, an alternative, an interruption and an older save where relevant. Recompute the time available using actual movement and recorded durations.
@@ -75,7 +75,7 @@ A wrong [description](descriptions.md) is cheaper to mend than what was made fro
 
 > Describe any conflict with the script, the quality page or another instruction. Can this happen here and now? For visual work check the space, people, hands and objects and the main point of attention. For scripted behavior trace the input, state change and later effect. Try a case that should behave differently. Quote the source of each fault.
 
-For a package plan trace the player action to its later effect. Flag missing disciplines, unavailable inputs, unprotected decisions or an acceptance test that a broken result could pass. Require the missing source or decision before dependent work.
+For a package plan [compare the required set with assigned work](acceptance.md#plan-the-coverage) and trace the player action to its later effect. Flag missing disciplines, unavailable inputs, unprotected decisions or an acceptance test that a broken result could pass. Require the missing source or decision before dependent work.
 
 A fault found by these questions sends the description back before anything is produced, like a severe fault. A wish for other wording or more detail is taste. A correction replaces the old wording; check the corrected text again. A series is checked once: its shared part with all the differences.
 
@@ -102,7 +102,7 @@ A piece is **below the level** when it misses an entry of the quality page. The 
 
 Without both it is taste: note it, and it does not hold the piece back.
 
-How small the miss looks does not matter. Neither does it matter that the piece is called a sample or a placeholder. Whatever the user is asked to judge is held to the level, or the exception stands next to the question, such as "The face is a placeholder; please judge only the size."
+How small the miss looks does not matter. Neither does it matter that the piece is called a sample or a placeholder. An agreed provisional property goes next to the question, such as "The face is a placeholder. Please judge only the size." This changes the criterion for that property. Every accessible use still needs [inspection](acceptance.md#verify-playable-coverage).
 
 For example, the page says "P1: drawn edges are crisp". A wall texture is soft, so it goes back without asking the user. In a game whose page asks for soft, painted surfaces, the same softness passes.
 
@@ -112,7 +112,7 @@ A severe fault and a finding below the level go back and are fixed **before the 
 
 - Skip only a finding about something that is demonstrably not in the piece, and still show it to the user as open, with the reason in half a sentence.
 - A correction that needs new reference pictures, paid services or a larger scope goes to the user at once.
-- If fixing is impossible, for example because a usage limit is reached, show the piece and name the fault with it.
+- If fixing is impossible, report the fault and the blocked check. Keep an incomplete playable build on hold. Share diagnostic evidence only as permitted.
 
 ### Two failed corrections
 
@@ -134,7 +134,7 @@ The handover to the user says for each piece who checked what and how it was vie
 
 Anything else is called **unchecked**. If no second agent or person is available, write "not checked by anyone else" and do not call the piece finished.
 
-Each **open defect** and each thing **nobody could judge** stands at its piece in one short sentence. Repaired faults and matters of taste do not go into the handover; write them into `.gamefactory/checks.md`. For example:
+Each **open defect** and each thing **nobody could judge** stands at its piece in one short sentence. Reconcile even minor issues with the [existing findings](../QUEUE.md#before-leaving-or-accepting). Leave repaired faults and matters of taste in the original evidence. Avoid a duplicate log. For example:
 
 | Piece | Checked by | How | Open |
 |---|---|---|---|
@@ -152,4 +152,4 @@ Separate the two phases. Use the same checker when available. For a story follow
 
 For sound, if the free response omits the apparent source, ask “What do you think made that sound?” before disclosure or leave it unknown.
 
-> Now use [resolved role guide, Testing and Analysis and relevant craft sections], [source, version, decisions and neighbors] and [quality entries]. Follow [resolved path to this guide, Order and Test the premise]. Compare each point with the source, test whether the source itself works, then answer each applicable quality entry with met, not met or cannot be judged and the location. For a brief include [description questions]. Return one line per piece including method, evidence, severe faults, missed entries, taste and gaps, or “no finding”. Change nothing and do not delegate.
+> Now use [resolved role guide, Testing and Analysis and relevant craft sections], [source, version, decisions and neighbors] and [quality entries]. Follow [resolved path to this guide, Order and Test the premise]. Name what you noticed, missed and would do next. What bad result could still pass the stated test? Compare each point with the source, test whether the source itself works, then answer each applicable quality entry with met, not met or cannot be judged and the location. For a brief include [description questions]. For playable results inspect [each assigned use](acceptance.md#inspect-each-use), report omissions and identify unlisted discoveries. Return one line per piece including method, evidence, severe faults, missed entries, taste and gaps, or “no finding”. Change nothing and do not delegate.

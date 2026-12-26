@@ -6,6 +6,8 @@ Start with the exact scene, duration window, player decision and competing sound
 
 Which speech tool: [free tools](free-tools.md#speech). For a casting or dialogue assignment, use game-voice-production when available. Identify the generator and profile before recording. Verify a new line with the exact checkpoint, reference inputs and settings. Give Story the text and pronunciation decisions, and the Game Director a playable comparison with profile IDs and any listening checks still open. Keep personal library paths out of game documentation.
 
+For a recurring speaker, [trace the actual playback paths](acceptance.md#inspect-each-use) across the build before claiming voice consistency.
+
 **One line with an approved voice.** Reuse the authorized profile and settings. Check the [script and line](../WORKFLOW.md) on their actual revisions. Get independent script clearance before recording, then a different listener for identity, words, delivery and timing. Keep untested mix or runtime claims open. Reopen casting only if the voice decision changes.
 
 **Casting and system checks.** Use the relevant steps for a new profile, changed generator or runtime system.

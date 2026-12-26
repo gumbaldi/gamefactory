@@ -2,6 +2,20 @@
 
 Choose the smallest test layer that can observe the claim, then verify the affected player action in its actual environment. Follow project rules about builds, profiles, checkouts, ports and service usage. Keep historical benchmarks separate from new results.
 
+## Verify an action
+
+Test the important player action through three separate questions. Record one short observation or gap per question on the same case. An unanswered question stays open.
+
+| Question | Test |
+|---|---|
+| Did the system run? | Trace input, eligibility, timing, event and resource change. |
+| Did the player achieve the goal? | Check the actual target state, time, cost and next available action in the real encounter. Contrast a controlled success with a near miss, a moving or competing target and a boundary where applicable. |
+| Could the player tell in time? | Preserve the free observation before showing traces. Compare what the player or independent observer perceived and did next with the actual outcome. Verify cues under ordinary movement, competing sound and interface load. Distinguish observer evidence from human playtests. |
+
+For a limited reach action, check just inside, at and beyond the limit. Separate activation, falling short, contact without effect, effective contact and completion. Check feedback against the authoritative result. A visible effect may overlap a distant target in the camera without reaching it. A fast success on a stationary fixture cannot settle a real moving encounter.
+
+If a metric passes, construct one plausible bad result that would also pass it. Add a discriminating check, or narrow the claim. Preserve intentional uncertainty where it serves the design.
+
 ## Build a reproducible case
 
 For route coverage, unattended play and repeated sessions, choose a [model or bot](playtesting.md) and check a known failure before scaling up.

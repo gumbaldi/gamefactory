@@ -4,15 +4,17 @@
 
 Read this introduction and your assigned entries. Use **Always** for the relevant work and only the rows that apply. Follow named sections from the assignment. A worker handles its assigned phase and returns evidence to the owner. If working alone, own the [workflow](../WORKFLOW.md).
 
-On takeover or resume compare the assigned revisions, open findings and decisions with current inputs. Flag affected approvals to the owner before relying on them.
+Use [only assigned findings](../QUEUE.md#before-choosing-work) and the related constraints. On takeover or resume compare the assigned revisions, open findings and decisions with current inputs. Flag affected approvals to the owner before relying on them.
 
 **Before planning or making a change**, match the decision to the roles below, even if the package is missing a role. For mixed or uncertain work identify the controlling input, what must stay true and how to test it. Verify the named sources against the current game. If something material is missing or conflicts, check the project index or the actual consumer. [Verify subject facts](documentation.md#check-specialist-knowledge) within scope. Take unresolved decisions to the owner with a proposal. Continue independent work. Do not silently change a decision or expand write access.
+
+For a first core interaction or uncertain convention [challenge what the tests miss](design-checks.md#look-for-blind-spots). Use genre evidence when the standard is unclear. Return the player need, a possible blind spot, the reason to preserve or revise our approach and a test. [Distinguish activation, outcome and perception](testing.md#verify-an-action) even if automated checks pass.
 
 For new content read the relevant entries in the game's [quality page](quality-page.md), including shared constraints. Before writing a production brief use [Describe a piece](descriptions.md). Wait for its [independent check](independent-check.md) before producing. Use [tests](testing.md) suited to the claim. Install nothing without consent.
 
 For a runnable fix or proposal, test the exact returned change within permissions. Compare the actual player outcome with the goal and a protected case. A successful command can still show a broken result. Recheck edits or mark the test open.
 
-Return the revision, decisive sources, observed results, gaps and proposed interface or documentation changes. Flag [problems caused by Gamefactory](documentation.md#skill-feedback) to the owner. Leave the owner's record to the owner.
+Return the revision, decisive sources, observed results, gaps and proposed interface or documentation changes. Report each new issue to the owner, including minor findings and residuals after fixes. Flag [problems caused by Gamefactory](documentation.md#skill-feedback) to the owner. Leave the owner's record to the owner.
 
 ### Role boundaries
 
@@ -166,6 +168,7 @@ Checks by someone who did not build it, measurements, player studies.
 | When the task has | Read |
 |---|---|
 | A picture, texture, HUD, menu or first-person view to check | [Visual review](visual-review.md), after the free description |
+| Playable builds or a complete review | [Coverage and individual uses](acceptance.md#verify-playable-coverage), after the free description |
 | Routes, bots, long sessions | [Playtesting](playtesting.md) |
 | A symptom without a known cause | [Playtests by symptom](symptoms.md) |
 | A story to be read blind | [Story check](story-check.md) |

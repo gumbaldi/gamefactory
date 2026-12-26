@@ -121,7 +121,7 @@ Before content is produced in series, make one small part as it shall ship (look
 
 An ordered list of milestones. Each has: the vision point it serves, the **playable or visible** result, what it depends on, acceptance, rough effort (marked as a guess), and **what is cut first**. Usual order: risk tests, sample in final quality, series production, finishing and release. Plan the far ones roughly.
 
-The roadmap says what a milestone needs. Break only the next one into work packages, in the project's own planning or task system, each with its [roles](roles.md). Keep no second task list here.
+The roadmap says what a milestone needs. Break only the next one into work packages, in the project's own planning or task system, each with its [roles](roles.md). Use those IDs for [pending tasks and checks](../QUEUE.md#what-earns-a-row). Keep no second task list here.
 
 ## Along the way
 
@@ -144,7 +144,7 @@ A qualified [brief checker](independent-check.md#check-a-description-before-it-i
 Finished packages and passing tests show that something was built, not that it is the game the user wants. Only the user can say that, and early is cheap.
 
 - **When:** at the end of a milestone, before an expensive series or a step that is hard to undo, and when much was built since the user last tried something. Skip it for small tasks. Do not add meetings in between.
-- **How:** give the user a build that starts easily, or the nearest thing to try, for five to ten minutes. Put the experience sentence of the vision next to it. Name what is unfinished, but do not explain away weaknesses.
+- **How:** first [verify playable coverage](acceptance.md#verify-playable-coverage). Give the user a checked build that starts easily, or a checked excerpt, for five to ten minutes. Put the experience sentence of the vision next to it. Name what is unfinished, but do not explain away weaknesses.
 - **Three questions:** Is this still the game you wanted? What bothers you most? What can we leave out?
 - **Result:** go on, change course or stop. Write one line with date and reason into the decisions and adjust the roadmap. If the vision itself changed, change it openly.
 
@@ -154,7 +154,7 @@ If the user does not answer, continue only with work that stays useful either wa
 
 For a small game: at most one page for vision and concept, one for the checklist. Risks, roadmap and lists follow, as short. A prototype or jam fits on one page altogether: experience, audience, one or two principles, the checklist in grouped rows, one test, the milestones. Leave out unique points, comparisons, later releases and support unless the question is about them. Leave out any heading you have nothing real to say under.
 
-The document lives in the game repository, in English ([language rule](documentation.md#language)), where the project keeps its plans, otherwise in [`.gamefactory/`](documentation.md#keep-gamefactory-files-in-one-folder).
+The document lives in the game repository, in English ([language rule](documentation.md#language)), where the project keeps its plans, otherwise in the [tracked project documentation](documentation.md#verify-a-shared-handoff).
 
 ---
 

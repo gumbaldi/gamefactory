@@ -1,6 +1,10 @@
-# Optional local work records
+# Optional work records and checks
 
-Prefer the existing task plan. For work spanning sessions without a suitable tracker, one writer can run `python3 <skill>/scripts/work.py` from the game root. Use a distinct task ID. Check that the project allows local files under `.gamefactory/work/` and keeps them private before writing. Otherwise use the [handoff](WORKFLOW.md#handoff-and-recovery) directly. Do not store private data in evidence.
+For shared work use [the project plan and shared queue](QUEUE.md).
+
+## Private task steps
+
+These private records cannot carry a handoff to another checkout. For work spanning sessions without a suitable tracker, one writer can run `python3 <skill>/scripts/work.py` from the game root. Use a distinct task ID. Check that the project allows local files under `.gamefactory/work/` and keeps them private before writing. Otherwise use the [handoff](WORKFLOW.md#handoff-and-recovery) directly. Do not store private data in evidence.
 
 Append the arguments below. Example for a standalone piece:
 
@@ -38,3 +42,70 @@ python3 "$skill/scripts/work.py" pass review-worker launch lead "Outgoing settin
 ```
 
 Send only that checked request on success. Reopen launch if sending fails. At `verify` compare actual reported settings with the request and record what remains unconfirmed. Leave unresolved mismatches pending.
+
+## Playable coverage
+
+Use the project's own comparison where available. Otherwise [check_coverage.py](scripts/check_coverage.py) compares three inputs in one JSON object on standard input. Run it from the game with Python 3. It writes no files.
+
+- Build `expected` from the agreed scope and active sources, independently of the returns. Use one stable ID per **element, placement and state**. Include route, mode and target where they differ. Name the owner and each required check with its method (`view`, `play`, `listen` or `test`). Give different checks to different properties and methods.
+- Supply the tested `observed_build` and unique `observed` IDs from actual instances and events. Keep evidence of where and how they were found. Reconcile aliases, additions and removals against the sources.
+- Supply the latest review per ID and check, with its own build, method, reviewer, result (`passed`, `failed`, `temporary` or `open`) and precise evidence reference. Keep earlier attempts in the project. Change the build label when inputs, target or criteria change.
+
+Example of a gap. The second placement still needs a reading in motion.
+
+```json
+{
+  "build": "web-7",
+  "expected": {
+    "clock/east/dusk": {"owner": "art", "checks": {"read": "play"}},
+    "clock/west/dusk": {"owner": "art", "checks": {"read": "play"}}
+  },
+  "observed_build": "web-7",
+  "observed": ["clock/east/dusk", "clock/west/dusk"],
+  "reviews": [
+    {"id": "clock/east/dusk", "check": "read", "build": "web-7", "method": "play",
+     "reviewer": "observer", "result": "passed", "evidence": "walk at 0:12, east time readable"}
+  ]
+}
+```
+
+Exit 1 shows the first five gaps and, if there are more, the total. Use `--all` for a complete local report and retrieve only relevant lines. Exit 2 reports invalid input. Resolve either before handoff. Exit 0 means the supplied records agree. The script cannot discover omitted content absent from all inputs, inspect evidence, verify independence or judge play. The Director still performs [the comparison in the game](references/acceptance.md#verify-playable-coverage).
+
+## Shared queue for a game without a tracker
+
+Use [project_queue.py](scripts/project_queue.py) from the game root with Python 3.9 or newer. Follow [queue ownership and checks](QUEUE.md). It stores ordinary versionable JSON under `docs/work-queue/`. Select another approved relative folder with `--dir PATH` before the command. Do not initialize a second queue over an existing process. Confirm the location is shared and allowed. Store no secrets or personal data.
+
+Append these example arguments to the script. Use stable IDs and role names. Register the actual scope names from the plan once. The sample targets two packages. Only use the commands that fit the work.
+
+```text
+init board route
+add F01 art "review 2, turn 3" "Last digit clipped" "Read during the turn" board route
+status
+status board
+show F01
+start F01 art
+retest F01 web7
+block F01 "Tablet offline" "Test unit connected"
+resume F01
+close F01 web7 tester PASS "Last digit readable in motion" PASS "Next value still fits" "Turn 3 replay at 12 seconds"
+gate board route
+show F01 --cycle 1
+reopen F01 1 "New typeface clips the last digit"
+```
+
+For planned work use `add` with `--kind task`, `test`, `assignment`, `decision` or `delivery`. The default is `finding`. The following example continues after initialization. The producer's return leaves the separate test outstanding.
+
+```text
+add T1 design "plan 3" "Show arrivals" "Check the live display" board --kind task
+add T2 testing "plan 3" "Read at dusk" "Check both lighting states" board --kind test
+require T1 T2
+start T1 design
+submit T1 web8
+status board
+```
+
+- `require PARENT CHILD` prevents closure until that child is accepted. Register both first. Include parent scopes on the child. A required test must cover the parent revision. Recheck and reopen affected parents when a child changes. `submit ID REVISION` marks a return for verification. For a task the two results in `close` cover the goal and its consumer or protected case.
+- `register SCOPE ...` adds scopes. `include ID SCOPE ...` adds consumers. `return ID REASON` releases an interrupted claim or failed retest back to OPEN. Check ownership before recovery.
+- `status [SCOPE ...] [--owner ROLE] [--state STATE] [--offset N]` reads only active records and prints counts and up to three rows for that selection. Filters are for triage only. A gate always checks the whole requested scope. `show ID` reads one active finding. Closing moves its results into `archive/ID/CYCLE.json`. Use `show ID --cycle N` only for deliberate lookup. Keep prior cycles and reopen receipts in Git. Each PASS is a separate attestation by the checker. Give the observed outcome and a precise evidence location.
+- `gate SCOPE ...` or `gate all` checks the complete selection despite short output. Supply `--expect T1 T2` from the agreed plan to catch omissions and changed child results. This looks up only specified IDs and their dependencies. Without it a gate checks active items only. For a shared handoff add `--base REV` using the previous agreed revision containing this queue. This compares its active IDs and any corresponding new closures and checks reopen receipts for missing cycles. Check the initial import against original reports. Verify the active file and new archives in the delivered commit.
+- Exit 0 means the command succeeded, 1 means unresolved items at a gate, 2 means invalid input or a failed operation. A successful status query grants no approval. The helper cannot identify omissions from all inputs, verify observations, infer authorization or synchronize clones. Inspect claims manually. If interrupted, check for a live writer before clearing an abandoned empty `.writing` directory. Retry an interrupted close with the same evidence.

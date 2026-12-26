@@ -33,6 +33,34 @@ class SkillPageTests(unittest.TestCase):
             with self.subTest(page=page):
                 self.assertIn(SKILL / "WORKFLOW.md", {path for _, _, path, _ in local_links(page)})
 
+    def test_playable_handoffs_and_complete_reviews_reach_coverage(self):
+        acceptance = SKILL / "references/acceptance.md"
+        for name in ("SKILL", "WORKFLOW", "references/improve", "references/concept",
+                     "references/independent-check", "references/roles"):
+            page = SKILL / (name + ".md")
+            with self.subTest(page=name):
+                links = {(path, anchor) for _, _, path, anchor in local_links(page)}
+                self.assertIn((acceptance, "verify-playable-coverage"), links)
+                if name in ("SKILL", "WORKFLOW", "references/independent-check"):
+                    self.assertIn((acceptance, "plan-the-coverage"), links)
+        for name in ("visual-review", "audio-production", "independent-check"):
+            page = SKILL / "references" / (name + ".md")
+            with self.subTest(page=name):
+                self.assertIn((acceptance, "inspect-each-use"),
+                              {(path, anchor) for _, _, path, anchor in local_links(page)})
+
+    def test_recovery_and_craft_checks_are_reachable(self):
+        for name in ("SKILL", "WORKFLOW", "references/roles"):
+            page = SKILL / (name + ".md")
+            with self.subTest(page=name):
+                links = {(path.name, anchor) for _, _, path, anchor in local_links(page) if path}
+                self.assertIn(("QUEUE.md", "before-choosing-work"), links)
+                self.assertIn(("design-checks.md", "look-for-blind-spots"), links)
+                if name != "WORKFLOW":
+                    self.assertIn(("testing.md", "verify-an-action"), links)
+                else:
+                    self.assertIn(("documentation.md", "verify-a-shared-handoff"), links)
+
     def test_key_pages_are_within_two_links(self):
         near, queue = set(), [SKILL / "SKILL.md"]
         for _ in range(2):
