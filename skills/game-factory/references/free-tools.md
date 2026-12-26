@@ -74,7 +74,7 @@ For casting and dialogue use [Voice direction](audio-production.md#voice-directi
 
 ## Text and language
 
-Writing guides for authors, including the edit pass that is required before the user sees player text, are listed in [Write the words](story.md#write-the-words).
+See [writing guides](story.md#write-the-words) and the [required language edit](story.md#edit-player-text).
 
 ## Tests and delivery
 

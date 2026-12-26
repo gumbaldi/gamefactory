@@ -68,7 +68,7 @@ Name exact sections and why they matter. Give one short binding constraint with 
 
 For a [researched fact](#check-specialist-knowledge), give each affected maker the finding, its limits, a precise source location and a check in play or at export. Keep reusable findings with their sources on the game's existing topic page when authorized.
 
-Check that the worker can reach the sources from its checkout. For a blind review hold this material until the second phase. Fix a bad link or missing dependency at its source when authorized. Add a new page only when [reuse warrants it](#grow-only-when-needed).
+Check that the worker can reach the sources from its checkout. For a blind review hold this material until the second phase. Use reports of missing or unnecessary inputs to correct the page, Affects links or next assignment within permission. Fix broken links and missing dependencies at their source. Add a new page only when [reuse warrants it](#grow-only-when-needed).
 
 ### After a task
 
@@ -87,10 +87,10 @@ Create a page when a second task needs the knowledge, not in advance. A tiny pro
 
 ### Check the health
 
-At a milestone, or when a brief named a wrong page, run the script of this skill from the game root:
+At a milestone or after a wrong page in a brief, run the checker from the game root. Pass the actual project index, replacing the example path below. Use `--state` for a separate state page with a different name or location.
 
 ```sh
-python3 path/to/game-factory/scripts/check_docs.py .gamefactory/index.md
+python3 path/to/game-factory/scripts/check_docs.py docs/index.md
 ```
 
 It lists dead links and anchors, pages that no chain of links from the index reaches, an overlong state page or index, and missing descriptions. Exit code 0 means nothing found, 6 findings, 2 nothing could be checked. `--help` shows the limits and the options. It only reads. It cannot tell whether a page is true: compare the pages a task touched with the game, and look for two pages that say different things.

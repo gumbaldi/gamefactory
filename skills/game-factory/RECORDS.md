@@ -42,7 +42,7 @@ For an informed assignment, [read_sections.py](scripts/read_sections.py) reads n
 python3 -B "$skill/scripts/read_sections.py" --root "$skill" references/art.md#visual-effects references/ui-design.md#design-hud-and-menus
 ```
 
-For an automatic check the host passes the independently assigned references to the same command with `--check`. Supply the actual reader output delivered to that worker on standard input, after any truncation. Never substitute a new read, an earlier assignment or the worker's own list. Exit 1 means missing or changed text, 2 invalid input. Recover affected sections and repeat dependent checks. Without trusted output, compare the worker's evidence with the source directly. Even a match shows delivery only. Verify application separately.
+For an automatic check the host passes the independently assigned references to the same command with `--check`. Supply only the actual reader output delivered to that worker on standard input, after any truncation. Preserve section headers and boundaries. A conflicting copy of a required section fails the check. Never substitute a new read, an earlier assignment or the worker's own list. Exit 1 means missing or changed text, 2 invalid input. Recover affected sections and repeat dependent checks. Without trusted output, compare the worker's evidence with the source directly. Even a match shows delivery only. Verify application separately.
 
 ## Worker settings
 

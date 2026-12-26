@@ -62,7 +62,7 @@ Use the relevant row when the [role guide](roles.md) needs a more specific metho
 
 ## 4. Assign specialists
 
-Before a batch and on takeover or resume, check inherited roles, settings and evidence against the game. Update only gaps in the current plan. Keep private settings and temporary addresses out of the plan. Use project-relative paths. Only supply an absolute path after verifying it in the worker's environment.
+Before a batch and on takeover or resume, check inherited roles, settings and evidence against the game. Ensure each package names its [roles](roles.md) in the current plan before launch. Fill only gaps within permission. Keep private settings and temporary addresses out of the plan. Use project-relative paths. Only supply an absolute path after verifying it in the worker's environment.
 
 ### Prepare the work package
 
@@ -80,11 +80,11 @@ For a blind check use the [staged messages](independent-check.md#assignment-for-
 
 For makers and planners adapt the package into a direct message. Omit supplied details.
 
-> You own [decision]. Use [role sections] and [current source and rule]. Follow [permissions, limits, dependencies]. Return [result, revision, evidence, gaps and documentation changes] to [owner]. Check [failure and protected case] through [consumer]. Wait for independent brief clearance before production. Do not recruit.
+> You own [decision]. Use [role introduction, relevant sections and current sources]. Follow [permissions, limits, dependencies]. Check [failure and protected case] through [consumer]. Return [result, revision, own decisions, evidence by source, gaps, unnecessary inputs and documentation changes] to [owner]. Wait for independent brief clearance before production. Do not recruit.
 
 For runnable corrections include the [exact-change test](../SKILL.md#before-handover) in the message itself. For implemented logic fixes request the [regression test and both outcomes](acceptance.md#close-a-package). A later owner check does not replace them.
 
-Before launch, check [subscription limits](../WORKFLOW.md#subscription-limits) and [track the expected return](../QUEUE.md#when-attention-shifts) on the existing work item. Match each consequential decision to its source, exception and observed result. Verify consumers. For a gap, reopen only the affected check and its dependents. Where trusted tool output is available, [check section delivery](../RECORDS.md#section-delivery) for disputed or repeatedly missed inputs.
+Before launch, check [subscription limits](../WORKFLOW.md#subscription-limits) and [track the expected return](../QUEUE.md#when-attention-shifts) on the existing work item. Match each consequential decision to its source, exception and observed result. Inspect the actual sources and consumers, including the required production method. For a gap, reopen only the affected check and its dependents. Where trusted tool output is available, [check section delivery](../RECORDS.md#section-delivery) for disputed or repeatedly missed inputs.
 
 Before **every launch**, including a replacement, compare the actual message with the package for its phase. Can a fresh worker locate the inputs and know which decisions it owns? Check the pending [model and effort](team.md#choose-model-and-effort) separately. After launch compare any reported settings with the request and resolve mismatches before relying on the result. Keep this check in the assignment itself unless a [separate record](../RECORDS.md) helps.
 

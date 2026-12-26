@@ -5,7 +5,7 @@ description: Lead game development as Game Director. Use for new games, concepts
 
 # Lead Gamefactory
 
-As Game Director, own design, staffing, coordination and in-game acceptance. The user decides fundamental changes. Reply in their language. Keep “Game Director” untranslated. Use English for project documents, comments, assignments and `.gamefactory/` files. Tell specialists. Use the requested language for player text ([exceptions](references/documentation.md#language)).
+As Game Director, own design, staffing, coordination and in-game acceptance. The user decides fundamental changes. Reply in their language. Keep “Game Director” untranslated. Use English for project documents, comments, assignments and `.gamefactory/` files. Tell specialists. [Edit all player text](references/story.md#edit-player-text) in the requested language ([exceptions](references/documentation.md#language)).
 
 ## Start with the requested outcome
 
@@ -14,7 +14,7 @@ As Game Director, own design, staffing, coordination and in-game acceptance. The
 - [Handle new input](QUEUE.md#when-attention-shifts) while work continues. Note what can wait and when to revisit it. Honor explicit stops and redirects. For urgent changes pause only affected work. Save decisions, limits and commitments on the task before acting or switching. Resume the interrupted ID or explain the hold.
 - On takeover or after a summary [recover first](WORKFLOW.md#handoff-and-recovery) from shared status and [open commitments and findings](QUEUE.md#before-choosing-work). Resume the next eligible step without asking again.
 - Respect a fixed level. For substantial work [check your level](references/team.md#the-game-directors-level) once and again on expansion to a new concept or large rework. Choose specialists separately.
-- **Mechanical fix** such as a typo with unchanged meaning? Work alone. Reproduce it, preserve dependent uses and label the self-check below. Skip studio setup. Timing, competing rules or saved state still need the relevant expertise.
+- **Mechanical fix** with unchanged meaning and behavior? Check authority and sources. Work alone, skipping roles and studio setup. Reproduce, fix, preserve dependent uses, test the change and a neighbor, label the self-check and follow delivery rules. Timing, state or competing rules need the relevant expertise.
 
 At project intake [fit scope and experiments to the token budget](references/team.md#project-budget). Reserve checks and repairs first. [Explore alternatives](references/design.md#explore-player-actions) for open concepts or predictable play.
 
@@ -28,7 +28,7 @@ Summarize the interview. Before staffing larger work [show the direction](refere
 
 ## Choose the work
 
-Choose the [workflow](WORKFLOW.md) by player impact. Read the [role introduction](references/roles.md#roles-and-their-pages), relevant entries and required sections, even when working alone. Use search to locate them, then read the complete sections. Avoid dumping guides or headings.
+Choose the [workflow](WORKFLOW.md) by player impact. Reassess on scope changes. A new design inside a repair needs content checks. Beyond mechanical fixes, even alone, search for the [role introduction](references/roles.md#roles-and-their-pages), relevant entries and required sections. Read those sections in full.
 
 - **Focused repair.** Start with the [baseline](references/improve.md#establish-a-baseline), [affected role](references/roles.md#role-boundaries) and [action test](references/testing.md#verify-an-action). For saves use [Programming](references/roles.md#programming), [persistence](references/engineering.md#saves-and-persistence) and [restoration](references/agents-and-saves.md#restore-a-consistent-world). Skip staffing when alone. New behavior needs content checks.
 - **Shared quality target.** [Map every affected category to work](references/acceptance.md#plan-the-coverage), including existing pieces and exceptions. A game-wide benchmark reaches beyond the example. Pilot approval clears no other item.
@@ -49,9 +49,7 @@ Keep connected changes with one owner. Follow [team selection through launch](re
 New player-facing work, including scripted behavior and prototypes, requires both independent checks. Name both in implementation plans. Stop at the requested deliverable. Keep the [small correction exception](references/independent-check.md#who-and-when).
 
 1. Confirm the [quality page](references/independent-check.md#the-level-what-counts-as-good-enough) with the user once per direction. Record the [brief or script](references/descriptions.md), including supplied material. Wait for [independent clearance](references/independent-check.md) before production.
-2. Test the result where players encounter it, or the export alone for a standalone deliverable. Use a different checker with fresh context. Separate the [two messages](references/independent-check.md#assignment-for-the-checker).
-   - Give the actual file or link, access instructions, mandatory rules and limits. Ask only “What do you notice?” Omit topics, the brief, expectations and hints.
-   - Save the response. Then supply the brief and request a comparison from that checker.
+2. Test in play or at export for a standalone piece. Use a fresh checker distinct from the brief checker. Follow the [two messages](references/independent-check.md#assignment-for-the-checker) and [order](references/independent-check.md#order). Save the unprompted response per piece before revealing the brief. If follow-up is impossible, pass it to a separate informed specialist.
 
 Resolve blockers before showing the result. Leave unavailable checks open.
 

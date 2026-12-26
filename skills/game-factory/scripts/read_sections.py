@@ -1,6 +1,7 @@
 """Read selected Markdown sections or verify their delivery against trusted tool output."""
 import argparse
 from pathlib import Path
+import re
 import sys
 
 from check_docs import Failure, PAGES, headings, read, split_header, without_code
@@ -35,8 +36,13 @@ def main():
         if not args.check:
             sys.stdout.write("".join(blocks.values()))
             return 0
-        delivered = "\n" + sys.stdin.read().rstrip() + "\n"
-        missing = [ref for ref, block in blocks.items() if "\n" + block not in delivered]
+        # Compare whole sections. A revoked final line can leave a valid prefix.
+        delivered = {}
+        for block in re.split(r"(?m)(?=^--- .+?#.+ ---$)", sys.stdin.read()):
+            header, _, _ = block.partition("\n")
+            delivered.setdefault(header, set()).add(block.rstrip())
+        missing = [ref for ref, block in blocks.items()
+                   if delivered.get(f"--- {ref} ---") != {block.rstrip()}]
         if missing:
             print("Missing, incomplete or changed: " + ", ".join(missing), file=sys.stderr)
             return 1

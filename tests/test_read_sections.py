@@ -49,6 +49,75 @@ class ReadingTests(unittest.TestCase):
         self.page.write_text(self.page.read_text().replace("Refund.", "Reopen."))
         self.call(*self.refs, data=out, code=1)
 
+    def test_revoked_permission_cannot_survive_as_an_extra_line(self):
+        self.page.write_text("# Plan\n## Release\nCheck it.\nMay publish.\n## Test\nLocal.\n")
+        ref = "plan.md#release"
+        old = self.call(ref, "plan.md#test")
+        self.page.write_text(self.page.read_text().replace("May publish.\n", ""))
+        current = self.call(ref, "plan.md#test")
+        self.call(ref, data=current)
+        for stale in (old, old + current, current + old):
+            self.call(ref, data=stale, code=1)
+
+    def test_numbered_heading_does_not_hide_a_different_instruction(self):
+        self.page.write_text("# Release\nFirst.\n# Release\nSecond.\n# Release-1\nLatest.\n")
+        self.assertIn("Latest.", self.call("plan.md#release-1-1"))
+        self.page.write_text("# Release\nFirst.\n# Release-1\nSecond.\n# Release\nLatest.\n")
+        self.assertIn("Latest.", self.call("plan.md#release-2"))
+
+    def read_skill_section(self, ref):
+        return subprocess.check_output(
+            [sys.executable, "-B", str(READER), "--root", str(READER.parents[1]), ref],
+            encoding="utf-8")
+
+    def test_role_tool_links_deliver_instructions(self):
+        import re
+        root = READER.parents[1]
+        text = (root / "references/roles.md").read_text(encoding="utf-8")
+        refs = re.findall(r"\((tools\.md#[^)]+)\)", text)
+        self.assertTrue(refs)
+        for ref in refs:
+            with self.subTest(ref=ref):
+                section = self.read_skill_section("references/" + ref)
+                self.assertTrue(any(line.strip() for line in section.splitlines()[2:]))
+
+    def test_ui_and_story_reach_the_same_language_guides(self):
+        self.assertIn("story.md#edit-player-text", self.read_skill_section("references/roles.md#uiux"))
+        self.assertIn("#edit-player-text", self.read_skill_section("references/story.md#write-the-words"))
+        edit = self.read_skill_section("references/story.md#edit-player-text")
+        self.assertIn("Required for all new or revised text players see or hear, including short UI labels", edit)
+        for guide in ("marmbiz/humanizer-de", "blader/humanizer"):
+            self.assertIn(guide, edit)
+
+    def test_blind_review_preserves_the_full_assignment_and_story_followup(self):
+        skill = (READER.parents[1] / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("independent-check.md#assignment-for-the-checker", skill)
+        self.assertNotIn("Ask only “What do you notice?”", skill)
+        assignment = self.read_skill_section("references/independent-check.md#assignment-for-the-checker")
+        self.assertIn("story-check.md#2-read-it-blind", assignment)
+        story = self.read_skill_section("references/story-check.md#2-read-it-blind")
+        for question in ("What do I want now, and why?", "Who is against me, and why?",
+                         "What do I believe has happened?", "What confuses me?"):
+            self.assertIn(question, story)
+
+    def test_specialist_return_covers_decisions_and_source_application(self):
+        roles = self.read_skill_section("references/roles.md#roles-and-their-pages")
+        self.assertIn("each applicable section", roles)
+        self.assertIn("missing or unnecessary inputs", roles)
+        self.assertIn("own decisions", self.read_skill_section("references/team.md#rules-for-everyone"))
+
+    def test_decisive_instructions_survive_section_selection(self):
+        # These omissions previously passed the link and delivery checks.
+        cases = [
+            ("references/documentation.md#check-specialist-knowledge", "Verify a delegated claim at its source"),
+            ("references/design.md#scenes-along-a-route", "every route to the goal, the shortest first"),
+            ("QUEUE.md#when-attention-shifts", "before the next dependent action"),
+            ("references/reference-art.md#choose-the-path", "project's required sources and build method first"),
+        ]
+        for ref, instruction in cases:
+            with self.subTest(ref=ref):
+                self.assertIn(instruction, self.read_skill_section(ref))
+
     def test_invalid_or_outside_root_is_not_delivered(self):
         outside = self.root.parent / "other.md"
         outside.write_text("# Private\nOther data\n")

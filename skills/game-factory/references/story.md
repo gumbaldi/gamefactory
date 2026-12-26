@@ -69,12 +69,17 @@ An allusion must work for players who do not recognize it: the scene has its own
 
 ## Write the words
 
-Read these before writing text a player sees or hears. They are outside skills: open the linked source, read its current text and licence, and do not copy it into a repository. If one is installed as a skill, load it instead. Install one only with the user's consent. This guide and the game project's rules come first.
+Write directly in the game's language. Always [edit player text](#edit-player-text). A label or ordinary exchange needs no genre guide. Before writing, use the guides below that apply to the task. Read the installed version or check the linked source and licence. Do not copy guides into the repository. Install only with consent. This guide and the project's rules take priority.
 
 - **Spoken and written.** Put spoken words where the speaker is seen or heard: a balloon or a subtitle with a name. Keep captions for place, time and narration. Check that each picture shows what its words claim.
 - **Comedy.** [Comedy craft](https://github.com/danjdewhurst/story-skills/blob/main/skills/genre-craft/references/comedy.md): escalation by complication, planted reversals, running gags that change. Timing within a sentence: [line editing](https://github.com/danjdewhurst/story-skills/blob/main/skills/line-editing/SKILL.md). Written for prose books; skip its command-line bookkeeping.
 - **Comic pages.** [comic-builder](https://github.com/MgtyQUINN/comic-builder): page rhythm and word limits per balloon and page. Use its script step; its picture production has its own rules.
-- **Game text.** [Game narrative craft](https://github.com/LocalGore/Game-Narrative-Skills/blob/main/plugin/skills/game-narrative-craft/SKILL.md): space per text surface, repeated lines, one voice per character. It states no licence, so only read and link it.
-- **Sounding human, required.** Before the user sees player-facing text, run an edit pass in its language (the game's text languages are named in `.gamefactory/settings.md`): German with [humanizer-de](https://github.com/marmbiz/humanizer-de), English with [humanizer](https://github.com/blader/humanizer) (`python3 tools/setup.py where humanizer`, run in the Gamefactory repository, shows whether it is installed and where), any other language with an edit guide for that language. Meaning, names, facts and jokes stay as they are; read dialogue aloud afterwards. No pass possible, for example because no guide for the language is known: read the text aloud and say so with the handover. On documents such a pass must not change how binding a requirement is, identifiers, acceptance criteria or commands, and never touches files that programs read.
+- **Narrative issues with space, repetition or voice.** [Game narrative craft](https://github.com/LocalGore/Game-Narrative-Skills/blob/main/plugin/skills/game-narrative-craft/SKILL.md): space per text surface, repeated lines, one voice per character. It states no licence, so only read and link it.
 
-Write game text directly in its language, not as a translation of a draft, and apply the structure guides above. A search on 2026-12-23 found no outside skill for writing stories in German.
+## Edit player text
+
+**Required for all new or revised text players see or hear, including short UI labels.** Before showing it to the user, run the edit pass for each text language in `.gamefactory/settings.md`. Use [humanizer-de](https://github.com/marmbiz/humanizer-de) for German, [humanizer](https://github.com/blader/humanizer) for English and a language-specific guide for other languages.
+
+Load the installed guide first. Gamefactory setup can locate the English guide. Otherwise read the linked source and licence. Install only with consent. If the pass is impossible, read the text aloud and disclose the gap at handover.
+
+Preserve meaning, names, facts, jokes and placeholders. Check labels against the action, terminology and available space. Read dialogue aloud in the scene after editing. In documents preserve identifiers, commands, acceptance criteria and the force of requirements. Never run a prose edit over machine-readable files.

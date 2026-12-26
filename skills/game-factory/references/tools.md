@@ -176,7 +176,7 @@ python3 <skill>/scripts/measure_atlas.py icons.png --grid 4 2
 echo '[["map",0,0,48,32],[null,48,0,16,32]]' | python3 <skill>/scripts/measure_atlas.py icons.png --cells -
 ```
 
-Exit 1 flags cells for inspection. Exit 2 means invalid input or missing tools. Grid IDs identify positions only. Compare with the intended symbols and import metadata. Every nonzero alpha counts by default. If faint noise reaches the edges, compare with an explicit `--min-alpha` from 1 to 255. Inspect soft strokes and shadows in play before trimming. Keep pivots, padding and animation alignment.
+Exit 1 flags cells for inspection. Exit 2 means invalid input or missing tools. Grid IDs identify positions only. Compare with the intended symbols and import metadata. The default counts every nonzero **decoded 8-bit** alpha value. For higher bit depths use the source importer to check faint edges before conversion. If faint noise reaches the edges, compare with an explicit `--min-alpha` from 1 to 255. Inspect soft strokes and shadows in play before trimming. Keep pivots, padding and animation alignment.
 
 ### Inkscape and in-engine layout
 

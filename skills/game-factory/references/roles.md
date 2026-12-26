@@ -14,7 +14,7 @@ For new content read the relevant entries in the game's [quality page](quality-p
 
 For a runnable fix or proposal, test the exact returned change within permissions. Compare the actual player outcome with the goal and a protected case. For implemented logic fixes include [regression evidence](acceptance.md#close-a-package). A successful command can still show a broken result. Recheck edits or mark the test open.
 
-Return the revision, gaps and proposed interface or documentation changes. In each finding or check, briefly connect the decisive rule or exception to the observation and cite its section. Report new issues to the owner, including minor findings and residuals. Flag [problems caused by Gamefactory](documentation.md#skill-feedback). Leave the owner's record to the owner.
+Before handover check the final work against each applicable section. Cite each section with the check or change it informed. Group shared evidence. Preserve exceptions. Report your decisions, revision, gaps, missing or unnecessary inputs and proposed interface or documentation changes. Report all issues to the owner, including minor findings and residuals. Flag [problems caused by Gamefactory](documentation.md#skill-feedback). Leave the owner's record to the owner.
 
 ### Role boundaries
 
@@ -78,10 +78,10 @@ Plot, characters, scenes, dialogue.
 |---|---|
 | Replies in a point-and-click adventure | [Replies to wrong tries](design-library/wrong-tries.md) |
 | Lines to be spoken | [Dialogue and character voice](design.md#dialogue-and-character-voice) and [Voice direction](experience.md#voice-direction) |
-| Comic pages, storyboards, cutscenes | [Storyboards and cinematics](design.md#storyboards-and-cinematics) |
+| Comic pages, storyboards, cutscenes | [Storyboards and cinematics](design.md#storyboards-and-cinematics). For storyboard tools see [Krita](tools.md#krita-for-storyboards). |
 | Lines spoken during travel | [Scenes along a route](design.md#scenes-along-a-route) |
 | Branches, quests, suspected plot holes | [Story paths](story-paths.md) |
-| Branching tools | [Tools for story](tools.md#story) |
+| Branching tools | [Branching dialogue](tools.md#ink-and-inky-for-branching-dialogue) |
 
 ## Art
 
@@ -116,7 +116,8 @@ HUD, menus, controls, accessibility, languages.
 | A first-person view: hands, weapon, crosshair | [Visual review](visual-review.md), [View, controls and scale](design-library/view-and-scale.md) |
 | Path from intention to action, accessibility, translation | [Interface and accessibility](experience.md) |
 | Input or UI code | [Programming](engineering.md) |
-| Tools | [Tools for UI/UX](tools.md#uiux) |
+| Player-facing labels or messages | [Edit player text](story.md#edit-player-text) |
+| Tools | [Sprite measurements](tools.md#measure-sprite-cells) or [layout](tools.md#inkscape-and-in-engine-layout) |
 
 ## Audio
 

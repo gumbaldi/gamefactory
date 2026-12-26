@@ -21,7 +21,14 @@ Leave out design documents, internal names and code comments. A line that exists
 
 This is the story case of the [check by someone else](independent-check.md), which also says when a fault sends a piece back and what the handover says.
 
-Use a fresh reader without the plans. Show only what every player receives, one station at a time, then add optional material. Save a free description at each stop. Clarify unclear goals, obstacles, motives or beliefs without leading the reader before showing the next station. If sequential delivery is impossible, disclose that limit. Without a fresh reader, continue with step 3 and keep the blind check open.
+Use a fresh reader without the plans. Show only what every player receives, one station at a time, then add optional material. Save a free description at each stop. Before the next station, collect answers to all four questions. Ask only those still unanswered, without suggesting the intent.
+
+- What do I want now, and why?
+- Who is against me, and why?
+- What do I believe has happened?
+- What confuses me?
+
+If sequential delivery is impossible, disclose that limit. Without a fresh reader, continue with step 3 and keep the blind check open.
 
 At the end ask for the story in three sentences. Only then reveal the intent.
 

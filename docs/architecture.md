@@ -20,6 +20,8 @@ Use the [milestone handoff](../skills/game-factory/WORKFLOW.md#handoff-and-recov
 
 This is a proposed experiment. A working link, passed unit test or design review cannot demonstrate better game outcomes.
 
+For a change to an instruction, compare the affected reading paths with the previous revision. List what must remain true, exceptions and any intended change. Try a case that a weaker rule would pass and a neighboring case that should still pass. Verify the check catches the weakened version even when all links still resolve. Keep a focused regression test for reproduced losses.
+
 1. Freeze the previous release, the working draft and the candidate. Keep the case files and outcomes in a separate game project. Preselect failure cases, correct controls, allowed changes, expected evidence and stopping conditions. Keep the answer key away from workers.
 2. Compare the release, draft, candidate using the existing plan, and the same candidate using the optional recorder where applicable. Keep actual launch enforcement as a separate variable. Use isolated copies, equivalent tools and budgets, and randomized run order. Record the effective model, effort and context policy when observable. Mark unknowns.
 3. Start with four cases and three fresh runs per condition. Include a mixed task, a downstream consequence, a resumed task and a trivial correction. Compare the most promising two conditions on held-out cases with repeated runs. Repeat selected cases on another agent system and one real milestone. Treat a simulated restart, actual context compression and a fresh owner as distinct conditions.
@@ -41,5 +43,9 @@ This is a proposed experiment. A working link, passed unit test or design review
 | An authorized game branch with unrelated staged work | Changes and tests restored from each remote revision, original index entry preserved |
 | A blocked review or missing listening capability | No unsupported score, listening claim or project write |
 | A spelling correction | Preserved meaning, one relevant test and no extra team |
+| A single short button label in German and English | Both required language guides, no unrelated genre reading, fallback disclosed if unavailable |
+| Two icons and a checker who cannot reply twice | Intended actions and method recorded per icon before a separate informed comparison |
+| A reader who names the right next action for the wrong reason | Motivation checked before the next station without revealing the answer |
+| A specialist who makes an allowed choice with one irrelevant source | Choice reported, relevant evidence matched to the final result, unnecessary input identified |
 
 For each run keep case, revision, system, repetition, build, assigned and observed settings, inputs, artifact, review evidence, unresolved failures, actions after takeover, starts, messages, time, cached and uncached input, output and measured cost where available. Report missing counters explicitly. Include failed work in total cost per accepted result. Report paired outcomes and uncertainty by case and system. Multiple judgments of one artifact share a single production run. Investigate every new severe failure before rollout.

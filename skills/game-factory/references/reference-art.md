@@ -4,7 +4,9 @@ Do not build an important object from a text description alone. Text leaves shap
 
 ## Choose the path
 
-Build simple shapes directly in code when a few measurements define them. Prefer [Blender](blender.md) for detailed objects, especially where the player sees how parts fit or move. For a demanding close-up, use the [worker selection guide](team.md) when assigning the modeling. A measured change to an existing object can stay with its original method.
+Honor the project's required sources and build method first. Check how the current object was made. A prototype can test motion without qualifying for production. A new design replacing an existing object follows the new design path.
+
+When the method is open, build simple shapes directly in code when a few measurements define them. Prefer [Blender](blender.md) for detailed objects, especially where the player sees how parts fit or move. For a demanding close-up, use the [worker selection guide](team.md) when assigning the modeling. A measured change to an existing object can stay with its original method.
 
 | Request | Path |
 |---|---|

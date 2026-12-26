@@ -151,9 +151,12 @@ def headings(lines):
         title = re.sub(r"<[^>]*>", "", title)
         title = re.sub(r"(?<!\w)_+|_+(?!\w)", "", title)
         slug = re.sub(r"[^\w\- ]", "", title.lower()).replace(" ", "-")
-        count = seen.get(slug, 0)
-        seen[slug] = count + 1
-        yield number if match else number - 1, "%s-%d" % (slug, count) if count else slug
+        anchor = slug
+        while anchor in seen:
+            seen[slug] += 1
+            anchor = f"{slug}-{seen[slug]}"
+        seen[anchor] = 0
+        yield number if match else number - 1, anchor
 
 
 def anchors(path):

@@ -8,7 +8,7 @@ Agents that talk to each other read only [Rules for everyone](#rules-for-everyon
 - Own small decisions within the assignment. Check the named sources. If guessing would cost more than asking, send one set of questions with proposed answers and continue independent work.
 - Contact only those affected. Exchange advice, results and agreed contributions directly. Use the Game Director as relay when needed. Never invent an exchange.
 - Ask the Game Director before extra work, touching another owner's files or changing an interface, format, budget, priority or goal. Escalate conflicts unresolved after two messages. State the reason, effort, files and proposed resolution. Wait for authorization.
-- Report blockers immediately and the result once. For staged checks return the free observation first. Aim for 200 words. Include location, revision, decisive constraints, checks, outcome, open issues and missing inputs. Link detailed evidence per item. Return it directly for read-only work. Never drop exceptions or failed checks to fit a length target.
+- Report blockers immediately and the result once. For staged checks return the free observation first. Aim for 200 words. Include location, revision, own decisions, decisive constraints, checks, outcome, open issues and missing or unnecessary inputs. Link detailed evidence per item. Return it directly for read-only work. Never drop exceptions or failed checks to fit a length target.
 
 ## Project budget
 
