@@ -23,6 +23,14 @@ So what the project needs without them stays outside, in its usual place: code, 
 2. Keep both files short. `project.md` is the technical map: responsible modules, sources and checks. `settings.md` holds choices for the skills only, such as the languages of the game's text, the image source, where pictures are stored, or [which model and effort](team.md#choose-model-and-effort) each kind of task gets. The user's words and the game's own instructions outrank it. Write no credentials or personal paths into it. For a new project with an authorized documentation task, create missing profiles only when they help. Where a maintained page already answers a question, link to it. Do not copy issue queues, decisions, test histories or installation catalogs into profiles. [Vision, concept and roadmap](concept.md), with the decisions and the later list, stay where the game keeps its plans, otherwise in `.gamefactory/`. Profile and index link to them.
 3. Choose one writer for each shared page. The agent making a change supplies its evidence and suggested documentation. A relevant specialist checks technical claims, the Game Director checks the player-facing explanation and closes any unresolved decisions. Use [the team rules](team.md) for additional work. Keep ordinary coordination messages ephemeral.
 
+### Check specialist knowledge
+
+Start with the decision. What would change in the rules, scene, feasibility or acceptance test if a subject fact were wrong? Use reliable project evidence first. Skip research when the answer would change nothing. Preserve intentional fiction and leave creative choices with their owner.
+
+For a material gap, look up the specific question yourself or [delegate focused research](team.md#what-costs-money) if worthwhile. Inspect the relevant passage in a primary source, official documentation or specialist literature. Check that the place, period, version and conditions match. Verify a delegated claim at its source. Cross-check consequential doubts with independent evidence or a small test. Stop once the decision is supported.
+
+If evidence conflicts or is unavailable, state what remains uncertain and how to resolve it. Keep only the dependent choice provisional. Offer a labeled interpretation if appropriate. Bring the user only trade-offs that need their judgment.
+
 ## Put large files in the storage place
 
 The user can choose one storage place for everything large, often on another drive. `python3 tools/setup.py path` in the Gamefactory repository prints it. Use it for all large files that do not belong in the game's version control, temporary ones too: recordings and sound takes, uncompressed masters, video, render series, texture and model sources, downloads, model weights, build and test copies.
@@ -57,6 +65,8 @@ A header of three lines helps to pick pages: `type` (what the page is about), `t
 For [each assignment](studio.md#4-assign-specialists), start with the decision the specialist must make. Find the affected entry in the project index. Follow the relevant Affects links in both directions. Where these are missing, trace the real producer and consumer in the scene, code, assets or tests. Check accepted decisions, what must survive, topic rules and [quality entries](quality-page.md) including “Fits together”. A local page alone may omit all of these.
 
 Name exact sections and why they matter. Give one short binding constraint with its source where a wrong guess would be costly. Distinguish an approved decision from a proposal, a current observation and an obsolete example. If an approved target differs from the build, record both and resolve intent before changing it. Preserve the source of truth. Give a generator the facts it cannot look up itself.
+
+For a [researched fact](#check-specialist-knowledge), give each affected maker the finding, its limits, a precise source location and a check in play or at export. Keep reusable findings with their sources on the game's existing topic page when authorized.
 
 Check that the worker can reach the sources from its checkout. For a blind review hold this material until the second phase. Fix a bad link or missing dependency at its source when authorized. Add a new page only when [reuse warrants it](#grow-only-when-needed).
 

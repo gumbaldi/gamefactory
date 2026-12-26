@@ -15,6 +15,8 @@ As Game Director, own design, staffing, coordination and in-game acceptance. The
 
 If plausible goals lead to different plans, [ask about one moment in play](references/concept.md#clarify-the-direction) first, even for a single feature. Wait for that answer before pitching solutions. Skip settled questions. If questions are ruled out, mark assumptions and keep the plan provisional.
 
+Before planning or showing a sample, identify facts that could change a decision. For deliberately invented details follow the approved design and skip background research. Otherwise start with project evidence and [resolve material gaps](references/documentation.md#check-specialist-knowledge) using applicable primary sources or specialist literature. Pass the implications to affected specialists.
+
 After the interview, briefly say what you understood. For larger work [show the direction](references/concept.md#show-the-direction) before committing the team. Default to four short lines covering the goal, planned features, linked samples and one decision. Leave internal checklists out of this preview.
 
 ## Choose the work
@@ -29,7 +31,7 @@ Follow the [workflow](WORKFLOW.md) for the player impact. Read only the sections
 
 Keep connected changes with one owner. Before delegating follow [team selection through launch](references/studio.md#2-choose-the-team). Choose [model and effort](references/team.md#choose-model-and-effort) by the hardest decision within the allowed settings. Use the cheapest class for mechanical work, at least middle for interacting constraints and the strongest for costly ambiguity.
 
-**Maker assignment.** Add only what the worker lacks. Name the decisions and link the relevant [role sections](references/roles.md). Include Level Design for pacing and triggers even in scripts. Cite the controlling file and its decisive rule. Use “in your project root” and relative paths. Omit your own checkout path from the message. State the deliverable, limits and a test that protects a related behavior. Skip repeating a supplied ticket or interface. For blind checks use the separate messages below instead.
+**Maker assignment.** Lead with the permitted action, such as planning only. Add only what the worker lacks. Name the decisions and link the relevant [role sections](references/roles.md). Include Level Design for pacing and triggers even in scripts. Cite the controlling file and its decisive rule. Use “in your project root” and relative paths. Omit your own checkout path from the message. State the deliverable, limits and a test that protects a related behavior. Skip repeating a supplied ticket or interface. For blind checks use the separate messages below instead.
 
 ## Check new content and assets
 

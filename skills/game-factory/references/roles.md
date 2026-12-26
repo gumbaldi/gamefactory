@@ -6,7 +6,7 @@ Read this introduction and your assigned entries. Use **Always** for the relevan
 
 On takeover or resume compare the assigned revisions, open findings and decisions with current inputs. Flag affected approvals to the owner before relying on them.
 
-**Before planning or making a change**, match the decision to the roles below, even if the package is missing a role. For mixed or uncertain work identify the controlling input, what must stay true and how to test it. Verify the named sources against the current game. If something material is missing or conflicts, check the project index or the actual consumer, then ask the owner with a proposal. Continue independent work. Do not silently change a decision or expand write access.
+**Before planning or making a change**, match the decision to the roles below, even if the package is missing a role. For mixed or uncertain work identify the controlling input, what must stay true and how to test it. Verify the named sources against the current game. If something material is missing or conflicts, check the project index or the actual consumer. [Verify subject facts](documentation.md#check-specialist-knowledge) within scope. Take unresolved decisions to the owner with a proposal. Continue independent work. Do not silently change a decision or expand write access.
 
 For new content read the relevant entries in the game's [quality page](quality-page.md), including shared constraints. Before writing a production brief use [Describe a piece](descriptions.md). Wait for its [independent check](independent-check.md) before producing. Use [tests](testing.md) suited to the claim. Install nothing without consent.
 
