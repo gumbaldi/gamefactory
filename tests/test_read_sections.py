@@ -106,6 +106,16 @@ class ReadingTests(unittest.TestCase):
         self.assertIn("missing or unnecessary inputs", roles)
         self.assertIn("own decisions", self.read_skill_section("references/team.md#rules-for-everyone"))
 
+    def test_continuation_is_reachable_at_package_boundaries(self):
+        for ref in ("WORKFLOW.md#work-in-packages", "references/acceptance.md#close-a-package",
+                    "SKILL.md#before-handover"):
+            with self.subTest(ref=ref):
+                self.assertIn("#continue-across-packages", self.read_skill_section(ref))
+        rule = self.read_skill_section("SKILL.md#continue-across-packages")
+        for target in ("QUEUE.md#before-choosing-work", "references/studio.md#coordinate",
+                       "WORKFLOW.md#subscription-limits"):
+            self.assertIn(target, rule)
+
     def test_scoped_reading_keeps_the_stopping_rule_and_its_safeguards(self):
         classify = "QUEUE.md#decide-what-blocks-acceptance"
         finish = "QUEUE.md#finish-the-review"

@@ -42,6 +42,8 @@ Compare the **original request and latest decisions** with the actual change and
 
 For each reliably testable logic fix, locate the regression test in the change or existing suite. Verify that it detects the original failure and passes on the repaired version. If automation is unsuitable, give the reason and repeatable manual check. Missing access leaves the check open. Complete integration below, then [save the verified package](documentation.md#save-a-recovery-point). A saved revision alone clears no review or playable handoff.
 
+For a multi-task request, report a verified package as progress and [start the next eligible step](../SKILL.md#continue-across-packages) in the same session.
+
 ## Integrate and report
 
 Compare each contribution with its approved input and identify the revision tested. For integrated work start with a clean import and the normal entry point. Exercise the player action, a likely failure and an affected neighbor. Verify the protected property from the package. For new content compare the [heaviest scene and first appearance](budgets.md#carry-the-budget-into-the-work). Arrange independent verification for sensitive changes when possible. A server release needs the [operations review](operations.md#review-before-release).

@@ -1,6 +1,6 @@
 # Choose the work by its effect
 
-Stop at the requested deliverable. Use the existing plan or a few lines in context. The [local helper](RECORDS.md) is optional. In the existing tracker [capture only commitments at risk of being lost](QUEUE.md#what-earns-a-row). Use the [interruption rule](QUEUE.md#when-attention-shifts) even within one session.
+Use the user's requested outcome to decide when to stop. Use the existing plan or a few lines in context. The [local helper](RECORDS.md) is optional. In the existing tracker [capture only commitments at risk of being lost](QUEUE.md#what-earns-a-row). Use the [interruption rule](QUEUE.md#when-attention-shifts) even within one session.
 
 | Route | Steps in order |
 |---|---|
@@ -36,7 +36,7 @@ Combine small changes with the same owner, compatible permissions, a shared test
 
 Respect explicit package boundaries, prerequisite checks and sample approval before a series. Bundle [independent reviews](references/independent-check.md#how-closely-three-efforts) within each stage. Keep brief and result checks separate. [Close each package](references/acceptance.md#close-a-package) before starting dependent work.
 
-After the planned review, [finish repairs and verification](QUEUE.md#finish-the-review). Expand checks only for a changed input, new evidence, missing coverage or an agreed change. Keep required independent checks, integration and playable coverage.
+After the planned review, [finish repairs and verification](QUEUE.md#finish-the-review). Expand checks only for a changed input, new evidence, missing coverage or an agreed change. Keep required independent checks, integration and playable coverage. For a multi-task request, [continue across packages](SKILL.md#continue-across-packages) after each handoff.
 
 ## Handoff and recovery
 

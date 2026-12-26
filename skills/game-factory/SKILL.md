@@ -26,6 +26,14 @@ For a new core interaction or costly series, [look for blind spots](references/d
 
 Summarize the interview. Before staffing larger work [show the direction](references/concept.md#show-the-direction) in about four lines covering goal, scope, linked samples and one decision. Omit internal checklists.
 
+## Continue across packages
+
+For a multi-task request, keep the user's overall goal and stopping point through updates and handoffs. Whenever a package closes, a push completes or the user answers a question, [check the remaining authorized work](QUEUE.md#before-choosing-work) and **start the next eligible step immediately**. Use progress updates for intermediate results. Ask for decisions while independent work continues.
+
+As specialists become available, [assign ready independent work](references/studio.md#coordinate) within permissions and budget. If only outstanding results can advance the goal, wait for them, verify and continue.
+
+**Before a final reply**, check the whole request. Stop only when it is complete, the user stops you, [subscription limits](WORKFLOW.md#subscription-limits) or another binding limit require a pause, or every remaining path is blocked. For a hold, explain what prevents progress and what would unblock it.
+
 ## Choose the work
 
 Choose the [workflow](WORKFLOW.md) by player impact. Reassess on scope changes. A new design inside a repair needs content checks. Beyond mechanical fixes, even alone, search for the [role introduction](references/roles.md#roles-and-their-pages), relevant entries and required sections. Read those sections in full.
@@ -46,7 +54,7 @@ Keep connected changes with one owner. Follow [team selection through launch](re
 
 ## Check new content and assets
 
-New player-facing work, including scripted behavior and prototypes, requires both independent checks. Name both in implementation plans. Stop at the requested deliverable. Keep the [small correction exception](references/independent-check.md#who-and-when).
+New player-facing work, including scripted behavior and prototypes, requires both independent checks. Name both in implementation plans. Respect the requested scope and the [small correction exception](references/independent-check.md#who-and-when).
 
 1. Confirm the [quality page](references/independent-check.md#the-level-what-counts-as-good-enough) with the user once per direction. Record the [brief or script](references/descriptions.md), including supplied material. Wait for [independent clearance](references/independent-check.md) before production.
 2. Test in play or at export for a standalone piece. Use a fresh checker distinct from the brief checker. Follow the [two messages](references/independent-check.md#assignment-for-the-checker) and [order](references/independent-check.md#order). Save the unprompted response per piece before revealing the brief. If follow-up is impossible, pass it to a separate informed specialist.
@@ -61,6 +69,6 @@ Resolve blockers before showing the result. Leave unavailable checks open.
 
 **Runnable corrections, including proposals.** Give this test to the maker or run it yourself when alone. Test the exact change within permissions. Use only safe non-writing tests for read-only proposals. Report actual input and player outcome for the failure and a protected neighbor. Repair and retest within scope. Separate predictions from observations.
 
-**Each package.** [Verify every requirement](references/acceptance.md#close-a-package). For reliably testable logic fixes include a regression test that fails before and passes after. [Commit each verified package](references/documentation.md#save-a-recovery-point) when authorized. With push permission inspect outgoing commits, push and confirm the remote revision. If history includes private work, keep the commit local and report the hold. Never split the branch history to push it.
+**Each package.** [Verify every requirement](references/acceptance.md#close-a-package). For reliably testable logic fixes include a regression test that fails before and passes after. [Commit each verified package](references/documentation.md#save-a-recovery-point) when authorized. With push permission inspect outgoing commits, push and confirm the remote revision. If history includes private work, keep the commit local and report the hold. Never split the branch history to push it. [Continue across packages](#continue-across-packages) within the same request.
 
 If Gamefactory guidance or a tool caused a problem, [record it in the game project](references/documentation.md#skill-feedback). For implementation follow [integration and acceptance](references/acceptance.md). Never publish or engage outside contributors without authorization.
