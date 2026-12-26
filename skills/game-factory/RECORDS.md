@@ -4,7 +4,7 @@ For shared work use [the project plan and shared queue](QUEUE.md).
 
 ## On-demand project report
 
-On request, copy the four [report files](assets/) once into the game's `.gamefactory/`. Run `report.bat` or `report.sh` with Python 3.9+ for the current plan, remaining tasks and decisions. Keep the local report files including `report-current.html` out of Git and releases. Preserve tracked records in the same folder. For manual selection, [report.html](assets/report.html) works alone. Never schedule updates or maintain a second status record.
+On request, copy [report.py](assets/report.py) once into the game's `.gamefactory/`. Run `python3 .gamefactory/report.py` with Python 3.9+ to refresh `.gamefactory/report-current.html` from the current Markdown. Keep both local files out of Git and releases. Preserve tracked records in the same folder. Never schedule updates or maintain a second status record.
 
 ## Private task steps
 

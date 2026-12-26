@@ -1,4 +1,4 @@
-"""Exercise the offline report launchers and the viewer's JavaScript parser."""
+"""Exercise the standalone report generator and the viewer's JavaScript parser."""
 import json
 import os
 from pathlib import Path
@@ -11,23 +11,23 @@ import unittest
 from unittest.mock import patch
 
 
-PAGE = Path(__file__).resolve().parents[1] / "skills/game-factory/assets/report.html"
+SCRIPT = Path(__file__).resolve().parents[1] / "skills/game-factory/assets/report.py"
+REPORT = runpy.run_path(str(SCRIPT))
 
 
-class LauncherTests(unittest.TestCase):
+class GeneratorTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name) / "Stage & studio's café!"
         self.local = self.root / ".gamefactory"
         self.local.mkdir(parents=True)
-        for suffix in (".html", ".py", ".sh", ".bat"):
-            shutil.copy2(PAGE.with_suffix(suffix), self.local)
+        self.script = self.local / SCRIPT.name
+        shutil.copy2(SCRIPT, self.script)
         self.output = self.local / "report-current.html"
 
     def generate(self, *, success=True):
-        launcher = self.local / ("report.bat" if os.name == "nt" else "report.sh")
-        result = subprocess.run([str(launcher), "--no-open"], cwd=self.root.parent,
+        result = subprocess.run([sys.executable, str(self.script)], cwd=self.root.parent,
                                 capture_output=True, timeout=15)
         if not success:
             self.assertNotEqual(result.returncode, 0)
@@ -57,7 +57,7 @@ class LauncherTests(unittest.TestCase):
         docs = {f["path"]: f["text"] for f in self.generate()["files"]}
         self.assertEqual(docs["PLAN.MD"], "- [x] Task")
         self.assertNotIn(".gamefactory/work/next.md", docs)
-        self.assertEqual((self.local / "report.html").read_bytes(), PAGE.read_bytes())
+        self.assertEqual(self.script.read_bytes(), SCRIPT.read_bytes())
 
     def test_empty_invalid_and_hostile_markdown(self):
         self.assertEqual(self.generate()["files"], [])
@@ -103,7 +103,7 @@ class LauncherTests(unittest.TestCase):
                                               "| W1 Shapes | in progress |", encoding="utf-8")
         (docs / "unused.md").write_text("- [~] Unrelated task", encoding="utf-8")
         files = set(docs.rglob("*"))
-        subprocess.run([sys.executable, "-I", "-B", str(PAGE.with_suffix(".py")), "--no-open",
+        subprocess.run([sys.executable, "-I", "-B", str(SCRIPT), "--no-open",
                         "--project", str(project)], check=True, capture_output=True)
         snapshot = project / ".gamefactory/report-current.html"
         report = snapshot.read_text(encoding="utf-8")
@@ -114,9 +114,8 @@ class LauncherTests(unittest.TestCase):
         self.assertEqual(set(docs.rglob("*")), files)
         self.assertEqual(list(snapshot.parent.iterdir()), [snapshot])
         self.assertFalse((project / "build").exists())
-        for suffix in (".html", ".py", ".sh", ".bat"):
-            shutil.copy2(PAGE.with_suffix(suffix), snapshot.parent)
-        subprocess.run([sys.executable, "-I", "-B", str(snapshot.parent / "report.py"), "--no-open"],
+        shutil.copy2(SCRIPT, snapshot.parent)
+        subprocess.run([sys.executable, str(snapshot.parent / SCRIPT.name)],
                        check=True, capture_output=True)
         self.assertEqual(snapshot.read_text(encoding="utf-8"), report)
 
@@ -133,26 +132,10 @@ class LauncherTests(unittest.TestCase):
         self.assertIn(b"regular file", self.generate(success=False))
         self.assertEqual((outside / "notes.md").read_text(encoding="utf-8"), "Private")
 
-    def test_browser_handoff_passes_the_path_as_data(self):
-        launch = runpy.run_path(str(self.local / "report.py"))["launch"]
-        with patch("os.name", "nt"), patch("os.startfile", create=True) as start:
-            launch(self.output)
-            start.assert_called_once_with(str(self.output))
-        with patch("os.name", "posix"), patch("subprocess.run") as run:
-            with patch("platform.release", return_value="Linux"):
-                launch(self.output)
-                run.assert_called_with(["xdg-open", self.output], check=True)
-            with patch("platform.release", return_value="microsoft-standard-WSL2"):
-                with patch("shutil.which", return_value="wslview"):
-                    launch(self.output)
-                    run.assert_called_with(["wslview", self.output], check=True)
-                unc = "\\\\wsl.localhost\\Distro\\Studio's café & trial!\\report-current.html\n".encode()
-                with patch("shutil.which", side_effect=[None, "wslpath", "powershell.exe"]), \
-                        patch("subprocess.check_output", return_value=unc) as convert:
-                    launch(self.output)
-                    convert.assert_called_once_with(["wslpath", "-w", self.output])
-                    self.assertEqual(run.call_args.kwargs["input"], unc)
-                    self.assertNotIn("Studio", run.call_args.args[0][-1])
+    def test_only_the_script_and_report_are_needed(self):
+        self.generate()
+        self.assertEqual(set(self.local.iterdir()), {self.script, self.output})
+        self.assertIn('<script id="parser">', self.output.read_text(encoding="utf-8"))
 
     def test_failed_build_preserves_existing_output(self):
         self.output.write_bytes(b"Unrelated file")
@@ -161,15 +144,17 @@ class LauncherTests(unittest.TestCase):
         self.output.unlink()
         self.generate()
         saved = self.output.read_bytes()
-        (self.local / "report.html").write_bytes(saved)
-        self.assertIn(b"template", self.generate(success=False))
+        (self.root / "plan.md").write_text("- [ ] New task", encoding="utf-8")
+        with patch("os.replace", side_effect=PermissionError), self.assertRaises(PermissionError):
+            REPORT["build"](self.root, self.local)
+        self.assertEqual(set(self.local.iterdir()), {self.script, self.output})
         self.assertEqual(self.output.read_bytes(), saved)
 
 
 @unittest.skipUnless(shutil.which("node"), "JavaScript runtime unavailable")
 class ReportTests(unittest.TestCase):
     def analyse(self, files, overview=False):
-        code = PAGE.read_text(encoding="utf-8").split('<script id="parser">')[1].split('</script>')[0]
+        code = REPORT["TEMPLATE"].split('<script id="parser">')[1].split('</script>')[0]
         code += 'const files = JSON.parse(require("node:fs").readFileSync(0, "utf8"));\n'
         expression = "project(analyse(files))" if overview else "analyse(files)"
         code += f"process.stdout.write(JSON.stringify({expression}));"

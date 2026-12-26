@@ -61,11 +61,11 @@ Voices need a local speech model you set up yourself: [voice library](skills/gam
 
 ## View project status offline
 
-For automatic selection, copy `report.html`, `report.py`, `report.bat` and `report.sh` from [the skill assets](skills/game-factory/assets/) into the game's private `.gamefactory/` folder once. With Python 3.9+ available, double-click `report.bat` on Windows or run `sh .gamefactory/report.sh` from the game root on Linux or WSL. Both launchers accept `--no-open` to skip opening the browser.
+Copy [report.py](skills/game-factory/assets/report.py) into the game's private `.gamefactory/` folder once. From the game root, run `python3 .gamefactory/report.py` (Windows: `py .gamefactory/report.py`). Python 3.9+ is all you need.
 
-Both launchers replace and open the game's `.gamefactory/report-current.html`. To generate the same snapshot without copying the launchers, run `python3 -I -B skills/game-factory/assets/report.py --project <game-root>` from this repository. Keep the snapshot private, out of Git and out of published builds. If the game tracks some files in `.gamefactory/`, exclude only the local report files. Run the launcher again to pick up changes.
+Each run reads the current Markdown and writes `.gamefactory/report-current.html`. Open it in a browser to view the report offline. Run the script again after edits and reload the page. **Open folder** and **Select files** let you inspect other sources in the browser without changing the saved report.
 
-For manual selection, open [report.html](skills/game-factory/assets/report.html) directly in a browser. This file works alone without Python. Use **Open folder** or **Select files** to include other locations. Use **Refresh** while the browser retains folder access, otherwise reselect the source. Both modes run on demand with no model calls, server or background updates.
+To generate the same report directly from this repository, run `python3 skills/game-factory/assets/report.py --project <game-root>`. Keep the script copy and the generated report private, out of Git and out of published builds. Preserve tracked records in the same folder.
 
 - Start with the project's state page (`state.md`, `STAND.md`, `status.md` or `type: State`). It can link to the current roadmap, package index, tasks and findings. Keep these links in the existing documentation. No extra report record is needed.
 - The overview shows the documented focus, work in progress, next steps and decisions. Expand a stage for outstanding tasks, prerequisites, associated findings and completed tasks. A linked package index takes precedence over old milestone lists. Stages without task evidence remain unscored.
