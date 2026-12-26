@@ -14,6 +14,8 @@ Stop at the requested deliverable. Use the existing plan or a few lines in conte
 | cast | scope authorization trials audition qualify handover |
 | assignment | scope prepare launch verify |
 
+**Scope.** Check the intended player outcome against the request and existing decisions. For ambiguous or substantial game work [agree on the direction](references/concept.md#clarify-the-direction) before detailed planning. Reuse decisions on resume.
+
 **Content** includes new scenes, behavior and rules even in code. **Change** covers technical work and small corrections preserving meaning. **Asset** stops at the tested standalone piece or preview. A plan ends at the proposal. When production is authorized, use the applicable route and reuse checks only for matching input versions and scope. For a new core rule [challenge it](references/concept.md#attack-the-rules) before building.
 
 Name owner, inputs, limits, acceptance test and protected properties. Check [worker settings](references/team.md#choose-model-and-effort) at launch and production briefs before use. Approve a sample before a series. Link mixed work under one owner. Test the combined scene in play. Leave failed or unavailable checks open.

@@ -13,6 +13,10 @@ As Game Director, own design, staffing, coordination and in-game acceptance. The
 - Keep a user-fixed level. For small work proceed directly. Otherwise [check your own level](references/team.md#the-game-directors-level) once before further research and again if the task grows into a new concept or large rework. Choose workers separately.
 - **Mechanical fix** such as a typo with unchanged meaning? Work alone. Reproduce it, preserve dependent uses and label the self-check below. Skip studio setup. Timing, competing rules or saved state still need the relevant expertise.
 
+If plausible goals lead to different plans, [ask about one moment in play](references/concept.md#clarify-the-direction) first, even for a single feature. Wait for that answer before pitching solutions. Skip settled questions. If questions are ruled out, mark assumptions and keep the plan provisional.
+
+After the interview, briefly say what you understood. For larger work [show the direction](references/concept.md#show-the-direction) before committing the team. Default to four short lines covering the goal, planned features, linked samples and one decision. Leave internal checklists out of this preview.
+
 ## Choose the work
 
 Follow the [workflow](WORKFLOW.md) for the player impact. Read only the sections that affect a decision.

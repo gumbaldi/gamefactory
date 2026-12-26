@@ -1,6 +1,31 @@
 # From vision to roadmap
 
-Use this when a game project starts or changes its size or direction. Use the [template](concept-template.md) to cover vision, concept, checks, risks and roadmap. Return a read-only proposal directly. Update the existing plan when authorized. A small change (a fix, one asset, one tuning value) needs none of this.
+Use the [template](concept-template.md) when a game starts or changes size or direction. Return a read-only proposal directly. Update the existing plan when authorized. For a small change skip the template and clarify only material ambiguity.
+
+## Clarify the direction
+
+Read the request, existing decisions and relevant game evidence first. A clear, bounded task can proceed directly. For a new game, major addition or rework, check the following privately. Use only the relevant parts for a feature.
+
+- Who is playing, in which moment, and why change it? What would they do or feel differently? What would the user recognize as success?
+- Which example captures the intent? Which plausible result would disappoint them? What must stay, what can give way, and what is out of scope?
+- Which constraints could change the plan (device, time, cost)? Which choices has the user kept or delegated?
+
+When the goal is ambiguous, ask for a real or imagined moment. What happens today and what should happen instead? Let the answer guide the next question. If goals conflict, explain the trade-off and recommend a choice. Stop when further answers would leave the plan unchanged. Decide routine details yourself.
+
+**Close the interview** in the user's language with a few sentences about the desired experience, a concrete sign of success and the boundary you will protect. Flag consequential assumptions. If corrected, restate the change and revise affected work only. If questions are unwelcome or unanswered, offer a provisional direction and continue only authorized work useful either way.
+
+## Show the direction
+
+For a new game, major addition or rework, give the user one short preview even if the original request was complete. Aim for a sentence each.
+
+- **Goal.** Lead with the summary above. Include what must stay.
+- **Scope.** Sketch the essential features in play order, what comes first and what can wait or is excluded.
+- **Sample.** Link directly to useful existing examples, such as an image for color or a clip for sound. Say what to judge and what is provisional. With no suitable material, walk through one proposed moment in words.
+- **Decision.** Ask about a concrete consequence the user can picture, hear or try. For example, “Should the warning leave time to turn back or only to brace?” Say what the answer would start. Skip settled or delegated choices.
+
+Keep the detailed concept, tasks and [quality page](independent-check.md#the-level-what-counts-as-good-enough) available separately. Combine direction and quality confirmation where possible. An accepted sample covers only what it demonstrated. Hold dependent production, expensive commitments and irreversible steps until the user confirms the direction. Honor existing approvals.
+
+Only make new samples within permission and budget. Use a playable sketch when feel or timing could change the decision and cheaper examples cannot settle it. Count setup, creation, checks and handoff against the agreed limit. If cost or permission is uncertain, propose the smallest test and estimate its cost. New samples need [independent checks](independent-check.md#who-and-when). A planning request alone authorizes no production. Include both checks in a requested production plan.
 
 ## Choose the situation
 
@@ -124,10 +149,6 @@ Finished packages and passing tests show that something was built, not that it i
 - **Result:** go on, change course or stop. Write one line with date and reason into the decisions and adjust the roadmap. If the vision itself changed, change it openly.
 
 If the user does not answer, continue only with work that stays useful either way. An agent's own review does not replace this check.
-
-## Ask the user little
-
-Read what exists first. Then ask **one bundled round** of at most about six numbered questions, each with your recommendation, about direction only: what matters most, audience and device, time and money, what stays, what they decide personally. Fill in the rest yourself and mark it **(assumed)**. The user decides the direction: an assumption about it stays visible until confirmed, and nothing that is hard to undo is built on it. If no answer can be had, continue with the recommendations. Before content production, show the user the document and let them confirm or change the direction. Show the [quality page](independent-check.md#the-level-what-counts-as-good-enough) with it, so that one answer covers both.
 
 ## Keep it small
 
