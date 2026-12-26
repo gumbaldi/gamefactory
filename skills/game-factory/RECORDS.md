@@ -34,6 +34,16 @@ pending
 
 The helper compares labels and order. It cannot verify identities, source changes, blindness, evidence quality, actions outside it or cross-task dependencies. A passed record alone never grants acceptance.
 
+## Section delivery
+
+For an informed assignment, [read_sections.py](scripts/read_sections.py) reads named Markdown sections up to the next heading. Name required subsections separately. Use one root per call. Keep all guidance out of a blind first impression.
+
+```sh
+python3 -B "$skill/scripts/read_sections.py" --root "$skill" references/art.md#visual-effects references/ui-design.md#design-hud-and-menus
+```
+
+For an automatic check the host passes the independently assigned references to the same command with `--check`. Supply the actual reader output delivered to that worker on standard input, after any truncation. Never substitute a new read, an earlier assignment or the worker's own list. Exit 1 means missing or changed text, 2 invalid input. Recover affected sections and repeat dependent checks. Without trusted output, compare the worker's evidence with the source directly. Even a match shows delivery only. Verify application separately.
+
 ## Worker settings
 
 For a live [launch check](scripts/check_launch.py) with [subscription limits](WORKFLOW.md#subscription-limits), the launcher supplies current percentages used as a separate top-level field alongside `plan` and `request`, for example `"usage": {"5h": 42, "7d": 71}`. Include each applicable window. Omit the field for settings-only checks. Keep usage out of saved records and worker messages. The helper rejects a supplied threshold breach or invalid reading. The caller must enforce the result, check freshness and confirm resets before resuming.

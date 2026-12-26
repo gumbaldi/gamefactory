@@ -135,12 +135,10 @@ def links(body, first):
     return found
 
 
-def anchors(path):
-    """Heading anchors as common Git hosts build them, plus explicit id and name tags."""
-    lines = without_code(split_header(read(path))[1])
-    found, seen = set(), {}
+def headings(lines):
+    """Yield zero-based heading starts and Git-style anchors in the visible body."""
+    seen = {}
     for number, line in enumerate(lines):
-        found.update(re.findall(r"<a\s[^>]*(?:id|name)=[\"']([^\"']+)", line))
         match = HEADING.match(line)
         if match:
             title = match.group(1)
@@ -155,7 +153,15 @@ def anchors(path):
         slug = re.sub(r"[^\w\- ]", "", title.lower()).replace(" ", "-")
         count = seen.get(slug, 0)
         seen[slug] = count + 1
-        found.add("%s-%d" % (slug, count) if count else slug)
+        yield number if match else number - 1, "%s-%d" % (slug, count) if count else slug
+
+
+def anchors(path):
+    """Heading anchors as common Git hosts build them, plus explicit id and name tags."""
+    lines = without_code(split_header(read(path))[1])
+    found = {slug for _, slug in headings(lines)}
+    for line in lines:
+        found.update(re.findall(r"<a\s[^>]*(?:id|name)=[\"']([^\"']+)", line))
     return found
 
 
