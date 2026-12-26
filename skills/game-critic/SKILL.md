@@ -22,4 +22,4 @@ Keep the [review steps](../game-factory/WORKFLOW.md) in memory. On interruption 
 
 ## Report and decisions
 
-Follow [reporting and decisions](references/report.md) after the verdict. Use the partial format when play was inaccessible. Keep decisions separate from the report. Never implement findings here.
+Follow [reporting and decisions](references/report.md) after the verdict. Use the partial format when play was inaccessible. Keep decisions separate from the report. Return any [problems caused by Gamefactory](../game-factory/references/documentation.md#skill-feedback) separately in the response only. Never implement findings here.

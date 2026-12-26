@@ -150,6 +150,12 @@ One incident is not yet a rule: note what was observed apart from what you assum
 
 For example: "Recommendation: export materials by script only into an empty folder; tried twice on one Linux computer, not on Windows."
 
+### Skill feedback
+
+Only report an observed problem you can trace to a Gamefactory instruction, omission or tool. Skip ordinary game bugs, preferences and guesses. Report it even if fixed.
+
+Workers send the evidence to the task owner. The owner appends one JSON object per incident to `.gamefactory/skill-feedback.jsonl` in the game repository. Use one line with `date` (YYYY-MM-DD), `skill`, `source` (section or tool), `effect` and `evidence` (how the cause was identified). Add `revision` and `workaround` when known. Omit private data. If writing is outside scope, return the note directly. Keep reports in the game until the user requests analysis.
+
 ## Acceptance
 
 Read the human steps from a fresh starting point. Check links, spelling of commands, paths and labels against the actual checkout. Run appropriate examples when safe. Mark unexecuted commands explicitly. Keep credentials, identifying player data, private recordings, local cache paths and raw chat transcripts out of shared docs. Distinguish measurements from goals and hypotheses. Each changed claim should have a source, a check or an explicit uncertainty.

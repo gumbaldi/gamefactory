@@ -12,7 +12,7 @@ For new content read the relevant entries in the game's [quality page](quality-p
 
 For a runnable fix or proposal, test the exact returned change within permissions. Compare the actual player outcome with the goal and a protected case. A successful command can still show a broken result. Recheck edits or mark the test open.
 
-Return the revision, decisive sources, observed results, gaps and proposed interface or documentation changes. Leave the owner's record to the owner.
+Return the revision, decisive sources, observed results, gaps and proposed interface or documentation changes. Flag [problems caused by Gamefactory](documentation.md#skill-feedback) to the owner. Leave the owner's record to the owner.
 
 ### Role boundaries
 

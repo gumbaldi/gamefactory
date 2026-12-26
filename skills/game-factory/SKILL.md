@@ -48,4 +48,4 @@ Resolve blockers before showing the result. Leave unavailable checks open.
 
 **Runnable corrections, including proposals.** Give this test to the maker when delegating. Perform it yourself when working alone. Within permission and write limits, run the exact change you return. For read-only proposals use only safe non-writing tests. Report actual input and player outcome for the failure and a protected neighbor. Correct failures within scope and retest after changes. If blocked, distinguish predictions from observations and state what remains untested.
 
-For implementation follow [integration and acceptance](references/acceptance.md). Never publish or engage outside contributors without authorization.
+If Gamefactory guidance or a tool caused a problem, [record it in the game project](references/documentation.md#skill-feedback). For implementation follow [integration and acceptance](references/acceptance.md). Never publish or engage outside contributors without authorization.
