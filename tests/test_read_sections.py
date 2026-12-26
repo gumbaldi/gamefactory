@@ -106,6 +106,22 @@ class ReadingTests(unittest.TestCase):
         self.assertIn("missing or unnecessary inputs", roles)
         self.assertIn("own decisions", self.read_skill_section("references/team.md#rules-for-everyone"))
 
+    def test_scoped_reading_keeps_the_stopping_rule_and_its_safeguards(self):
+        classify = "QUEUE.md#decide-what-blocks-acceptance"
+        finish = "QUEUE.md#finish-the-review"
+        self.assertIn(classify, self.read_skill_section("SKILL.md#before-handover"))
+        for ref in ("WORKFLOW.md#work-in-packages", "references/acceptance.md#close-a-package"):
+            self.assertIn(finish, self.read_skill_section(ref))
+        decision = self.read_skill_section(classify)
+        self.assertIn("a failed or missing required check", decision)
+        self.assertIn("It may remain open at acceptance", decision)
+        self.assertIn("update the same ID", decision)
+        final = self.read_skill_section(finish)
+        self.assertIn("#decide-what-blocks-acceptance", final)
+        self.assertIn("two-failed-corrections", final)
+        self.assertIn("no blocker remains", final)
+        self.assertIn("Skip another general search", final)
+
     def test_decisive_instructions_survive_section_selection(self):
         # These omissions previously passed the link and delivery checks.
         cases = [

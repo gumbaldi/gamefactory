@@ -5,7 +5,7 @@ Use one shared tracker, preferably the game's existing plan or board. Link commi
 ## Before choosing work
 
 - **Director.** Read current status and the active milestone. Match promised IDs, dependencies and assignments to owners and returns. Check interruptions, unverified results, changed blockers and user notes due for this step. Start with counts and relevant rows. Skip archives on routine startup.
-- **Order.** Respect priorities and prerequisites. Resume eligible work first. Break ties with the smallest check that resolves a costly risk or unlocks other work. Mark the next package in the existing plan.
+- **Order.** Respect priorities and prerequisites. Resume eligible work first. During [final verification](#finish-the-review) prioritize outstanding retests. Break ties with the smallest check that resolves a costly risk or unlocks other work. Mark the next package in the existing plan.
 - **Specialist.** Fetch only the assigned ID, decision, failure, protected neighbor and test. Return evidence against that ID. Keep findings from blind observers until their free response is saved.
 - **First use or missing history.** Reconcile past reviews including minor findings, later fixes, user reports and handoffs by section. Mark where you stopped and track the remainder. A severe-only review settles only what it tested. Later process just the changes.
 
@@ -26,13 +26,28 @@ Track a commitment if it can outlive the task, needs a separate owner or can blo
 - Give the ID, scopes, owner, source, observable outcome or failure and next check. Link separately returned tests, reviews, decisions and deliveries as requirements. Identify the version each covers.
 - Merge duplicate reports. Split residuals that can pass or fail separately. A minor issue still needs an owner. A slip fixed and verified immediately can stay in the task evidence.
 
+## Decide what blocks acceptance
+
+The Director checks each finding against the [agreed package](WORKFLOW.md#work-in-packages) and the actual player impact. Apply this to inherited findings too.
+
+- **Required.** Hold the affected scope for [severe faults or missed quality criteria](references/independent-check.md#severe-faults), a broken promise or protected behavior, a failed or missing required check, or uncertainty about any of these. Even a small miss counts. Hold a playable build for any relevant gap in reachable content. A blocker outside repair permission still blocks its affected delivery.
+- **Follow-up.** For a minor defect that demonstrably affects none of these, record why, the affected use and when to revisit it with its ID, owner, source and next check. Keep it visible outside the required work. It may remain open at acceptance. A preference stays in the review. An idea goes on the roadmap.
+
+If evidence changes the decision, update the same ID and reopen affected approvals. Never drop a promised ID or move work to clear a gate. Respect stricter project rules. With the optional helper use [separate scopes](RECORDS.md#shared-queue-for-a-game-without-a-tracker).
+
+## Finish the review
+
+After planned checks, work through required repairs, retests and missing evidence. Follow the [affected uses](references/acceptance.md#verify-playable-coverage) and a protected neighbor. [Classify incidental findings](#decide-what-blocks-acceptance). Skip another general search for improvements. [Close the package](references/acceptance.md#close-a-package) when the agreed checks pass and no blocker remains. Report follow-ups separately.
+
+At existing checkpoints compare pending required IDs in the same scope. Count entries and verified closures separately. Retests and blocked items remain pending. If the count keeps growing or stalls across repair rounds, check for duplicates, shared causes and needless repeats. Group compatible fixes and finish outstanding retests. If progress still stalls, stop repeating that work and present the blocker and options for a scope or budget decision. Keep the [two failed corrections rule](references/independent-check.md#two-failed-corrections) for each fault.
+
 ## When attention shifts
 
 - **User input.** Keep the package running. Answer questions briefly without inferring a change of plan. Honor explicit stops and redirects. Otherwise interrupt only the affected steps if waiting until the next normal check risks harm, invalid work or a missed deadline. Defer the rest of the message.
 - **Deferred input.** Save useful details once with their source and trigger on the relevant task or milestone. Keep unapproved ideas on the roadmap. Revisit due notes before assigning, starting or accepting the affected work. Fold authorized changes into the next applicable step or test.
 - **Decision or changed permission.** Update the affected plan line immediately, before the next dependent action. Preserve the source, exact limit, exceptions and what it supersedes. Notify affected owners. Do not rely on a warning before a summary.
 - **Promise or launch.** Record who owes what before dispatch or switching tasks. Keep the interrupted ID active with its current step.
-- **Worker return.** Match each result to the original assignment. Verify it or keep it pending. Give every residual, even an out-of-scope issue, an ID, owner, source and next check. Propose that line in the return if writes are restricted. Recording a finding does not authorize its repair.
+- **Worker return.** Match each result to the original assignment. Verify it or keep it pending. [Classify every residual](#decide-what-blocks-acceptance), even an out-of-scope issue. Give it an ID, owner, source and next check. Propose that line in the return if writes are restricted. Recording a finding does not authorize its repair.
 - **End of detour.** Check new returns and unanswered requests. Resume the interrupted ID, explicitly reassign it or record the blocker before unrelated work, even within one session.
 
 Batch changed facts. Skip polling, duplicate diaries, commits per message and agents for bookkeeping.
@@ -50,7 +65,7 @@ Confirm one writer across checkouts and one owner per item. A local lock covers 
 
 ## Before leaving or accepting
 
-Before summarizing, transferring ownership or accepting, reconcile commitments and findings with verified returns in **all affected scopes**. Hold for unknown scopes, moved or missing work, incomplete backfill and missing proof. Preserve open decisions and tests. A filtered page cannot prove completion.
+Before summarizing, transferring ownership or accepting, reconcile commitments and findings with verified returns in **all affected scopes**. Hold for unknown scopes, moved or missing work, incomplete backfill and missing required proof. Preserve open decisions, tests, [follow-ups and the current review stage](#finish-the-review). A filtered page cannot prove completion.
 
 Trace changes through every affected consumer, including archived ones. When a required test reopens, recheck each acceptance that relied on it, even on the same build. Work from the changed input outward. Reuse unrelated evidence. Verify [the shared revision](references/documentation.md#verify-a-shared-handoff) before calling a handoff portable.
 

@@ -34,6 +34,8 @@ Keep the three folders together. The [Game Director](skills/game-factory/SKILL.m
 
 Keep decisions, [tasks, outstanding checks and findings](skills/game-factory/QUEUE.md) in the game’s existing versioned records. A short scoped query keeps archived details out of routine work. If the game has no tracker, the optional queue helper supports assignments, retests and automatic archiving after acceptance. [Check the shared revision](skills/game-factory/references/documentation.md#verify-a-shared-handoff) before another checkout takes over.
 
+Set acceptance criteria before work starts. Once the planned review is complete, [finish repairs and retests](skills/game-factory/QUEUE.md#finish-the-review). A small defect can remain visible as a follow-up when it affects no requirement. A missed quality criterion or missing required check still blocks acceptance.
+
 For a new core interaction [test what could slip through](skills/game-factory/references/design-checks.md#look-for-blind-spots). Compare a real outcome and a near miss. Use genre examples only where they help identify missing player needs. Preserve original choices that work.
 
 At a milestone use the [handoff](skills/game-factory/WORKFLOW.md#handoff-and-recovery) in the game's existing task plan. For read-only work return it directly. The optional [local recorder](skills/game-factory/RECORDS.md) uses Python 3 to compare submitted steps, reviewer IDs and version labels. It cannot verify the evidence or intercept actions. A launcher with a mandatory check can [reject a settings mismatch](skills/game-factory/references/team.md#choose-model-and-effort) before sending a request.

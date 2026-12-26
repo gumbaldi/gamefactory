@@ -36,7 +36,7 @@ Choose the [workflow](WORKFLOW.md) by player impact. Reassess on scope changes. 
 - **New game or major rework.** Start with [vision and concept](references/concept.md), then [studio preparation](references/studio.md). Challenge a new core rule before building on it.
 - **Specialist work.** For visuals use [visual design](references/visual.md). For other needs choose [role sections](references/roles.md) and [technical guidance](references/studio.md#select-a-technical-guide-by-risk) by risk.
 
-[Bundle compatible changes](WORKFLOW.md#work-in-packages) for one test run. Keep every individual check.
+[Set acceptance criteria and bundle compatible changes](WORKFLOW.md#work-in-packages) before starting. Keep every individual check.
 
 ## Assign only separable work
 
@@ -55,7 +55,7 @@ Resolve blockers before showing the result. Leave unavailable checks open.
 
 ## Before handover
 
-[Match promises to verified returns](QUEUE.md#before-leaving-or-accepting). A fix awaits retest. Give **every unresolved finding**, even outside scope, an ID, owner, source and next check in the task or, if edits are restricted, in the reply. Check [function, gameplay outcome and perception](references/testing.md#verify-an-action) separately.
+[Match promises to verified returns](QUEUE.md#before-leaving-or-accepting). A fix awaits retest. Give **every unresolved finding**, even outside scope, an ID, owner, source and next check in the task or, if edits are restricted, in the reply. [Separate blockers from follow-ups](QUEUE.md#decide-what-blocks-acceptance). Check [function, gameplay outcome and perception](references/testing.md#verify-an-action) separately.
 
 **Every playable build, even a preview.** The Director [matches built and reachable content to actual checks](references/acceptance.md#verify-playable-coverage) before sharing. Include reused and generated details, placements, states, actions and sounds. Hold for gaps. Verify a smaller preview actually excludes unchecked content.
 

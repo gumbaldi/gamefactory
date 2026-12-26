@@ -170,6 +170,7 @@ def audit(root, current, base):
         row = current["items"].get(uid)
         if not path.is_file() and (not row or row["cycle"] != int(marker.stem)):
             raise ValueError(f"{uid}: lost reopened finding")
+    return previous
 
 
 def verified(root, uid, scopes):
@@ -227,7 +228,7 @@ def check_expected(root, queue, scopes, expected, *, closing=None):
     return seen
 
 
-def report(queue, scopes, offset, owner=None, state=None):
+def report(queue, scopes, offset, owner=None, state=None, previous=None):
     if scopes == ["all"]:
         scopes = queue["scopes"]
     check_scopes(scopes)
@@ -237,6 +238,13 @@ def report(queue, scopes, offset, owner=None, state=None):
             if selected.intersection(item["scopes"])
             and (owner is None or item["owner"] == owner)
             and (state is None or item["state"] == state)]
+    if previous is not None:
+        # Compare endpoints only after audit has checked missing IDs and scope changes.
+        before = {uid for uid, item in previous["items"].items()
+                  if item["kind"] == "finding" and selected.intersection(item["scopes"])}
+        now = {uid for uid, item in rows if item["kind"] == "finding"}
+        print(f"Pending findings {len(before)} -> {len(now)} "
+              f"({len(now - before)} entered, {len(before - now)} closed)")
     counts = Counter(item["state"] for _, item in rows)
     print(f"{len(rows)} unresolved. " + " ".join(
         f"{state} {counts[state]}" for state in STATES))
@@ -387,8 +395,9 @@ def main():
                 require(record["cycle"] == args.cycle, "Wrong closure cycle")
             print(json.dumps(record, ensure_ascii=False, separators=(",", ":")))
             return 0
+        previous = None
         if args.action == "gate" and args.base:
-            audit(root, queue, args.base)
+            previous = audit(root, queue, args.base)
         offset = getattr(args, "offset", 0)
         require(offset >= 0, "Invalid offset")
         if args.action == "gate" and args.expect:
@@ -396,7 +405,7 @@ def main():
         if args.action == "gate" and not args.expect:
             print("Plan unchecked. Use --expect for promised IDs and dependencies.")
         pending = report(queue, args.scopes, offset, getattr(args, "owner", None),
-                         getattr(args, "state", None))
+                         getattr(args, "state", None), previous=previous)
         return int(args.action == "gate" and pending)
 
     if args.action == "init":

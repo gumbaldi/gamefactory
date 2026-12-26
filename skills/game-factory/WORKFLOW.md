@@ -30,9 +30,13 @@ Use the active subscription's live **percentage used** for each available window
 
 ## Work in packages
 
+Before work starts, fix the scope, observable acceptance criteria, protected behavior and required checks in the existing task. A line suffices for a small fix. Keep that agreement through retests and handoffs. Update it for authorized changes. Correct omissions against the original requirements. Suggestions alone cannot change the standard.
+
 Combine small changes with the same owner, compatible permissions, a shared test setup and a sensible common rollback. Implement them together, then replay each failure and protected case in the same run and test their interaction. Record a result per item. One failing item keeps the package open. Split it off only if the rest can be isolated and reverified.
 
 Respect explicit package boundaries, prerequisite checks and sample approval before a series. Bundle [independent reviews](references/independent-check.md#how-closely-three-efforts) within each stage. Keep brief and result checks separate. [Close each package](references/acceptance.md#close-a-package) before starting dependent work.
+
+After the planned review, [finish repairs and verification](QUEUE.md#finish-the-review). Expand checks only for a changed input, new evidence, missing coverage or an agreed change. Keep required independent checks, integration and playable coverage.
 
 ## Handoff and recovery
 

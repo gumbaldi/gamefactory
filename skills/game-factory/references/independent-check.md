@@ -91,7 +91,7 @@ A fault is **severe** when a player would notice it and it breaks sense, use or 
 - a step or control cannot be used
 - a rule can be won or broken trivially
 
-Taste, polish and small slips are not severe. Name them. A rough finish or a small slip still sends the piece back when it is [below the level](#below-the-level); taste never does.
+Taste, polish and small slips are not severe. Name them. A rough finish or a small slip still sends the piece back when it is [below the level](#below-the-level). Keep other [minor defects as follow-ups](../QUEUE.md#decide-what-blocks-acceptance) when no requirement is at risk. Taste never sends the piece back.
 
 ## Below the level
 

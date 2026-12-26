@@ -67,6 +67,76 @@ class ProjectTests(unittest.TestCase):
 
         self.assertIn("T1 VERIFY", self.q("status", "board"))
         self.assertIn("T2 OPEN", self.q("status", "board"))
+        self.assertIn("F02 OPEN finding later art", self.q("status", "later"))
+
+    def test_follow_up_survives_acceptance_and_blocks_on_new_evidence(self):
+        self.prepare_chain()
+        self.q("close", "P1", *CLOSE[2:])
+        self.q("register", "later")
+        self.q("add", "F2", "art", "map inspection", "Frame gap outside legend, text clear",
+               "Review at next layout change", "later")
+        base = self.commit()
+        gate = ["gate", "map", "--expect", "P1:D1", "D1:T1", "--base", base]
+        self.q(*gate)
+        self.assertIn("F2 OPEN", self.q("gate", "all", code=1))
+        self.q("gate", "map", "--expect", "F2", code=2)
+        self.q("include", "F2", "map", "travel")
+        self.assertIn("F2 OPEN", self.q(*gate, code=1))
+        self.q("gate", "travel", code=1)
+        self.q("gate", "sound")
+        self.q("reopen", "P1", "1", "Gap hides route hint in night mode")
+        self.q("require", "P1", "F2")
+        self.q("start", "P1", "team")
+        self.q("submit", "P1", "b2")
+        self.q("close", "P1", *CLOSE[2:], code=2)
+        self.accept_again("F2")
+        self.q("close", "P1", *CLOSE[2:])
+        self.q(*gate, "--expect", "P1:F2")
+        proof = json.loads(self.q("show", "F2", "--cycle", "1"))
+        self.assertEqual(proof["scopes"], ["later", "map", "travel"])
+        self.assertEqual(proof["source"], "map inspection")
+
+    def test_progress_compares_selected_pending_findings_once(self):
+        self.add()
+        self.q("include", "F1", "travel")
+        self.q("add", "F2", "art", "map", "Small label", "Check zoom", "map")
+        self.q("add", "T1", "qa", "plan", "Check exits", "Try both", "map", "--kind", "test")
+        self.q("add", "F3", "art", "sign", "Faint tick", "View at night", "sound")
+        base = self.commit()
+        self.q("start", "F1", "artist")
+        self.q("retest", "F1", "b2")
+        self.q("block", "F1", "Missing device", "Device available")
+        self.accept_again("F2")
+        self.q("include", "F3", "travel", "map")
+        self.q("add", "F4", "art", "map", "Wrong sign", "Check direction", "travel")
+        self.q("add", "F5", "audio", "sound", "Missing cue", "Listen", "sound")
+        gate = ["gate", "map", "travel", "--base", base]
+        self.assertIn("Pending findings 2 -> 3 (2 entered, 1 closed)", self.q(*gate, code=1))
+        self.assertIn("Pending findings 1 -> 2 (1 entered, 0 closed)",
+                      self.q("gate", "sound", "--base", base, code=1))
+        self.assertNotIn("Pending findings", self.q("status"))
+        second = self.commit()
+        self.q("reopen", "F2", "1", "Label hidden again")
+        self.assertIn("Pending findings 2 -> 4 (2 entered, 0 closed)", self.q(*gate, code=1))
+        self.assertIn("Pending findings 3 -> 4 (1 entered, 0 closed)",
+                      self.q("gate", "map", "travel", "--base", second, code=1))
+        self.q("resume", "F1")
+        self.q(*CLOSE)
+        self.assertIn("Pending findings 2 -> 2 (1 entered, 1 closed)",
+                      self.q("gate", "map", "--base", second, code=1))
+
+    def test_progress_never_treats_a_dropped_finding_as_a_closure(self):
+        self.retest()
+        base = self.commit()
+        working = self.active.read_bytes()
+        data = json.loads(working)
+        data["items"].clear()
+        self.active.write_text(json.dumps(data))
+        gate = ["gate", "all", "--base", base]
+        self.assertNotIn("Pending findings", self.q(*gate, code=2))
+        self.active.write_bytes(working)
+        self.q(*CLOSE)
+        self.assertIn("Pending findings 1 -> 0 (0 entered, 1 closed)", self.q(*gate))
 
     def test_interruption_preserves_promises_and_returns_across_processes(self):
         for uid, kind in [("P1", "task"), ("T1", "test"), ("A1", "assignment"),

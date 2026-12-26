@@ -23,7 +23,9 @@ Before **every playable handoff**, including playtests and samples, and for a co
 
 Hold a build with unresolved coverage or blockers. Continue repairs and checks within scope. If a smaller preview is permitted, physically limit it to checked content and verify the new boundary, or offer a checked standalone excerpt. Identify agreed provisional properties beside the question. An agreed preview placeholder still needs inspection for its actual use and cannot pass final acceptance. For read-only or blocked work return the gaps without claiming readiness.
 
-Reuse evidence only where it still proves the specific property. For example, compare an unchanged model's exported geometry with the measured version. Cite that comparison and the original measurements for the current build. Check each placement in the running build. A new light or camera can change readability even when the mesh is identical. Never just replace the build label.
+After a change, trace the inputs of each affected property through shared resources and consumers. A new build identifier triggers comparison. Reuse an earlier result only with evidence that the relevant inputs, use, method and criterion still match. Link the original result and the comparison in the current record. Never just replace the build label. Repeat changed or uncertain checks. Widen the retest where dependencies are unknown.
+
+For example, after a menu edit compare the exported geometry of a prop with the measured version. Identical geometry can preserve its dimension check. A shared font change needs fresh checks on signs that use it. Still verify the current runtime inventory, placements and combined scene. Lighting or camera changes can affect readability even when the mesh is identical.
 
 ### Inspect each use
 
@@ -36,7 +38,7 @@ Reuse evidence only where it still proves the specific property. For example, co
 
 ## Close a package
 
-Compare the **original request and latest decisions** with the actual change and evidence. Check each constraint, exception, protected behavior, required test and independent review, including items a worker omitted. Inspect the result for each ID in a bundle. Resolve omissions within scope or keep the affected work open. [Account for residuals](../QUEUE.md#when-attention-shifts) before moving on.
+Compare the **original request and latest decisions** with the actual change and evidence. Check each constraint, exception, protected behavior, required test and independent review, including items a worker omitted. Inspect the result for each ID in a bundle. Resolve omissions within scope or keep the affected work open. [Account for residuals](../QUEUE.md#when-attention-shifts). [Finish the review](../QUEUE.md#finish-the-review) with every blocker resolved and remaining follow-ups disclosed.
 
 For each reliably testable logic fix, locate the regression test in the change or existing suite. Verify that it detects the original failure and passes on the repaired version. If automation is unsuitable, give the reason and repeatable manual check. Missing access leaves the check open. Complete integration below, then [save the verified package](documentation.md#save-a-recovery-point). A saved revision alone clears no review or playable handoff.
 

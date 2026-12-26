@@ -65,7 +65,7 @@ Use the project's own comparison where available. Otherwise [check_coverage.py](
 
 - Build `expected` from the agreed scope and active sources, independently of the returns. Use one stable ID per **element, placement and state**. Include route, mode and target where they differ. Name the owner and each required check with its method (`view`, `play`, `listen` or `test`). Give different checks to different properties and methods.
 - Supply the tested `observed_build` and unique `observed` IDs from actual instances and events. Keep evidence of where and how they were found. Reconcile aliases, additions and removals against the sources.
-- Supply the latest review per ID and check, with its own build, method, reviewer, result (`passed`, `failed`, `temporary` or `open`) and precise evidence reference. Keep earlier attempts in the project. Change the build label when inputs, target or criteria change.
+- Supply the latest review per ID and check, with its own build, method, reviewer, result (`passed`, `failed`, `temporary` or `open`) and precise evidence reference. Keep earlier attempts in the project. Change the build label when inputs, target or criteria change. For [unchanged properties](references/acceptance.md#verify-playable-coverage) give a current comparison referencing the original proof. Stale reviews still fail.
 
 Example of a gap. The second placement still needs a reading in motion.
 
@@ -102,10 +102,15 @@ retest F01 web7
 block F01 "Tablet offline" "Test unit connected"
 resume F01
 close F01 web7 tester PASS "Last digit readable in motion" PASS "Next value still fits" "Turn 3 replay at 12 seconds"
+register later
+add F02 art "board review 2" "Border seam outside text, all criteria met" "Inspect at next frame update" later
 gate board route --expect F01
+status later
 show F01 --cycle 1
 reopen F01 1 "New typeface clips the last digit"
 ```
+
+Use an ordinary scope such as `later` in the same queue for [nonblocking follow-ups](QUEUE.md#decide-what-blocks-acceptance). Review them before handoff. Gate every required scope from the plan with its promised IDs and links. `gate all` also counts follow-ups and checks whether the entire queue is clear. If new evidence shows F02 obscures a required warning, use `include F02 board route` immediately. Both scopes now stay open. Reopen affected approvals and link the requirement. Keep existing stricter gates until an authorized change.
 
 For planned work use `add` with `--kind task`, `test`, `assignment`, `decision` or `delivery`. The default is `finding`. The following example continues after initialization. The producer's return leaves the separate test outstanding.
 
@@ -124,4 +129,5 @@ status board
 - Closing saves `archive/ID/CYCLE.json`. Keep past cycles and reopen receipts unchanged in Git. For deliberate lookup use `show ID --cycle N`.
 - After interruption check for a live writer before clearing an abandoned empty `.writing` directory. Retry an interrupted reopen with the reason in its receipt. Retry an interrupted close with identical evidence if inputs still match. For changed inputs use `reopen ID CYCLE REASON` on the matching closure and verify the new cycle from the changed input outward.
 - `status` reads only active items. Optional filters are `--owner ROLE` and `--state STATE`. `gate SCOPE ...` or `gate all` checks all active items in the selection. Add `--expect` for promised IDs and links. This follows only their dependencies and checks the accepted cycles. Add `--base REV` for a shared handoff to check prior active IDs, new closures for those IDs, earlier archive integrity and reopen receipts. Verify the files in the delivered commit.
+- The base comparison also shows changes in pending finding IDs for the selected scopes. An ID newly in scope or reopened since the checkpoint can enter the count. An ID pending at both checkpoints stays pending. Work that began and ended between them is invisible to this comparison. Check the actual results before counting verified closures.
 - Exit 0 means the requested checks succeeded. The helper cannot discover omissions from every input, verify observations, infer authorization or coordinate clones. Follow [the Director's acceptance checks](QUEUE.md#before-leaving-or-accepting).
