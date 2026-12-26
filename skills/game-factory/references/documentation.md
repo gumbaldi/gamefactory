@@ -46,7 +46,7 @@ The user can choose one storage place for everything large, often on another dri
 
 Knowledge lives in plain Markdown pages in the game repository. Keep the folders, names and documents the project has: link them, do not rewrite them. Without a form of its own, use a tracked documentation folder and the [page templates](knowledge-template.md). There are three layers:
 
-1. **State page** (`state.md`): what the game is, where it stands, what is next, what is blocked. At most about 300 words. Replace old text; never append.
+1. **State page** (`state.md`): what the game is, the active stage and work, next steps, blockers and pending decisions. Link the current plan and task list where they live. At most about 300 words. Replace old text. Never append.
 2. **Index** (`index.md`): one line per page with what it holds and when to read it. An index or README that already does this stays the index.
 3. **Detail pages:** one per thing of the game (character, place, weapon, system) or topic (style, sound, controls).
 
@@ -74,7 +74,8 @@ Check that the worker can reach the sources from its checkout. For a blind revie
 
 A change is not complete while it makes a page wrong. That includes a changed workflow, control, requirement, build command, interface, data format, performance target, dependency or decision.
 
-- Correct the one page that holds the fact. Update the state page when the state changed, and the index when a page appeared, moved or changed its purpose.
+- Correct the one page that holds the fact. Keep task status current in the shared plan or tracker. Update the state page when the state changed, and the index when a page appeared, moved or changed its purpose.
+- At package close remove your own obsolete scratch files and reproducible duplicates in `.gamefactory/` after checking references and ongoing work. Preserve shared or unfamiliar files, feedback, open work, recovery records and required evidence. Never clean by age alone.
 - An answer that took real effort to find and will be needed again goes into its page.
 - History stays in version control; decisions with their reason stay in one list. No session diaries or test protocols in state page or index.
 
@@ -110,7 +111,7 @@ For a template of the rules in that file, a worked feature example and checks as
 
 Use the game's version control rules and existing permissions. The Game Director coordinates one writer for shared commits. Before a risky rework verify that the last good state is recoverable. Inspect staged changes and outgoing history before committing. Preserve unrelated work. If the outgoing history includes private commits, keep the package local and flag the push as pending. Do not fork or rewrite the branch to bypass that hold.
 
-After each [verified package](acceptance.md#close-a-package), update its status and inspect the exact changes to save. With commit authority, commit only that package, its tests and relevant shared records together. One bundle can have one commit. Exclude secrets, private notes and local artifacts.
+After each [verified package](acceptance.md#close-a-package), [update status and clear obsolete scratch files](#after-a-task). Inspect the exact changes to save. With commit authority, commit only that package, its tests and relevant shared records together. One bundle can have one commit. Exclude secrets, private notes and local artifacts.
 
 With push authority, push to the agreed work branch and confirm the exact commit on the actual remote. Reuse standing permission. Never force a push or publish other people's pending commits. If the destination changed or the push failed, preserve the local commit, report what remains local and resolve the discrepancy before claiming delivery. Continue independent work. A push grants no release permission.
 

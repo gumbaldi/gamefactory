@@ -4,7 +4,8 @@ Use one shared tracker, preferably the game's existing plan or board. Link commi
 
 ## Before choosing work
 
-- **Director.** Read current status and the active milestone. Compare promised IDs, required dependencies and outstanding assignments with owners and returns. Check interrupted tasks, unverified results and blockers whose conditions changed. Start with counts and a few relevant rows. Skip archives on routine startup.
+- **Director.** Read current status and the active milestone. Match promised IDs, dependencies and assignments to owners and returns. Check interruptions, unverified results, changed blockers and user notes due for this step. Start with counts and relevant rows. Skip archives on routine startup.
+- **Order.** Respect priorities and prerequisites. Resume eligible work first. Break ties with the smallest check that resolves a costly risk or unlocks other work. Mark the next package in the existing plan.
 - **Specialist.** Fetch only the assigned ID, decision, failure, protected neighbor and test. Return evidence against that ID. Keep findings from blind observers until their free response is saved.
 - **First use or missing history.** Reconcile past reviews including minor findings, later fixes, user reports and handoffs by section. Mark where you stopped and track the remainder. A severe-only review settles only what it tested. Later process just the changes.
 
@@ -20,16 +21,18 @@ Use the real scopes and derive expectations independently from the plan and repo
 
 ## What earns a row
 
-Track a commitment if it can outlive the task, needs a separate owner or can block acceptance. Reuse its plan line. Keep routine edits, chat and measurements out. Leave distant ideas on the roadmap.
+Track a commitment if it can outlive the task, needs a separate owner or can block acceptance. Reuse its plan line. Keep routine edits, chat and measurements out. Leave ideas unordered on the roadmap. Recheck them when their trigger occurs.
 
 - Give the ID, scopes, owner, source, observable outcome or failure and next check. Link separately returned tests, reviews, decisions and deliveries as requirements. Identify the version each covers.
 - Merge duplicate reports. Split residuals that can pass or fail separately. A minor issue still needs an owner. A slip fixed and verified immediately can stay in the task evidence.
 
 ## When attention shifts
 
+- **User input.** Keep the package running. Answer questions briefly without inferring a change of plan. Honor explicit stops and redirects. Otherwise interrupt only the affected steps if waiting until the next normal check risks harm, invalid work or a missed deadline. Defer the rest of the message.
+- **Deferred input.** Save useful details once with their source and trigger on the relevant task or milestone. Keep unapproved ideas on the roadmap. Revisit due notes before assigning, starting or accepting the affected work. Fold authorized changes into the next applicable step or test.
 - **Decision or changed permission.** Update the affected plan line immediately, before the next dependent action. Preserve the source, exact limit, exceptions and what it supersedes. Notify affected owners. Do not rely on a warning before a summary.
 - **Promise or launch.** Record who owes what before dispatch or switching tasks. Keep the interrupted ID active with its current step.
-- **Incoming message.** Match each result to the original assignment. Verify it or keep it pending. Give every residual, even an out-of-scope issue, an ID, owner, source and next check. Propose that line in the return if writes are restricted. Recording a finding does not authorize its repair.
+- **Worker return.** Match each result to the original assignment. Verify it or keep it pending. Give every residual, even an out-of-scope issue, an ID, owner, source and next check. Propose that line in the return if writes are restricted. Recording a finding does not authorize its repair.
 - **End of detour.** Check new returns and unanswered requests. Resume the interrupted ID, explicitly reassign it or record the blocker before unrelated work, even within one session.
 
 Batch changed facts. Skip polling, duplicate diaries, commits per message and agents for bookkeeping.

@@ -58,6 +58,48 @@
       ]
     },
     {
+      "id": "agentic-gamedev-skills",
+      "repository": "https://github.com/abagames/agentic-gamedev-skills",
+      "license": "MIT",
+      "commit": "85d072d6237d8b4531fcdb31ca6fe3d413d11200",
+      "reviewed": "2026-12-26",
+      "watch": [
+        ".agents/skills/exploring-game-design-space/SKILL.md",
+        ".agents/skills/designing-mini-games/SKILL.md",
+        ".agents/skills/stress-testing-game-concepts/SKILL.md",
+        ".agents/skills/maximizing-game-feel/SKILL.md",
+        ".agents/skills/auditing-game-screen-readability/SKILL.md",
+        ".agents/skills/evaluating-gameplay-balance/SKILL.md",
+        ".agents/skills/generating-semantic-game-mutants/SKILL.md"
+      ],
+      "stored": [],
+      "status": "adapted",
+      "use": "Methods for contrasting decisions before pitching, challenging a strategy in reachable situations, comparing response delays, matching visible hazards to damage, checking simultaneous notices and auditing test coverage with isolated rule errors.",
+      "used_in": [
+        "skills/game-factory/references/design.md",
+        "skills/game-factory/references/playtesting.md",
+        "skills/game-factory/references/art.md",
+        "skills/game-factory/references/ui-design.md",
+        "skills/game-factory/references/testing.md"
+      ]
+    },
+    {
+      "id": "alterlab-gameforge",
+      "repository": "https://github.com/AlterLab-IEU/AlterLab_GameForge",
+      "license": "MIT",
+      "commit": "7e42ca54b50f9a03a3fd78e1f55b370e67796e02",
+      "reviewed": "2026-12-26",
+      "watch": [
+        "skills/workflows/game-playtest/SKILL.md"
+      ],
+      "stored": [],
+      "status": "adapted",
+      "use": "Distinguish unaided play from outcomes affected by a hint in user research.",
+      "used_in": [
+        "skills/game-factory/references/production.md"
+      ]
+    },
+    {
       "id": "donchitos-game-studios",
       "repository": "https://github.com/Donchitos/Claude-Code-Game-Studios",
       "license": "MIT",
@@ -951,6 +993,45 @@
       "use": "Linked as a tool or reference; nothing of it is taken over.",
       "used_in": [
         "skills/game-factory/references/free-tools.md"
+      ]
+    },
+    {
+      "id": "pillow",
+      "repository": "https://github.com/python-pillow/Pillow",
+      "license": "MIT-CMU",
+      "reviewed": "2026-12-26",
+      "stored": [],
+      "status": "linked",
+      "use": "Optional Python imaging library for measuring sprite bounds and comparing views.",
+      "used_in": [
+        "skills/game-factory/scripts/measure_atlas.py",
+        "skills/game-factory/scripts/compare_views.py"
+      ]
+    },
+    {
+      "id": "ponytail",
+      "repository": "https://github.com/DietrichGebert/ponytail",
+      "license": "MIT",
+      "reviewed": "2026-12-26",
+      "commit": "16f29800fd2681bdf24f3eb4ccffe38be3baec6b",
+      "stored": [],
+      "status": "linked",
+      "use": "Reviewed the change and repository complexity checks in version 4.8.4. The programming guide uses a scoped review of code and consumers. No plugin or hook is required.",
+      "used_in": [
+        "skills/game-factory/references/engineering.md"
+      ]
+    },
+    {
+      "id": "cfq2",
+      "repository": "https://github.com/gumbaldi/magicbox",
+      "license": "MIT",
+      "reviewed": "2026-12-26",
+      "commit": "e3d68145f83dbd3431dac92389cbb53f71af2b06",
+      "stored": [],
+      "status": "linked",
+      "use": "Reviewed the planning and audit guidance in CFQ2 0.2.0 for prerequisites, early risk checks and rechecking deferred work. No queue integration.",
+      "used_in": [
+        "skills/game-factory/QUEUE.md"
       ]
     },
     {

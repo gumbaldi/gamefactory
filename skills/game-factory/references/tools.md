@@ -167,6 +167,17 @@ Inspect the images. Camera drift, font rasterization, film grain and random part
 
 ## UI/UX
 
+### Measure sprite cells
+
+For transparent sheets without an importer check, [measure_atlas.py](../scripts/measure_atlas.py) uses Pillow to print visible bounds in original pixels. Supply an even grid or pass known cells on standard input. Each cell gives ID, left, top, width and height. Use `null` for a planned blank.
+
+```sh
+python3 <skill>/scripts/measure_atlas.py icons.png --grid 4 2
+echo '[["map",0,0,48,32],[null,48,0,16,32]]' | python3 <skill>/scripts/measure_atlas.py icons.png --cells -
+```
+
+Exit 1 flags cells for inspection. Exit 2 means invalid input or missing tools. Grid IDs identify positions only. Compare with the intended symbols and import metadata. Every nonzero alpha counts by default. If faint noise reaches the edges, compare with an explicit `--min-alpha` from 1 to 255. Inspect soft strokes and shadows in play before trimming. Keep pivots, padding and animation alignment.
+
 ### Inkscape and in-engine layout
 
 Draw the icon in the smallest target grid. Align straight strokes to the final pixel grid and balance optical weight by eye. Use a common page box for state variants. [Page and selection exports](https://inkscape-manuals.readthedocs.io/en/latest/export-png.html) can produce different padding. Verify that focus and disabled variants keep the same apparent center. Preserve SVG sources and test the actual rasterized result.

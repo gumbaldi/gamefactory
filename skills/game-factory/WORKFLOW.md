@@ -38,7 +38,7 @@ Respect explicit package boundaries, prerequisite checks and sample approval bef
 
 Keep [current status](references/documentation.md#find-what-the-task-needs) short. At a milestone, interruption or owner change, refresh the existing task with these facts or return them directly for read-only work:
 
-- Goal, accepted decisions, current build and local changes, sources and dependent packages.
+- Goal, accepted decisions, [project budget](references/team.md#project-budget) left after commitments, current build and local changes, sources and dependent packages.
 - Completed work, who checked which version, how, evidence locations, coverage by use and gaps.
 - [Open task, test, assignment and finding IDs](QUEUE.md#before-leaving-or-accepting), attempts made, blockers, responsible role and next permitted action. Link to the active list. Skip the archive in routine reads.
 

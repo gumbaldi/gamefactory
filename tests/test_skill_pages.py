@@ -70,6 +70,16 @@ class SkillPageTests(unittest.TestCase):
                 links = {(path, anchor) for _, _, path, anchor in local_links(SKILL / (name + ".md"))}
                 self.assertIn((SKILL / "WORKFLOW.md", "subscription-limits"), links)
 
+    def test_project_budget_and_exploration_have_direct_routes(self):
+        budget = (SKILL / "references/team.md", "project-budget")
+        explore = (SKILL / "references/design.md", "explore-player-actions")
+        for name, targets in (("SKILL", {budget, explore}), ("WORKFLOW", {budget}),
+                              ("references/concept", {budget, explore}),
+                              ("references/roles", {explore}), ("references/design", {budget})):
+            with self.subTest(page=name):
+                links = {(path, anchor) for _, _, path, anchor in local_links(SKILL / (name + ".md"))}
+                self.assertFalse(targets - links, targets - links)
+
     def test_package_checks_are_reachable_at_assignment_and_acceptance(self):
         for name in ("SKILL", "WORKFLOW", "QUEUE", "references/improve", "references/roles", "references/studio"):
             with self.subTest(page=name):
@@ -111,8 +121,12 @@ class SkillPageTests(unittest.TestCase):
         sections = {part.split("\n")[0]: part for part in text.split("\n## ")[1:]}
         needed = {
             "Art": ["visual-review.md", "ui-design.md#create-and-check-ui-graphics"],
-            "UI/UX": ["visual-review.md", "design-library/view-and-scale.md"],
-            "Testing and Analysis": ["visual-review.md"],
+            "UI/UX": ["visual-review.md", "design-library/view-and-scale.md",
+                      "ui-design.md#create-and-check-ui-graphics"],
+            "Programming": ["engineering.md#keep-code-maintainable"],
+            "Testing and Analysis": ["visual-review.md", "testing.md#mutation-testing",
+                                     "art.md#visual-effects", "ui-design.md#design-hud-and-menus",
+                                     "production.md#games-user-research", "playtesting.md#stress-and-interpret"],
             "Level Design": ["progression.md#", "long-trips.md", "returning-to-a-place.md",
                              "connection-map.md", "bases-and-chokes.md", "unlocks.md",
                              "power-curve.md", "goal-horizons.md"],

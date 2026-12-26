@@ -88,6 +88,8 @@ Checked with Godot 4.7.2 on a small scene of boxes, with software rendering. Thi
 
 Shape anticipation, impact, and decay with particles, shaders, and engine animation curves. Deliver a triggerable event with duration, a cap on simultaneous effects, and a reduced variant. Check overlapping hits, target visibility, distracting flashes, and cost at peak density.
 
+For moving or growing hazards, compare the visible boundary with the live damage area throughout the active frames. Test the edge just as damage begins and ends.
+
 ## Technical art
 
 Bridge art production and rendering. Automate import, material assignment, LODs, and budget checks with Blender Python, engine importers, or existing validators. [check_budget.py](../scripts/check_budget.py) checks delivered GLB and picture files against [class limits](budgets.md#budget-file-and-check). Deliver a reproducible sample export and diagnostics for one failing case. Check repeated imports for duplicates, compare visual differences, and measure resource use in the target build.

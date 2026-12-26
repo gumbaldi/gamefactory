@@ -18,7 +18,7 @@ If a metric passes, construct one plausible bad result that would also pass it. 
 
 ## Build a reproducible case
 
-For route coverage, unattended play and repeated sessions, choose a [model or bot](playtesting.md) and check a known failure before scaling up.
+For route coverage, unattended play and repeated sessions, choose a [model or bot](playtesting.md) and check a known failure before scaling up. Reserve [mutation testing](#mutation-testing) for test audits.
 
 Write the starting scene, mode, fixture or seed, inputs, time basis, expected state, player-visible outcome and negative case. Use disposable profiles. For a known defect, show that the test detects the old failure or an isolated counterexample. Keep the approved baseline unchanged during diagnosis. Never change a timeout or golden image merely to obtain a pass.
 
@@ -42,6 +42,12 @@ Write the starting scene, mode, fixture or seed, inputs, time basis, expected st
 - Use [Playwright browser contexts](https://playwright.dev/docs/browser-contexts) for separate client identities. Follow the real lobby and readiness path. Record which participant creates the room and which hosts simulation. Wait for state transitions with [retrying assertions](https://playwright.dev/docs/test-assertions), then check both outcomes. A fixed sleep hides races. Bound waits and collect the last observed state on failure.
 - For a canvas UI, assert meaningful state and inspect the presented canvas. Check input focus, pixel ratio and actual renderer backend. Metadata can claim an action is available even when it is occluded. Capture console errors, a screenshot and a scoped local trace on failure. See [tool practice](tools.md#testing-and-analysis).
 - Close only the resources started for this test. Test a second visit to expose persistent state. For multiplayer run the [fault matrix](network.md) within scope. For performance use the [measurement guide](performance.md) separately from heavily instrumented runs.
+
+## Mutation testing
+
+Only for an authorized audit of test effectiveness. Start with a passing baseline. Predict the player-visible failure, then seed one plausible rule error per disposable copy, such as paying twice on reload. Keep the working game, saves and tests untouched. Never ship seeded faults.
+
+Confirm each fault changes behavior. Run the unchanged tests under matching conditions. Count detection only for the expected reason. Separate missed faults from equivalent changes, unrelated failures and unverified cases. For a miss, show the smallest regression check that fails on the faulty copy and passes on the original. Limit conclusions to the faults tried.
 
 ## Evidence required before claiming specialist proficiency
 

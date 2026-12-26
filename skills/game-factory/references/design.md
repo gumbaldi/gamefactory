@@ -2,7 +2,23 @@
 
 ## Game Director and lead game designer
 
-Derive a testable core action and deliberate exclusions from the concept. Use rule cards or an engine prototype to create two variants that differ only in the disputed decision. Compare benefits, pace, and production cost. Share the chosen variant, strongest counterargument, quality to preserve, and acceptance scene with everyone involved. After integration, check whether the rules actually reward the intended behavior.
+Derive a testable core action and deliberate exclusions from the concept. For a disputed decision, compare two versions of the same moment differing only in that decision. Reuse an existing version or rule cards where possible. Compare benefits, pace and production cost. Share the choice, strongest counterargument, quality to preserve and acceptance scene. After integration, check whether the rules actually reward the intended behavior.
+
+## Explore player actions
+
+For an open concept or predictable play, start with a moment worth retelling. “I tried ___ and that made ___ happen.” Before pitching, give each sketch a different decision, such as predicting a reaction, trading away an option or timing a release. For one, rule out the obvious solution while keeping the user's constraints. Borrow from another activity. Judge the ideas afterward.
+
+Where strategy matters, [challenge the rule](concept.md#attack-the-rules) with a simple repeated tactic. Find two reachable situations that favor different moves. Check how often that difference matters in ordinary play. A rare exception may leave the tactic good enough.
+
+Give the design owner the [agreed limit](team.md#project-budget). Planning alone authorizes no builds. [Confirm direction](concept.md#show-the-direction) once. Budget for independent brief review before building, a fresh checker's blind play and comparison with the brief afterward, and repairs. Bundle compatible reviews within each stage.
+
+- **Tight.** Compare the obvious action and one alternative on paper. Reuse an existing scene for the cheapest decisive test.
+- **Moderate.** Sketch a few one-line alternatives. Prototype only the strongest in a short scene with the timing, sound or dialogue the effect needs.
+- **Exploratory.** Merge ideas that reward the same strategy. Name the competing decisions and what would favor each. Try both in the same scene. Drop weak ones early. Change the situation around a promising discovery. Can players deliberately repeat the surprise or find a new use?
+
+For movement or discovery, try [free play](https://wileywiggins.com/documents/aet-333/How_to_Prototype_a_Game_in_Under_7_Days.pdf) (read 2026-12-26) inside the authorized prototype. What do people try again without goals or rewards? Restore normal play for acceptance.
+
+Set [keep, change or stop criteria](concept.md#riskiest-assumptions) first. In the existing playtest observe without hints, then ask what the player remembers, tried and why. Preserve an unusual choice that works. Stop when another trial would not change the decision or the allowance is spent. Return the choice, decisive evidence and remaining doubt. Enjoyment remains unverified without human play.
 
 ## Game mechanics
 

@@ -2,6 +2,14 @@
 
 Use the project's language, engine, test framework, and platform. Each agent delivers changes to editable source, a reproducible check, and details of affected interfaces. For a shared data format, first agree on one small valid example and one invalid example.
 
+## Keep code maintainable
+
+Before the shared test run for a substantial feature or recurring fault, the programmer reviews the changed paths. At a milestone, check interactions across changed systems since the last review. Combine overlapping checks. Use the existing owner and budget.
+
+Trace one real action. Look for duplicated rules, obsolete branches, needless wrappers and dependencies the engine or standard library can replace. Verify consumers including scene bindings, signals, configuration and older saves before removing code. Prefer a clearer change with fewer places to maintain a rule. Stop if there is no concrete benefit.
+
+Within an implementation assignment, bundle small behavior-preserving cleanups with the work. Compare the same action and a protected neighbor before and after. Preserve timing, compatibility, safeguards and test coverage. Keep all required reviews. Propose risky or wider changes separately with location, benefit and test. In a review-only assignment, report findings only.
+
 ## Core systems and simulation
 
 Define state ownership, time base, event ordering, and sources of randomness. Use a debugger, unit tests, and input replays. Deliver the smallest stable simulation step with explicit inputs and outputs. Compare identical inputs at different rendering rates and check pause, resume, and scene transitions.

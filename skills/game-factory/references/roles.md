@@ -2,7 +2,7 @@
 
 **Checking blind?** Start with the [free observation](independent-check.md#order). Defer the rest of this guide, project background and craft questions until that observation is returned.
 
-Read this introduction and your assigned entries. Use **Always** for the relevant work and only the rows that apply. Follow named sections from the assignment. A worker handles its assigned phase and returns evidence to the owner. If working alone, own the [workflow](../WORKFLOW.md).
+Read this introduction, your entries and the assigned sections. Use **Always** for the relevant work and only the rows that apply. Recover missing or truncated text before relying on it. Flag unresolved gaps and continue unaffected work. If working alone, own the [workflow](../WORKFLOW.md).
 
 Use [only assigned findings](../QUEUE.md#before-choosing-work) and the related constraints. On takeover or resume compare the assigned revisions, open findings and decisions with current inputs. Flag affected approvals to the owner before relying on them.
 
@@ -14,7 +14,7 @@ For new content read the relevant entries in the game's [quality page](quality-p
 
 For a runnable fix or proposal, test the exact returned change within permissions. Compare the actual player outcome with the goal and a protected case. For implemented logic fixes include [regression evidence](acceptance.md#close-a-package). A successful command can still show a broken result. Recheck edits or mark the test open.
 
-Return the revision, decisive sources, observed results, gaps and proposed interface or documentation changes. Report each new issue to the owner, including minor findings and residuals after fixes. Flag [problems caused by Gamefactory](documentation.md#skill-feedback) to the owner. Leave the owner's record to the owner.
+Return the revision, gaps and proposed interface or documentation changes. In each finding or check, briefly connect the decisive rule or exception to the observation and cite its section. Report new issues to the owner, including minor findings and residuals. Flag [problems caused by Gamefactory](documentation.md#skill-feedback). Leave the owner's record to the owner.
 
 ### Role boundaries
 
@@ -37,6 +37,7 @@ Rules, weapons, economy, difficulty.
 
 | When the task has | Read |
 |---|---|
+| An open core loop or predictable play | [Explore player actions](design.md#explore-player-actions) |
 | Growth, unlocks, runs, crafting, currency | [Progression](progression.md) |
 | How an action feels: hits, shake, flash, sound | [Visual effects](art.md#visual-effects), [Sound design](experience.md#sound-design-and-foley) |
 | Difficulty modes, fairness, cost of defeat | [Difficulty modes and fairness](balance.md) |
@@ -110,6 +111,7 @@ HUD, menus, controls, accessibility, languages.
 |---|---|
 | Point-and-click controls | [Controls](design-library/adventure-controls.md) |
 | A new or changed look | [Design game visuals](visual.md) |
+| Icons, lettering or sprite sheets | [UI graphics](ui-design.md#create-and-check-ui-graphics) |
 | A HUD, menu or graphic to hand over | [Visual review](visual-review.md) |
 | A first-person view: hands, weapon, crosshair | [Visual review](visual-review.md), [View, controls and scale](design-library/view-and-scale.md) |
 | Path from intention to action, accessibility, translation | [Interface and accessibility](experience.md) |
@@ -133,10 +135,11 @@ Sound effects, music, voices, mix.
 
 Logic, saved state, rendering code, network, tools, builds.
 
-**Always:** the section of [Programming](engineering.md) for the kind of work.
+**Always:** the relevant [Programming](engineering.md) section. Trace callers and reuse existing rules and engine features before adding code.
 
 | When the task has | Read |
 |---|---|
+| Substantial feature, recurring fault or milestone with code changes | [Keep code maintainable](engineering.md#keep-code-maintainable) |
 | Godot, TypeScript or web code | [Engine programming](engine.md) |
 | Enemy behavior, navigation, physics, saved games | [Agents and saves](agents-and-saves.md) |
 | More than one player, a server | [Network and multiplayer](network.md) |
@@ -168,11 +171,13 @@ Checks by someone who did not build it, measurements, player studies.
 | When the task has | Read |
 |---|---|
 | A picture, texture, HUD, menu or first-person view to check | [Visual review](visual-review.md), after the free description |
+| Hazards or overlapping notices | [Visual effects](art.md#visual-effects) or [HUD and menus](ui-design.md#design-hud-and-menus) as applicable |
 | Playable builds or a complete review | [Coverage and individual uses](acceptance.md#verify-playable-coverage), after the free description |
-| Routes, bots, long sessions | [Playtesting](playtesting.md) |
+| Routes, bots, long sessions | [Playtesting](playtesting.md), including [interpreting runs](playtesting.md#stress-and-interpret) |
+| Auditing whether tests catch known faults | [Mutation testing](testing.md#mutation-testing) |
 | A symptom without a known cause | [Playtests by symptom](symptoms.md) |
 | A story to be read blind | [Story check](story-check.md) |
 | Difficulty and fairness | [Difficulty modes](balance.md) |
 | A look inside the running game | [Examine a running game](analysis.md) |
 | Frame time and memory | [Performance](performance.md), [Budgets](budgets.md) |
-| Test plan, user research, release | [Production and testing](production.md) |
+| Test plan, user research, release | [Production and testing](production.md), [player studies](production.md#games-user-research) |

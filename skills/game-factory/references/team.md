@@ -10,9 +10,17 @@ Agents that talk to each other read only [Rules for everyone](#rules-for-everyon
 - Ask the Game Director before extra work, touching another owner's files or changing an interface, format, budget, priority or goal. Escalate conflicts unresolved after two messages. State the reason, effort, files and proposed resolution. Wait for authorization.
 - Report blockers immediately and the result once. For staged checks return the free observation first. Aim for 200 words. Include location, revision, decisive constraints, checks, outcome, open issues and missing inputs. Link detailed evidence per item. Return it directly for read-only work. Never drop exceptions or failed checks to fit a length target.
 
+## Project budget
+
+Match the desired scope and finish to available time, tokens and spending permission. A subscription name gives no reliable token count. Respect settled or delegated choices. Otherwise recommend the smallest useful result. Ask only about a material trade-off in the [direction discussion](concept.md#clarify-the-direction). Would the user prefer one polished encounter using existing systems or several prototypes before polishing the winner?
+
+Reserve implementation, required checks and repairs before optional trials. Keep the deliverable, exploration limit and stopping point on one line in the existing plan or proposal. Reuse it until constraints change. If cutting trials is insufficient, propose a smaller playable milestone. Keep agreed scope and quality unless the user approves changes. Spare capacity alone authorizes no expansion.
+
+At existing package and launch checks, subtract team usage (Director, workers, retries) and outstanding commitments from the same allowance. Give each owner its share. Without measurements bound work by trials or time and disclose uncertainty. Hold affected work if a hard cap cannot be enforced. A [subscription reset](../WORKFLOW.md#subscription-limits) never renews a project allowance.
+
 ## What costs money
 
-- Budget for setup, context, calls and correction rounds. For larger tasks agree on a limit or stopping point. At milestones compare spending with what became playable. Secure completed work before exceeding the limit.
+- Include setup, context and calls in the [project budget](#project-budget). Compare spending with playable progress at milestones. Secure completed work within the limit.
 - Keep small corrections with the Game Director. Use the [smallest team](studio.md#2-choose-the-team) that can deliver and check the work. Test risky code. Bundle [independent checks](independent-check.md#how-closely-three-efforts) where allowed.
 - Prefer fresh contexts for separable work. Send only the relevant project facts, sources, obligations and affected neighbors. Delegate research only when a concise answer with sources justifies another start. Keep raw logs with their owner. Read the decision and relevant excerpts first, then inspect the required evidence and integrated result. Skip routine acknowledgments and progress polling.
 - Send related findings together to the same worker. Reconsider context for unrelated work. Release unused workers. After a failed repair, change the assignment, model or owner on the next attempt.

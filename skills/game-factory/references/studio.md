@@ -68,7 +68,7 @@ Before a batch and on takeover or resume, check inherited roles, settings and ev
 
 The Director [selects the inputs](documentation.md#hand-knowledge-to-a-specialist). Trace the change through the player action to the later consequence. What could break even if the local test passes? Check that source. Give the worker its location and revision, the decisive fact and any exception. Identify writable inputs separately from consumers to verify.
 
-Use the existing task. Supply only what a fresh worker lacks. Include the relevant method for each risk, dependencies and interfaces, protected behavior, approval limits and a discriminating case. A small task can fit in a sentence and a test.
+Use the existing task. Supply only what a fresh worker lacks. For each risk name the required project and craft sections by path and heading, including for informed reviewers. Keep dependencies, interfaces, protected behavior, limits and a discriminating case. A small task can fit in a sentence and a test.
 
 For a central interaction pass along the [possible blind spot](design-checks.md#look-for-blind-spots), known evidence and what makes this game distinctive. Ask the maker how a technically correct result could still fail the player. Keep findings and references out of a blind first impression.
 
@@ -84,7 +84,7 @@ For makers and planners adapt the package into a direct message. Omit supplied d
 
 For runnable corrections include the [exact-change test](../SKILL.md#before-handover) in the message itself. For implemented logic fixes request the [regression test and both outcomes](acceptance.md#close-a-package). A later owner check does not replace them.
 
-Before launch, check [subscription limits](../WORKFLOW.md#subscription-limits) and [track the expected return](../QUEUE.md#when-attention-shifts) on the existing work item. After a return verify its result and consumers before closure.
+Before launch, check [subscription limits](../WORKFLOW.md#subscription-limits) and [track the expected return](../QUEUE.md#when-attention-shifts) on the existing work item. Match each consequential decision to its source, exception and observed result. Verify consumers. For a gap, reopen only the affected check and its dependents. Where trusted tool output is available, [check section delivery](../RECORDS.md#section-delivery) for disputed or repeatedly missed inputs.
 
 Before **every launch**, including a replacement, compare the actual message with the package for its phase. Can a fresh worker locate the inputs and know which decisions it owns? Check the pending [model and effort](team.md#choose-model-and-effort) separately. After launch compare any reported settings with the request and resolve mismatches before relying on the result. Keep this check in the assignment itself unless a [separate record](../RECORDS.md) helps.
 

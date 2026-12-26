@@ -8,7 +8,7 @@ Read the request, existing decisions and relevant game evidence first. A clear, 
 
 - Who is playing, in which moment, and why change it? What would they do or feel differently? What would the user recognize as success?
 - Which example captures the intent? Which plausible result would disappoint them? What must stay, what can give way, and what is out of scope?
-- Which constraints could change the plan (device, time, cost)? Which choices has the user kept or delegated?
+- What fits the device and [project budget](team.md#project-budget)? Which choices has the user kept or delegated?
 
 When the goal is ambiguous, ask for a real or imagined moment. What happens today and what should happen instead? Let the answer guide the next question. If goals conflict, explain the trade-off and recommend a choice. Stop when further answers would leave the plan unchanged. Decide routine details yourself.
 
@@ -19,7 +19,7 @@ When the goal is ambiguous, ask for a real or imagined moment. What happens toda
 For a new game, major addition or rework, give the user one short preview even if the original request was complete. Aim for a sentence each.
 
 - **Goal.** Lead with the summary above. Include what must stay.
-- **Scope.** Sketch the essential features in play order, what comes first and what can wait or is excluded.
+- **Scope.** Sketch essential features in play order, how much to try before committing, what comes first and what can wait or is excluded.
 - **Sample.** Link directly to useful existing examples, such as an image for color or a clip for sound. Say what to judge and what is provisional. With no suitable material, walk through one proposed moment in words.
 - **Decision.** Ask about a concrete consequence the user can picture, hear or try. For example, “Should the warning leave time to turn back or only to brace?” Say what the answer would start. Skip settled or delegated choices.
 
@@ -53,7 +53,7 @@ What the code intends and what a player experiences are separate findings. A cau
 
 ## Vision
 
-Half a page, before any feature list. If the idea has no core loop yet, propose two or three in a sentence each and let the cheapest test choose. Once the genre is clear, read its [genre card](design-library/index.md#genre-cards), and for a mix of genres also [Mixing genres](design-library/mixing-genres.md). Purchases inside the game are not planned unless the owner asks for them explicitly; then the concept says so.
+Half a page, before any feature list. For an open core loop [explore player actions](design.md#explore-player-actions) within the agreed effort. Once the genre is clear, read its [genre card](design-library/index.md#genre-cards), and for a mix of genres also [Mixing genres](design-library/mixing-genres.md). Purchases inside the game are not planned unless the owner asks for them explicitly; then the concept says so.
 
 - **Experience** in one sentence: what the player does and feels.
 - **For whom**, on what occasion.

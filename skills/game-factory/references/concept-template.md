@@ -6,6 +6,7 @@ Copy into the game repository, in English ([language rule](documentation.md#lang
 # <Game>: concept and roadmap
 
 Situation: <new | prototype/jam | addition | rework | takeover | port | release> · <date>
+Effort: <deliverable, exploration limit and stopping point, allowing for checks and repairs>
 
 ## Questions for you
 1. <question> Recommendation: <answer>, because <reason>.
