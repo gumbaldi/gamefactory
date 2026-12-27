@@ -52,6 +52,8 @@ After the planned review, [finish repairs and verification](QUEUE.md#finish-the-
 
 ## Handoff and recovery
 
+On return, interruption or restart, [check temporary files](references/documentation.md#manage-temporary-files) against live work. Remove confirmed waste and pass the remaining paths, consumers and cleanup responsibility privately to the next owner.
+
 Keep [current status](references/documentation.md#find-what-the-task-needs) short. At a milestone, interruption or owner change, refresh the existing task with these facts or return them directly for read-only work:
 
 - Goal, accepted decisions, [project budget](references/team.md#project-budget) left after commitments, current build and local changes, sources and dependent packages.

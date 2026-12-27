@@ -51,11 +51,14 @@ def read(path):
 
 
 def write(path, data):
-    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
-                                     delete=False) as out:
-        json.dump(data, out, ensure_ascii=False, indent=2)
-        out.write("\n")
-    os.replace(out.name, path)
+    out = tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False)
+    try:
+        with out:
+            json.dump(data, out, ensure_ascii=False, indent=2)
+            out.write("\n")
+        os.replace(out.name, path)
+    finally:
+        Path(out.name).unlink(missing_ok=True)
 
 
 def check_scopes(scopes):

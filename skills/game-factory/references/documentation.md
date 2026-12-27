@@ -33,14 +33,18 @@ If evidence conflicts or is unavailable, state what remains uncertain and how to
 
 ## Put large files in the storage place
 
-The user can choose one storage place for everything large, often on another drive. `python3 tools/setup.py path` in the Gamefactory repository prints it. Use it for all large files that do not belong in the game's version control, temporary ones too: recordings and sound takes, uncompressed masters, video, render series, texture and model sources, downloads, model weights, build and test copies.
+Use the chosen storage for large files outside version control, including recordings, masters, video, render series, model and texture sources, downloads, weights, builds and [temporary copies](#manage-temporary-files). Keep finished assets, build inputs, scripts and settings in the game repository under its rules. Verify a fresh clone can build without temporary storage. Agree with the user on storage and backup for oversized sources.
 
-- Work in `work/<game>/<task>/` inside it. The folders of installed tools beside it belong to the setup and are not for project files.
-- Point the caches and output folders of your programs there as well before a large run; many write to the home folder by default.
-- **The storage place is for working, the game repository is for the game.** Everything the project needs to run, build or continue goes into the repository by the project's rules: finished assets within the budget, and the scripts, settings and sources to make them again. The end product always belongs there, without exception; only temporary files and intermediate steps may live elsewhere. The game must build from a fresh clone without the storage place. If a source behind an end product is too large for the repository, tell the user and agree where it is kept and backed up.
-- When the task is accepted, delete your own temporary files there and say what stays and how large it is. Do not delete what others put there.
-- Some drives lack Linux permissions or are slow with many small files. Keep program environments and tiny scratch files local then.
-- No place chosen, or the drive is missing: small files go to the usual temporary folder. Before more than about 1 GB, tell the user the size and ask where to put it. Never quietly fall back to the system disk.
+## Manage temporary files
+
+Before creating temporary files of any size, check the project's chosen location, then the general storage shown by `python3 tools/setup.py path` in Gamefactory. Verify access, space and privacy. Give each task and worker a fresh directory under `work/<game>/` there. Keep installed tools separate. Direct child processes, disposable caches, test copies, logs and intermediate renders there too. Check for hardcoded paths such as `/tmp` and verify actual output locations.
+
+Use automatic cleanup for disposable foreground jobs. From the skill folder run [scratch.py](../scripts/scratch.py) as `python3 scripts/scratch.py GAME TASK -- COMMAND ARG...`. It sets `TMPDIR`, `TMP`, `TEMP` and `GAMEFACTORY_SCRATCH` for the command, leaves its working directory unchanged and removes the scratch directory on exit. Keep deliverables, live services and pending handoffs outside it.
+
+Use `--storage ROOT` before `GAME` for a project override. Use a separate local temporary directory (`--local`) only if storage is unconfigured, unavailable or unsuitable for the job, such as a tool requiring native permissions. Before writing more than about 1 GB locally, tell the user the size and ask where to put it.
+
+- Remove your own disposable files after their last use, including failed attempts. Check again on return, cancellation, handoff and recovery. Verify removal. Report failed cleanup or retained working files privately with path, size, purpose, owner and release condition. The Director takes over abandoned jobs and removes leftovers after the last consumer finishes.
+- For inherited files, verify authority, exact paths, task ownership, live processes and outstanding references first. Delete only confirmed disposable material. Never sweep a shared folder by name or age, follow links into other work or remove uncertain files. Protect running services, required evidence, original inputs, unmerged changes and recovery copies.
 
 ## Find what the task needs
 
@@ -75,7 +79,7 @@ Check that the worker can reach the sources from its checkout. For a blind revie
 A change is not complete while it makes a page wrong. That includes a changed workflow, control, requirement, build command, interface, data format, performance target, dependency or decision.
 
 - Correct the one page that holds the fact. Keep task status current in the shared plan or tracker. Update the state page when the state changed, and the index when a page appeared, moved or changed its purpose.
-- At package close remove your own obsolete scratch files and reproducible duplicates in `.gamefactory/` after checking references and ongoing work. Preserve shared or unfamiliar files, feedback, open work, recovery records and required evidence. Never clean by age alone.
+- At package close [verify cleanup](#manage-temporary-files) in every location, including obsolete copies in `.gamefactory/`. Preserve feedback and open work.
 - An answer that took real effort to find and will be needed again goes into its page.
 - History stays in version control; decisions with their reason stay in one list. No session diaries or test protocols in state page or index.
 

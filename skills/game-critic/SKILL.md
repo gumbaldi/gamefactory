@@ -11,6 +11,8 @@ Read the target game’s `.gamefactory/project.md` and `.gamefactory/settings.md
 
 Keep the [review steps](../game-factory/WORKFLOW.md) in memory. On interruption return evidence, limitations and the next step directly. Keep pending decisions in the existing decisions list under its own rules.
 
+Use configured storage for [temporary profiles and test copies](../game-factory/references/documentation.md#manage-temporary-files). Keep required evidence and remove disposable copies after their last use.
+
 ## Test and judge
 
 1. **Set expectations.** Read the request, design goals, current status, and available evidence. Complete the thought “For … the game aims to evoke … through … even at the cost of …”. Identify deliberate limits and examine whether the promise itself holds up. Separate intent, behavior the game rewards, and the resulting experience. Label inferred intentions. Compare specific design choices to genre peers only where evidence supports the comparison.

@@ -32,7 +32,7 @@ For a unit of play include Level Design for placement, pacing and triggers even 
 
 - Before the first launch use [team guidance](team.md) to check capabilities, budget and communication. For each assignment choose [model and effort](team.md#choose-model-and-effort) by decision complexity. Observe slot limits. Give interdependent workers the shared interface, contacts and [communication rules](team.md#rules-for-everyone).
 - Plan separate brief and result checkers for new content. Flag untested capabilities and outstanding human tests or approvals.
-- Use project methods first. Select [tools by role](tools.md) only as needed. For 3D work choose the [reference path](reference-art.md#choose-the-path) and use the [Blender workshop](blender.md) where applicable. Supply the [chosen storage location](documentation.md#put-large-files-in-the-storage-place) for large files and [measure one sample](production.md#long-computations) before slow series work.
+- Use project methods first. Select [tools by role](tools.md) only as needed. For 3D work choose the [reference path](reference-art.md#choose-the-path) and use the [Blender workshop](blender.md) where applicable. Supply the [chosen storage location](documentation.md#manage-temporary-files) for all temporary files and [measure one sample](production.md#long-computations) before slow series work.
 - Point visual specialists to [visual design](visual.md) and targeted fixes to [improvement](improve.md). For independent criticism use game-critic. Resolve paths from available installations or adjacent skills. If optional help is missing, use the relevant role guidance and name the gap. A skill grants no extra permissions.
 
 ### Select a technical guide by risk
@@ -92,6 +92,7 @@ Delegate selected independent tasks when permitted and available. Planning-only 
 
 ### Coordinate
 
+- Give each worker a separate scratch directory. Require cleanup on return or failure. Take ownership of retained handoffs and abandoned attempts, then verify cleanup after the last consumer finishes.
 - Agree on units, axes, filenames, events, ownership, and a small sample handoff before parallel production. Follow stricter project rules for branches, separate checkouts, ports, assets, and approvals. Work sequentially when adequate isolation is unavailable. Preserve others' work.
 - Default to **at most two producing specialists at once** across the team, subject to tighter limits or an explicit staffing decision. Required independent checkers stay separate and do no production. Start another maker only for a separable result that advances the current [priority](../QUEUE.md#priority-in-play). Count delegated work too.
 - Give each shared file, scene, export, registry or protocol one writer. Test a handoff before dependent work. On return, verify the result in context and release the worker unless the same need continues. Reassess [cost and role](team.md#choose-model-and-effort) when duties change. Schedule shared devices in sequence while independent preparation continues. If an input changes, notify consumers, pause affected work and repeat dependent checks.

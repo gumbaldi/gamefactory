@@ -6,6 +6,8 @@ Read this introduction, your entries and the assigned sections. Use **Always** f
 
 Use [only assigned findings](../QUEUE.md#before-choosing-work) and the related constraints. On takeover or resume compare the assigned revisions, open findings and decisions with current inputs. Flag affected approvals to the owner before relying on them.
 
+Use the configured storage for [temporary files](documentation.md#manage-temporary-files). Clean up your own work after its last use and hand off anything still needed.
+
 **Before planning or making a change**, match the decision to the roles below, even if the package is missing a role. For mixed or uncertain work identify the controlling input, what must stay true and how to test it. Verify the named sources against the current game. If something material is missing or conflicts, check the project index or the actual consumer. [Verify subject facts](documentation.md#check-specialist-knowledge) within scope. Take unresolved decisions to the owner with a proposal. Continue independent work. Do not silently change a decision or expand write access.
 
 For a first core interaction or uncertain convention [challenge what the tests miss](design-checks.md#look-for-blind-spots). Use genre evidence when the standard is unclear. Return the player need, a possible blind spot, the reason to preserve or revise our approach and a test. [Distinguish activation, outcome and perception](testing.md#verify-an-action) even if automated checks pass.

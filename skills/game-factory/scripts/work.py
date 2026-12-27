@@ -161,9 +161,13 @@ def main():
         record = json.loads(path.read_text(encoding="utf-8"))
         update(record, args)
         if args.action != "status":
-            with tempfile.NamedTemporaryFile(dir=folder, mode="w", encoding="utf-8", delete=False) as file:
-                json.dump(record, file, indent=2)
-            Path(file.name).replace(path)
+            file = tempfile.NamedTemporaryFile(dir=folder, mode="w", encoding="utf-8", delete=False)
+            try:
+                with file:
+                    json.dump(record, file, indent=2)
+                Path(file.name).replace(path)
+            finally:
+                Path(file.name).unlink(missing_ok=True)
     pending = validate(record)
     if args.action == "status":
         print(json.dumps(record, indent=2))

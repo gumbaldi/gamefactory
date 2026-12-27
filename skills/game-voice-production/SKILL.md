@@ -9,6 +9,8 @@ Reply in the user's language. Write code comments, game documentation and `.game
 
 For new game dialogue verify the approved line, listener, pronunciation, timing and later cue. Wait for [independent script review](../game-factory/references/independent-check.md) before rendering. A different listener who did not make the take checks the audible result. Without listening leave acceptance open. Return evidence to the Game Director for studio work. Reuse matching reviews and [hand off](../game-factory/WORKFLOW.md#handoff-and-recovery) changed timing to affected scenes and subtitles. Report [problems caused by Gamefactory](../game-factory/references/documentation.md#skill-feedback). Keep private references out of the record.
 
+Use [temporary storage](../game-factory/references/documentation.md#manage-temporary-files) that protects private inputs. Remove disposable renders and caches after use. Preserve authorized references, the library and pending auditions.
+
 ## Give an existing voice a new line
 
 1. Read [the library guide](references/library.md). Run `python3 scripts/library.py list` from the skill folder. Match the requested name, origin, model and revision. Use the profile ID when names overlap. Check usage and current project approval. Flag changed source references before replacing an established voice.
