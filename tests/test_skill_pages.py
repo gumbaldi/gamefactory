@@ -81,6 +81,11 @@ class SkillPageTests(unittest.TestCase):
             ("references/acceptance.md", "judge-the-scene"): (
                 "SKILL", "WORKFLOW", "references/independent-check"),
             ("references/testing.md", "verify-an-action"): ("references/acceptance",),
+            ("references/audio-production.md", "music-and-effects"): (
+                "references/roles", "references/studio", "references/free-tools",
+                "references/tools", "references/descriptions"),
+            ("references/free-tools.md", "music-and-sound"): ("references/audio-production",),
+            ("references/tools.md", "installed-outside-tools"): ("references/audio-production",),
             ("references/team.md", "choose-model-and-effort"): ("SKILL", "WORKFLOW", "references/studio"),
             ("QUEUE.md", "priority-in-play"): ("SKILL", "references/improve", "references/studio"),
             ("WORKFLOW.md", "progress-and-cost"): ("SKILL", "QUEUE", "references/team"),
@@ -143,6 +148,7 @@ class SkillPageTests(unittest.TestCase):
         sections = {part.split("\n")[0]: part for part in text.split("\n## ")[1:]}
         needed = {
             "Art": ["visual-review.md", "ui-design.md#create-and-check-ui-graphics"],
+            "Audio": ["audio-production.md#music-and-effects", "experience.md#voice-direction"],
             "UI/UX": ["visual-review.md", "design-library/view-and-scale.md",
                       "ui-design.md#create-and-check-ui-graphics"],
             "Programming": ["engineering.md#keep-code-maintainable"],

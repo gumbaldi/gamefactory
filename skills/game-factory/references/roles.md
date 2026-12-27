@@ -129,7 +129,7 @@ Sound effects, music, voices, mix.
 | When the task has | Read |
 |---|---|
 | Buses, ducking, loudness in Godot | [Godot for the mix](tools.md#godot-for-the-mix) |
-| Generating effects or music | [Installed outside tools](tools.md#installed-outside-tools) |
+| Making effects, ambience or music | [Choose the audio source and check the result](audio-production.md#music-and-effects) |
 | Voices, casting, new lines | the skill game-voice-production, if available, and [Voice direction](experience.md#voice-direction) |
 | Tools | [Tools for audio](tools.md#audio) |
 

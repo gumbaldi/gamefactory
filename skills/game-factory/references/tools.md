@@ -44,6 +44,8 @@ Rules for reading them:
 
 ## Installed outside tools
 
+For effects, ambience and music, [choose the audio source](audio-production.md#music-and-effects) before setting up local tools.
+
 Some outside skills need gigabytes of programs and recordings, so they are not stored in the repository. (The [outside guides](#outside-guides) and the English edit pass `humanizer`, under 10 MB, are small and use the same setup.) `tools/setup.py` in the Gamefactory repository installs them into a storage place that the user chose, and shows their sizes first. Run it from the repository root.
 
 | Tool | Use | Strong at | Weak at | Load |
@@ -58,7 +60,7 @@ How long a generator takes depends on processor, memory, graphics card and setti
 1. Run `python3 tools/setup.py where <tool>`. It prints the folder of the skill, the Python to use and the environment variables to set. Then read the `SKILL.md` there and follow it for this assignment.
 2. Not installed: say what the tool would add and how large it is (`python3 tools/setup.py list`), and offer it. Say that installing can take several minutes, longer for large sets, and can run in the background. Never install, update, move or remove it without the user's consent. Without it, go on with the means at hand and name the gap.
 3. Start with what is installed. The default is the smallest set: `sfx-skill` without recordings (`synth`), `music-skill` with one General MIDI bank and the Surge XT synthesizer (`small`). Offer a larger part only when you tried the small one and can say what it lacks for this task, and name what the larger one adds. Recordings: `install sfx-skill --variant recordings`. Single sound banks or a group (`world`, `orchestra`, `band`): `install music-skill --add orchestra`. All banks: `--variant full`. What is already there is used again. Where the tool itself names a command of its own to install a bank, use the setup instead, so that it lands in the storage place.
-4. The game project's rules come first, then our guides, then the tool's. Finished sounds, their sources (project files, scripts, recorded takes) and your notes belong in the game repository; working renders go to `work/<game>/<task>/` in the [storage place](documentation.md#put-large-files-in-the-storage-place). Never write into the tool folder.
+4. The game project's rules come first, then our guides, then the tool's. Finished sounds, their sources (project files, scripts, recorded takes) and your notes belong in the game repository. Put working renders in the task's [temporary directory](documentation.md#manage-temporary-files). Never write into the tool folder.
 5. The scripts measure level, peaks and silence. Only a person can judge how it sounds: hand over a sample to listen to and leave that open. For generated sound, also keep the description, the seed and the model version with the asset, and listen for passages that resemble a known work.
 
 The setup says that a storage place is not there, because the drive or folder has another path now: `python3 tools/setup.py path --tool <tool> FOLDER` with the new path. A tool's Python is gone: `python3 tools/setup.py install <tool> --python PATH --yes`, with the user's consent.

@@ -43,7 +43,7 @@ Use the relevant row when the [role guide](roles.md) needs a more specific metho
 |---|---|
 | New game, prototype, takeover, port, rework or release: vision, concept checklist, risks, roadmap | [From vision to roadmap](concept.md) |
 | Mix, buses, ducking, loudness, adaptive music | [Godot for the mix](tools.md#godot-for-the-mix) and [Audio production](audio-production.md); deeper: `audio-design` [outside guide](tools.md#outside-guides) |
-| Making sound effects or music | [Installed outside tools](tools.md#installed-outside-tools) with [Audio production](audio-production.md) |
+| Making effects, ambience or music | [Check subscription access and choose the audio source](audio-production.md#music-and-effects) |
 | Hit feedback: shake, hit-stop, flash, knockback | [Visual effects](art.md#visual-effects) (Art) or [Godot simulation, animation and rendering](tools.md#godot-simulation-animation-and-rendering) (Programming); deeper: `game-feel` [outside guide](tools.md#outside-guides) |
 | Shooter weapon: shot model, time to kill, recoil, spread | [Game mechanics](design.md#game-mechanics) and [Encounter design](design.md#encounter-design); deeper: `fps-shooter` [outside guide](tools.md#outside-guides) |
 | Level layout, pacing, gating, empty areas; structure of a space, track, fight area or exploration | [Level design](design.md#level-design); more than a small fix: also the blocks that fit, from the [design library index](design-library/index.md); deeper: `level-design` [outside guide](tools.md#outside-guides) |

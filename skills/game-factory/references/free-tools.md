@@ -2,7 +2,7 @@
 
 Pick the section for your task. The first choice depends on the result the game needs; the tables are not a shared list of things to install. How to work with a tool: [Tools by role](tools.md).
 
-The selection is for small projects with the lowest possible running costs. Local open-source tools come first. Count the cost of hardware, models and agent access separately. Free to use, open source and the right to publish what you made are three separate questions. Free source code does not guarantee a free ready-made download, so with a budget of zero check the download source first. Before installing, check version, maintenance and license again.
+The selection is for small projects with the lowest possible running costs. Prefer local open-source tools by default. For [music and sound](#music-and-sound), check what the subscription includes first. Count the cost of hardware, models and agent access separately. Free to use, open source and the right to publish what you made are three separate questions. Free source code does not guarantee a free ready-made download, so with a budget of zero check the download source first. Before installing, check version, maintenance and license again.
 
 The research dates from 2026-12-21 and uses project pages, repositories, model descriptions and forum threads. A thread shows one way of working, not how common it is. A project page only shows which functions are offered.
 
@@ -49,6 +49,8 @@ In a [Godot thread from July 2026](https://www.reddit.com/r/godot/comments/1ul0a
 Before choosing a local model, check operating system, graphics card, graphics memory and the terms for software, model weights and outputs separately. None of them is simply "free for production". Count back side, holes, UV seams and whether you can edit the result. Compare the time until a usable game object, with corrections, UVs, material and export; for a movable figure also topology (how the mesh is built) and rig. Measure the time to a second corrected export, and for simple shapes compare with modeling by hand.
 
 ## Music and sound
+
+For new effects, ambience and original instrumental music, [check for generation included in the subscription](audio-production.md#music-and-effects) first. Use the local options below when access is missing or uncertain, or the project calls for them.
 
 | Task | First choice | Status and check |
 |---|---|---|

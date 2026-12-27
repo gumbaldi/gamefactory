@@ -21,7 +21,13 @@ For a recurring speaker, [trace the actual playback paths](acceptance.md#inspect
 
 ## Music and effects
 
-To make effects or music with scripts, see the [installed outside tools](tools.md#installed-outside-tools).
+Respect the user's choice and the project's production method. Keep [character voices](#voice-direction-and-qwen3-tts) on the established voice workflow.
+
+For new effects, ambience and original instrumental music, prefer built-in audio generation only when the active ChatGPT subscription covers the work at no extra charge and the current session can generate and retrieve the requested audio. Check access before submitting.
+
+If coverage or access is missing or uncertain, continue with suitable [local tools](free-tools.md#music-and-sound) or [installed scripts](tools.md#installed-outside-tools). Use recordings or synthesis for effects and ambience, and editable arrangements for music. Get consent before any purchase, paid API call or installation. After submission, follow the service's recovery rules. Never switch tools to bypass a block or duplicate an unresolved order.
+
+Check the audible onset and ending against the brief, including any silence inside the file. Listen across repeated loop boundaries and recheck any edits in play.
 
 - Compose a compact motif that leaves frequency and rhythmic space for interaction cues. Develop intensity through harmony, register, instrumentation, rhythm and silence. Test whether a stripped arrangement is still recognizable. Identify the point where a repeated cue becomes distracting.
 - For vertical mixing align stems to the same grid and export length. For horizontal transitions mark entry, exit, bridge, tail and emergency cut. Exercise slow and rapid alternation, victory during danger, pause, restart and silence. Check phase and balance in mono before final stereo placement.
