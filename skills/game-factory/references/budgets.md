@@ -32,7 +32,9 @@ Passes are how often one copy is drawn: the main pass, one per shadow-casting pa
 
 Example with invented numbers: scene 600,000 triangles (guess), reserve a quarter leaves 450,000. Other classes take 300,000. That leaves 150,000 for moving figures. 20 are visible at once and each is drawn twice (main and one shadow). Limit: 150,000 / (20 × 2) = 3,750 triangles.
 
-Do drawn surfaces the same way. For texture memory and download, divide the share by the number of different files loaded at once: copies of one file share it. Triangle counts alone do not predict frame time, and surface counts only approximate draw calls. Confirm with the stress scene.
+Do drawn surfaces the same way. Triangle counts alone do not predict frame time, and surface counts only approximate draw calls. Confirm with the stress scene.
+
+For texture memory, divide the share among distinct textures resident at the same time. For downloads, allocate the share across the entire package, including levels played separately. Count shared data once per transfer. Measure the actual exported download against its limit, with separate totals for initial and on-demand downloads where applicable.
 
 ## Budget file and check
 
@@ -52,7 +54,7 @@ Write the class limits into one file in the game repository and check each deliv
 python3 <skill folder>/scripts/check_budget.py --budget budget.json assets/
 ```
 
-Every file in a folder needs a class. The script cannot see the scene: how many copies are visible, overdraw, shaders or effects. It counts texture memory as uncompressed, so compressed GPU formats use less.
+Every file in a folder needs a class. The script checks individual files. It cannot measure the package download, visible copies, overdraw, shaders or effects. It estimates uncompressed texture memory. For GLB files with WebP alternatives it reports the larger of the WebP and fallback memory totals and checks dimensions across both.
 
 ## What each role decides
 

@@ -36,7 +36,7 @@ Start from [what happens in this section](production.md#build-one-section). For 
 
 Use movement metrics, sightlines, and travel times to build a playable blockout in the engine editor or a tool such as Tiled for tile maps. Mark entrances, landmarks, elevations, return paths, and barriers. Give the environment artist a tested route with sightlines to preserve. Traverse it without markers, in reverse, and after rejoining. The `level-design` [outside guide](tools.md#outside-guides), if installed, adds jump measurement, pacing and soft-lock checks. For the shape of a space, fights, reused places and free exploration, pick blocks from the [design library](design-library/index.md).
 
-Check large areas for emptiness. A decision is a moment that changes what the player does: a choice of route, a threat, a find or a new target in view. Walk the critical path at normal speed and write down the time of each decision. Report the longest time between two decisions and where it happens. Take the limit from a stretch of this game that plays well. Fill, shorten or cut anything longer. Then draw the walked routes on the map. Floor that no route enters needs a reason to visit, or it can go.
+Check large areas for emptiness. A decision changes what the player does through a choice of route, a threat, a find or a new target in view. Walk the critical path at normal speed and note each decision. Report the longest gap and where it happens. Compare it with a stretch that serves the same purpose and plays well. Preserve deliberate pauses for recovery, tension or storytelling. Fill, shorten or cut a stretch only when play reveals unwanted downtime. Map the walked routes and check what unused space contributes before removing it.
 
 ### Scenes along a route
 

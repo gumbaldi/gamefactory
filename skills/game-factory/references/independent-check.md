@@ -146,7 +146,7 @@ Each **open defect** and each thing **nobody could judge** stands at its piece i
 
 ## Assignment for the checker
 
-Separate the two phases. Use the same checker when available. For a story follow the [station sequence](story-check.md#2-read-it-blind). Retain the first response before releasing the second message. For a brief, the text being checked is the piece.
+Separate the two phases. Use the same checker when available. For a story follow the [station sequence](story-check.md#2-read-it-blind). Retain the first response before releasing the second message. For a brief, the text being checked is the piece. If the checker also [tests a core rule](concept.md#attack-the-rules), send only the rule text for the free response. Then collect the paper round before sharing the full brief, intent and quality criteria for the informed check.
 
 > You are [ID], an independent observer. Follow [mandatory rules, access and time limits]. Change nothing and do not delegate. Here is [piece and neutral way to view or play it]. For each piece describe freely what you perceive, what happens and what you would do next. For a proposed piece describe what would result. Say how you inspected it and what you already knew. Return this observation now. Wait before consulting any background.
 

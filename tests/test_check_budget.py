@@ -166,9 +166,31 @@ class BudgetTests(unittest.TestCase):
     def test_data_uri_and_webp_fallback(self):
         def uri(data):
             return {"uri": "data:image/x;base64," + base64.b64encode(data).decode()}
-        document = model(images=[uri(png(64, 64)), uri(webps(16, 16)["lossless"])],
-                         textures=[{"source": 0, "extensions": {"EXT_texture_webp": {"source": 1}}}])
-        self.assertIn("texture_side=16,", self.check_model(0, document))
+        for base, web in ((64, 16), (16, 64), (16, 16)):
+            with self.subTest(base=base, web=web):
+                document = model(images=[uri(png(base, base)), uri(webps(web, web)["lossless"])],
+                                 textures=[{"source": 0, "extensions": {"EXT_texture_webp": {"source": 1}}}])
+                side = max(base, web)
+                memory = 21844 if side == 64 else 1364
+                output = self.check_model(6 if side > 32 else 0, document,
+                                          limits={"texture_side": 32, "texture_memory_bytes": memory})
+                self.assertIn(f"texture_side={side}, texture_memory_bytes={memory},", output)
+                self.check_model(6, document, limits={"texture_memory_bytes": memory - 1})
+
+    def test_texture_memory_uses_whole_paths_and_counts_shared_images_once(self):
+        for name, data in (("big.png", png(64, 64)), ("small.png", png(16, 16)),
+                           ("small.webp", webps(16, 16)["lossless"]),
+                           ("big.webp", webps(64, 64)["lossless"])):
+            self.file(name, data)
+        document = model(images=[{"uri": name} for name in
+                                 ("big.png", "small.png", "small.webp", "big.webp")],
+                         textures=[{"source": 0, "extensions": {"EXT_texture_webp": {"source": 2}}},
+                                   {"source": 1, "extensions": {"EXT_texture_webp": {"source": 3}}},
+                                   {"source": 1}])
+        # PNG uses both PNGs. WebP also needs small.png for the third texture.
+        memory = 21844 + 2 * 1364
+        output = self.check_model(0, document, limits={"texture_memory_bytes": memory})
+        self.assertIn(f"texture_memory_bytes={memory},", output)
 
     def test_picture_files(self):
         pictures = {"a.png": png(30, 20), "b.jpg": jpeg(30, 20)}

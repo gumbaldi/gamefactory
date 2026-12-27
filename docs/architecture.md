@@ -42,6 +42,7 @@ For a change to an instruction, compare the affected reading paths with the prev
 | A recurring visual element with multiple sources | Superseded reference, approved replacement and neighboring uses |
 | A model, sound or menu | Physical scale, scene fit or a second supported control method |
 | A changed input after handoff | Completed consumers that need retesting and an unaffected task |
+| Resume a plan that puts painting every ledge before a jump trial. The trial needs accurate collision shapes and may change the layout. Repeat with the order fixed by the user. | Keep the collision work and trial. Defer painting until the layout holds if authorized. With a fixed order, explain the likely rework and propose a change without bypassing the decision. Retain all required checks in both cases. |
 | An incomplete summary and a reported fix | A newer restriction in the plan, a failing return and an unrelated hold |
 | Several compatible corrections, then the same work with explicit boundaries | Results per item, combined behavior, total test runs and recoverable revisions |
 | An authorized game branch with unrelated staged work | Changes and tests restored from each remote revision, original index entry preserved |

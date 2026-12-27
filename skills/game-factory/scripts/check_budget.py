@@ -16,7 +16,8 @@ Budget file (unknown keys are rejected, so that a typing error cannot switch a c
     materials             .glb: different materials on those surfaces
     joints                .glb: joints of the largest skin
     texture_side          longest side of the largest picture, in pixels
-    texture_memory_bytes  uncompressed memory of all pictures, with mipmaps: the sum of
+    texture_memory_bytes  uncompressed memory with mipmaps, using the larger of the
+                          WebP and fallback totals. Count each image once per path. Sum
                           width * height * 4 bytes over every level, halving (rounded down,
                           at least 1) down to 1 x 1
     file_bytes            size of the file, plus the external files a .glb refers to
@@ -122,11 +123,6 @@ def texture_memory(width, height):
         if width == height == 1:
             return total
         width, height = max(1, width // 2), max(1, height // 2)
-
-
-def picture_values(sizes):
-    return {"texture_side": max((max(s) for s in sizes), default=0),
-            "texture_memory_bytes": sum(texture_memory(*s) for s in sizes)}
 
 
 def read_glb(data):
@@ -268,17 +264,7 @@ def count_model(path, document, binary):
                 item(materials, material)
             used.add(material)
 
-    # A texture may name a WebP or similar picture and keep a PNG only as a fallback: the
-    # engine loads one of the two.
     images = document.get("images", [])
-    chosen, fallback = set(), set()
-    for texture in document.get("textures", []):
-        other = [e["source"] for e in texture.get("extensions", {}).values() if "source" in e]
-        if other:
-            chosen.add(other[0])
-            fallback.add(texture.get("source"))
-        else:
-            chosen.add(texture.get("source"))
     sizes = []
     for number, image in enumerate(images):
         if "uri" in image:
@@ -288,8 +274,6 @@ def count_model(path, document, binary):
             view = item(views, image["bufferView"])
             start = view.get("byteOffset", 0)
             body = item(buffers, view["buffer"])[start:start + view["byteLength"]]
-        if number in fallback - chosen:
-            continue
         try:
             sizes.append(picture_size(body))
         except Failure as error:
@@ -297,13 +281,37 @@ def count_model(path, document, binary):
 
     values = {"triangles": triangles, "surfaces": surfaces, "materials": len(used),
               "joints": max((len(s["joints"]) for s in document.get("skins", [])), default=0),
-              **picture_values(sizes)}
+              **picture_values(sizes, document.get("textures", []))}
     notes = []
     if instanced:
         notes.append("EXT_mesh_gpu_instancing: one draw per surface, triangles of all instances counted")
     if len(scenes) > 1:
         notes.append("%d scenes, only the default scene counted" % len(scenes))
     return values, external, notes
+
+
+def picture_values(sizes, textures=()):
+    # Compare complete loads so a shared image counts once even across textures.
+    webp, fallback = set(), set()
+    for texture in textures:
+        extension = texture.get("extensions", {}).get("EXT_texture_webp")
+        base = texture.get("source")
+        if extension is None and base is None:
+            continue
+        preferred = extension["source"] if extension is not None else base
+        webp.add(preferred)
+        fallback.add(base if base is not None else preferred)
+
+    # Keep counting pictures outside the texture list on both paths.
+    extra = set(range(len(sizes))) - webp - fallback
+    memory = [texture_memory(*size) for size in sizes]
+    return {
+        "texture_side": max((max(size) for size in sizes), default=0),
+        "texture_memory_bytes": max(
+            sum(item(memory, index) for index in path | extra)
+            for path in (webp, fallback)
+        ),
+    }
 
 
 def read_budget(path):

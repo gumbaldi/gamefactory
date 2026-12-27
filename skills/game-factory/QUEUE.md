@@ -5,6 +5,7 @@ Use one shared tracker, preferably the game's existing plan or board. Link commi
 ## Before choosing work
 
 - **Director.** Read current status and the active milestone. Match promised IDs, dependencies and assignments to owners and returns. Check interruptions, unverified results, changed blockers and user notes due for this step. Start with counts and relevant rows. Skip archives on routine startup.
+- **Inherited plan.** What does the next playable result need now? What would a planned change force you to redo? Keep prerequisites and early trials that reduce risk. Where authorized, move premature work to the section that needs it. Preserve required checks and approvals. If a binding order causes rework, explain the cost and propose a change. Respect that order until approval.
 - **Order.** Respect explicit priorities, permissions and dependencies. [Rank by impact](#priority-in-play) before resuming eligible work. Within a priority finish outstanding retests first, then resolve the risk that unlocks the route. Mark the next package in the existing plan.
 - **Specialist.** Fetch only the assigned ID, decision, failure, protected neighbor and test. Return evidence against that ID. Keep findings from blind observers until their free response is saved.
 - **First use or missing history.** Reconcile past reviews including minor findings, later fixes, user reports and handoffs by section. Mark where you stopped and track the remainder. A severe-only review settles only what it tested. Later process just the changes.
