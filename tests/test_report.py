@@ -14,6 +14,24 @@ from unittest.mock import patch
 SCRIPT = Path(__file__).resolve().parents[1] / "skills/game-factory/assets/report.py"
 REPORT = runpy.run_path(str(SCRIPT))
 
+STEPS = {
+    "docs/STAND.md": "# Expedition\n**Active** [Cross the ridge](routes/day.md#2-cross-the-ridge), R2.\n"
+                     "**Boundaries** Wait for the weather report.\n[Plan](PLAN.md)",
+    "docs/PLAN.md": "# Expedition\n## First trip\n"
+                    "| Step | Start when | Deliver and demonstrate |\n|---|---|---|\n"
+                    "| 1 · [Base](routes/day.md#1-base) | Maps ready | Check camp |\n"
+                    "| 2 · [Cross the ridge](routes/day.md#2-cross-the-ridge) | Camp ready | Find a safe route |\n\n"
+                    "## After the trial\nStep | Depends on | Player outcome\n---|---|---\n"
+                    "3 · [Return](routes/end.md#3-return) | Approval | Return safely\n\n"
+                    "[Check](quality/FINDINGS.md) [Reference](guide.md)",
+    "docs/routes/day.md": "# Guide\nPrivate intro\n## 1 Base\n**R1 · Art.** [Passed](test.md) on version 1.\n"
+                          "## 2 Cross the ridge\n1. Read the clouds.\n### Tools\nBring a compass.\n"
+                          "<!-- private comment -->\n```\nPrivate example\n```\n## Other\nPrivate appendix",
+    "docs/routes/end.md": "## 3 Return\nR3 · Maps. Passed the river last time.\nTry a different route.\n## Extra\nPrivate notes",
+    "docs/quality/FINDINGS.md": "ID | State | Package | Finding\n---|---|---|---\nF1 | RETEST | R2 | Bad footing",
+    "docs/guide.md": "- [~] Unrelated task",
+}
+
 
 class GeneratorTests(unittest.TestCase):
     def setUp(self):
@@ -90,6 +108,20 @@ class GeneratorTests(unittest.TestCase):
         self.assertNotIn("Private planning notes", text)
         self.assertIn("Lighting → Route → Music", text)
 
+    def test_step_snapshot_keeps_only_linked_sections_and_findings(self):
+        for path, content in STEPS.items():
+            file = self.root / path
+            file.parent.mkdir(exist_ok=True, parents=True)
+            file.write_text(content, encoding="utf-8")
+        files = {f["path"]: f["text"] for f in self.generate()["files"]}
+        self.assertIn("Deliver and demonstrate", files["docs/PLAN.md"])
+        self.assertIn("Player outcome", files["docs/PLAN.md"])
+        self.assertIn("Bring a compass", files["docs/routes/day.md"])
+        self.assertIn("Try a different route", files["docs/routes/end.md"])
+        self.assertIn("Bad footing", files["docs/quality/FINDINGS.md"])
+        self.assertNotIn("docs/guide.md", files)
+        self.assertNotIn("private", str(files).lower())
+
 
     def test_external_project_uses_its_linked_tables_and_preserves_the_checkout(self):
         project = self.root.parent / "Another game"
@@ -158,10 +190,36 @@ class ReportTests(unittest.TestCase):
         code += 'const files = JSON.parse(require("node:fs").readFileSync(0, "utf8"));\n'
         expression = "project(analyse(files))" if overview else "analyse(files)"
         code += f"process.stdout.write(JSON.stringify({expression}));"
-        data = [{"path": path, "text": text} for path, text in files.items()]
+        data = [{"path": path, "text": text} for path, text in files.items()] if isinstance(files, dict) else files
         run = subprocess.run(["node", "-e", code], input=json.dumps(data),
                              capture_output=True, encoding="utf-8", check=True)
         return json.loads(run.stdout)
+
+    def test_step_links_match_exact_section_and_keep_forecasts_unscored(self):
+        result = self.analyse(STEPS, overview=True)
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for path, content in STEPS.items():
+                file = root / path
+                file.parent.mkdir(exist_ok=True, parents=True)
+                file.write_text(content, encoding="utf-8")
+            saved = self.analyse(REPORT["sources"](root)["files"], overview=True)
+        for key in ("stages", "tasks", "checks"):
+            self.assertEqual(saved[key], result[key])
+        self.assertEqual([s["title"] for s in result["stages"]], ["1 · Base", "2 · Cross the ridge", "3 · Return"])
+        base, active, later = result["stages"]
+        self.assertEqual(base["status"], "Passed")
+        self.assertEqual(active["status"], "In progress")
+        self.assertEqual(active["need"], "Camp ready")
+        self.assertIn("Bring a compass.", active["details"])
+        self.assertNotIn("Private appendix", active["details"])
+        self.assertEqual(later["section"], "After the trial")
+        self.assertEqual(later["need"], "Approval")
+        self.assertEqual(later["outcome"], "Return safely")
+        self.assertFalse(later.get("status"))
+        self.assertEqual(result["tasks"], [])
+        self.assertEqual([c["pack"] for c in result["checks"]], ["R2"])
+        self.assertEqual(result["state"]["facts"][0]["value"], "Cross the ridge, R2.")
 
     def test_stage_estimates_and_provisional_sequences_are_not_task_statuses(self):
         plan = ("Batch | Schritte | Ergebnis | Tor\n---|---|---|---\n"
