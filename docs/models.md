@@ -6,6 +6,19 @@ The Game Director is the agent that leads the work of the game-factory skill. It
 
 The skills name no models, only the *cheapest*, *middle* and *strongest* class of the provider you use. So they also work with other providers and with later models. The classes and efforts are defined in [the Game Director's level](../skills/game-factory/references/team.md#the-game-directors-level). This page only adds provider names, as a suggestion as of December 2026.
 
+## Fixed settings for a standing team
+
+For long-running sessions, keep the lead stable and start with at most two active workers unless the project specifies a different limit. These examples illustrate the [skill defaults](../skills/game-factory/references/team.md#choose-model-and-effort). Actual savings depend on retries and review time.
+
+| Role | Anthropic example | OpenAI example | Relative class and effort |
+|---|---|---|---|
+| Game Director | Opus, medium | Astra, medium | Strongest, medium |
+| General-purpose worker | Sonnet, medium | Sol, medium | Middle, medium |
+
+Check the task before assigning it. For example, give multiplayer synchronization to the lead or a qualified specialist from the start. Keep required independent checks separate.
+
+## Options for individual tasks on a limited budget
+
 | Work | Anthropic | OpenAI (not tested yet) | Any other provider |
 |---|---|---|---|
 | Small corrections | Sonnet, low to medium | Sol, low to medium | middle class |
@@ -15,7 +28,7 @@ The skills name no models, only the *cheapest*, *middle* and *strongest* class o
 OpenAI's classes follow its [model guide](https://learn.chatgpt.com/docs/model-selection) (read 2026-12-23).
 
 - The strongest class does not need to run the whole session. Single hard questions go to it. On a small subscription this matters most, because the Game Director runs longest.
-- The Game Director compares its own level with the task at the start. If it is clearly too high or too low, it says so and asks once whether to go on anyway.
-- It chooses the model and effort of each team member by task, see [Choose model and effort](../skills/game-factory/references/team.md#choose-model-and-effort).
+- Respect fixed settings. Ask only when a required capability or budget needs user action.
+- The Game Director [chooses each worker's model and effort](../skills/game-factory/references/team.md#choose-model-and-effort) by task.
 
-What was compared, and with which limits: [evidence](evidence.md).
+The [evidence](evidence.md) explains what was compared and where the results are limited.

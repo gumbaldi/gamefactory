@@ -28,11 +28,21 @@ Use the active subscription's live **percentage used** for each available window
 - **Resume once.** Only the Director arranges continuation. Use a supported reset notification or one wake-up at the latest blocking reset. Avoid polling. Recheck all applicable windows with fresh data. Each triggering window must have reset and all readings must be below threshold. If still blocked, wait for the next relevant reset. A timer alone cannot clear a hold. Recover the interrupted work without repeating launches or asking for renewed approval.
 - **Missing support.** Skip limits that do not apply. If usage is unavailable, disclose the monitoring gap once. Never infer usage from context size, token counts or missing data. Preserve any known hold until verified. If automatic wake-up is unavailable, report the pause and next check, then recheck on the next invocation.
 
+## Production priorities
+
+For new content and rebuilds, name one change a player will be able to try by the end of the window. Give its owner the first available capacity. Before assigning a package, ask which part of that result it builds, unlocks or must verify. Fix broken play and protect existing progress first. Bundle unrelated polish with the next pass on that area. Keep each finding and its owner. A dedicated repair, review or release still follows its own scope.
+
+Use the project's agreed effort targets across the window. One example is 40% levels and mechanics, 30% art, models and animation, 10% sound, 15% fixes and QA, 5% planning and coordination. Estimate in one unit such as team hours, including the lead and retries. Count each activity once. Protect mandatory checks even if they exceed the target. Move optional work or revise the forecast. Never create work to fill a share.
+
+If a later approval blocks integration, check whether a small [playable section](references/production.md#build-one-section) can be tried independently within permission. Preserve the baseline and all applicable approvals. If nothing useful is authorized, leave workers idle and name the decision or dependency.
+
 ## Progress and cost
 
 For ongoing work, keep the starting weekly percentage and next checkpoint in the existing [budget](references/team.md#project-budget). At each rise of **five percentage points** from that baseline, compare the section with the previous checkpoint. Use the readings above. Carry the next mark across handoffs, rebase on a verified reset and use package boundaries when weekly usage is unavailable. A shared account reading is a signal to review spending. It cannot price a task.
 
-What can players now do, understand or enjoy? What evidence changed a decision? What still blocks the route? If only detail work advanced, stop optional work, shrink the team and choose the shortest test or change that advances the section. Record the decision in one line and continue within authority. This internal check never lifts a pause or requests routine approval.
+At each checkpoint and handoff, compare the [promised result and effort split](#production-priorities) with what players can now do, see or hear. Distinguish an isolated sample, an integrated change, a repair and a check. Link the build or evidence. Mark estimates and unknowns. Counts of tests or closed findings alone cannot show new content.
+
+If only detail work advanced, stop optional work and shrink the team before the next assignment. Name the smallest change that advances the section or the blocker preventing it. Record the decision in one line in the existing status and continue within authority. This internal check never lifts a pause or requests routine approval.
 
 When comparing teams, match playable milestones, scope and acceptance checks. Use existing evidence for time to acceptance including waits, lead messages, missed defects and rework. Where measured, total fresh input, cached input and output separately per accepted package across the lead, workers, reviews, retries and retests. Report unfinished work and missing readings separately.
 

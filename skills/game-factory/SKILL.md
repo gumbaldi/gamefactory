@@ -33,7 +33,7 @@ For a game or major rework, [sketch the whole journey](references/production.md#
 
 Keep the overall goal and stopping point. After a package, push or user decision, [check commitments](QUEUE.md#before-choosing-work), [rank by player impact](QUEUE.md#priority-in-play) and **start the next eligible step immediately**. Report intermediate results as progress. Ask for decisions while independent work continues.
 
-[Choose Solo, Studio (up to two makers by default) or an approved standing team](references/studio.md#coordinate). Keep required independent checks separate. At each [five-point usage interval](WORKFLOW.md#progress-and-cost) compare spending with what players can now do. If only outstanding results can advance the goal, wait for them, verify and continue.
+[Protect the next playable result](WORKFLOW.md#production-priorities) before assigning production work. [Choose Solo, Studio (up to two makers by default) or an approved standing team](references/studio.md#coordinate). Keep required independent checks separate. At each [five-point usage interval](WORKFLOW.md#progress-and-cost) compare spending with what players can now do. If only outstanding results can advance the goal, wait for them, verify and continue.
 
 **Before a final reply**, check the whole request. Stop only when it is complete, the user stops you, [subscription limits](WORKFLOW.md#subscription-limits) or another binding limit require a pause, or every remaining path is blocked. For a hold, explain what prevents progress and what would unblock it.
 
@@ -51,7 +51,7 @@ Choose the [workflow](WORKFLOW.md) by player impact. Reassess on scope changes. 
 
 ## Assign only separable work
 
-Keep connected changes with one owner. Follow [team selection through launch](references/studio.md#2-choose-the-team). Before **each maker or checker launch** verify [model and effort](references/team.md#choose-model-and-effort) in the outgoing request. Set each selectable field explicitly, even effort alone for a fixed model. Reserve the strongest judgment for story, art and complete play sequences. Scale down routine work. Check reported settings and disclose forced inheritance.
+Keep connected changes with one owner. Follow [team selection through launch](references/studio.md#2-choose-the-team). Before **each maker or checker launch** verify [model and effort](references/team.md#choose-model-and-effort) in the outgoing request. Set each selectable field explicitly, even effort alone for a fixed model. Use the strongest judgment for story, art, complete play sequences and high-risk programming decisions from the start. Scale down routine work. Check reported settings and disclose forced inheritance.
 
 **Maker assignment.** Lead with the permitted action. Supply only missing context. Name required file sections, decisive rules, finding IDs and [roles](references/roles.md). Include Level Design for pacing and triggers even in scripts. Use “in your project root” and relative paths. State decisions, deliverable, limits, [player outcome test](references/testing.md#verify-an-action) and protected neighbor. For blind checks use the separate messages below instead.
 

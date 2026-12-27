@@ -22,7 +22,7 @@ Use the real scopes and derive expectations independently from the plan and repo
 
 ## Priority in play
 
-Use the game's equivalent priorities where available. Rank by the consequence for players. For uncertain impact run the smallest check that can change the ranking.
+Use the game's equivalent priorities where available. Rank by the consequence for players. During production [protect the next playable result](WORKFLOW.md#production-priorities). Apply retest priority within the affected scope. A pending check on an unrelated section stays due at its own gate. For uncertain impact run the smallest check that can change the ranking.
 
 | Priority | Effect | When to act |
 |---|---|---|

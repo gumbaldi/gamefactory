@@ -14,7 +14,7 @@ Agents that talk to each other read only [Rules for everyone](#rules-for-everyon
 
 Match the desired scope and finish to available time, tokens and spending permission. A subscription name gives no reliable token count. Respect settled or delegated choices. Otherwise recommend the smallest useful result. Ask only about a material trade-off in the [direction discussion](concept.md#clarify-the-direction). Would the user prefer one polished encounter using existing systems or several prototypes before polishing the winner?
 
-Reserve implementation, required checks and repairs before optional trials. Keep the deliverable, exploration limit and stopping point on one line in the existing plan or proposal. Reuse it until constraints change. If cutting trials is insufficient, propose a smaller playable milestone. Keep agreed scope and quality unless the user approves changes. Spare capacity alone authorizes no expansion.
+Reserve implementation, required checks and repairs before optional trials. Use the [production priorities](../WORKFLOW.md#production-priorities) for new sections. Keep the deliverable, exploration limit and stopping point on one line in the existing plan or proposal. Reuse it until constraints change. If cutting trials is insufficient, propose a smaller playable milestone. Keep agreed scope and quality unless the user approves changes. Spare capacity alone authorizes no expansion.
 
 At existing package and launch checks, subtract team usage (Director, workers, retries) and outstanding commitments from the same allowance. Give each owner its share. Without measurements bound work by trials or time and disclose uncertainty. Hold affected work if a hard cap cannot be enforced. A [subscription reset](../WORKFLOW.md#subscription-limits) never renews a project allowance.
 
@@ -37,18 +37,23 @@ Resolve a deadlock with a sample or reassign work. Accept only after verificatio
 
 Respect explicit choices and the game's settings. Otherwise use these defaults for the judgment each assignment requires, including independent checks. Classes are relative to the provider. Keep actual identifiers in the game's settings. Compare cost through a verified result, including retries. Use evidence from comparable work when tuning the defaults.
 
+**Fixed session settings.** When the user sets up long-running sessions manually, recommend the strongest class at medium effort for the Game Director and the middle class at medium effort for general-purpose workers. Keep the lead stable. Match each assignment to the table below. Adjust worker settings where supported or choose an approved session with the required capability.
+
 | Decision | Model | Effort |
 |---|---|---|
 | Mechanical retrieval, rename, conversion or running an approved prompt unchanged | cheapest reliable | low |
-| One bounded craft operation or isolated code change fully covered by known checks | middle | low |
-| Shared gameplay loop, routine programming, timing, saves or hidden state | middle | medium |
-| Demanding implementation with known interfaces, such as network synchronization | middle | high |
-| Blockout from settled actions, local dialogue within a clear brief, focused reference comparison or a targeted regression check | middle with the needed skills | medium |
+| Running routine checks, one bounded craft operation or an isolated code change fully covered by known checks | middle | low |
+| Routine programming under established rules, including gameplay loops, timing, saves and hidden state | middle | medium |
+| Demanding implementation within a settled design and known interfaces | middle | high |
+| Local level design within an agreed brief or complex enemy AI within one encounter, such as coordinating pursuit and cover | strongest | low |
+| Multiplayer synchronization, engine architecture or changes to how core systems share state | strongest | medium |
+| Blockout from settled actions, local dialogue within a clear brief, visual comparison against a reference or designing a targeted regression check | middle with the needed skills | medium |
 | Directing one section, detailed close-up 3D modeling or artistic judgment against the agreed standard | strongest | medium |
 | Whole-game progression, story logic across scenes, complex staging or independent review of a complete play sequence | strongest | high |
 | Ambiguous evidence, difficult artistic choices or costly failure such as data loss or security risk | strongest | medium to high |
 
 - Choose for the hardest decision still open. A visual comparison can locate a reversed detail. Deciding whether a scene gives away a secret needs the surrounding story. Give those decisions to the existing owner or reviewer with that capability. A mechanical run never clears its own creative result.
+- Use a general implementation profile for routine code. Assign riskier decisions to a qualified lead or specialist before coding. Updating a pickup label can be routine. Deciding who owns the pickup after a reconnect requires synchronization expertise. Test the reconnect from both players' perspectives and preserve ordinary pickups.
 - When comparing settings, use the same brief, evidence and acceptance criteria. Include a protected case. Prefer the least costly setting that reliably passes comparable work. A win on a short exercise alone cannot establish reliability on a whole game.
 - After a miss, repair missing access, sources or checks first. If the worker misapplied known constraints, switch that decision to a more capable model when permitted. Increase effort for a sound approach that ran out of reasoning time. Retest the original failure and preserve the [repair limit](independent-check.md#two-failed-corrections).
 - Check which models, effort levels and context options the current session permits. If sharing conversation history forces inheritance, use a fresh context with a self-contained assignment when permitted. Set both values explicitly where allowed, even when they match the Director. If a control is unavailable or restricted, state which and why, use the default for that setting only where allowed and set the other where possible. If a required level cannot be met, hold that assignment.
@@ -57,7 +62,7 @@ Where a mandatory pre-launch check can inspect the outgoing request and at least
 
 ## The Game Director's level
 
-The Director owns the continuity and quality of the whole experience. Keep routine execution economical and reserve high effort for decisions that shape the result.
+The Director owns the continuity and quality of the whole experience. For a standing team use the [fixed session recommendation](#choose-model-and-effort) when settings persist across tasks. Keep routine execution economical and reserve high effort for decisions that shape the result.
 
 | Task | Model | Effort |
 |---|---|---|

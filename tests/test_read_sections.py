@@ -106,6 +106,34 @@ class ReadingTests(unittest.TestCase):
         self.assertIn("missing or unnecessary inputs", roles)
         self.assertIn("own decisions", self.read_skill_section("references/team.md#rules-for-everyone"))
 
+    def test_fixed_sessions_keep_task_specific_checks(self):
+        team = self.read_skill_section("references/studio.md#standing-teams")
+        self.assertIn("team.md#choose-model-and-effort", team)
+        self.assertIn("at most two active workers", team)
+        guidance = self.read_skill_section("references/team.md#choose-model-and-effort")
+        for rule in ("strongest class at medium effort for the Game Director",
+                     "middle class at medium effort for general-purpose workers",
+                     "hardest decision still open", "If a required level cannot be met"):
+            self.assertIn(rule, guidance)
+
+    def test_task_defaults_survive_scoped_assignment_reads(self):
+        guidance = self.read_skill_section("references/team.md#choose-model-and-effort")
+        rows = [line.strip("| ").split(" | ") for line in guidance.splitlines()
+                if line.startswith("| ")]
+        for task, model, effort in (
+            ("routine checks", "middle", "low"),
+            ("isolated code change", "middle", "low"),
+            ("routine programming", "middle", "medium"),
+            ("visual comparison", "middle with the needed skills", "medium"),
+            ("local level design", "strongest", "low"),
+            ("complex enemy AI", "strongest", "low"),
+            ("multiplayer synchronization", "strongest", "medium"),
+            ("engine architecture", "strongest", "medium"),
+        ):
+            with self.subTest(task=task):
+                matches = [(m, e) for label, m, e in rows if task.lower() in label.lower()]
+                self.assertEqual(matches, [(model, effort)])
+
     def test_continuation_is_reachable_at_package_boundaries(self):
         for ref in ("WORKFLOW.md#work-in-packages", "references/acceptance.md#close-a-package",
                     "SKILL.md#before-handover"):
@@ -138,10 +166,21 @@ class ReadingTests(unittest.TestCase):
         self.assertIn("independent checkers separate", modes)
         team = self.read_skill_section("references/studio.md#standing-teams")
         self.assertIn("next eligible independent package", team)
+        self.assertIn("Reassign only active workers", team)
         self.assertIn("Never build on an unchecked return", team)
         self.assertIn("RECORDS.md#shared-test-slots", team)
         self.assertIn("Never reclaim a slot based on silence",
                       self.read_skill_section("RECORDS.md#shared-test-slots"))
+
+    def test_production_protects_delivery_and_required_checks(self):
+        priorities = self.read_skill_section("WORKFLOW.md#production-priorities")
+        for rule in ("Fix broken play", "Protect mandatory checks", "within permission",
+                     "Never create work to fill a share", "leave workers idle"):
+            self.assertIn(rule, priorities)
+        progress = self.read_skill_section("WORKFLOW.md#progress-and-cost")
+        for rule in ("#production-priorities", "an isolated sample, an integrated change",
+                     "stop optional work and shrink the team", "cannot price a task"):
+            self.assertIn(rule, progress)
 
     def test_decisive_instructions_survive_section_selection(self):
         # These omissions previously passed the link and delivery checks.

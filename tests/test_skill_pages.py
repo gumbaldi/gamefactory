@@ -99,6 +99,8 @@ class SkillPageTests(unittest.TestCase):
             ("references/team.md", "choose-model-and-effort"): ("SKILL", "WORKFLOW", "references/studio"),
             ("QUEUE.md", "priority-in-play"): ("SKILL", "references/improve", "references/studio"),
             ("WORKFLOW.md", "progress-and-cost"): ("SKILL", "QUEUE", "references/team"),
+            ("WORKFLOW.md", "production-priorities"): (
+                "SKILL", "QUEUE", "WORKFLOW", "references/team", "references/studio"),
             ("WORKFLOW.md", "work-in-packages"): ("QUEUE", "references/acceptance"),
         }
         for (page, section), callers in routes.items():
