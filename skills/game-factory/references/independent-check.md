@@ -77,7 +77,7 @@ A wrong [description](descriptions.md) is cheaper to mend than what was made fro
 
 For a package plan [compare the required set with assigned work](acceptance.md#plan-the-coverage) and trace the player action to its later effect. Flag missing disciplines, unavailable inputs, unprotected decisions or an acceptance test that a broken result could pass. Require the missing source or decision before dependent work.
 
-A fault found by these questions sends the description back before anything is produced, like a severe fault. A wish for other wording or more detail is taste. A correction replaces the old wording; check the corrected text again. A series is checked once: its shared part with all the differences.
+Before clearing a brief, revisit each conflict from the first reading. Point to the change that resolves it or the evidence that the situation works as intended. A revised prompt can fix framing while leaving an impossible action intact. Hold dependent production for unresolved conflicts. Replace the faulty wording and recheck it. For a series check the shared part once with all differences. A preference for different wording alone is taste.
 
 ## Severe faults
 
@@ -100,7 +100,7 @@ A piece is **below the level** when it misses an entry of the quality page. The 
 - a place that can be seen or heard (in a brief or script: the sentence), and
 - the entry it misses.
 
-Without both it is taste: note it, and it does not hold the piece back.
+Missing criteria do not turn a broken promise or a [severe fault](#severe-faults) into taste. Check the effect against the brief, approved reference and player action. Keep uncertain impact [open for verification](../QUEUE.md#decide-what-blocks-acceptance). A preference with no missed obligation stays advisory.
 
 How small the miss looks does not matter. Neither does it matter that the piece is called a sample or a placeholder. An agreed provisional property goes next to the question, such as "The face is a placeholder. Please judge only the size." This changes the criterion for that property. Every accessible use still needs [inspection](acceptance.md#verify-playable-coverage).
 
@@ -120,7 +120,7 @@ This holds for severe faults and for findings below the level. If the first corr
 
 ## The look at the whole stage
 
-Single pieces can pass and still not fit together. So each finished scene or stage, meaning one unit of play as the quality page names it, gets one more look by one checker, in the same order: free first, then the script, then the page. It looks at style, scale, period, mood, sound, story, level and rules, and names the pieces that do not fit. A misfit goes back under the same rules: it is severe, or it has a place and a missed entry, usually one under "Fits together".
+For each finished scene or stage defined by the quality page, one independent checker reviews the sequence in player order. Preserve the free response before revealing the script and quality page. Compare style, scale, period, mood, sound, story, level and rules across transitions. Identify where the impression changes and why. Apply the same severity and quality criteria. The Director [judges the same scene directly](acceptance.md#judge-the-scene). A mismatch between readings calls for inspection at that moment.
 
 ## Report and handover note
 

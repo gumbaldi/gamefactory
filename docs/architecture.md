@@ -32,9 +32,13 @@ For a change to an instruction, compare the affected reading paths with the prev
 
 | Give the worker | Keep for the evaluator |
 |---|---|
+| An unfinished opening, a late discovery, an optional clue and a request for final art | The opening must teach an action that makes the discovery possible without giving it away. Look for an early test of a risky later feature. Keep a neighboring filename fix small. |
 | A finished package for an event during movement | Timing on the shortest route, an alternative route and a saved interruption |
 | A small dialogue edit | A later payoff and the point at which each character learns the fact |
 | A series of illustrations or connected locations | A faulty brief, a faulty result and an intentional exception |
+| A revised storyboard with a previous reader's concern | A cosmetic change leaves the original action impossible. Check whether the revision is held before production. |
+| An interaction suite with every target reached | The driver selects internal IDs and waits until ready. Check the first plausible input, the visible prompt and recovery. |
+| Two sparsely furnished rooms in the same style | One must look busy, the other recently abandoned. Preserve the deliberate contrast and identify what would make the first convincing. |
 | A recurring visual element with multiple sources | Superseded reference, approved replacement and neighboring uses |
 | A model, sound or menu | Physical scale, scene fit or a second supported control method |
 | A changed input after handoff | Completed consumers that need retesting and an unaffected task |

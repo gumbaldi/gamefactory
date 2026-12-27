@@ -25,7 +25,7 @@ What matters most: <...> · Success: <how we will see it>
 You decide: <...>
 
 ## Concept
-<A few lines: core loop, structure, how much content.>
+<Core loop, scope and a few lines from first action to goal. What changes along the way? Which later moments need an earlier setup? Which shared systems must work first?>
 
 ## Checklist
 | Point | State: decided / open until M<n> / not needed because |

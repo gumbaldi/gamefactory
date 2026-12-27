@@ -1,5 +1,26 @@
 # Production and testing
 
+## Plan the game in play order
+
+For a game, campaign or substantial rework, start with the [vision](concept.md#vision). Describe what players do, what draws them onward and what they are working toward. Sketch the whole journey in a few lines in the existing plan. For each major turn, name what changes in the player's goals, knowledge, abilities or relationships and why the next action follows. For an open game, use dependencies and possible orders. A repeatable game can progress through mastery or changing choices without a plot.
+
+Work backward from important outcomes. Where must players first encounter a rule, person, object or question for the later moment to work? Put the setup in the earlier section and link its consequence. Check what players can infer there and what should only make sense later. Essential information must survive skipping optional material. If a later decision changes the premise, revisit just the affected earlier moments.
+
+Identify the shared technical needs across that journey. Reuse an existing foundation. Prove the risky assumptions early, even with a throwaway test of a later mechanic. Get the basic loop running end to end with simple assets. Exercise cross-cutting needs such as saving, multiplayer or accessibility early where they shape the design. Expand systems as playable sections need them. A list of future features is no reason to build every subsystem up front.
+
+Build in player order by default. Keep distant work rough. For a risky project, choose a representative [first sample](concept.md#one-part-in-final-quality) early and verify its eventual entry and exit. On an existing game start at the affected section. Preserve working play and authorized scope.
+
+## Build one section
+
+Before committing to layout or final assets, settle the first three decisions together in the current brief. A few sentences can cover them. Get [independent clearance](independent-check.md#who-and-when) for new content before building from it.
+
+1. **Entry and exit.** What just happened? What does the player want now? What do they actually do, what resists them, and what changes by the end? Give them a reason to continue.
+2. **Life and events.** For a story-led section, work out motives, reveals, required setups and local activity now. A side character can have a small problem, two lines and a reaction. Let some details exist just for humor or atmosphere. [Check the story](story-check.md) in play order before production. For other games specify the decisions, pressure and feedback that carry this part.
+3. **Space and timing.** Derive places, sightlines, paths, encounters and quiet moments from those actions. For play without a map derive the order of options and feedback. If existing geometry gets in the way, compare moving the event with reshaping the space. Surface scope conflicts before forcing a scene to fit.
+4. **Rough play, then finish.** Try the sequence with simple geometry, temporary cues and the real controls. Revise action, staging and layout together while changes are cheap. Once it works, integrate the required art, performance, sound and interaction to the agreed standard. [Judge the section in play](acceptance.md#judge-the-scene) from entry through its consequence. Keep required independent checks and [acceptance](acceptance.md#close-a-package) before dependent work.
+
+Use the existing milestone and handoff. Reuse sound decisions for a focused change. Keep future payoffs due at integration. Do not start a parallel checklist or require a whole campaign rewrite for a local repair.
+
 ## Producer and project management
 
 Coordinate schedules, effort, and dependencies. Creative decisions stay with the Game Director. Break the playable section into verifiable handoffs. Use the existing board or a simple dependency table. [Track outstanding commitments](../QUEUE.md#what-earns-a-row) through acceptance. Identify the critical path, owners, cost drivers, and one stage that could be cut. For a new project or a large rework, first derive the milestones from [vision and concept](concept.md). Before starting parallel work, confirm that each task has the inputs it needs.

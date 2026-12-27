@@ -4,9 +4,11 @@ Use these questions as heuristics. Choose them to suit the audience, genre and i
 
 ## Look for blind spots
 
-Before assigning or building a design, play through one moment from the player's perspective. What should they understand, feel or do? What might happen instead, even if every part works? Check one plausible conflict against the surrounding game and what already exists. Resolve it in the existing brief before dividing the work. Skip routine fixes.
+Before dividing the work, play the moment through in your head using what the player can see, hear and do. What should they understand, feel or try? What could they reasonably conclude instead? Check that risk against the actual game. Skip routine fixes.
 
-For example, a rescue mission promises a hard choice between two routes. If the player can see only one exit when they must decide, move the decision or reveal the other route earlier.
+For connected scenes, read the surrounding beats in play order, including reused material. Follow the people and objects that carry the action. Where were they, what moved them, and what can they reach or know now? Check what the player learns from the first visible frame, caption or sound, including on a fast route. Work back from the payoff. If the setup is missing or the answer leaks early, correct the earliest faulty instruction within scope. Preserve intentional surprises and impossible rules the world establishes.
+
+Design the details that make the place convincing. What is happening here before the player arrives? Let the answer shape layout, light, behavior and traces of use. For example, a workshop open all night might have a half-repaired pump, a concentrated pool of light and a mechanic who pauses to hear a new rattle. A vacant workshop after an evacuation should tell a different story. Test those choices together in the first sample.
 
 For a new core interaction, a costly series or a repeated miss, use the existing brief and result checks. Carry the failure case and a protected good case into the first sample. Spend more only on an unanswered question that could change the decision.
 

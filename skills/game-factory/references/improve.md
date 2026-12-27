@@ -46,7 +46,7 @@ For unexplained symptoms use the relevant rows in [playtests](symptoms.md). For 
 
 If you can reproduce the symptom but would otherwise be guessing which technique to try, consider searching the offline [Library of Slopandria](https://github.com/Sulphix/Library-Of-Slopandria) by symptom before changing the game. The Game Director can point the relevant specialist there. For example, if jumps fail just after leaving a ledge, hold the input timing fixed and vary only coyote time in the demo. Test that hypothesis in the game against the baseline. Check that slightly late jumps work and deliberately late ones still fail.
 
-Within the brief, [rank by player impact](../QUEUE.md#priority-in-play). Explain the order using reach, evidence, effort and regression risk. Avoid invented scores and defect quotas.
+Within the brief, [rank by player impact](../QUEUE.md#priority-in-play). Explain the order using reach, evidence, effort and regression risk. Avoid invented scores and defect quotas. For a substantial rebuild, [recover the journey](production.md#plan-the-game-in-play-order) from current play and agreed intent before turning old tickets into assignments.
 
 For each improvement you implement, follow these steps.
 

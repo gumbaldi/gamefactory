@@ -72,8 +72,16 @@ class SkillPageTests(unittest.TestCase):
 
     def test_priority_and_cost_checks_are_reachable_at_decision_points(self):
         routes = {
+            ("references/production.md", "plan-the-game-in-play-order"): (
+                "SKILL", "references/concept", "references/improve", "references/roles"),
+            ("references/production.md", "build-one-section"): (
+                "SKILL", "WORKFLOW", "references/studio", "references/roles", "references/design"),
             ("references/design-checks.md", "look-for-blind-spots"): (
                 "SKILL", "references/studio", "references/descriptions", "references/acceptance"),
+            ("references/acceptance.md", "judge-the-scene"): (
+                "SKILL", "WORKFLOW", "references/independent-check"),
+            ("references/testing.md", "verify-an-action"): ("references/acceptance",),
+            ("references/team.md", "choose-model-and-effort"): ("SKILL", "WORKFLOW", "references/studio"),
             ("QUEUE.md", "priority-in-play"): ("SKILL", "references/improve", "references/studio"),
             ("WORKFLOW.md", "progress-and-cost"): ("SKILL", "QUEUE", "references/team"),
             ("WORKFLOW.md", "work-in-packages"): ("QUEUE", "references/acceptance"),

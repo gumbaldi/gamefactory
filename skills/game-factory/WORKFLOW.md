@@ -18,7 +18,7 @@ Use the user's requested outcome to decide when to stop. Use the existing plan o
 
 **Content** includes new scenes, behavior and rules even in code. **Change** covers technical work and small corrections preserving meaning. **Asset** stops at the tested standalone piece or preview. A plan ends at the proposal. When production is authorized, use the applicable route and reuse checks only for matching input versions and scope. For a new core rule [challenge it](references/concept.md#attack-the-rules) before building.
 
-Name owner, inputs, limits, acceptance test and protected properties. Check [worker settings](references/team.md#choose-model-and-effort) at launch and production briefs before use. Approve a sample before a series. Link mixed work under one owner. Test the combined scene in play. For a core interaction [check for blind spots](references/design-checks.md#look-for-blind-spots) before committing to a solution. Before any playable handover or complete verdict [reconcile expected, observed and reviewed uses](references/acceptance.md#verify-playable-coverage), including existing content. Hold incomplete builds. Leave failed or unavailable checks open.
+Name owner, inputs, limits, acceptance test and protected properties. Check [worker settings](references/team.md#choose-model-and-effort) at launch and production briefs before use. For scenes and core interactions [check for blind spots](references/design-checks.md#look-for-blind-spots) before committing to a solution. Link mixed work under one owner. [Judge the combined scene in play](references/acceptance.md#judge-the-scene). Approve a sample before a series. Before any playable handover or complete verdict [reconcile expected, observed and reviewed uses](references/acceptance.md#verify-playable-coverage), including existing content. Hold incomplete builds. Leave failed or unavailable checks open.
 
 ## Subscription limits
 
@@ -36,7 +36,11 @@ What can players now do, understand or enjoy? What evidence changed a decision? 
 
 ## Work in packages
 
-For larger playable changes choose a continuous section with an entry, a player decision and an observable consequence. Fit the existing packages to it. Keep one owner responsible for the route across disciplines. Play from the normal entry through the transition into the next section on the baseline, if available, and on the integrated result. Use shortcuts to isolate failures. A collection of checkpoint starts cannot establish continuity.
+Before changing an existing section, compare current play with the agreed design. Decide what to keep, repair, replace or build. Look back only as far as needed to make those decisions and honor open commitments.
+
+For larger playable changes [develop one continuous section](references/production.md#build-one-section) with an entry, a player decision and an observable consequence. Fit the existing packages to it. Keep one owner responsible for the route across disciplines. Include setups needed later and carry their untested consequences into the relevant milestone.
+
+Play from the normal entry through the transition into the next section on the baseline, if available, and on the integrated result. If the next section is unbuilt and the transition is outside scope, decide up front where the current section can demonstrate the agreed outcome on its own. Play through that point and keep the transition open for testing at integration. Use shortcuts to isolate failures. A collection of checkpoint starts cannot establish continuity.
 
 Before work starts, fix the scope, observable outcome, protected behavior and required checks in the existing task. For improvements identify the problem and preserve a comparable baseline for [acceptance](references/acceptance.md#close-a-package). A line suffices for a small fix. Keep the agreement through retests and handoffs. Update it for authorized changes. Correct omissions against the original requirements.
 

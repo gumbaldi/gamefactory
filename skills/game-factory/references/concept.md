@@ -105,6 +105,7 @@ Each point can look fine alone. Check at least these pairs and write down every 
 - Content amount and level size against each other and against time (15, 16, 20).
 - Online against simulation, saves and running costs (14, 1, 13, 20).
 - Session length against goals and save points (5, 2, 13).
+- Goals, story and level design (2, 4, 16). Can players act on what they learn, even if they skip optional scenes? What needs to happen earlier?
 - Story against languages, sound and content amount (4, 9, 7, 15).
 - Devices and input against core loop and UI (10, 1, 8).
 - Operation against online, saves, support and budget: every server part must be paid and patched (21, 14, 13, 19, 20).
@@ -119,7 +120,9 @@ Before content is produced in series, make one small part as it shall ship (look
 
 ## Roadmap
 
-An ordered list of milestones. Each has: the vision point it serves, the **playable or visible** result, what it depends on, acceptance, rough effort (marked as a guess), and **what is cut first**. Usual order: risk tests, sample in final quality, series production, finishing and release. Plan the far ones roughly.
+[Plan the game in play order](production.md#plan-the-game-in-play-order). Derive milestones from the journey. Start with risk tests and a playable foundation. Prove one part in final quality before building the rest section by section, then finish and release. Keep distant milestones rough.
+
+Give each milestone a vision point, a **playable or visible** result, dependencies, acceptance, rough effort (marked as a guess) and **what is cut first**.
 
 The roadmap says what a milestone needs. Break only the next one into work packages, in the project's own planning or task system, each with its [roles](roles.md). Use those IDs for [pending tasks and checks](../QUEUE.md#what-earns-a-row). Keep no second task list here.
 

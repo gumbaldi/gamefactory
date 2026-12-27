@@ -36,11 +36,22 @@ For example, after a menu edit compare the exported geometry of a prop with the 
 | Equipment and actions | Exercise **every** selectable item and mode at normal speed. Follow equip, grip, aim, use, hit and miss, depletion, reload, interruption, recovery and switch where applicable. Inspect hand anatomy, wrist and arm motion, support, scale, contact and HUD clearance. Can the player identify the object, its purpose and the effect? Match visible and audible feedback to the actual target, timing and resource change. Stills and screen coverage cannot establish this. |
 | Sound and voices | Trace each cue and speaker to the approved source across recorded, generated, cached and fallback paths. Compare old and new lines in sequence. Check warm playback and a clean restart after a change. [Listen in the actual mix](independent-check.md#order) for identity, timing and clarity. A file match alone leaves listening open. |
 
+## Judge the scene
+
+The Director uses the existing playthrough or standalone export. Start with the experience before consulting scores or explanations. Keep the independent observer's first response blind.
+
+- Play at normal speed with the [controls and cues available to the player](testing.md#verify-an-action). Follow the action through its consequence. In a sequence of images, watch the actual reveals with text and sound where available. Would the order, movement and motives still make sense to someone without the script?
+- At a payoff, replay from the earlier setup. What could a player know at each point, even when skipping optional material? Test the fastest supported approach when timing matters.
+- Compare the player's view with the approved sample at matching scale. Look beyond the focal point. Can you tell what this place is used for, who belongs here and what they are doing? Turn away, approach and linger. Check contact, repeated behavior, lighting and how detail holds up in motion. Protect deliberate simplicity and stillness.
+- Make a decision from what you observed. Describe the specific moment that works or breaks the intended effect and why. If a weakness appears across pieces, correct the shared cause before producing more. Recheck the affected moment and a neighbor. Keep evidence in the existing review.
+
+Show only choices that meet the agreed bar for the question. A later art pass can own an explicitly provisional finish. It cannot excuse broken interaction, a misleading reveal or a missing cue today. If scope prevents repair, hold the affected result and explain the decision needed. Preserve required human playtests and approvals.
+
 ## Close a package
 
 For improvements replay the same situation on the baseline and candidate. Show the player benefit and check what already worked. If the change adds no demonstrated benefit or causes a regression, withhold acceptance. Revise within the agreed limits or discard only your own isolated candidate. Preserve other work. Keep inconclusive results open.
 
-On the [continuous route](../WORKFLOW.md#work-in-packages), compare what the player can perceive and do with the [intent behind the design](design-checks.md#look-for-blind-spots). Check the consequence in the next situation. Individual results alone cannot establish that the pieces work together.
+On the [continuous route](../WORKFLOW.md#work-in-packages), compare what the player can perceive and do with the [intent behind the design](design-checks.md#look-for-blind-spots). Verify the consequence in the next situation or at the agreed endpoint if the next section is unbuilt and the transition is outside scope. Individual results alone cannot establish that the pieces work together.
 
 Compare the **original request and latest decisions** with the actual change and evidence. Check each constraint, exception, protected behavior, required test and independent review, including items a worker omitted. Inspect the result for each ID in a bundle. Resolve omissions within scope or keep the affected work open. [Account for residuals](../QUEUE.md#when-attention-shifts). [Finish the review](../QUEUE.md#finish-the-review) with every blocker resolved and remaining follow-ups disclosed.
 

@@ -35,18 +35,21 @@ Resolve a deadlock with a sample or reassign work. Accept only after verificatio
 
 ## Choose model and effort
 
-Respect explicit choices and the game's settings. Otherwise choose the least costly **reliable** model and effort available for each decision, including checks. Use local results on comparable work when available. Compare cost through a correct, verified result, including retries. Class names below are relative to the provider. Keep actual identifiers in the game's settings.
+Respect explicit choices and the game's settings. Otherwise use these defaults for the judgment each assignment requires, including independent checks. Classes are relative to the provider. Keep actual identifiers in the game's settings. Compare cost through a verified result, including retries. Use evidence from comparable work when tuning the defaults.
 
 | Decision | Model | Effort |
 |---|---|---|
-| Exact retrieval, rename, conversion or approved prompt with a simple check | cheapest | low |
-| Bounded craft work with known criteria or one observable check | middle | low |
-| Interacting conditions, timing, priorities, saves, hidden state or a change crossing systems | middle | medium |
+| Mechanical retrieval, rename, conversion or running an approved prompt unchanged | cheapest reliable | low |
+| One bounded craft operation or isolated code change fully covered by known checks | middle | low |
+| Shared gameplay loop, routine programming, timing, saves or hidden state | middle | medium |
 | Demanding implementation with known interfaces, such as network synchronization | middle | high |
-| Detailed close-up 3D modeling | strongest | medium |
-| Ambiguous evidence, hard design trade-offs or costly failure such as data loss or security risk | strongest for that decision | medium to high |
+| Blockout from settled actions, local dialogue within a clear brief, focused reference comparison or a targeted regression check | middle with the needed skills | medium |
+| Directing one section, detailed close-up 3D modeling or artistic judgment against the agreed standard | strongest | medium |
+| Whole-game progression, story logic across scenes, complex staging or independent review of a complete play sequence | strongest | high |
+| Ambiguous evidence, difficult artistic choices or costly failure such as data loss or security risk | strongest | medium to high |
 
-- Classify by what the worker must infer, even for one line. If a counterexample needs several facts at once, start with at least the middle class. Reserve the strongest class for a specific risk and name it.
+- Choose for the hardest decision still open. A visual comparison can locate a reversed detail. Deciding whether a scene gives away a secret needs the surrounding story. Give those decisions to the existing owner or reviewer with that capability. A mechanical run never clears its own creative result.
+- When comparing settings, use the same brief, evidence and acceptance criteria. Include a protected case. Prefer the least costly setting that reliably passes comparable work. A win on a short exercise alone cannot establish reliability on a whole game.
 - After a miss, repair missing access, sources or checks first. If the worker misapplied known constraints, switch that decision to a more capable model when permitted. Increase effort for a sound approach that ran out of reasoning time. Retest the original failure and preserve the [repair limit](independent-check.md#two-failed-corrections).
 - Check which models, effort levels and context options the current session permits. If sharing conversation history forces inheritance, use a fresh context with a self-contained assignment when permitted. Set both values explicitly where allowed, even when they match the Director. If a control is unavailable or restricted, state which and why, use the default for that setting only where allowed and set the other where possible. If a required level cannot be met, hold that assignment.
 
@@ -54,19 +57,16 @@ Where a mandatory pre-launch check can inspect the outgoing request and at least
 
 ## The Game Director's level
 
-The Game Director runs longest and its context is processed again at every step, so its level decides much of the cost.
+The Director owns the continuity and quality of the whole experience. Keep routine execution economical and reserve high effort for decisions that shape the result.
 
 | Task | Model | Effort |
 |---|---|---|
-| Small correction, one asset, a question | middle | low to medium |
-| Task or milestone with an agreed concept | middle | medium |
-| New concept, large rework | middle | high, then one [attack on the rules](concept.md#attack-the-rules) by the strongest class at medium effort |
+| Bounded correction or factual question without a creative decision | middle | low to medium |
+| Directing a playable section, milestone or art review | strongest | medium |
+| New concept, large rework, connected reveals, complex scene design or a decision that reshapes several sections | strongest | high |
 
-- A middle-class Game Director can assign one hard decision to a stronger worker. Supply the question, facts and options. Keep connected routine work with its owner.
-- **Too high:** the strongest class for work whose concept is agreed, the strongest at high effort for a new concept, or any effort above high. **Too low:** the cheapest class for a task with several parts, or low effort for a new concept.
-- **No mismatch:** the middle class with one effort step more or less, and the strongest class at low or medium effort for a new concept or a large rework.
-- In a small blind comparison of concepts, the middle class at high effort and the strongest at medium came out level; more effort on the strongest did not show a gain.
+For a new concept or large rework keep the independent [attack on the rules](concept.md#attack-the-rules) by the strongest class at medium effort. Reserve low effort for bounded work. Return to the ordinary level after a demanding decision where supported.
 
 Assess only the Director's own decisions here. Choose each worker separately, including replacements. If an earlier launch inherited settings by mistake, verify the affected work and correct the next launch. Changing the Director cannot fix a missing worker setting.
 
-Respect a fixed level and delegated choices. For routine work proceed silently. If a mismatch threatens the result, assign that decision to a suitable specialist within permission and budget. Ask once only if a required capability or budget needs user action. Keep other work moving. An unknown setting alone is no reason to stop.
+Respect a fixed level and delegated choices. For routine work proceed silently. If a mismatch threatens the result, cover that decision through a suitable specialist or required independent review within permission and budget. Keep ownership of the final judgment. Ask once only if a required capability or budget needs user action. Keep other work moving. An unknown setting alone is no reason to stop.

@@ -70,7 +70,7 @@ The Director [selects the inputs](documentation.md#hand-knowledge-to-a-specialis
 
 Use the existing task. Supply only what a fresh worker lacks. For each risk name the required project and craft sections by path and heading, including for informed reviewers. Keep dependencies, interfaces, protected behavior, limits and a discriminating case. A small task can fit in a sentence and a test.
 
-Before dividing design work, [challenge the intended effect](design-checks.md#look-for-blind-spots). Give affected makers the same decision and the reason it matters. Keep findings and references out of a blind first impression.
+Before dividing design work, [challenge the intended effect](design-checks.md#look-for-blind-spots). Give affected makers the same decision and the reason it matters. For a [playable section](production.md#build-one-section), give Level Design the actions and story beats to stage. Give final art the tested layout and timing to preserve. Keep findings and references out of a blind first impression.
 
 For a plan that will drive production, the [brief checker](independent-check.md#check-a-description-before-it-is-produced) also challenges missing roles, inputs and downstream effects. Use that review for the whole plan. Avoid a separate reviewer for routine assignments.
 

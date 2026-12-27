@@ -38,6 +38,7 @@ Rules, weapons, economy, difficulty.
 | When the task has | Read |
 |---|---|
 | An open core loop or predictable play | [Explore player actions](design.md#explore-player-actions) |
+| A campaign, major rework or new progression across sections | [Plan the game in play order](production.md#plan-the-game-in-play-order) |
 | Growth, unlocks, runs, crafting, currency | [Progression](progression.md) |
 | How an action feels: hits, shake, flash, sound | [Visual effects](art.md#visual-effects), [Sound design](experience.md#sound-design-and-foley) |
 | Difficulty modes, fairness, cost of defeat | [Difficulty modes and fairness](balance.md) |
@@ -50,7 +51,7 @@ Rules, weapons, economy, difficulty.
 
 Every unit of play: a place or scene, and also a region of an open world, a round, chapter, era, board or puzzle. Layout, placement, triggers, pacing and order of choices, also when they are made in data files or scripts.
 
-**Always:** for places to walk through, [Level design](design.md#level-design). Without such places, design the course: what becomes possible when, what changes and what the player decides next, with [Tune progression](progression.md#tune-progression-across-sessions). Do not plan routes or landmarks there.
+**Always:** For new or rebuilt sections, [settle the action and consequence](production.md#build-one-section) with Game Design and, where relevant, Story before layout. For places to walk through use [Level design](design.md#level-design). Without such places, design the order of choices and changes with [Tune progression](progression.md#tune-progression-across-sessions). Do not plan routes or landmarks there.
 
 | When the task has | Read |
 |---|---|
@@ -72,7 +73,7 @@ Every unit of play: a place or scene, and also a region of an open world, a roun
 
 Plot, characters, scenes, dialogue.
 
-**Always:** For a specific contradiction in existing play, trace [story paths](story-paths.md). For writing use [Story](story.md). For new content, major changes or unclear storytelling use the [story check](story-check.md) before handover.
+**Always:** For a specific contradiction in existing play, trace [story paths](story-paths.md). For writing use [Story](story.md). Use the [story check](story-check.md) before producing new content, after major changes and for unclear storytelling. Verify what players actually receive before handover.
 
 | When the task has | Read |
 |---|---|

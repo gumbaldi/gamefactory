@@ -4,14 +4,14 @@ Three skills that let an AI (artificial intelligence) coding agent make, improve
 
 **The problem:** an agent can write code that runs, while the game still plays, looks or sounds wrong.
 
-- **Checked in the game.** The agent is told to test changes the way a player meets them.
+- **Checked in the game.** The Director [judges the scene in play](skills/game-factory/references/acceptance.md#judge-the-scene), including what happens when someone acts on the first visible cue.
 - **Playable previews.** Before sharing a build the Game Director [compares planned content, actual uses and individual reviews](skills/game-factory/references/acceptance.md#verify-playable-coverage), including reused elements. The [optional checker](skills/game-factory/RECORDS.md#playable-coverage) flags gaps in supplied records.
-- **Checked or unchecked.** "Checked" means that someone who did not make a new picture, text or menu has looked at it, and the handover says who and how. Small corrections the lead checks itself and says so. Everything else is called "unchecked", so you know what still needs your eyes or ears.
+- **Independent review.** The handover says who inspected each new piece and how. The lead can check small corrections and labels them accordingly. Missing checks stay visible and hold the affected result.
 - **Described before made.** Before a picture, sound or voice is generated or ordered, the agent [writes down what it must be](skills/game-factory/references/descriptions.md), and someone else checks that text for sense.
 - **Good enough for this game.** Before new content the agent writes a short page that says what counts as good enough, and you confirm it once. A piece below that level goes back to be corrected before you see it. After two failed corrections the agent asks you. What stays open is named at the piece.
 - **You decide.** A review lists findings. You adopt, discuss or reject each one.
 - **Knowledge at hand.** Guides and check scripts, read only when a task needs them.
-- **Not tied to one model.** The skills name strength classes, not products.
+- **Model choice.** [The strongest class handles direction and creative judgment](skills/game-factory/references/team.md#choose-model-and-effort). Routine programming and mechanical work use less expensive settings. Your explicit choices take priority.
 
 ```mermaid
 flowchart TD
@@ -30,7 +30,7 @@ flowchart TD
 
 Keep the three folders together. The [Game Director](skills/game-factory/SKILL.md) selects the roles, sources, protected decisions and tests for each [work package](skills/game-factory/references/studio.md#prepare-the-work-package). One worker can cover several disciplines. A new scene written in code needs the same review as other new scenes. A typo needs a correction and a test.
 
-Develop one [playable section](skills/game-factory/WORKFLOW.md#work-in-packages) at a time. [Prioritize by player impact](skills/game-factory/QUEUE.md#priority-in-play), group related changes and replay the whole route against the baseline. The Director normally uses up to two producing specialists plus required independent checks and [reviews progress](skills/game-factory/WORKFLOW.md#progress-and-cost) every five percentage points of weekly usage.
+[Sketch the whole journey](skills/game-factory/references/production.md#plan-the-game-in-play-order) and prove the shared foundation. [Develop one section](skills/game-factory/references/production.md#build-one-section) at a time. Derive the layout from player actions, story and consequences. [Prioritize by player impact](skills/game-factory/QUEUE.md#priority-in-play), group related changes and replay the whole route against the baseline. The Director normally uses up to two producing specialists plus required independent checks and [reviews progress](skills/game-factory/WORKFLOW.md#progress-and-cost) every five percentage points of weekly usage.
 
 With the game's permission [save each verified package](skills/game-factory/references/documentation.md#save-a-recovery-point) in version control and confirm any authorized push on the remote.
 
