@@ -6,7 +6,7 @@ Agents that talk to each other read only [Rules for everyone](#rules-for-everyon
 
 - Observe [subscription limits](../WORKFLOW.md#subscription-limits). On a threshold alert or Director pause, save partial progress within scope and stop. Report the pending step to the Director, who alone coordinates resumption.
 - Own small decisions within the assignment. Check the named sources. If guessing would cost more than asking, send one set of questions with proposed answers and continue independent work.
-- Contact only those affected. Exchange advice, results and agreed contributions directly. Use the Game Director as relay when needed. Never invent an exchange.
+- Contact only those affected for decisions, blockers, results or [resource handoffs](../RECORDS.md#shared-test-slots). Send directly when authorized. Relay through the Game Director when needed. Skip routine acknowledgments, status messages and polling. Never invent an exchange.
 - Ask the Game Director before extra work, touching another owner's files or changing an interface, format, budget, priority or goal. Escalate conflicts unresolved after two messages. State the reason, effort, files and proposed resolution. Wait for authorization.
 - Report blockers immediately and the result once. For staged checks return the free observation first. Aim for 200 words. Include location, revision, own decisions, decisive constraints, checks, outcome, open issues and missing or unnecessary inputs. Link detailed evidence per item. Return it directly for read-only work. Never drop exceptions or failed checks to fit a length target.
 
@@ -23,7 +23,7 @@ At existing package and launch checks, subtract team usage (Director, workers, r
 - Include setup, context, calls and retests in the [project budget](#project-budget). At [progress checks](../WORKFLOW.md#progress-and-cost) distinguish fresh input, cached input and output where available. Secure completed work within the limit.
 - Keep small corrections with the Game Director. Use the [smallest team](studio.md#2-choose-the-team) that can deliver and check the work. Test risky code. Bundle [independent checks](independent-check.md#how-closely-three-efforts) where allowed.
 - Prefer fresh contexts for separable work. Send only the relevant project facts, sources, obligations and affected neighbors. Delegate research only when a concise answer with sources justifies another start. Keep raw logs with their owner. Read the decision and relevant excerpts first, then inspect the required evidence and integrated result. Skip routine acknowledgments and progress polling.
-- Send related findings together to the same worker. Reconsider context for unrelated work. Release unused workers. After a failed repair, change the assignment, model or owner on the next attempt.
+- Send related findings together to the same worker. Reconsider context for unrelated work. Release unused temporary workers. For [standing teams](studio.md#standing-teams) reassign on return. After a failed repair, change the assignment, model or owner on the next attempt.
 
 ## Run the team
 

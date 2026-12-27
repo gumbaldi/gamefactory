@@ -33,7 +33,7 @@ For a game or major rework, [sketch the whole journey](references/production.md#
 
 Keep the overall goal and stopping point. After a package, push or user decision, [check commitments](QUEUE.md#before-choosing-work), [rank by player impact](QUEUE.md#priority-in-play) and **start the next eligible step immediately**. Report intermediate results as progress. Ask for decisions while independent work continues.
 
-[Use up to two producing specialists at once](references/studio.md#coordinate) by default, plus required independent checks. Leave unneeded slots empty. At each [five-point usage interval](WORKFLOW.md#progress-and-cost) compare spending with what players can now do. If only outstanding results can advance the goal, wait for them, verify and continue.
+[Choose Solo, Studio (up to two makers by default) or an approved standing team](references/studio.md#coordinate). Keep required independent checks separate. At each [five-point usage interval](WORKFLOW.md#progress-and-cost) compare spending with what players can now do. If only outstanding results can advance the goal, wait for them, verify and continue.
 
 **Before a final reply**, check the whole request. Stop only when it is complete, the user stops you, [subscription limits](WORKFLOW.md#subscription-limits) or another binding limit require a pause, or every remaining path is blocked. For a hold, explain what prevents progress and what would unblock it.
 

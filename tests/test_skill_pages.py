@@ -72,6 +72,13 @@ class SkillPageTests(unittest.TestCase):
 
     def test_priority_and_cost_checks_are_reachable_at_decision_points(self):
         routes = {
+            ("references/studio.md", "coordinate"): ("SKILL",),
+            ("references/studio.md", "standing-teams"): (
+                "QUEUE", "WORKFLOW", "references/studio", "references/team"),
+            ("RECORDS.md", "shared-test-slots"): ("references/studio", "references/team"),
+            ("references/testing.md", "build-a-reproducible-case"): (
+                "references/studio", "references/testing", "references/playtesting"),
+            ("references/acceptance.md", "integrate-and-report"): ("references/studio",),
             ("references/documentation.md", "manage-temporary-files"): (
                 "SKILL", "WORKFLOW", "references/roles", "references/studio",
                 "../game-critic/SKILL", "../game-voice-production/SKILL"),

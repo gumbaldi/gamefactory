@@ -59,6 +59,26 @@ python3 "$skill/scripts/work.py" pass review-worker launch lead "Outgoing settin
 
 Send only that checked request on success. Reopen launch if sending fails. At `verify` compare actual reported settings with the request and record what remains unconfirmed. Leave unresolved mismatches pending.
 
+## Shared test slots
+
+Use one scheduler for each pool of interchangeable resources. Prefer the project's scheduler. For manual handoffs, the lead names each holder and the next eligible owner. Release only after the process and its children exit. Never reclaim a slot based on silence or elapsed time.
+
+On one host, trusted collaborators can use [slots.py](scripts/slots.py) with Python 3.9+ and SQLite file locking. The lead starts once with all slots free and the previous scheduler drained. Use the same private local pool file outside disposable job directories. Run `python3 <skill>/scripts/slots.py <pool-file>` with one of these commands.
+
+```text
+init left right
+request artist lighting build7 --watch shared.cfg
+claim artist TICKET build7
+release artist TICKET
+```
+
+- Request when ready. Keep the ticket private with the existing task ID. Supply the actual build identity and optionally watch small shared input files. Omit `--watch` when unnecessary. Prepare independent work if waiting.
+- Each new `offers` entry reserves a slot for the oldest waiter. Notify that owner once if needed. The script sends no messages. Before starting, recheck holds and the actual build. Only a successful `claim` permits using the returned slot. For a withdrawn or stale request use `cancel OWNER TICKET` before claiming, then request again if needed.
+- After exit, `release` even on failure. Check `changed` for modified or missing files. Keep affected tests open. Hashes compare snapshots at request, status, claim and release. They cannot detect intervening edits that were reverted. Use stable inputs throughout.
+- Use `status` on interruption or uncertain delivery. Match tasks, owners, tickets, reservations and running flags to live processes. The lead can `pause` to block new requests, claims and offers. Coordinate safe stops separately. After confirming the former owner cannot resume and its processes have exited, the lead can release its running ticket or cancel an unclaimed one. Respect [all holds](WORKFLOW.md#subscription-limits) before `resume`. Recheck existing reservations in `status` and deliver new offers.
+
+On errors, inspect the existing pool and resolve uncertainty before using a slot. Never initialize a competing pool. Retire the private file only after all users have stopped and the queue is empty.
+
 ## Playable coverage
 
 Use the project's own comparison where available. Otherwise [check_coverage.py](scripts/check_coverage.py) compares three inputs in one JSON object on standard input. Run it from the game with Python 3. It writes no files.

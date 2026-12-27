@@ -34,6 +34,8 @@ For ongoing work, keep the starting weekly percentage and next checkpoint in the
 
 What can players now do, understand or enjoy? What evidence changed a decision? What still blocks the route? If only detail work advanced, stop optional work, shrink the team and choose the shortest test or change that advances the section. Record the decision in one line and continue within authority. This internal check never lifts a pause or requests routine approval.
 
+When comparing teams, match playable milestones, scope and acceptance checks. Use existing evidence for time to acceptance including waits, lead messages, missed defects and rework. Where measured, total fresh input, cached input and output separately per accepted package across the lead, workers, reviews, retries and retests. Report unfinished work and missing readings separately.
+
 ## Work in packages
 
 Before changing an existing section, compare current play with the agreed design. Decide what to keep, repair, replace or build. Look back only as far as needed to make those decisions and honor open commitments.
@@ -51,6 +53,8 @@ Respect explicit package boundaries, prerequisite checks and sample approval bef
 After the planned review, [finish repairs and verification](QUEUE.md#finish-the-review). Expand checks only for a changed input, new evidence, missing coverage or an agreed change. Keep required independent checks, integration and playable coverage. For a multi-task request, [continue across packages](SKILL.md#continue-across-packages) after each handoff.
 
 ## Handoff and recovery
+
+For a [standing team](references/studio.md#standing-teams), reconcile live assignments and resource holders before replacing workers or reusing slots.
 
 On return, interruption or restart, [check temporary files](references/documentation.md#manage-temporary-files) against live work. Remove confirmed waste and pass the remaining paths, consumers and cleanup responsibility privately to the next owner.
 

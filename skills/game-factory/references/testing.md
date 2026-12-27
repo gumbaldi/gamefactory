@@ -4,7 +4,7 @@ Choose the smallest test layer that can observe the claim, then verify the affec
 
 ## Verify an action
 
-Test the important player action through three separate questions. Record one short observation or gap per question on the same case. An unanswered question stays open.
+Test the important player action through three separate questions. Record one short observation or gap per question on the same case. An unanswered question stays open. For comparisons [preserve the setup and inputs](#build-a-reproducible-case).
 
 | Question | Test |
 |---|---|
@@ -21,6 +21,8 @@ If a metric passes, construct one plausible bad result that would also pass it. 
 For route coverage, unattended play and repeated sessions, choose a [model or bot](playtesting.md) and check a known failure before scaling up. Reserve [mutation testing](#mutation-testing) for test audits.
 
 Write the starting scene, mode, fixture or seed, inputs, time basis, expected state, player-visible outcome and negative case. Use disposable profiles. For a known defect, show that the test detects the old failure or an isolated counterexample. Keep the approved baseline unchanged during diagnosis. Never change a timeout or golden image merely to obtain a pass.
+
+For repeated runs save the working invocation, effective settings, runtime and build, loaded content set and timed inputs with the evidence. Before a long replay compare an early state such as the active scene and ammunition after the first shot. On mismatch, preserve the first difference and verify setup before attributing a defect. If the setup matches, investigate the divergence itself. Keep an invalid comparison out of acceptance.
 
 | Layer | What to exercise | What it can establish |
 |---|---|---|

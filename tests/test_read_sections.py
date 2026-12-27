@@ -132,6 +132,17 @@ class ReadingTests(unittest.TestCase):
         self.assertIn("no blocker remains", final)
         self.assertIn("Skip another general search", final)
 
+    def test_standing_team_keeps_acceptance_and_resource_boundaries(self):
+        modes = self.read_skill_section("references/studio.md#coordinate")
+        self.assertIn("#standing-teams", modes)
+        self.assertIn("independent checkers separate", modes)
+        team = self.read_skill_section("references/studio.md#standing-teams")
+        self.assertIn("next eligible independent package", team)
+        self.assertIn("Never build on an unchecked return", team)
+        self.assertIn("RECORDS.md#shared-test-slots", team)
+        self.assertIn("Never reclaim a slot based on silence",
+                      self.read_skill_section("RECORDS.md#shared-test-slots"))
+
     def test_decisive_instructions_survive_section_selection(self):
         # These omissions previously passed the link and delivery checks.
         cases = [

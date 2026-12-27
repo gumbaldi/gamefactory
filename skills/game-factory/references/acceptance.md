@@ -61,6 +61,8 @@ For a multi-task request, report a verified package as progress and [start the n
 
 ## Integrate and report
 
+Before changing shared inputs, identify affected runners and pending workers. Compare the tested revision and relevant local file contents at start, finish and integration. On drift notify owners and repeat affected checks from a stable input. Include standalone consumers of shared fixtures. Exercise both normal initialization and any supported direct load. Keep unrelated evidence.
+
 Compare each contribution with its approved input and identify the revision tested. For integrated work start with a clean import and the normal entry point. Exercise the player action, a likely failure and an affected neighbor. Verify the protected property from the package. For new content compare the [heaviest scene and first appearance](budgets.md#carry-the-budget-into-the-work). Arrange independent verification for sensitive changes when possible. A server release needs the [operations review](operations.md#review-before-release).
 
 Use the [independent check](independent-check.md) on the tested version, including the [whole stage](independent-check.md#the-look-at-the-whole-stage). A prior asset check leaves the integrated interaction open. Return severe faults and missed quality entries for correction and retest. Escalate after two failed repairs of the same fault. Preserve open findings and unjudged properties beside the piece in the [handover](independent-check.md#report-and-handover-note). Small corrections can be self-checked and labeled.

@@ -10,7 +10,7 @@ Name the player, intended experience, action and scene. Set scope, quality to pr
 
 ## 2. Choose the team
 
-Start alone as Game Director. Own priorities and integration. Use [production and testing](production.md) for milestones and releases. Choose disciplines by player impact. Consult relevant [role entries](roles.md) and leave detailed craft reading to the worker unless a decision depends on it.
+As Game Director, own priorities and integration. [Choose a team](#coordinate) before assigning work. Use [production and testing](production.md) for milestones and releases. Choose disciplines by player impact. Consult relevant [role entries](roles.md) and leave detailed craft reading to the worker unless a decision depends on it.
 
 | Specialist role | When does a separate agent help? |
 |---|---|
@@ -92,8 +92,24 @@ Delegate selected independent tasks when permitted and available. Planning-only 
 
 ### Coordinate
 
+Choose the smallest team that can advance the [current priority](../QUEUE.md#priority-in-play) within permission and budget. Count delegated work too. Keep required independent checkers separate from production in every mode.
+
+- **Solo.** The Director performs the production roles.
+- **Studio (default).** Add one or two producers for separable results. Verify each return in context and release the worker unless the same need continues.
+- **Large Studio.** One lead and a [standing team](#standing-teams) of the size explicitly approved for this project. Reuse the appointed workers. A mode grants no permission to recruit.
+
+In all modes follow these rules.
+
 - Give each worker a separate scratch directory. Require cleanup on return or failure. Take ownership of retained handoffs and abandoned attempts, then verify cleanup after the last consumer finishes.
 - Agree on units, axes, filenames, events, ownership, and a small sample handoff before parallel production. Follow stricter project rules for branches, separate checkouts, ports, assets, and approvals. Work sequentially when adequate isolation is unavailable. Preserve others' work.
-- Default to **at most two producing specialists at once** across the team, subject to tighter limits or an explicit staffing decision. Required independent checkers stay separate and do no production. Start another maker only for a separable result that advances the current [priority](../QUEUE.md#priority-in-play). Count delegated work too.
-- Give each shared file, scene, export, registry or protocol one writer. Test a handoff before dependent work. On return, verify the result in context and release the worker unless the same need continues. Reassess [cost and role](team.md#choose-model-and-effort) when duties change. Schedule shared devices in sequence while independent preparation continues. If an input changes, notify consumers, pause affected work and repeat dependent checks.
+- Give each shared file, scene, export, registry or protocol one writer. Test a handoff before dependent work. Reassess [cost and role](team.md#choose-model-and-effort) when duties change. Schedule [shared test slots](../RECORDS.md#shared-test-slots) separately from staff. If an input changes, notify consumers, pause affected work and repeat dependent checks.
 - Verify tools, permissions, versions, and the import path before use. Tools in the role guides are options. Prefer working project workflows. If a capability is missing, deliver a verifiable intermediate result and name the gap. Never invent renders, recordings, or tests. For a new visual direction, evaluate one sample in context and follow project approval rules before producing a series.
+
+### Standing teams
+
+The lead owns priorities, shared changes, decisions across assignments, integration, acceptance and version control. Preserve user approvals. An optional observer can flag gaps and advise the lead in the existing channel. Keep that role read-only and out of dispatch. Anyone exposed to the brief is ineligible for a blind reading.
+
+1. Assign an outcome such as restoring a route from entry through the first decision after loading. Within the approved area one worker traces the cause, compares options, implements [compatible fixes together](../WORKFLOW.md#work-in-packages), adds regressions and [retests](testing.md#build-a-reproducible-case) the failures, interactions and protected neighbors. Use [one return](team.md#rules-for-everyone) with evidence per ID.
+2. On each return or blocker, match it to the task. Keep unverified results pending with the lead and preserve the original inputs and evidence. **Immediately assign the next eligible independent package** to the available worker, even before a long integration. Check permissions, budget, dependencies, suitability and write conflicts first. Keep blocked work owned. Never build on an unchecked return. If nothing qualifies, leave the worker available until a dependency, decision or new finding changes that.
+3. While waiting for a slot, prepare independent checks within the assignment. Hand the slot directly to the next eligible owner. Let the lead [verify the integrated result](acceptance.md#integrate-and-report) and handle conflicts. If the lead falls behind, prioritize clearing pending results over starting more work.
+4. On takeover, use [active task queries](../QUEUE.md#before-choosing-work), outstanding messages and [slot status](../RECORDS.md#shared-test-slots) to reconstruct assignments. Match each ID to the live owner, tested inputs, partial work, pending return and next permitted action. Reconcile conflicting claims with the lead before restarting affected work. Follow [recovery](../WORKFLOW.md#handoff-and-recovery) for holds and changed inputs.

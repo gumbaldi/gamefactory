@@ -30,7 +30,9 @@ flowchart TD
 
 Keep the three folders together. The [Game Director](skills/game-factory/SKILL.md) selects the roles, sources, protected decisions and tests for each [work package](skills/game-factory/references/studio.md#prepare-the-work-package). One worker can cover several disciplines. A new scene written in code needs the same review as other new scenes. A typo needs a correction and a test.
 
-[Sketch the whole journey](skills/game-factory/references/production.md#plan-the-game-in-play-order) and prove the shared foundation. [Develop one section](skills/game-factory/references/production.md#build-one-section) at a time. Derive the layout from player actions, story and consequences. [Prioritize by player impact](skills/game-factory/QUEUE.md#priority-in-play), group related changes and replay the whole route against the baseline. The Director normally uses up to two producing specialists plus required independent checks and [reviews progress](skills/game-factory/WORKFLOW.md#progress-and-cost) every five percentage points of weekly usage.
+[Sketch the whole journey](skills/game-factory/references/production.md#plan-the-game-in-play-order) and prove the shared foundation. [Develop one section](skills/game-factory/references/production.md#build-one-section) at a time. Derive the layout from player actions, story and consequences. [Prioritize by player impact](skills/game-factory/QUEUE.md#priority-in-play), group related changes and replay the whole route against the baseline. The Director [reviews progress](skills/game-factory/WORKFLOW.md#progress-and-cost) every five percentage points of weekly usage.
+
+[Choose a team](skills/game-factory/references/studio.md#coordinate) for the work. The Director can produce alone, use up to two makers by default or lead an approved [standing team](skills/game-factory/references/studio.md#standing-teams). Keep independent reviews separate. Set the number of [shared test slots](skills/game-factory/RECORDS.md#shared-test-slots) independently.
 
 With the game's permission [save each verified package](skills/game-factory/references/documentation.md#save-a-recovery-point) in version control and confirm any authorized push on the remote.
 
@@ -52,6 +54,7 @@ Calls for Claude Code. In Codex, write `$` instead of `/`.
 |---|---|
 | plan a new game | `/game-factory Plan vision, concept and roadmap for a small puzzle game. Planning only.` |
 | build a playable part | `/game-factory Build the workshop. Test machines and hand tools together in the game.` |
+| coordinate existing workers | `/game-factory Use Large Studio with the four appointed workers and two shared test slots. Continue the approved milestone.` |
 | fix a weak spot | `/game-factory Improve enemy readability in the first level. Keep style and difficulty. Compare before and after.` |
 | see a design first | `/game-factory Design two HUD (on-screen display) alternatives for one combat scene. Preview only.` |
 | get a second opinion | `/game-critic Review the opening. What should we preserve and what should we change first?` |
