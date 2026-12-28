@@ -8,6 +8,8 @@ Keep reusable methods in Gamefactory. Keep game-specific design decisions, asset
 
 Tell agents what to achieve and what they must not do, and leave the way to them. Keep short what every session reads: SKILL.md, WORKFLOW.md and QUEUE.md. Detail that is needed only at times, such as the start of a project, a release or a special field, belongs on its own page or section and may be thorough. Link it where the need arises. Never cut useful knowledge just to save words.
 
+Keep knowledge and duties apart. Knowledge says how something becomes good and may be detailed. A duty makes agents check, record, ask or wait. Each one costs time in every game, so add it only where leaving it out has done real harm, and prefer one check of a larger stretch to many of single pieces.
+
 Outside guides are linked or installed, not copied into this repository. `tools/setup.py` installs them outside the repository in the version recorded in `sources.json`. Small text guides are fetched when a task needs them, everything else only on request. Never edit installed files. Put additions into our own guides and record every outside project in `sources.json`. Cite articles where they are used, with link and date read.
 
 Skills must work in any agent, such as Claude Code or Codex. Describe the ability that is needed, not a product's command, tool name or model name. Tested commands of one setup belong in `.gamefactory/field-notes.md`, with version and date.

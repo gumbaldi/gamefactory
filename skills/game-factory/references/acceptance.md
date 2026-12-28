@@ -32,26 +32,24 @@ Tell the user in a few sentences what is new in play, how to try it, what is rou
 
 When a reference or requirement applies across a set, translate it into observable criteria on the [quality page](quality-page.md). Name every affected category before dividing the work. For a game-wide visual standard include cast, equipment, scenery, props, effects, illustrations and interface wherever present. Derive comparable craftsmanship and readability for each from the example, preserving its own design. A change of standard reopens affected earlier approvals. Reconcile conflicting exceptions in the old plan.
 
-- Enumerate the set from current game sources and runtime uses. Include background and inherited pieces, variants, procedural alternatives and fallbacks. For each, record the owner, required work, test and decision to retain, repair or replace. Retention needs evidence against the current standard. Give temporary pieces a replacement task and deadline. Space or cost constraints call for a solution or explicit scope decision.
+- Enumerate the set from current game sources and runtime uses. Include background and inherited pieces, variants, procedural alternatives and fallbacks. Decide for each group whether it stays, is repaired or is replaced. Retention needs evidence against the current standard. Give temporary pieces a replacement task and deadline. Space or cost constraints call for a solution or explicit scope decision.
 - Track each required property separately. If all characters need new models **and** textures, check both changes for each character and variant, then movement and integration. A common shader or a good prototype cannot close the set. Reuse shared work only where the actual binding and result match.
-- Compare that list with the packages before production. Resolve missing owners, optional work that is required and unsupported exclusions. For a plan alone return the assignments and open checks. Follow [sample approval](independent-check.md#how-closely-three-efforts) before producing a series.
+- Compare that list with the packages before production. Resolve missing owners, optional work that is required and unsupported exclusions. For a plan alone return the assignments and open checks. Try one piece of a series in the game before making the rest.
 
 ## Verify playable coverage
 
 For a **release or a complete review**, not for every build. A [rough build](player-feedback.md#rough-or-final) needs only the checks named there.
 
-1. **Find what should be there.** Start from the agreed scope, previous list, active data, code and export. Trace builders, merged meshes, instance batches and atlases down to identifiable parts. Include interiors, small decoration, text lines, sounds and triggered behavior. Give each element a stable source ID and each use a location, variant, route, mode and state as applicable. Define the checks and method each needs before looking at verdicts. For actions specify separate technical, outcome and perception checks.
-2. **Find what is there.** Independently walk the running build from normal entry through alternate paths, selections, triggers, transitions, failure and recovery. Confirm test fixtures permit real actions and have not hidden content or frozen reactions. Compare actual instances and events with the expected uses in both directions. Check later spawns and hidden states beyond the starting frame. Check each promised target, including baked exports. Investigate missing, extra or substituted parts even when counts agree. Verify removals. For unbounded variation identify generators, rules, boundary cases and seeds tested. Keep unobserved cases explicit and never claim exhaustive coverage from a sample.
-3. **Assign and inspect.** Give reviewers neutral access to the actual material. After [free observation](independent-check.md#order), give them the exact uses and criteria. Require an observation for each check, including “no finding”, with ID, build, reviewer, method, evidence location and verdict. Flag unlisted discoveries. One recording can cover several named uses. Shared asset evidence never clears placement or action. Inspect the combined scene too. The Director checks it directly in play and remains responsible for the comparison even if others prepare it.
-4. **Compare before sharing.** Match expected uses, actual uses, assignments and returned evidence by ID and check. Open the evidence and verify that it shows the claimed result at the right moment. Investigate conflicts in play. For each missing, stale, unassigned, failed or unjudgeable check, record the gap, responsible owner and next step. Repeat affected checks and this comparison after changes. Use [the optional comparison script](../RECORDS.md#playable-coverage) or an equivalent check for large sets.
+1. List what should be reachable, from the current game data: places, characters, items, lines, sounds, endings, also inherited pieces.
+2. Walk the finished build from its normal entry through the alternatives, failure, retry and a reload. Compare both ways: what is missing, what is there unexpectedly?
+3. Look at each kind of thing in use, with the table below. One walk can cover many of them.
+4. After a change repeat only what it can have affected.
 
-If something stays open, name it in the handover, or limit the build to what was checked. Generated worlds are never called complete.
-
-After a change, trace the inputs of each affected property through shared resources and consumers. A new build identifier triggers comparison. Reuse an earlier result only with evidence that the relevant inputs, use, method and criterion still match. Link the original result and the comparison in the current record. Never just replace the build label. Repeat changed or uncertain checks. Widen the retest where dependencies are unknown.
-
-For example, after a menu edit compare the exported geometry of a prop with the measured version. Identical geometry can preserve its dimension check. A shared font change needs fresh checks on signs that use it. Still verify the current runtime inventory, placements and combined scene. Lighting or camera changes can affect readability even when the mesh is identical.
+Say what was not reached. Generated worlds are sampled by rules, limits and seeds and are never called complete. For large sets a [script can compare the lists](../RECORDS.md#playable-coverage).
 
 ### Inspect each use
+
+What to look for in a release, by kind of thing. Knowledge for the walk through the game, not a list to fill in.
 
 | Subject | Evidence to collect after the free response |
 |---|---|

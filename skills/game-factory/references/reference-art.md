@@ -17,7 +17,7 @@ When the method is open, build simple shapes directly in code when a few measure
 
 ## Steps for an important object
 
-Reuse approved inputs. Start at the first missing step and verify that the sheets and brief are current and cleared before modeling.
+Reuse approved inputs. Start at the first missing step.
 
 1. **Designs.** Make two or three different designs, each as a three-quarter view (front and one side visible).
 2. **Choice.** Choose the one that best fits the agreed direction and note the reason in a line. The user chooses only what they [wanted to decide personally](player-feedback.md#what-reaches-the-user).

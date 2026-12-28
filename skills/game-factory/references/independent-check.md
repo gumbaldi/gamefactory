@@ -23,27 +23,17 @@ A short [quality page](quality-page.md) says what is intended in this game and w
 
 ## How closely: three efforts
 
-| Effort | Which pieces | How |
-|---|---|---|
-| **Important** | main characters, the sample that sets the style | closely |
-| **Series** | many pieces of one kind | one shared description and one sample first; the series starts after the sample has passed, and is then checked in a bundle |
-| **Small** | such as crates, icons, footsteps | they wait and go together through a short check: one assignment, one line per piece, same order and same reasons to go back |
+- **Main characters and the sample that sets the style:** closely.
+- **Series:** one sample, then the whole batch together.
+- **Everything else:** in passing, in the scene where it stands.
 
 ## Order
 
-Distinguish three claims. **Independent** means the checker did not make the work. **Blind** means they have no prior explanation, intended answer or suspected faults. **Qualified** means they can apply the relevant methods and inspect the evidence. Verify context inheritance and access before launch. A new name alone proves none of these. If messages cannot be staged to the same worker, preserve the free response and pass it to a separate informed specialist. Label both contributions. Follow mandatory project instructions even if they reveal context.
+1. Give the checker only what a player gets: the piece in its surroundings, without plan or explanation. Ask what they see, what happens and what they would do next. No list of questions yet.
+2. Then give the script or plan and compare. What is missing or different? Does the plan itself work? Who uses this thing, how do they get there, would it be here at this time?
+3. Last use the entries of the quality page that apply: met, not met or cannot be judged, with the place.
 
-**Only inherited contexts available?** Seek a fresh person or independent session for the free response. For useful technical checks you can send an independent informed checker only the [second message](#assignment-for-the-checker). Include the piece, access instructions, mandatory rules and limits. Flag prior exposure and ask for verifiable findings. Say in the handover that nobody looked at it blind.
-
-1. Give the checker only the piece, as the player gets it and next to its neighbours: the picture at full size and among the pictures around it, the object in its scene, the line in its conversation. No script, no plan, no quality page, no explanation. Whoever checks a result has not read its description before, so it is not the agent or person who checked the brief.
-2. Ask first for a free description: what is there, what happens, what would you do now? Do not add a tick list or area questions; the checker then looks only for what is listed.
-3. Then give the script or description and go through it point by point: which point is missing in the piece or differs? Also ask where the piece contradicts itself. A brief is compared this way with the script or background it comes from. For people, objects and places, check how they work in the game's world, even where the piece follows the brief exactly.
-   - Can a player tell what each thing is and what it is for?
-   - Who uses it? Follow that person step by step. How do they get there, get on or in, pass through, use it and leave? Can they do so safely where they need to?
-   - Would it be in this spot, on this side, at this time? Can each person be here, and why are they here?
-4. Last give the sections of the quality page for the piece's areas and “Fits together”. Each entry is answered with **met**, **not met** or **cannot be judged**, and with the place.
-
-**Sound:** verify listening access. A cue sheet and measured values establish timing and levels only. Name who actually listened and in what mix. Leave audible qualities open without listening. If the user should hear it, they hear it in the next play session.
+The first answer is only free if the checker has not read the plan, also not through an inherited conversation. For sound someone has to listen. Measured values settle timing and level only.
 
 ### Test the premise
 

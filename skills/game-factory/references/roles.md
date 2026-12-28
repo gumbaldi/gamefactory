@@ -164,7 +164,7 @@ Deployment, maintenance and security of everything reachable over a network.
 
 Checks by someone who did not build it, measurements, player studies.
 
-**Always:** [Check by someone else](independent-check.md) for content, [Automated playtests](testing.md) for behavior. To check a piece, also read the **Always** pages of the role that made it, its rows for this kind of piece and the [quality page](quality-page.md) sections of its areas, but only after your first free description of the piece.
+**Always:** [Automated playtests](testing.md) for behavior and one [walk through the stretch](player-feedback.md#test-and-improve-per-stretch). [A look by someone else](independent-check.md#who-and-when) only where a mistake would be expensive. To check a piece, also read the **Always** pages of the role that made it, its rows for this kind of piece and the [quality page](quality-page.md) sections of its areas, but only after your first free description of the piece.
 
 | When the task has | Read |
 |---|---|

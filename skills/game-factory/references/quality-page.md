@@ -4,11 +4,7 @@ The quality page says what counts as good enough for one game. Makers read it be
 
 ## Who writes it and when
 
-- **Who:** the Game Director drafts it from the user's wish and reference works. The user confirms it once, and again when the style changes. Ask it together with the other questions about direction, not piece by piece.
-- **New game:** draft it before the first final content. A rough build needs none.
-- **Existing game without the page:** draft it before the next new content, from the look and the statements that exist. A small correction needs no page and no question. Reuse earlier evidence only for matching requirements, versions and uses. A new quality target counts as a changed input.
-- **No answer yet:** use the draft for permitted checks and reversible work that holds across the open choices. Mark the level **unconfirmed**. Keep work that depends on an [open direction](concept.md#show-the-direction) on hold.
-- **Where:** Use the game’s [tracked project documentation](documentation.md#verify-a-shared-handoff) and link the quality criteria from the existing project index. Makers and checkers get the sections of their areas, not the whole page.
+The Game Director drafts it from the user's wishes and reference works before the first final content. The user confirms it once, together with the look and sound of the game. One page is enough. It tells makers what this game wants, so that they can decide alone. Nothing waits for it, and nobody reports on its entries one by one. Change it when a [direction from play](player-feedback.md#from-remarks-to-direction) changes the standard.
 
 ## How to fill it
 
