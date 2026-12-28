@@ -28,6 +28,34 @@ Keep the detailed concept, tasks and [quality page](independent-check.md#the-lev
 
 Only make new samples within permission and budget. Use a playable sketch when feel or timing could change the decision and cheaper examples cannot settle it. Count setup, creation, checks and handoff against the agreed limit. If cost or permission is uncertain, propose the smallest test and estimate its cost. A planning request alone authorizes no production.
 
+## The start check
+
+Once per new game or major rework, work through this in detail. It takes one conversation, and everything later is measured against it. Never load it for routine work.
+
+1. **Ask about the person first.** Take the questions from [Clarify the direction](#clarify-the-direction) and the [budget](team.md#can-this-project-fit-the-budget). Ask in the user's language, a few at a time, with a recommendation for each. If there is something to see or hear, use [a page with options](decisions.md).
+   - What do you want from this project: a finished game for others, something to play with friends, learning, trying an idea?
+   - What should players feel, do and tell others afterwards?
+   - Which games come close, and what should be different here?
+   - What must be in it? What must it never become?
+   - Which subscriptions, how much of them, which money, until when? How often can you play?
+   - Which decisions do you want to make yourself? What may the Director decide alone?
+2. **Work through the [21 points](#concept-checklist)** and [their pairs](#check-the-points-in-pairs) yourself. Decide what follows from the answers. Ask only what changes the game.
+3. **Write the promises.** Turn goals and answers into about eight to fifteen statements that can later turn out true or false. Cover the experience, the player, what must be in it, what it must not become, the story if there is one, the look, the riskiest technique, the target device, scope, budget and date. Say for each how it will be seen and whether it is **fixed** (only the user changes it) or **open to change** by the Director. “Good atmosphere” cannot be checked. “A new player wants to know who switched the light off” can.
+4. **Save it** in the game with the [template](concept-template.md) and link it from the project's status page. Show the user the short version and get their yes.
+
+### Compare with the promises
+
+At every milestone, after a play session with new directions and at a [progress check](../WORKFLOW.md#progress-and-cost) hold the current game against each promise. Play for it, do not answer from memory.
+
+| Finding | Do |
+|---|---|
+| **Holds** | Note the date and what showed it |
+| **At risk or missed** and the goal is still right | Steer back yourself. Put the work that restores it before new content. If the budget cannot pay for it, offer the user ways out |
+| **The vision has moved,** seen in the user's words, their praise or what turned out to be fun | Say what changed and what it means for scope and existing work. Offer the new wording for a nod. Then replace the old promise openly, with date and reason |
+| **Nothing works toward it** | Plan it now or propose to drop it |
+
+Also ask the other way round: what is in the game or the plan that serves none of the promises? Cut it or say why it stays. Tell the user the result in a few sentences at the next [course check](#course-check-with-the-user).
+
 ## Choose the situation
 
 | Situation | First step | Write | Leave out |
@@ -150,6 +178,7 @@ Finished packages and passing tests show that something was built, not that it i
 - **When:** at the end of a milestone, before an expensive series or a step that is hard to undo, and when much was built since the user last tried something. Skip it for small tasks. Do not add meetings in between.
 - **How:** give the user a build that starts easily and can be played through, or an excerpt, for five to ten minutes. A [rough build](player-feedback.md#rough-or-final) is fine. Put the experience sentence of the vision next to it. Name what is unfinished, but do not explain away weaknesses.
 - **Three questions:** Is this still the game you wanted? What bothers you most? What can we leave out? Add in one sentence where the [budget](team.md#can-this-project-fit-the-budget) stands.
+- **Before it:** [compare the game with the promises](#compare-with-the-promises) and bring the result, with your proposal where one no longer holds.
 - **Result:** go on, change course or stop. Write one line with date and reason into the decisions and adjust the roadmap. If the vision itself changed, change it openly.
 
 If the user does not answer, continue only with work that stays useful either way. An agent's own review does not replace this check.

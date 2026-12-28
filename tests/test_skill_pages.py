@@ -33,13 +33,12 @@ class SkillPageTests(unittest.TestCase):
             with self.subTest(page=page):
                 self.assertIn(SKILL / "WORKFLOW.md", {path for _, _, path, _ in local_links(page)})
 
-    def test_the_directors_rules_stay_short(self):
-        """Every rule costs attention in every game. For a new one, shorten or drop an old one."""
-        pages = ["SKILL", "WORKFLOW", "QUEUE", "references/studio", "references/team", "references/production",
-                 "references/acceptance", "references/independent-check"]
-        words = {name: len((SKILL / (name + ".md")).read_text(encoding="utf-8").split()) for name in pages}
-        self.assertLess(words["SKILL"], 1100, words)
-        self.assertLess(sum(words.values()), 9600, words)
+    def test_what_every_session_reads_stays_short(self):
+        """Only these pages have a limit. Detail for special occasions goes to pages read on demand."""
+        words = {name: len((SKILL / (name + ".md")).read_text(encoding="utf-8").split())
+                 for name in ("SKILL", "WORKFLOW", "QUEUE")}
+        self.assertLess(words["SKILL"], 1300, words)
+        self.assertLess(sum(words.values()), 3200, words)
 
     def test_the_director_finds_every_discipline_from_the_entry_page(self):
         roles = SKILL / "references/roles.md"
@@ -51,9 +50,10 @@ class SkillPageTests(unittest.TestCase):
     def test_the_course_of_a_project_is_on_the_entry_page(self):
         """Goals and budget, rough plan, rough build, sections, and asking the user whether it is still on course."""
         course = (SKILL / "SKILL.md").read_text(encoding="utf-8").split("## Build, play, improve")[1].split("\n## ")[0]
-        steps = ["concept.md#clarify-the-direction", "team.md#can-this-project-fit-the-budget", "concept.md#vision",
+        steps = ["concept.md#the-start-check", "team.md#can-this-project-fit-the-budget", "concept.md#vision",
                  "production.md#plan-the-game-in-play-order", "production.md#build-one-section",
-                 "player-feedback.md", "concept.md#course-check-with-the-user"]
+                 "player-feedback.md#from-remarks-to-direction", "concept.md#compare-with-the-promises",
+                 "concept.md#course-check-with-the-user"]
         places = [course.find(step) for step in steps]
         self.assertNotIn(-1, places)
         self.assertEqual(places, sorted(places))

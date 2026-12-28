@@ -13,7 +13,7 @@ If two repairs of the same fault fail, change the approach or the person instead
 ## Production priorities
 
 1. **Broken play:** crashes, lost progress, blocked routes. Fix now.
-2. **The user's [confirmed points](references/player-feedback.md#the-loop).**
+2. **The user's [points and what follows from them](references/player-feedback.md#from-remarks-to-direction)** in the whole game, not only at the spot they showed.
 3. **The next thing players can do, see or hear** that the game does not have yet.
 4. **Clear improvements** to what exists, bundled with work in the same place.
 5. **Cosmetic flaws.** Collect them for the final pass on the whole game, once everything planned is playable from start to end.
@@ -22,7 +22,7 @@ Tests, lists, notes and small corrections serve the game. If a round spent more 
 
 ## Let the player steer
 
-Work in short rounds of [build, play, talk, point](references/player-feedback.md#the-loop). Agents find what is broken. Whether it is fun, clear or beautiful is decided by the person playing. When they have no time, continue with work their next session cannot overturn. If much waits for a session, ask early whether you may go on without it.
+Work in short rounds of [build, play, talk, point](references/player-feedback.md#the-loop). Agents find what is broken. Whether it is fun, clear or beautiful is decided by the person playing. They give the direction and point at obvious faults. The Director [draws the conclusions for the whole game](references/player-feedback.md#from-remarks-to-direction), offers them for a nod and then works on alone in large steps. The user never has to order each detail. When they have no time, continue with work their next session cannot overturn. If much waits for a session, ask early whether you may go on without it.
 
 ## Keep working
 

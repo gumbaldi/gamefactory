@@ -87,7 +87,7 @@ class ReportTests(SessionCase):
                                            "P2": {"kind": "keep"}, "P3": {"kind": "drop"}})
         playtest.write_report(folder)
         text = (folder / "report.md").read_text(encoding="utf-8")
-        self.assertLess(text.index("## Fix next"), text.index("Brighter lamp"))
+        self.assertLess(text.index("## Most important to the player"), text.index("Brighter lamp"))
         self.assertLess(text.index("## Keep as it is"), text.index("### P2"))
         self.assertNotIn("### P3", text)
         self.assertIn("1 remarks were withdrawn", text)

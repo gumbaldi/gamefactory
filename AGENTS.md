@@ -6,7 +6,7 @@ This repository follows project rules version `0.2.0-draft`. Its documentation l
 
 Keep reusable methods in Gamefactory. Keep game-specific design decisions, assets, test data and reports in the game repository. Never name a game we build with it, its characters or its places in a tracked file or commit message. Lessons from it go in as general rules.
 
-Tell agents what to achieve and what they must not do, and leave the way to them. A new process rule replaces an old one. Specialist knowledge may grow.
+Tell agents what to achieve and what they must not do, and leave the way to them. Keep short what every session reads: SKILL.md, WORKFLOW.md and QUEUE.md. Detail that is needed only at times, such as the start of a project, a release or a special field, belongs on its own page or section and may be thorough. Link it where the need arises. Never cut useful knowledge just to save words.
 
 Outside guides are linked or installed, not copied into this repository. `tools/setup.py` installs them outside the repository in the version recorded in `sources.json`. Small text guides are fetched when a task needs them, everything else only on request. Never edit installed files. Put additions into our own guides and record every outside project in `sources.json`. Cite articles where they are used, with link and date read.
 

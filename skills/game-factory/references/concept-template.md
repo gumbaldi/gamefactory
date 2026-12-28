@@ -24,6 +24,16 @@ Mood and look: <references and what is taken from each>
 What matters most: <...> · Success: <how we will see it>
 You decide: <...>
 
+## Promises
+<What the game is held to. Fixed: only the user changes it.>
+| ID | Promise | How we see it | Fixed / open | Last check: holds, at risk, changed (date, evidence) |
+|---|---|---|---|---|
+| V1 | | | | |
+
+## Direction from play
+| Date | What the player said or showed | Direction we take from it | Applies to | Nod: yes / corrected / open |
+|---|---|---|---|---|
+
 ## Concept
 <Core loop, scope and a few lines from first action to goal. What changes along the way? Which later moments need an earlier setup? Which shared systems must work first?>
 

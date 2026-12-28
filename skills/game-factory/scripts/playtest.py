@@ -233,8 +233,8 @@ def write_report(folder):
         groups = [("Remarks", items)]
     else:
         groups = [
-            ("Fix next", [i for i in items if i["top"] and i["kind"] == "change"]),
-            ("Later", [i for i in items if not i["top"] and i["kind"] == "change"]),
+            ("Most important to the player", [i for i in items if i["top"] and i["kind"] == "change"]),
+            ("Also to change", [i for i in items if not i["top"] and i["kind"] == "change"]),
             ("Keep as it is", [i for i in items if i["kind"] == "keep"]),
             ("Not confirmed", [i for i in items if i["kind"] is None]),
         ]

@@ -2,6 +2,14 @@
 
 The quality page says what counts as good enough for one game. Makers read it before they make a piece. The checker reads it after its first free look. When it is drafted, who confirms it and what a missed entry causes: [the level](independent-check.md#the-level-what-counts-as-good-enough).
 
+## Who writes it and when
+
+- **Who:** the Game Director drafts it from the user's wish and reference works. The user confirms it once, and again when the style changes. Ask it together with the other questions about direction, not piece by piece.
+- **New game:** draft it before the first final content. A rough build needs none.
+- **Existing game without the page:** draft it before the next new content, from the look and the statements that exist. A small correction needs no page and no question. Reuse earlier evidence only for matching requirements, versions and uses. A new quality target counts as a changed input.
+- **No answer yet:** use the draft for permitted checks and reversible work that holds across the open choices. Mark the level **unconfirmed**. Keep work that depends on an [open direction](concept.md#show-the-direction) on hold.
+- **Where:** Use the game’s [tracked project documentation](documentation.md#verify-a-shared-handoff) and link the quality criteria from the existing project index. Makers and checkers get the sections of their areas, not the whole page.
+
 ## How to fill it
 
 - Draft it from the user's wish and reference works. For an existing game use its look, its pages and what the user has said.
