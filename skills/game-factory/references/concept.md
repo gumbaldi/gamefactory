@@ -20,6 +20,7 @@ For a new game, major addition or rework, give the user one short preview even i
 
 - **Goal.** Lead with the summary above. Include what must stay.
 - **Scope.** Sketch essential features in play order, how much to try before committing, what comes first and what can wait or is excluded.
+- **Effort.** Say whether it [fits the budget](team.md#can-this-project-fit-the-budget), the rough range in weeks and, if it does not, which smaller version you recommend.
 - **Sample.** Link directly to useful existing examples, such as an image for color or a clip for sound. Say what to judge and what is provisional. With no suitable material, walk through one proposed moment in words.
 - **Decision.** Ask about a concrete consequence the user can picture, hear or try. For example, “Should the warning leave time to turn back or only to brace?” Say what the answer would start. Skip settled or delegated choices.
 
@@ -120,7 +121,7 @@ Before content is produced in series, make one small part as it shall ship (look
 
 ## Roadmap
 
-[Plan the game in play order](production.md#plan-the-game-in-play-order). Derive milestones from the journey. Start with risk tests and a playable foundation. Prove one part in final quality before building the rest section by section, then finish and release. Keep distant milestones rough.
+[Plan the game in play order](production.md#plan-the-game-in-play-order). Extend one shared development build through the whole journey with rough layouts and existing assets. Test critical assumptions early. After the routes work, [prove the final quality](#one-part-in-final-quality) before producing assets in series. Tune the complete game before release. Keep distant milestones rough.
 
 Give each milestone a vision point, a **playable or visible** result, dependencies, acceptance, rough effort (marked as a guess) and **what is cut first**.
 
@@ -147,7 +148,7 @@ A qualified [brief checker](independent-check.md#assignment-for-the-checker) can
 Finished packages and passing tests show that something was built, not that it is the game the user wants. Only the user can say that, and early is cheap.
 
 - **When:** at the end of a milestone, before an expensive series or a step that is hard to undo, and when much was built since the user last tried something. Skip it for small tasks. Do not add meetings in between.
-- **How:** first [verify playable coverage](acceptance.md#verify-playable-coverage). Give the user a checked build that starts easily, or a checked excerpt, for five to ten minutes. Put the experience sentence of the vision next to it. Name what is unfinished, but do not explain away weaknesses.
+- **How:** first [verify playable coverage](acceptance.md#verify-playable-coverage), or for a [rough build](player-feedback.md#rough-or-final) the checks named there. Give the user a checked build that starts easily, or a checked excerpt, for five to ten minutes. Put the experience sentence of the vision next to it. Name what is unfinished, but do not explain away weaknesses.
 - **Three questions:** Is this still the game you wanted? What bothers you most? What can we leave out?
 - **Result:** go on, change course or stop. Write one line with date and reason into the decisions and adjust the roadmap. If the vision itself changed, change it openly.
 

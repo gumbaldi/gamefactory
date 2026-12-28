@@ -177,6 +177,8 @@ Checks by someone who did not build it, measurements, player studies.
 | A picture, texture, HUD, menu or first-person view to check | [Visual review](visual-review.md), after the free description |
 | Hazards or overlapping notices | [Visual effects](art.md#visual-effects) or [HUD and menus](ui-design.md#design-hud-and-menus) as applicable |
 | Playable builds or a complete review | [Coverage and individual uses](acceptance.md#verify-playable-coverage), after the free description |
+| A person who can play a build | [Play, talk, point](player-feedback.md) |
+| A person who has to choose between options | [Let the user choose](decisions.md) |
 | Routes, bots, long sessions | [Playtesting](playtesting.md), including [interpreting runs](playtesting.md#stress-and-interpret) |
 | Auditing whether tests catch known faults | [Mutation testing](testing.md#mutation-testing) |
 | A symptom without a known cause | [Playtests by symptom](symptoms.md) |

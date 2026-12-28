@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Playtest</title>
+<style>
+* { box-sizing: border-box }
+html, body { height: 100%; margin: 0; overflow: hidden; background: #14161a; color: #f2f3f5; font: 16px/1.45 system-ui, sans-serif }
+body { display: grid; grid-template-rows: auto 1fr }
+[hidden] { display: none !important }
+button, input { font: inherit; color: inherit; background: #2b3038; border: 1px solid #596272; border-radius: 6px; padding: .35rem .75rem }
+button { cursor: pointer }
+button.main { background: #ffd34d; border-color: #ffd34d; color: #1b1b1b; font-weight: 600 }
+:focus-visible { outline: 3px solid #6cc4ff; outline-offset: 2px }
+#bar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; padding: .35rem .75rem; min-height: 3rem }
+#bar .space { flex: 1 }
+#level, #heard { width: 90px; height: 10px; border: 1px solid #596272; border-radius: 5px; overflow: hidden }
+#level i, #heard i { display: block; height: 100%; width: 0; background: #67d587 }
+#problem { color: #ffb4a8; font-weight: 600 }
+#stage { position: relative; min-height: 0 }
+#game, #shared { width: 100%; height: 100%; border: 0; display: block; object-fit: contain; background: #000 }
+#start { position: absolute; inset: 0; display: grid; place-items: center; background: #14161af2; overflow: auto }
+#start div { max-width: 36rem; padding: 1.5rem }
+#pointing { position: fixed; inset: 0; background: #0b0c0ef5; display: grid; grid-template-rows: auto 1fr; z-index: 9 }
+#pointing header { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; padding: .4rem .75rem; background: #ffd34d; color: #1b1b1b }
+#pointing header button, #pointing header input { background: #fff; color: #1b1b1b; border-color: #6b5a1c }
+#heard { visibility: hidden; background: #fff }
+.listening #heard { visibility: visible }
+#heard i { background: #c62828 }
+#trouble { color: #a01212; font-weight: 600 }
+#trouble:empty { display: none }
+#note { flex: 1; min-width: 10rem }
+#board { min-height: 0; position: relative; margin: 8px }
+#picture { position: absolute; inset: 0; margin: auto; max-width: 100%; max-height: 100%; cursor: crosshair; touch-action: none; outline: 3px solid #ffd34d }
+#again { position: fixed; inset: 0; z-index: 8; border: 0; border-radius: 0; background: #0b0c0ecc; font-size: 1.6rem; font-weight: 600 }
+</style>
+</head>
+<body>
+<div id="bar">
+  <span id="time" aria-live="off">0:00</span>
+  <span id="level" role="img"><i></i></span>
+  <button id="point" class="main" disabled></button>
+  <button id="mute" disabled aria-pressed="false"></button>
+  <span id="problem" role="alert"></span>
+  <span class="space"></span>
+  <button id="finish" disabled></button>
+</div>
+<div id="stage">
+  <iframe id="game" title="Game" allow="autoplay; fullscreen; gamepad; keyboard-map; cross-origin-isolated; pointer-lock" hidden></iframe>
+  <video id="shared" muted playsinline hidden></video>
+  <div id="start"><div>
+    <h1 id="title"></h1>
+    <p id="question"></p>
+    <p id="intro"></p>
+    <button id="go" class="main"></button>
+  </div></div>
+</div>
+<button id="again" hidden></button>
+<section id="pointing" hidden aria-label="Pointing">
+  <header>
+    <span id="heard" role="img"><i></i></span>
+    <strong id="hint"></strong>
+    <span id="trouble" role="alert"></span>
+    <input id="note" autocomplete="off">
+    <button id="undo"></button>
+    <button id="back"></button>
+    <button id="stop"></button>
+  </header>
+  <div id="board"><canvas id="picture"></canvas></div>
+</section>
+<script src="recorder.js"></script>
+</body>
+</html>

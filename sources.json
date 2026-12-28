@@ -1069,6 +1069,19 @@
       "used_in": [
         "skills/game-voice-production/references/voice-design.md"
       ]
+    },
+    {
+      "id": "faster-whisper",
+      "repository": "https://github.com/SYSTRAN/faster-whisper",
+      "license": "MIT",
+      "reviewed": "2026-12-28",
+      "stored": [],
+      "status": "linked",
+      "use": "Optional offline speech recognition with word times for playtest recordings. Tested in version 1.2.1 with av 16.0.1.",
+      "used_in": [
+        "skills/game-factory/references/player-feedback.md",
+        "skills/game-factory/scripts/playtest_transcribe.py"
+      ]
     }
   ]
 }

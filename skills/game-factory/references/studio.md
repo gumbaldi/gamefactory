@@ -95,23 +95,48 @@ Delegate selected independent tasks when permitted and available. Planning-only 
 Choose the smallest team that can advance the [current priority](../QUEUE.md#priority-in-play) within permission and budget. Count delegated work too. Keep required independent checkers separate from production in every mode.
 
 - **Solo.** The Director performs the production roles.
-- **Studio (default).** Add one or two producers for separable results. Verify each return in context and release the worker unless the same need continues.
-- **Large Studio.** One lead and a [standing team](#standing-teams) of the size explicitly approved for this project. Reuse the appointed workers. A mode grants no permission to recruit.
+- **Studio (default).** The Director starts fresh specialists for separable results, usually two or three at a time. Verify each return in context, end that worker and [start the next package](../WORKFLOW.md#keep-working). [Scale](#scale-the-team) with the kind of work.
+- **Large Studio.** One lead and a [standing team](#standing-teams) of the size explicitly approved for this project. Reuse the appointed roles. Prefer Studio when the [budget is tight](team.md#can-this-project-fit-the-budget). A mode grants no permission to recruit.
 
-In all modes follow these rules.
+In all modes follow these rules. Put no layer of leads between Director and specialists unless several large areas exceed what one Director can oversee.
 
 - Give each worker a separate scratch directory. Require cleanup on return or failure. Take ownership of retained handoffs and abandoned attempts, then verify cleanup after the last consumer finishes.
 - Agree on units, axes, filenames, events, ownership, and a small sample handoff before parallel production. Follow stricter project rules for branches, separate checkouts, ports, assets, and approvals. Work sequentially when adequate isolation is unavailable. Preserve others' work.
 - Give each shared file, scene, export, registry or protocol one writer. Test a handoff before dependent work. Reassess [cost and role](team.md#choose-model-and-effort) when duties change. Schedule [shared test slots](../RECORDS.md#shared-test-slots) separately from staff. If an input changes, notify consumers, pause affected work and repeat dependent checks.
 - Verify tools, permissions, versions, and the import path before use. Tools in the role guides are options. Prefer working project workflows. If a capability is missing, deliver a verifiable intermediate result and name the gap. Never invent renders, recordings, or tests. For a new visual direction, evaluate one sample in context and follow project approval rules before producing a series.
 
+### Scale the team
+
+More workers help only while independent packages are ready and returns can be checked. Choose the width by the kind of work:
+
+| Work | Side by side | What sets the limit |
+|---|---|---|
+| Changes in the game | 2 to 3, each in its own area and working copy | shared files, integration |
+| Research, reviews, reading | as many as there are separate questions | what the Director can use |
+| Series of independent files such as pictures, voices, texts | start with 4, then double | errors, waiting time, checking |
+| Local rendering, exports, long tests | measure one first | memory and processors |
+
+For a wide series:
+
+- Get the [sample approved](concept.md#one-part-in-final-quality) first. Write one numbered list of jobs with prompt, target file and state, so an interrupted run continues without repeating finished ones.
+- Give each worker one job and its own folder. Choose the cheapest class that can operate the tool. Nobody in the series edits the game. One owner looks at every piece, sorts out failures and imports the rest.
+- Double the width only after a round without errors, rejected requests or a growing pile of unchecked results. Halve it when one appears.
+
+**Before a reset.** If the user wants the remaining allowance used, take work that is already planned and prepared, wide series first. Measure the use of one round. Start only as many rounds as fit below the [pause limits](../WORKFLOW.md#subscription-limits) and finish before the reset. Integration and judgment can follow afterwards. An approaching reset alone extends neither scope nor budget.
+
+**Starting workers from a program.** Such a worker often cannot ask anyone for permission. Set its write area and rights before launch and try them on the first package. Its questions on content come back as its result. Answer in the same session, so it continues with what it knows. Prefer to let workers finish. After stopping one, look for commands it left running and end only those.
+
 ### Standing teams
 
 The lead owns priorities, shared changes, decisions across assignments, integration, acceptance and version control. Preserve user approvals. An optional observer can flag gaps and advise the lead in the existing channel. Keep that role read-only and out of dispatch. Anyone exposed to the brief is ineligible for a blind reading.
 
-Apply the current active worker limit within the approved roster. If no limit is set, recommend at most two active workers alongside the lead. Check [fixed session settings and task requirements](team.md#choose-model-and-effort) before assigning work. Reassign only active workers to packages that serve the [next production outcome](../WORKFLOW.md#production-priorities) or another explicit goal. On a reduction, collect outgoing work and release resources safely. Keep reserves idle across restarts until eligible again.
+For a campaign, give each worker the entry point and revision of the [shared development build](production.md#plan-the-game-in-play-order). Assign a connected stretch of play with its incoming and outgoing state. Workers can test in isolation. Return changes and build inputs that reproduce the result without private copies. Verify the joins before extending the route.
+
+**Keep the roles, renew the context.** A standing worker is a fixed responsibility, not one endless conversation. A session that lives through many packages pays for its whole history again with every step. Start each package in a fresh context with the assignment and the linked project facts. Continue an existing context only for a correction to the same package. If the tool cannot renew a worker without the user, do it together with the Director after the next [session with the player](player-feedback.md#the-loop).
+
+Apply the current active worker limit within the approved roster. If no limit is set, [scale by the kind of work](#scale-the-team). Check [fixed session settings and task requirements](team.md#choose-model-and-effort) before assigning work. Reassign only active workers to packages that serve the [next production outcome](../WORKFLOW.md#production-priorities) or another explicit goal. On a reduction, collect outgoing work and release resources safely. Keep reserves idle across restarts until eligible again.
 
 1. Assign an outcome such as restoring a route from entry through the first decision after loading. Within the approved area one worker traces the cause, compares options, implements [compatible fixes together](../WORKFLOW.md#work-in-packages), adds regressions and [retests](testing.md#build-a-reproducible-case) the failures, interactions and protected neighbors. Use [one return](team.md#rules-for-everyone) with evidence per ID.
-2. On each return or blocker, match it to the task. Keep unverified results pending with the lead and preserve the original inputs and evidence. **Immediately assign the next eligible independent package** to the available worker, even before a long integration. Check permissions, budget, dependencies, suitability and write conflicts first. Keep blocked work owned. Never build on an unchecked return. If nothing qualifies, leave the worker available until a dependency, decision or new finding changes that.
+2. On each return or blocker, match it to the task. Keep unverified results pending with the lead and preserve the original inputs and evidence. **Immediately assign the next eligible independent package** to the available worker in a fresh context, even before a long integration. Check permissions, budget, dependencies, suitability and write conflicts first. Keep blocked work owned. Never build on an unchecked return. If nothing qualifies, leave the worker available until a dependency, decision or new finding changes that.
 3. While waiting for a slot, prepare independent checks within the assignment. Hand the slot directly to the next eligible owner. Let the lead [verify the integrated result](acceptance.md#integrate-and-report) and handle conflicts. If the lead falls behind, prioritize clearing pending results over starting more work.
 4. On takeover, use [active task queries](../QUEUE.md#before-choosing-work), outstanding messages and [slot status](../RECORDS.md#shared-test-slots) to reconstruct assignments. Match each ID to the live owner, tested inputs, partial work, pending return and next permitted action. Reconcile conflicting claims with the lead before restarting affected work. Follow [recovery](../WORKFLOW.md#handoff-and-recovery) for holds and changed inputs.

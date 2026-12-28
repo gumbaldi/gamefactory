@@ -7,6 +7,7 @@ Choose a frequently visited location. From the player's perspective, describe it
 | Approach | Targeted improvement | Follow-up test |
 |---|---|---|
 | Identity and orientation | Give a generic intersection a landmark recognizable from several directions. | Is the way back easier to find from player height without a map? |
+| Signs and lettering | Give a door sign, a shop front and an event poster each its own form, material and mounting. Design it as a graphic and keep only the palette and line of the game in common. | Who put it up, for whom, with what money and from what distance is it read? |
 | Signs of use | Add worn edges to handles, foot traffic marks on busy paths or tools beside a repair. | Do scale, gravity, reach, materials and history make sense together? |
 | Movement and sound | Add fabric in the wind, distant activity, spatial sounds or changing light from a plausible source. | Are the wind direction and sound sources consistent? Are synchronized loops noticeable? Are warnings still audible? |
 | Inhabitants | Give characters a task, a reaction to proximity or a way to resume after an interruption. | Check behavior from a distance, on returning and when a path is blocked. |

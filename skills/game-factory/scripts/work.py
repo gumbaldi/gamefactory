@@ -1,6 +1,7 @@
 """Track sequential evidence in the current game's private work directory."""
 import argparse
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -165,7 +166,7 @@ def main():
             try:
                 with file:
                     json.dump(record, file, indent=2)
-                Path(file.name).replace(path)
+                os.replace(file.name, path)
             finally:
                 Path(file.name).unlink(missing_ok=True)
     pending = validate(record)

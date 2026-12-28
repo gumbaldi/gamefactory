@@ -46,6 +46,18 @@ Use `--storage ROOT` before `GAME` for a project override. Use a separate local 
 - Remove your own disposable files after their last use, including failed attempts. Check again on return, cancellation, handoff and recovery. Verify removal. Report failed cleanup or retained working files privately with path, size, purpose, owner and release condition. The Director takes over abandoned jobs and removes leftovers after the last consumer finishes.
 - For inherited files, verify authority, exact paths, task ownership, live processes and outstanding references first. Delete only confirmed disposable material. Never sweep a shared folder by name or age, follow links into other work or remove uncertain files. Protect running services, required evidence, original inputs, unmerged changes and recovery copies.
 
+## Clean up the workspace
+
+Drafts, builds, working copies and worker folders pile up. Clean them when the user asks. Offer it in one line after an accepted section or when space runs short. Never start it unasked.
+
+1. **List.** From the skill directory run `python3 scripts/cleanup.py list REPO --game GAME --plan PLAN.json`. Nothing is deleted. It covers files Git does not have, extra working copies and the folders under `work/GAME`. Add others with `--folder`.
+2. **Read the three groups.** `clear` is a cache or the same content as in Git. `ask` exists only here or cannot be judged. `keep` is in use, or the project names it although Git does not have it. Save or settle those named files first, since a fresh clone lacks them.
+3. **Judge the open cases.** Match them to accepted and rejected work, handoffs, reports and running workers. Save what is still needed in its proper place. What the user has rejected or replaced can go. Files of unknown origin stay a question.
+4. **Delete.** The request to tidy up covers `clear`: `cleanup.py delete PLAN.json clear`. For everything that exists only here, name what would be lost and [let the user choose](decisions.md). `--page FILE.json` prepares that page. Shorten it to real questions and translate it. Then delete exactly the chosen ids.
+5. **Report** the freed space, what stayed and why. A changed or used item is refused. List again instead of forcing it.
+
+Recordings of the user, source files of assets, recovery copies and private notes are never leftovers. Name them separately if they take much space.
+
 ## Find what the task needs
 
 Knowledge lives in plain Markdown pages in the game repository. Keep the folders, names and documents the project has: link them, do not rewrite them. Without a form of its own, use a tracked documentation folder and the [page templates](knowledge-template.md). There are three layers:

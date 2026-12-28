@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><title>Action sample</title>
+<style>html,body{margin:0;height:100%;overflow:hidden}canvas{width:100%;height:100%;display:block}</style>
+<canvas></canvas>
+<script>
+// A moving target drawn with WebGL. The buffer is not preserved, as in most real games.
+const canvas = document.querySelector('canvas'), gl = canvas.getContext('webgl');
+const world = {tick: 0, shots: 0, keys: 0, frozen: false};
+window.world = world;
+const things = () => [
+  {object: 'drone', x: .5 + .35 * Math.sin(world.tick / 12), y: .35, w: .06, h: .1, color: [1, 0, 0]},
+  {object: 'gate', x: .15, y: .75, w: .1, h: .2, color: [0, 0, 1]},
+  {object: 'health bar', x: .85, y: .93, w: .2, h: .05, color: [0, 1, 0]},
+];
+function box(x, y, w, h, color) {
+  gl.enable(gl.SCISSOR_TEST);
+  gl.scissor((x - w / 2) * canvas.width, (1 - y - h / 2) * canvas.height, w * canvas.width, h * canvas.height);
+  gl.clearColor(...color, 1);
+  gl.clear(gl.COLOR_BUFFER_BIT);
+}
+function frame() {
+  if (canvas.width !== innerWidth) { canvas.width = innerWidth; canvas.height = innerHeight }
+  if (!world.frozen) world.tick++;
+  box(.5, .5, 1, 1, [.1, .1, .1]);
+  for (const t of things()) box(t.x, t.y, t.w, t.h, t.color);
+  requestAnimationFrame(frame);
+}
+frame();
+addEventListener('mousedown', () => { if (document.pointerLockElement) world.shots++; else canvas.requestPointerLock() });
+addEventListener('keydown', () => world.keys++);
+const pick = (x, y) => {
+  const t = things().reverse().find(t => Math.abs(x - t.x) < t.w / 2 && Math.abs(y - t.y) < t.h / 2);
+  return t ? {object: t.object, label: t.object} : null;
+};
+window.playtest = {
+  freeze() { world.frozen = true }, resume() { world.frozen = false },
+  state: () => ({place: 'yard', tick: world.tick, shots: world.shots}), pick,
+  targets: () => things().map(({object, x, y}) => ({object, x, y})),
+};
+</script>

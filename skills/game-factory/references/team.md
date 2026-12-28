@@ -5,18 +5,43 @@ Agents that talk to each other read only [Rules for everyone](#rules-for-everyon
 ## Rules for everyone
 
 - Observe [subscription limits](../WORKFLOW.md#subscription-limits). On a threshold alert or Director pause, save partial progress within scope and stop. Report the pending step to the Director, who alone coordinates resumption.
-- Own small decisions within the assignment. Check the named sources. If guessing would cost more than asking, send one set of questions with proposed answers and continue independent work.
+- Own small decisions within the assignment. Check the named sources. If guessing would cost more than asking, send the Director one set of questions with options and a recommendation and continue independent work. If nothing is left to do without the answer, save the state and return the questions as the result. The Director answers in the same session. Specialists never ask the user.
+- Report cosmetic issues for the [final pass on the whole game](../WORKFLOW.md#production-priorities). Until then, leave them out of repairs. Flag any risk to play or required quality for verification.
 - Contact only those affected for decisions, blockers, results or [resource handoffs](../RECORDS.md#shared-test-slots). Send directly when authorized. Relay through the Game Director when needed. Skip routine acknowledgments, status messages and polling. Never invent an exchange.
 - Ask the Game Director before extra work, touching another owner's files or changing an interface, format, budget, priority or goal. Escalate conflicts unresolved after two messages. State the reason, effort, files and proposed resolution. Wait for authorization.
 - Report blockers immediately and the result once. For staged checks return the free observation first. Aim for 200 words. Include location, revision, own decisions, decisive constraints, checks, outcome, open issues and missing or unnecessary inputs. Link detailed evidence per item. Return it directly for read-only work. Never drop exceptions or failed checks to fit a length target.
 
 ## Project budget
 
-Match the desired scope and finish to available time, tokens and spending permission. A subscription name gives no reliable token count. Respect settled or delegated choices. Otherwise recommend the smallest useful result. Ask only about a material trade-off in the [direction discussion](concept.md#clarify-the-direction). Would the user prefer one polished encounter using existing systems or several prototypes before polishing the winner?
+Match the desired scope and finish to available time, tokens and spending permission. A subscription name gives no reliable token count. Respect settled or delegated choices. Otherwise recommend the smallest useful result. Ask only about a material trade-off in the [direction discussion](concept.md#clarify-the-direction). Would the user prefer one complete encounter using existing systems or several rough trials to compare mechanics?
 
 Reserve implementation, required checks and repairs before optional trials. Use the [production priorities](../WORKFLOW.md#production-priorities) for new sections. Keep the deliverable, exploration limit and stopping point on one line in the existing plan or proposal. Reuse it until constraints change. If cutting trials is insufficient, propose a smaller playable milestone. Keep agreed scope and quality unless the user approves changes. Spare capacity alone authorizes no expansion.
 
 At existing package and launch checks, subtract team usage (Director, workers, retries) and outstanding commitments from the same allowance. Give each owner its share. Without measurements bound work by trials or time and disclose uncertainty. Hold affected work if a hard cap cannot be enforced. A [subscription reset](../WORKFLOW.md#subscription-limits) never renews a project allowance.
+
+## Can this project fit the budget?
+
+Answer this before detailed planning or production of a new game, campaign or major rework, also when the user brings a finished plan. A rough answer is enough. Never start production on a large plan without one.
+
+1. **Ask once** which subscriptions are available, how much of them this project may use, whether extra spending is allowed, by when a result is wanted and how often the user can play. Use the smallest named subscription if the answer stays open.
+2. **Count the plan** in few kinds of units: playable sections, new systems, kinds of characters or opponents, story scenes, art and sound series. Mark which ones are unlike anything built so far.
+3. **Estimate low and high** per unit in percentage points of the weekly allowance. Use measured units of this game first, then of a similar one on the same subscription. For another subscription convert only with the provider's published ratio. Include the lead, checks, repairs and connecting the parts. Without any measurement say so and build one ordinary section first to find out, and finish one small piece of each expensive kind, since a rough section costs far less than a finished one.
+4. **Turn it into time.** Divide the total by the weekly points this project may really use. Compare that with waiting for the user's sessions and long local computing. The slowest of them sets the date.
+5. **Tell the user the verdict** in about three sentences: **fits**, **tight** or **does not fit**, the range in weeks, what drives it and how sure you are. “Does not fit” includes a project that would fit the allowance but take longer than the user wants to wait.
+
+For example, ten sections at 15 to 30 points each plus 100 to 200 points for systems and art make 250 to 500 points. With 70 usable points a week that is about four to seven weeks. On a subscription with a fifth of that allowance it is about 18 to 36 weeks. These figures only show the calculation.
+
+**If it is tight or does not fit,** offer two or three ways out, each with its new range and what the player would lose. Recommend one. Combine them where useful.
+
+- **A smaller complete game first.** Fewer sections with a real beginning and end. The rest stays in the plan as later parts.
+- **More from less.** Reuse rooms, opponents, systems and animations in new situations. Cut the kinds of things before the number of situations.
+- **A cheaper way to make it.** A simpler style, existing or licensed assets, text in place of voices, or parts the user makes.
+- **Less process.** One building session, few workers, rough builds judged by [the user's play](player-feedback.md). Keep tests for saves, crashes and progress.
+- **More time or allowance.** A later date, or a larger subscription for the expensive weeks only. The user decides on spending.
+
+Wait for the choice before work that only the larger version needs. Keep the verdict, the units and the chosen version on a few lines in the existing plan.
+
+**Correct it with real figures.** Compare after the first section and at every [progress check](../WORKFLOW.md#progress-and-cost). If the remaining work now exceeds the agreed range, tell the user at the next package boundary and offer the ways out again. Do not quietly go on, and do not lower agreed quality to hide it.
 
 ## What costs money
 

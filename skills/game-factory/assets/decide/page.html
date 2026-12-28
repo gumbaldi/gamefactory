@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your choice</title>
+<link rel="icon" href="data:,">
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #14161a; color: #f2f3f5; font: 17px/1.5 system-ui, sans-serif }
+header, main { max-width: 70rem; margin: auto; padding: 1rem }
+h1 { font-size: 1.5rem; margin: .4rem 0 } h2 { font-size: 1.2rem; margin: 0 0 .3rem }
+p { margin: .3rem 0; white-space: pre-line; max-width: 46rem }
+main { display: grid; gap: 1.2rem; padding-bottom: 7rem }
+section { background: #20242b; border-radius: 12px; padding: 1rem; min-width: 0 }
+.options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: .8rem; margin: .8rem 0; border: 0; padding: 0; min-width: 0 }
+.option { display: block; min-width: 0; background: #181b20; border: 2px solid #3a414d; border-radius: 10px; padding: .8rem }
+.option:has(input:checked) { border-color: #ffd34d; background: #2b2818 }
+.option label { display: flex; gap: .6rem; align-items: baseline; cursor: pointer; font-weight: 600; overflow-wrap: anywhere }
+input { accent-color: #ffd34d; width: 1.1rem; height: 1.1rem; flex: none }
+.option label { flex-wrap: wrap } .option label span:first-of-type { flex: 1 1 60% }
+.tip { color: #ffd34d; font-weight: 400; font-size: .9rem; white-space: nowrap }
+small, .hint { color: #b9c0cc }
+figure { margin: .6rem 0 0 } figcaption { color: #b9c0cc; font-size: .9rem }
+img, video { display: block; width: 100%; max-height: 60vh; object-fit: contain; background: #000; border-radius: 6px }
+img { cursor: zoom-in } audio { width: 100% }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; background: #14161a; border-radius: 6px; padding: .7rem; margin: 0; max-height: 24rem; overflow: auto }
+a { color: #8fd0ff }
+textarea { width: 100%; font: inherit; color: inherit; background: #14161a; border: 1px solid #596272; border-radius: 6px; padding: .5rem; field-sizing: content; min-height: 2.8rem }
+footer { position: fixed; bottom: 0; left: 0; right: 0; background: #2b3038; padding: .7rem 1rem; display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: center }
+button { font: inherit; font-weight: 600; cursor: pointer; background: #ffd34d; color: #1b1b1b; border: 0; border-radius: 8px; padding: .6rem 1.2rem }
+#out { display: none; height: 9rem; width: min(100%, 46rem) }
+dialog { border: 0; padding: 0; background: #000; max-width: 98vw; max-height: 98vh } dialog img { max-height: 98vh; width: auto; max-width: 98vw; cursor: zoom-out }
+:focus-visible { outline: 3px solid #6cc4ff; outline-offset: 2px }
+</style>
+</head>
+<body>
+<header><h1 id="title"></h1><p id="intro"></p></header>
+<main id="list"></main>
+<footer><span id="state" role="status"></span><button id="copy"></button><textarea id="out" readonly></textarea></footer>
+<dialog id="zoom"><img alt=""></dialog>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const make = (tag, more = {}, ...children) => {
+  const node = Object.assign(document.createElement(tag), more);
+  node.append(...children.filter(Boolean));
+  return node;
+};
+(async () => {
+  const data = await (await fetch('data')).json();
+  if (data.error) { $('title').textContent = data.error; $('copy').hidden = true; return }
+  const text = {
+    copy: 'Copy my answer', copied: 'Copied. Paste it into the terminal.', manual: 'Copy this text by hand.',
+    answered: '{done} of {all} answered', comment: 'Comment (optional)', general: 'Anything else?',
+    recommended: 'recommended', none: 'No choice', many: 'Choose any number.', ...data.labels,
+  };
+  document.documentElement.lang = data.lang || 'en';
+  document.title = $('title').textContent = data.title;
+  $('intro').textContent = data.intro || '';
+  $('copy').textContent = text.copy;
+
+  // An unfinished answer survives closing the page.
+  const key = 'decide:' + data.source + ':' + data.title;
+  let state = {};
+  try { state = JSON.parse(localStorage.getItem(key)) || {} } catch {}
+  for (const part of ['pick', 'note', 'text']) state[part] ??= {};
+  const answered = q => q.kind === 'text' ? (state.text[q.id] ?? '') !== '' : (state.pick[q.id] || []).length > 0;
+  const changed = () => {
+    try { localStorage.setItem(key, JSON.stringify(state)) } catch {}
+    $('state').textContent = text.answered.replace('{done}', data.questions.filter(q => answered(q) || state.note[q.id]).length).replace('{all}', data.questions.length);
+    $('out').style.display = 'none';
+  };
+
+  const show = item => {
+    let node;
+    if (item.kind === 'image') {
+      node = make('img', {src: item.src, alt: item.label || '', loading: 'lazy', tabIndex: 0});
+      node.onclick = () => { $('zoom').firstChild.src = item.src; $('zoom').showModal() };
+      node.onkeydown = e => { if (e.key === 'Enter') node.onclick() };
+    } else if (item.kind === 'link') return make('p', {}, make('a', {href: item.src, target: '_blank', rel: 'noopener', textContent: item.label}));
+    else if (item.kind === 'text') node = make('pre', {textContent: item.text, tabIndex: 0});
+    else {
+      node = make(item.kind, {src: item.src, controls: true, preload: 'metadata'});
+      node.onplay = () => document.querySelectorAll('audio, video').forEach(other => { if (other !== node) other.pause() });
+    }
+    return make('figure', {}, node, item.label && make('figcaption', {textContent: item.label}));
+  };
+  const box = (label, value, store) => {
+    const area = make('textarea', {value: value || '', rows: 1, placeholder: label});
+    area.setAttribute('aria-label', label);
+    area.oninput = () => { store(area.value); changed() };
+    return area;
+  };
+
+  for (const q of data.questions) {
+    const section = make('section', {}, make('h2', {textContent: q.title || q.id}), q.text && make('p', {textContent: q.text}), ...q.media.map(show));
+    if (q.kind === 'many') section.append(make('small', {textContent: text.many}));
+    if (q.kind === 'text') {
+      if (q.value !== undefined) state.text[q.id] ??= q.value;
+      const area = box(q.title || q.id, state.text[q.id], value => { state.text[q.id] = value });
+      area.rows = 4;
+      section.append(area);
+    } else {
+      const group = make('fieldset', {className: 'options'});
+      group.setAttribute('aria-label', q.title || q.id);
+      for (const option of q.options) {
+        const input = make('input', {type: q.kind === 'one' ? 'radio' : 'checkbox', name: q.id, value: option.id});
+        input.checked = (state.pick[q.id] || []).includes(option.id);
+        input.onchange = () => {
+          state.pick[q.id] = [...group.querySelectorAll('input:checked')].map(i => i.value);
+          changed();
+        };
+        group.append(make('div', {className: 'option'},
+          make('label', {}, input, make('span', {textContent: option.label || option.id}), option.recommended && make('span', {className: 'tip', textContent: text.recommended})),
+          option.text && make('p', {textContent: option.text}), ...option.media.map(show)));
+      }
+      section.append(group);
+    }
+    if (q.kind !== 'text') section.append(box(text.comment, state.note[q.id], value => { state.note[q.id] = value }));
+    $('list').append(section);
+  }
+  $('list').append(make('section', {}, make('h2', {textContent: text.general}), box(text.general, state.general, value => { state.general = value })));
+
+  const answer = () => {
+    const lines = [data.title, 'Source: ' + data.source, ''];
+    const indent = value => value.trim().replace(/\n/g, '\n    ');
+    for (const q of data.questions) {
+      if (q.kind === 'text') {
+        const value = state.text[q.id] ?? '';
+        lines.push(`- ${q.id}: ${value === q.value ? '(unchanged)' : value.trim() ? '\n    ' + indent(value) : text.none}`);
+      } else {
+        const picks = q.options.filter(o => (state.pick[q.id] || []).includes(o.id));
+        const names = picks.map(o => o.label && o.label !== o.id && q.kind === 'one' ? `${o.id} (${o.label})` : o.id);
+        lines.push(`- ${q.id}: ${names.join(', ') || text.none}`);
+      }
+      if (state.note[q.id]?.trim()) lines.push('  > ' + indent(state.note[q.id]));
+    }
+    if (state.general?.trim()) lines.push('', '> ' + indent(state.general));
+    return lines.join('\n');
+  };
+  window.decideAnswer = answer;
+  $('copy').onclick = async () => {
+    const value = answer();
+    try { await navigator.clipboard.writeText(value); $('state').textContent = text.copied }
+    catch {
+      $('out').value = value; $('out').style.display = 'block'; $('out').select();
+      $('state').textContent = document.execCommand('copy') ? text.copied : text.manual;
+    }
+  };
+  $('zoom').onclick = () => $('zoom').close();
+  changed();
+})();
+</script>
+</body>
+</html>

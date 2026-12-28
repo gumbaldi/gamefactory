@@ -5,7 +5,7 @@ Use one shared tracker, preferably the game's existing plan or board. Link commi
 ## Before choosing work
 
 - **Director.** Read current status and the active milestone. Match promised IDs, dependencies and assignments to owners and returns. Check interruptions, unverified results, changed blockers and user notes due for this step. Start with counts and relevant rows. Skip archives on routine startup.
-- **Inherited plan.** What does the next playable result need now? What would a planned change force you to redo? Keep prerequisites and early trials that reduce risk. Where authorized, move premature work to the section that needs it. Preserve required checks and approvals. If a binding order causes rework, explain the cost and propose a change. Respect that order until approval.
+- **Inherited plan.** For a campaign, locate the first missing connection in the [shared development build](references/production.md#plan-the-game-in-play-order). Reuse proven work from separate trials. Where authorized, move premature finishing tasks to the appropriate production pass. Preserve prerequisites, risk tests and required approvals. If a binding order causes rework, explain the cost and propose a change. Respect that order until approval.
 - **Order.** Respect explicit priorities, permissions and dependencies. [Rank by impact](#priority-in-play) before resuming eligible work. Within a priority finish outstanding retests first, then resolve the risk that unlocks the route. Mark the next package in the existing plan.
 - **Specialist.** Fetch only the assigned ID, decision, failure, protected neighbor and test. Return evidence against that ID. Keep findings from blind observers until their free response is saved.
 - **First use or missing history.** Reconcile past reviews including minor findings, later fixes, user reports and handoffs by section. Mark where you stopped and track the remainder. A severe-only review settles only what it tested. Later process just the changes.
@@ -28,8 +28,8 @@ Use the game's equivalent priorities where available. Rank by the consequence fo
 |---|---|---|
 | P0 | A crash, lost progress or a blocked required path | Interrupt affected work and restore the path first. |
 | P1 | The route works but a core action, story event or player decision breaks | Address immediately after P0. Keep blocked items with their next check and continue eligible work. |
-| P2 | A substantial improvement to play, clarity or presentation | Build with the affected [section](WORKFLOW.md#work-in-packages). |
-| P3 | Local polish with little impact on play | Group by owner for the planned polish pass. Avoid refining a prototype beyond the decision it serves. |
+| P2 | A substantial improvement to play, clarity or presentation | Bundle with the affected [section](WORKFLOW.md#work-in-packages) in the appropriate [production pass](references/production.md#plan-the-game-in-play-order). |
+| P3 | Cosmetic polish with no effect on current requirements or play | Group by owner for the [final pass on the whole game](WORKFLOW.md#production-priorities). |
 
 Priority schedules work. [Acceptance](#decide-what-blocks-acceptance) still depends on requirements, evidence and coverage. Keep the same ID when the impact changes. A tiny label hiding the only exit can be P0. A required finish detail can be P3 and still block final delivery. Never open a new workstream just to keep a worker busy.
 
@@ -44,7 +44,7 @@ Track a commitment if it can outlive the task, needs a separate owner or can blo
 
 The Director checks each finding against the [agreed package](WORKFLOW.md#work-in-packages) and the actual player impact. Apply this to inherited findings too.
 
-- **Required.** Hold the affected scope for [severe faults or missed quality criteria](references/independent-check.md#severe-faults), a broken promise or protected behavior, a failed or missing required check, or uncertainty about any of these. Even a small miss counts. Hold a playable build for any relevant gap in reachable content. A blocker outside repair permission still blocks its affected delivery.
+- **Required.** Hold the affected scope for [severe faults or missed quality criteria](references/independent-check.md#severe-faults), a broken promise or protected behavior, a failed or missing required check, or uncertainty about any of these. Even a small miss counts. Hold a playable build for any relevant gap in reachable content. A [rough build](references/player-feedback.md#rough-or-final) is held only for the checks named there. A blocker outside repair permission still blocks its affected delivery.
 - **Follow-up.** For a minor defect that demonstrably affects none of these, record why, the affected use and when to revisit it with its ID, owner, source and next check. Keep it visible outside the required work. It may remain open at acceptance. A preference stays in the review. An idea goes on the roadmap.
 
 If evidence changes the decision, update the same ID and reopen affected approvals. Never drop a promised ID or move work to clear a gate. Respect stricter project rules. With the optional helper use [separate scopes](RECORDS.md#shared-queue-for-a-game-without-a-tracker).
@@ -53,7 +53,9 @@ If evidence changes the decision, update the same ID and reopen affected approva
 
 After planned checks, work through required repairs, retests and missing evidence. Follow the [affected uses](references/acceptance.md#verify-playable-coverage) and a protected neighbor. [Classify incidental findings](#decide-what-blocks-acceptance). Skip another general search for improvements. [Close the package](references/acceptance.md#close-a-package) when the agreed checks pass and no blocker remains. Report follow-ups separately.
 
-At [checkpoints](WORKFLOW.md#progress-and-cost) compare pending required IDs in the same scope. Separate closures from the old backlog, issues opened and closed during the interval and new pending work. Retests and blocked items remain pending. For a growing or stalled backlog check duplicates, shared causes and needless repeats. Group compatible fixes and finish outstanding retests. If progress still stalls, stop repeating that work and present the blocker and options for a scope or budget decision. Keep the [two failed corrections rule](references/independent-check.md#two-failed-corrections) for each fault.
+For gameplay and staging, bundle the required changes to the same playable moment. Allow at most **two correction rounds**. Each covers a repair pass and its retest. Neither new IDs nor a change of worker resets the count. Stop as soon as the original criteria pass. At the limit, keep blockers open and continue independent work. Apply the [two failed corrections rule](references/independent-check.md#two-failed-corrections) to each fault. For other outstanding blockers, decide whether to change the approach within authority or escalate before further work.
+
+At [checkpoints](WORKFLOW.md#progress-and-cost) compare pending required IDs in the same scope. Separate closures from the old backlog, issues opened and closed during the interval and new or reopened pending work. Retests and blocked items remain pending. For a growing or stalled backlog check duplicates, shared causes and needless repeats. Group compatible fixes and finish outstanding retests. If progress still stalls, stop repeating that work and present the blocker and options for a scope or budget decision.
 
 ## When attention shifts
 

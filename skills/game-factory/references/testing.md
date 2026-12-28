@@ -35,7 +35,7 @@ For repeated runs save the working invocation, effective settings, runtime and b
 ## Godot
 
 - Use the repository runner. Confirm the engine version and whether project import is needed in a disposable copy. The [command line](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html) supports a headless script with arguments after the separator. Example with project-provided placeholders, `godot --headless --path GAME_ROOT -s TEST_RUNNER -- CASE_FILTER`.
-- Check exit status, discovered cases, failures, skipped cases and engine errors. A zero exit with no selected tests is inconclusive. Record the tick of the first divergent state in a deterministic replay. Run the relevant broader suite after a focused pass.
+- Check exit status, discovered cases, failures, skipped cases and engine errors. A zero exit with no selected tests is inconclusive. Record the tick of the first divergent state in a deterministic replay. After focused tests run the relevant broader suite on the [integrated package](../WORKFLOW.md#work-in-packages).
 - For visual acceptance, use the actual renderer, camera and exported target. Capture a quiet view, movement and the busiest relevant state. Compare an ordinary start with any direct scene launch. Headless checks cannot certify lighting, visual stutter or audible mix.
 
 ## TypeScript, Node and browsers

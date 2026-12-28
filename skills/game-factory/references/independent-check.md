@@ -10,6 +10,7 @@ A **piece** is one thing you can judge by itself, such as a picture, a menu, a s
 |---|---|---|
 | New content or a series that players see, hear or have to understand, also a single new picture or menu | Someone who did not make it: a second agent or a person. The Game Director does not count for own work. | Before the user sees it as a result |
 | A brief or script that something will be produced from: picture prompt, scene plan, level plan, work packages with levels or scenes, script | The same kind of checker, with the [questions for a description](#check-a-description-before-it-is-produced) | Before anything is produced from it |
+| A [rough section](player-feedback.md#rough-or-final) for the player's next session. The first two rows apply once it becomes final work | The Game Director for start, route, progress and crashes. The player for everything else | Before the session |
 | A small correction: content and meaning stay as they were, such as a typo, a shifted label or a color value | The Game Director, who notes that | Before handover |
 
 This holds on every path, also for a small task without a team. Without a required brief review, pause dependent production and return the brief for review. Continue unrelated work. One checker takes many pieces, so hand them over together, finished, in [bundles](#how-closely-three-efforts). Use tests for code and review any new player-facing behavior it creates.
@@ -91,7 +92,7 @@ A fault is **severe** when a player would notice it and it breaks sense, use or 
 - a step or control cannot be used
 - a rule can be won or broken trivially
 
-Taste, polish and small slips are not severe. Name them. A rough finish or a small slip still sends the piece back when it is [below the level](#below-the-level). Keep other [minor defects as follow-ups](../QUEUE.md#decide-what-blocks-acceptance) when no requirement is at risk. Taste never sends the piece back.
+Report small slips and preferences. Return a rough finish or small slip when it falls [below the agreed level](#below-the-level). When no requirement is at risk, keep [minor defects as follow-ups](../QUEUE.md#decide-what-blocks-acceptance) and leave cosmetic polish for the [final pass on the whole game](../WORKFLOW.md#production-priorities). Taste never sends the piece back.
 
 ## Below the level
 
@@ -108,7 +109,7 @@ For example, the page says "P1: drawn edges are crisp". A wall texture is soft, 
 
 ## Send it back
 
-A severe fault and a finding below the level go back and are fixed **before the user sees the piece**, also when the Game Director disagrees. Then repeat the failing case on the corrected version and check an affected neighbor. Record the cause and attempt against the finding. A returning checker can verify the fix but cannot give a second blind first impression.
+A severe fault and a finding below the level go back and are fixed **before the user sees the piece**, also when the Game Director disagrees. [Group corrections for the same playable moment](../QUEUE.md#finish-the-review). Then repeat the failing case on the corrected version and check an affected neighbor. Record the cause and attempt against the finding. A returning checker can verify the fix but cannot give a second blind first impression.
 
 - Skip only a finding about something that is demonstrably not in the piece, and still show it to the user as open, with the reason in half a sentence.
 - A correction that needs new reference pictures, paid services or a larger scope goes to the user at once.

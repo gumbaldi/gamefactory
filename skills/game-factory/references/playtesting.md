@@ -1,6 +1,6 @@
 # Route checks, playtest bots and long sessions
 
-Use a small model when the question is whether a route exists. Use a bot in the build when the question is whether the controls, presentation and simulation let a player take it. Use [human sessions](production.md#games-user-research) for comprehension, difficulty and preference.
+Use a small model when the question is whether a route exists. Use a bot in the build when the question is whether the controls, presentation and simulation let a player take it. Use [sessions with a person](player-feedback.md) for comprehension, difficulty and preference.
 
 ## Explore a small model
 

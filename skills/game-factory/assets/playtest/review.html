@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Confirm feedback</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #14161a; color: #f2f3f5; font: 16px/1.45 system-ui, sans-serif }
+header, footer { position: sticky; background: #20242b; padding: .7rem 1rem; display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; z-index: 2 }
+header { top: 0 } footer { bottom: 0 }
+h1 { font-size: 1.2rem; margin: 0 }
+main { max-width: 60rem; margin: auto; padding: 1rem; display: grid; gap: 1.2rem }
+article { background: #20242b; border: 2px solid #3a414d; border-radius: 10px; padding: 1rem }
+article.top { border-color: #ffd34d }
+article.drop { opacity: .55 }
+img { width: 100%; max-height: 70vh; object-fit: contain; background: #000; border-radius: 6px }
+textarea { width: 100%; font: inherit; color: inherit; background: #14161a; border: 1px solid #596272; border-radius: 6px; padding: .5rem }
+button { font: inherit; cursor: pointer; color: inherit; background: #2b3038; border: 1px solid #596272; border-radius: 6px; padding: .4rem .8rem }
+button.main { background: #ffd34d; border-color: #ffd34d; color: #1b1b1b; font-weight: 600 }
+.row { display: flex; flex-wrap: wrap; gap: .9rem; align-items: center; margin-top: .6rem }
+label { cursor: pointer }
+.warn { color: #ffb4a8 }
+small { color: #b9c0cc }
+:focus-visible { outline: 3px solid #6cc4ff; outline-offset: 2px }
+</style>
+</head>
+<body>
+<header><h1 id="title"></h1><span id="count"></span></header>
+<main id="list"></main>
+<footer><button id="save" class="main"></button><span id="state" role="status"></span></footer>
+<script>
+(async () => {
+  const $ = id => document.getElementById(id);
+  const session = new URLSearchParams(location.search).get('session') || '';
+  const at = `sessions/${encodeURIComponent(session)}/`;
+  const config = await (await fetch('config')).json();
+  const text = Object.assign({
+    reviewTitle: 'Did I understand you correctly?', change: 'Change this', keep: 'Keep it like this', drop: 'Forget it',
+    top: 'One of the three most important', listen: 'Listen', save: 'Confirm', saved: 'Saved. Tell your agent to continue.', copied: 'Saved and copied. Paste it into the terminal.',
+    unclear: 'Hard to understand. Please check the words.', chosen: '{n} of 3 chosen', nothing: 'No remarks in this session.',
+    words: 'Your words. Correct them if needed.', failed: 'Saving failed. Please try again.', missing: 'No report found for this session.',
+  }, config.labels);
+  $('title').textContent = text.reviewTitle;
+  $('save').textContent = text.save;
+  const answer = await fetch(at + 'report.json');
+  if (!answer.ok) { $('state').textContent = text.missing; $('save').disabled = true; return }
+  const items = await answer.json();
+  if (!items.length) $('list').textContent = text.nothing;
+
+  // The recording has no index, so decode it once and play slices.
+  let sound, context, playing;
+  async function listen(item) {
+    context ??= new AudioContext();
+    sound ??= fetch(at + 'audio.webm').then(r => r.arrayBuffer())
+      .then(data => new OfflineAudioContext(1, 1, 16000).decodeAudioData(data));
+    const buffer = await sound;
+    playing?.stop();
+    playing = context.createBufferSource();
+    playing.buffer = buffer;
+    playing.connect(context.destination);
+    const from = Math.max(0, item.start - .5);
+    playing.start(0, from, Math.max(1.5, item.end - from + 1));
+  }
+
+  const tops = () => document.querySelectorAll('.pick-top:checked').length;
+  function refresh() {
+    $('count').textContent = text.chosen.replace('{n}', tops());
+    for (const card of document.querySelectorAll('article')) {
+      const kind = card.querySelector('[type=radio]:checked').value, top = card.querySelector('.pick-top');
+      if (kind !== 'change') top.checked = false;
+      top.disabled = kind !== 'change' || (!top.checked && tops() >= 3);
+      card.className = top.checked ? 'top' : kind;
+    }
+  }
+  for (const item of items) {
+    const card = document.createElement('article');
+    card.dataset.id = item.id;
+    if (item.picture) card.append(Object.assign(new Image(), {src: at + item.picture, alt: item.id, loading: 'lazy'}));
+    const place = document.createElement('small');
+    place.textContent = `${Math.floor(item.t / 60)}:${String(Math.floor(item.t % 60)).padStart(2, '0')}  ` +
+      item.pins.map(pin => `[${pin.n}] ${pin.hit?.label || pin.hit?.object || ''}`).join('  ');
+    const words = Object.assign(document.createElement('textarea'), {rows: 2, value: item.correction || [item.words, item.note].filter(Boolean).join(' · ')});
+    words.setAttribute('aria-label', text.words);
+    words.dataset.first = [item.words, item.note].filter(Boolean).join(' · ');
+    card.append(place, words);
+    if (item.unclear) card.append(Object.assign(document.createElement('p'), {className: 'warn', textContent: text.unclear}));
+    const row = Object.assign(document.createElement('div'), {className: 'row'});
+    for (const kind of ['change', 'keep', 'drop']) {
+      const label = document.createElement('label');
+      label.append(Object.assign(document.createElement('input'), {type: 'radio', name: item.id, value: kind, checked: kind === (item.kind || 'change')}), ' ' + text[kind]);
+      row.append(label);
+    }
+    const label = document.createElement('label');
+    label.append(Object.assign(document.createElement('input'), {type: 'checkbox', className: 'pick-top', checked: !!item.top}), ' ' + text.top);
+    const play = Object.assign(document.createElement('button'), {textContent: text.listen});
+    play.onclick = () => listen(item).catch(() => { play.disabled = true });
+    row.append(label, play);
+    card.append(row);
+    $('list').append(card);
+  }
+  $('list').addEventListener('change', refresh);
+  refresh();
+  $('save').onclick = async () => {
+    const review = {};
+    for (const card of document.querySelectorAll('article')) {
+      const words = card.querySelector('textarea');
+      review[card.dataset.id] = {kind: card.querySelector('[type=radio]:checked').value,
+        top: card.querySelector('.pick-top').checked, text: words.value.trim() === words.dataset.first.trim() ? '' : words.value.trim()};
+    }
+    const result = await fetch(`api/${encodeURIComponent(session)}/review`, {method: 'POST', body: JSON.stringify(review)}).catch(() => null);
+    if (!result?.ok) { $('state').textContent = text.failed; return }
+    const top = Object.keys(review).filter(id => review[id].top);
+    const line = `Playtest ${session} confirmed, ${Object.keys(review).length} remarks, most important: ${top.join(', ') || 'none chosen'}`;
+    $('state').textContent = await navigator.clipboard.writeText(line).then(() => text.copied, () => text.saved);
+  };
+})();
+</script>
+</body>
+</html>
