@@ -48,6 +48,16 @@ class SkillPageTests(unittest.TestCase):
                      "testing-and-analysis"):
             self.assertIn(role, linked)
 
+    def test_the_course_of_a_project_is_on_the_entry_page(self):
+        """Goals and budget, rough plan, rough build, sections, and asking the user whether it is still on course."""
+        course = (SKILL / "SKILL.md").read_text(encoding="utf-8").split("## Build, play, improve")[1].split("\n## ")[0]
+        steps = ["concept.md#clarify-the-direction", "team.md#can-this-project-fit-the-budget", "concept.md#vision",
+                 "production.md#plan-the-game-in-play-order", "production.md#build-one-section",
+                 "player-feedback.md", "concept.md#course-check-with-the-user"]
+        places = [course.find(step) for step in steps]
+        self.assertNotIn(-1, places)
+        self.assertEqual(places, sorted(places))
+
     def test_fixed_limits_are_on_the_entry_page(self):
         limits = (SKILL / "SKILL.md").read_text(encoding="utf-8").split("## Fixed limits")[1]
         for rule in ("80% used in 5 hours", "97% used in 7 days", "only with consent", "only with permission",

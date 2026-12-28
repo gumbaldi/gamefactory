@@ -26,7 +26,7 @@ For a new game, major addition or rework, give the user one short preview even i
 
 Keep the detailed concept, tasks and [quality page](independent-check.md#the-level-what-counts-as-good-enough) available separately. Combine direction and quality confirmation where possible. An accepted sample covers only what it demonstrated. Hold dependent production, expensive commitments and irreversible steps until the user confirms the direction. Honor existing approvals.
 
-Only make new samples within permission and budget. Use a playable sketch when feel or timing could change the decision and cheaper examples cannot settle it. Count setup, creation, checks and handoff against the agreed limit. If cost or permission is uncertain, propose the smallest test and estimate its cost. New samples need [independent checks](independent-check.md#who-and-when). A planning request alone authorizes no production. Include both checks in a requested production plan.
+Only make new samples within permission and budget. Use a playable sketch when feel or timing could change the decision and cheaper examples cannot settle it. Count setup, creation, checks and handoff against the agreed limit. If cost or permission is uncertain, propose the smallest test and estimate its cost. A planning request alone authorizes no production.
 
 ## Choose the situation
 
@@ -148,8 +148,8 @@ A qualified [brief checker](independent-check.md#assignment-for-the-checker) can
 Finished packages and passing tests show that something was built, not that it is the game the user wants. Only the user can say that, and early is cheap.
 
 - **When:** at the end of a milestone, before an expensive series or a step that is hard to undo, and when much was built since the user last tried something. Skip it for small tasks. Do not add meetings in between.
-- **How:** first [verify playable coverage](acceptance.md#verify-playable-coverage), or for a [rough build](player-feedback.md#rough-or-final) the checks named there. Give the user a checked build that starts easily, or a checked excerpt, for five to ten minutes. Put the experience sentence of the vision next to it. Name what is unfinished, but do not explain away weaknesses.
-- **Three questions:** Is this still the game you wanted? What bothers you most? What can we leave out?
+- **How:** give the user a build that starts easily and can be played through, or an excerpt, for five to ten minutes. A [rough build](player-feedback.md#rough-or-final) is fine. Put the experience sentence of the vision next to it. Name what is unfinished, but do not explain away weaknesses.
+- **Three questions:** Is this still the game you wanted? What bothers you most? What can we leave out? Add in one sentence where the [budget](team.md#can-this-project-fit-the-budget) stands.
 - **Result:** go on, change course or stop. Write one line with date and reason into the decisions and adjust the roadmap. If the vision itself changed, change it openly.
 
 If the user does not answer, continue only with work that stays useful either way. An agent's own review does not replace this check.
