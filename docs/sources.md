@@ -6,10 +6,10 @@ This page is for people who maintain Gamefactory.
 
 Gamefactory leads the work and keeps its own methods. Where others maintain specialist knowledge better, we use theirs. [sources.json](../sources.json), the register, names each outside project: its address, its license, what we use and where. A project that we install or read for ideas also has the exact version (a Git commit). One that we only link to (status `linked`, see [below](#status-values-in-the-register)) has none, and some of these say `see repository` or `see site` instead of a license name. Look the license up there before you use more than the link. Articles are cited where they are used.
 
-Outside guides are linked or installed, not copied into this repository. For example, this installs the [outside guides](../skills/game-factory/references/tools.md#outside-guides) into your storage place, a folder for large files that you [choose first](outside-tools.md#commands):
+Outside guides are linked or installed, not copied into this repository. Agents fetch the small [outside guides](../skills/game-factory/references/tools.md#outside-guides) themselves when a task needs them. They land in your [storage place](outside-tools.md#commands), or in your user data folder if you have not chosen one. By hand:
 
 ```bash
-python3 tools/setup.py install awesome-gamedev-agent-skills --yes
+python3 tools/setup.py get awesome-gamedev-agent-skills
 ```
 
 Leave them unlinked in the skill folders, otherwise they compete with our skills.
@@ -40,7 +40,7 @@ Exit code 0 means that every source was checked. News are not an error. 1 means 
 | `status` | Meaning |
 |---|---|
 | `adapted` | Ideas are part of our own guides or scripts. |
-| `setup` | A tool that the setup installs on request. |
+| `setup` | A tool that the setup installs, small text guides when needed, the rest on request. |
 | `planned` | A source that was read but is not used yet. |
 | `noted` | A guide that is read at its source; news are checked. |
 | `linked` | A tool or reference that our pages only link to. Recorded with its license, not checked for news. |

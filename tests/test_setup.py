@@ -233,6 +233,27 @@ class SetupTests(unittest.TestCase):
         if setup.keeps_permissions(self.store):  # else the setup sets a variable of its own
             self.assertNotIn("environment variables", where)
 
+    def test_get_fetches_small_guides_only(self):
+        def text_only(tool):
+            del tool["env"], tool["steps"]
+            tool["small"] = True
+
+        data = dict(XDG_DATA_HOME=str(self.root / "data"))
+        self.assertIn("never install unasked", self.setup_tool(1, "get", "fake", **data))
+        self.assertFalse((self.root / "data").exists())
+        self.change(text_only)
+        self.assertIn("skill: ", self.setup_tool(0, "get", "fake", **data))
+        self.assertTrue((self.root / "data/gamefactory/fake/gamefactory-tool.json").is_file())
+        self.assertNotIn("Ready", self.setup_tool(0, "get", "fake", **data))
+
+    def test_only_plain_text_guides_are_marked_small(self):
+        tools = json.loads((SCRIPT.parent / "tools.json").read_text(encoding="utf-8"))["tools"]
+        small = {name: tool for name, tool in tools.items() if tool.get("small")}
+        self.assertEqual(set(small), {"humanizer", "awesome-gamedev-agent-skills"})
+        for tool in small.values():
+            self.assertFalse({"pip", "steps", "programs", "weights", "needs"} & set(tool))
+            self.assertLess(tool["variants"][tool["default"]]["disk_gb"], .05)
+
     def test_without_packages_another_python_will_do(self):
         def plain(tool):
             del tool["env"], tool["steps"]

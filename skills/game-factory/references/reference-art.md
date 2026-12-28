@@ -53,7 +53,7 @@ Store every prompt, style picture and result in the game repository. Record orig
 
 ## Write the prompts
 
-These rules are for reference pictures of a 3D object. For every other piece see [Describe a piece](descriptions.md). Prompts are [checked](independent-check.md#check-a-description-before-it-is-produced) before you generate.
+These rules are for reference pictures of a 3D object. For every other piece see [Describe a piece](descriptions.md). Before a series or an important object someone else [checks the prompts](independent-check.md#check-a-description-before-it-is-produced).
 
 Ask for a plain background, even light, the whole object and no text or labels. State the real proportions. Name what must stay out. Keep real people, characters and brands of others out of prompts, unless the project's rules allow them. For example:
 

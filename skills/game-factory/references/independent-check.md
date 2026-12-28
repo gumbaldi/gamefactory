@@ -1,65 +1,39 @@
-# Check by someone else and handover note
+# A look by someone else
 
-Whoever made a piece knows what it is meant to show and reads that into it. So a picture, scene or rule can look right to its maker and still make no sense to a player, or be clearly weaker than this game needs. This page says who else looks at it, when, against what, and what the user is told.
-
-A **piece** is one thing you can judge by itself, such as a picture, a menu, a scene, a line of dialogue, a level or a rule. The Game Director [checks coverage](acceptance.md#verify-playable-coverage) beyond the pieces supplied. A scene verdict cannot clear its contents or their other placements.
+Whoever made a piece knows what it is meant to show and reads that into it. A fresh pair of eyes finds contradictions, missing setups and unusable things. It costs time, so use it where a mistake would be expensive. Whether something is fun, beautiful or well paced is decided by [the user playing](player-feedback.md).
 
 ## Who and when
 
-| What was made | Who checks | When |
-|---|---|---|
-| New content or a series that players see, hear or have to understand, also a single new picture or menu | Someone who did not make it: a second agent or a person. The Game Director does not count for own work. | Before the user sees it as a result |
-| A brief or script that something will be produced from: picture prompt, scene plan, level plan, work packages with levels or scenes, script | The same kind of checker, with the [questions for a description](#check-a-description-before-it-is-produced) | Before anything is produced from it |
-| A [rough section](player-feedback.md#rough-or-final) for the player's next session. The first two rows apply once it becomes final work | The Game Director for start, route, progress and crashes. The player for everything else | Before the session |
-| A small correction: content and meaning stay as they were, such as a typo, a shifted label or a color value | The Game Director, who notes that | Before handover |
+| Moment | Why it pays |
+|---|---|
+| Before producing much from a plan or script: the story, the plan of the whole game, voice recordings, a long series | a mistake would be copied many times |
+| After the first piece of a series | the sample sets the level for all |
+| Once per section the user has [accepted](player-feedback.md#rough-or-final), before it counts as final, and once before a release | story logic, order and use across the whole stretch |
+| Code that can lose saves, open security holes or let players' games drift apart | ordinary tests miss these |
 
-This holds on every path, also for a small task without a team. Without a required brief review, pause dependent production and return the brief for review. Continue unrelated work. One checker takes many pieces, so hand them over together, finished, in [bundles](#how-closely-three-efforts). Use tests for code and review any new player-facing behavior it creates.
+Everything else needs no separate checker: rough builds, single small pieces, corrections. The Director looks at them in the game. **Where another page asks for an independent check, this table decides whether it is due.** Bundle what is due into one look. The checker did not make the piece. If nobody is available, say “not checked by anyone else” and go on.
 
-Three cases have their own detailed procedure; follow it:
+For a level, planned or built, the checker recalculates times and distances with [level design](design.md#level-design) and, with enemies, [encounter design](design.md#encounter-design).
 
-- **Story:** the reader goes [station by station without the plans](story-check.md#2-read-it-blind).
-- **Level or scene, planned or built:** the checker also gets [level design](design.md#level-design) with [scenes along a route](design.md#scenes-along-a-route) and, with enemies, [encounter design](design.md#encounter-design), and recalculates times and distances. For a room of a point-and-click adventure it also gets [the stage picture of a room](design-library/stage-picture.md) and [replies to wrong tries](design-library/wrong-tries.md). *Level* means every unit of play, also a region, round, chapter, era or puzzle; routes, times and distances count only where there are places to walk through. In a package plan it also reports each package whose [roles](roles.md) are missing or do not fit the work. A missing entry is filled in before that package starts.
-- **3D object:** the [reviewer in the handover](reference-art.md#handover).
+Special procedures: a [story](story-check.md#2-read-it-blind) station by station, a level with [scenes along a route](design.md#scenes-along-a-route), a room of a point-and-click adventure with [the stage picture](design-library/stage-picture.md) and [replies to wrong tries](design-library/wrong-tries.md), a [3D object](reference-art.md#handover).
 
 ## The level: what counts as good enough
 
-Each game has a short **quality page**. It says what counts as good enough for this game, what is intended and what is a defect. [Write the quality page](quality-page.md) has the template.
-
-- **Who:** the Game Director drafts it from the user's wish and reference works. The user confirms it once, and again when the style changes. Ask it together with the other questions about direction, not piece by piece.
-- **New game:** draft it before the first content.
-- **Existing game without the page:** draft it before the next new content, from the look and the statements that exist. A small correction needs no page and no question. Reuse earlier evidence only for matching requirements, versions and uses. A new quality target counts as a changed input.
-- **No answer yet:** use the draft for permitted checks and reversible work that holds across the open choices. Mark the level **unconfirmed**. Keep work that depends on an [open direction](concept.md#show-the-direction) on hold.
-- **Where:** Use the game’s [tracked project documentation](documentation.md#verify-a-shared-handoff) and link the quality criteria from the existing project index. Makers and checkers get the sections of their areas, not the whole page.
+A short [quality page](quality-page.md) says what is intended in this game and what is a defect. Draft it from the user's wishes and reference works before final assets, and let the user confirm it once. It guides makers and checkers. It is no reason to hold up a rough build.
 
 ## How closely: three efforts
 
-Someone else checks every new piece. The effort only says how closely.
-
-| Effort | Which pieces | How |
-|---|---|---|
-| **Important** | main characters, style samples, story pictures, whatever the user is to approve | one by one and closely |
-| **Series** | many pieces of one kind | one shared description and one sample first; the series starts after the sample has passed, and is then checked in a bundle |
-| **Small** | such as crates, icons, footsteps | they wait and go together through a short check: one assignment, one line per piece, same order and same reasons to go back |
-
-A bundle is checked before the user sees any of its pieces as a result. Until then they count as **unchecked**. A small piece is new content; it is not the small correction of the table above.
-
-A series of small pieces follows both rows. For example, a batch has one main character, twelve crates and ten sounds. The character is checked alone and closely. The crates share one description; one crate passes first, then the others are made. Crates and sounds are checked together at the end, and are unchecked until then.
+- **Important** pieces such as main characters, story pictures or what the user is to approve: one by one.
+- **Series:** one sample closely, then the rest together.
+- **Small** pieces such as crates or icons: in passing, in the scene where they stand.
 
 ## Order
 
-Distinguish three claims. **Independent** means the checker did not make the work. **Blind** means they have no prior explanation, intended answer or suspected faults. **Qualified** means they can apply the relevant methods and inspect the evidence. Verify context inheritance and access before launch. A new name alone proves none of these. If messages cannot be staged to the same worker, preserve the free response and pass it to a separate informed specialist. Label both contributions. Follow mandatory project instructions even if they reveal context.
+1. Give the checker only what a player gets: the piece in its surroundings, without plan or explanation. Ask what they see, what happens and what they would do next. No list of questions yet.
+2. Then give the script or plan and compare. What is missing or different? Does the plan itself work? Who uses this thing, how do they get there, would it be here at this time?
+3. Last use the entries of the quality page that apply: met, not met or cannot be judged, with the place.
 
-**Only inherited contexts available?** Seek a fresh person or independent session for the free response. For useful technical checks you can send an independent informed checker only the [second message](#assignment-for-the-checker). Include the piece, access instructions, mandatory rules and limits. Flag prior exposure and ask for verifiable findings. An informed pass alone cannot clear the brief for production or the result for acceptance. Keep the missing review open. Continue unrelated work.
-
-1. Give the checker only the piece, as the player gets it and next to its neighbours: the picture at full size and among the pictures around it, the object in its scene, the line in its conversation. No script, no plan, no quality page, no explanation. Whoever checks a result has not read its description before, so it is not the agent or person who checked the brief.
-2. Ask first for a free description: what is there, what happens, what would you do now? Do not add a tick list or area questions; the checker then looks only for what is listed.
-3. Then give the script or description and go through it point by point: which point is missing in the piece or differs? Also ask where the piece contradicts itself. A brief is compared this way with the script or background it comes from. For people, objects and places, check how they work in the game's world, even where the piece follows the brief exactly.
-   - Can a player tell what each thing is and what it is for?
-   - Who uses it? Follow that person step by step. How do they get there, get on or in, pass through, use it and leave? Can they do so safely where they need to?
-   - Would it be in this spot, on this side, at this time? Can each person be here, and why are they here?
-4. Last give the sections of the quality page for the piece's areas and “Fits together”. Each entry is answered with **met**, **not met** or **cannot be judged**, and with the place.
-
-**Sound:** verify listening access. A cue sheet and measured values establish timing and levels only. Name who actually listened and in what mix. Leave audible qualities open without listening. Preserve any requirement for human approval.
+The first answer is only free if the checker has not read the plan, also not through an inherited conversation. For sound someone has to listen. Measured values settle timing and level only.
 
 ### Test the premise
 
@@ -85,65 +59,34 @@ Before clearing a brief, revisit each conflict from the first reading. Point to 
 A fault is **severe** when a player would notice it and it breaks sense, use or progress:
 
 - something is impossible or contradicts itself
-- a place, object or person cannot serve its purpose or cannot be where it is, unless the game explains this or explicitly makes it intentional
+- a place, object or person cannot serve its purpose, unless the game explains that or means it
 - a person knows what they cannot know
 - a needed thing is never introduced
 - words and picture disagree
 - a step or control cannot be used
 - a rule can be won or broken trivially
 
-Report small slips and preferences. Return a rough finish or small slip when it falls [below the agreed level](#below-the-level). When no requirement is at risk, keep [minor defects as follow-ups](../QUEUE.md#decide-what-blocks-acceptance) and leave cosmetic polish for the [final pass on the whole game](../WORKFLOW.md#production-priorities). Taste never sends the piece back.
+Fix these before the piece counts as final. Everything else is a note. Cosmetic flaws wait for the [final pass](../WORKFLOW.md#production-priorities). Taste never sends a piece back.
 
 ## Below the level
 
-A piece is **below the level** when it misses an entry of the quality page. The finding needs both:
-
-- a place that can be seen or heard (in a brief or script: the sentence), and
-- the entry it misses.
-
-Missing criteria do not turn a broken promise or a [severe fault](#severe-faults) into taste. Check the effect against the brief, approved reference and player action. Keep uncertain impact [open for verification](../QUEUE.md#decide-what-blocks-acceptance). A preference with no missed obligation stays advisory.
-
-How small the miss looks does not matter. Neither does it matter that the piece is called a sample or a placeholder. An agreed provisional property goes next to the question, such as "The face is a placeholder. Please judge only the size." This changes the criterion for that property. Every accessible use still needs [inspection](acceptance.md#verify-playable-coverage).
-
-For example, the page says "P1: drawn edges are crisp". A wall texture is soft, so it goes back without asking the user. In a game whose page asks for soft, painted surfaces, the same softness passes.
+A finding is **below the level** when it names a visible place and the entry of the quality page it misses. In final work it goes back. In rough work it is a note.
 
 ## Send it back
 
-A severe fault and a finding below the level go back and are fixed **before the user sees the piece**, also when the Game Director disagrees. [Group corrections for the same playable moment](../QUEUE.md#finish-the-review). Then repeat the failing case on the corrected version and check an affected neighbor. Record the cause and attempt against the finding. A returning checker can verify the fix but cannot give a second blind first impression.
-
-- Skip only a finding about something that is demonstrably not in the piece, and still show it to the user as open, with the reason in half a sentence.
-- A correction that needs new reference pictures, paid services or a larger scope goes to the user at once.
-- If fixing is impossible, report the fault and the blocked check. Keep an incomplete playable build on hold. Share diagnostic evidence only as permitted.
+Collect the findings, fix them together, then look again at the failing spot and its neighbor. The Director may disagree with a finding that is not severe and says why.
 
 ### Two failed corrections
 
-This holds for severe faults and for findings below the level. If the first correction fails, change something for the second try: the description or assignment, the model or the owner. If the second fails too, stop and ask the user. Say what the fault is, what was tried and which choices there are. What stays is shown as open.
+If the first correction fails, change something for the second: the description, the approach, the model or the person. If that fails too, show the user the problem with the choices there are, or leave it out. Do not try a third time the same way.
 
 ## The look at the whole stage
 
-For each finished scene or stage defined by the quality page, one independent checker reviews the sequence in player order. Preserve the free response before revealing the script and quality page. Compare style, scale, period, mood, sound, story, level and rules across transitions. Identify where the impression changes and why. Apply the same severity and quality criteria. The Director [judges the same scene directly](acceptance.md#judge-the-scene). A mismatch between readings calls for inspection at that moment.
+For an accepted section or a release one checker goes through the whole stretch in player order. Does style, scale, period, mood, sound and story hold together across the transitions? The Director [plays the same stretch](acceptance.md#judge-the-scene).
 
 ## Report and handover note
 
-The checker reports on **every piece**, also "no finding". A piece without a line was not checked.
-
-The handover to the user says for each piece who checked what and how it was viewed:
-
-- pictures: at full size and one by one, or only small or in an overview
-- sound: listened by whom, or not listened
-- game, menus and rules: played, or only read
-
-Anything else is called **unchecked**. If no second agent or person is available, write "not checked by anyone else" and do not call the piece finished.
-
-Each **open defect** and each thing **nobody could judge** stands at its piece in one short sentence. Reconcile even minor issues with the [existing findings](../QUEUE.md#before-leaving-or-accepting). Leave repaired faults and matters of taste in the original evidence. Avoid a duplicate log. For example:
-
-| Piece | Checked by | How | Open |
-|---|---|---|---|
-| Shop menu | second agent | full size; played with keyboard | nobody tried the controller |
-| Intro picture 2 | second agent | full size, one by one | the sign is still hard to read after two tries |
-| Door sound | second agent | cue sheet and loudness; not listened | nobody has heard how it sounds |
-| Price label | Game Director (small correction) | full size | nothing |
-| Intro scene | not checked by anyone else | only read by its author | not finished |
+Say in a few lines who looked, how (played, watched, read, listened) and what is open. What nobody looked at is called unchecked.
 
 ## Assignment for the checker
 

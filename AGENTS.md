@@ -4,9 +4,11 @@ Write every new or revised skill in English. This includes SKILL.md, metadata, i
 
 This repository follows project rules version `0.2.0-draft`. Its documentation level is `BASIC`, the standard level.
 
-Keep reusable methods in Gamefactory. Keep game-specific design decisions, assets, test data and reports in the game repository.
+Keep reusable methods in Gamefactory. Keep game-specific design decisions, assets, test data and reports in the game repository. Never name a game we build with it, its characters or its places in a tracked file or commit message. Lessons from it go in as general rules.
 
-Outside guides are linked or installed, not copied into this repository. `tools/setup.py` installs them on request in the version recorded in `sources.json`. Never edit installed files. Put additions into our own guides and record every outside project in `sources.json`. Cite articles where they are used, with link and date read.
+Tell agents what to achieve and what they must not do, and leave the way to them. A new process rule replaces an old one. Specialist knowledge may grow.
+
+Outside guides are linked or installed, not copied into this repository. `tools/setup.py` installs them outside the repository in the version recorded in `sources.json`. Small text guides are fetched when a task needs them, everything else only on request. Never edit installed files. Put additions into our own guides and record every outside project in `sources.json`. Cite articles where they are used, with link and date read.
 
 Skills must work in any agent, such as Claude Code or Codex. Describe the ability that is needed, not a product's command, tool name or model name. Tested commands of one setup belong in `.gamefactory/field-notes.md`, with version and date.
 

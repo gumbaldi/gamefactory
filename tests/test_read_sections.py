@@ -100,22 +100,6 @@ class ReadingTests(unittest.TestCase):
                          "What do I believe has happened?", "What confuses me?"):
             self.assertIn(question, story)
 
-    def test_specialist_return_covers_decisions_and_source_application(self):
-        roles = self.read_skill_section("references/roles.md#roles-and-their-pages")
-        self.assertIn("each applicable section", roles)
-        self.assertIn("missing or unnecessary inputs", roles)
-        self.assertIn("own decisions", self.read_skill_section("references/team.md#rules-for-everyone"))
-
-    def test_fixed_sessions_keep_task_specific_checks(self):
-        team = self.read_skill_section("references/studio.md#standing-teams")
-        self.assertIn("team.md#choose-model-and-effort", team)
-        self.assertIn("scale by the kind of work", team)
-        guidance = self.read_skill_section("references/team.md#choose-model-and-effort")
-        for rule in ("strongest class at medium effort for the Game Director",
-                     "middle class at medium effort for general-purpose workers",
-                     "hardest decision still open", "If a required level cannot be met"):
-            self.assertIn(rule, guidance)
-
     def test_task_defaults_survive_scoped_assignment_reads(self):
         guidance = self.read_skill_section("references/team.md#choose-model-and-effort")
         rows = [line.strip("| ").split(" | ") for line in guidance.splitlines()
@@ -133,108 +117,6 @@ class ReadingTests(unittest.TestCase):
             with self.subTest(task=task):
                 matches = [(m, e) for label, m, e in rows if task.lower() in label.lower()]
                 self.assertEqual(matches, [(model, effort)])
-
-    def test_continuation_is_reachable_at_package_boundaries(self):
-        for ref in ("WORKFLOW.md#work-in-packages", "references/acceptance.md#close-a-package",
-                    "SKILL.md#before-handover"):
-            with self.subTest(ref=ref):
-                self.assertIn("#continue-across-packages", self.read_skill_section(ref))
-        rule = self.read_skill_section("SKILL.md#continue-across-packages")
-        for target in ("QUEUE.md#before-choosing-work", "references/studio.md#coordinate",
-                       "WORKFLOW.md#subscription-limits"):
-            self.assertIn(target, rule)
-
-    def test_scoped_reading_keeps_the_stopping_rule_and_its_safeguards(self):
-        classify = "QUEUE.md#decide-what-blocks-acceptance"
-        finish = "QUEUE.md#finish-the-review"
-        self.assertIn(classify, self.read_skill_section("SKILL.md#before-handover"))
-        for ref in ("WORKFLOW.md#work-in-packages", "references/acceptance.md#close-a-package"):
-            self.assertIn(finish, self.read_skill_section(ref))
-        decision = self.read_skill_section(classify)
-        self.assertIn("a failed or missing required check", decision)
-        self.assertIn("It may remain open at acceptance", decision)
-        self.assertIn("update the same ID", decision)
-        final = self.read_skill_section(finish)
-        self.assertIn("#decide-what-blocks-acceptance", final)
-        self.assertIn("two-failed-corrections", final)
-        self.assertIn("no blocker remains", final)
-        self.assertIn("Skip another general search", final)
-
-    def test_standing_team_keeps_acceptance_and_resource_boundaries(self):
-        modes = self.read_skill_section("references/studio.md#coordinate")
-        self.assertIn("#standing-teams", modes)
-        self.assertIn("independent checkers separate", modes)
-        team = self.read_skill_section("references/studio.md#standing-teams")
-        self.assertIn("next eligible independent package", team)
-        self.assertIn("Reassign only active workers", team)
-        self.assertIn("Never build on an unchecked return", team)
-        self.assertIn("RECORDS.md#shared-test-slots", team)
-        self.assertIn("Never reclaim a slot based on silence",
-                      self.read_skill_section("RECORDS.md#shared-test-slots"))
-
-    def test_production_protects_delivery_and_required_checks(self):
-        priorities = self.read_skill_section("WORKFLOW.md#production-priorities")
-        for rule in ("Fix broken play", "Protect mandatory checks", "within permission",
-                     "Never create work to fill a share", "leave workers idle"):
-            self.assertIn(rule, priorities)
-        progress = self.read_skill_section("WORKFLOW.md#progress-and-cost")
-        for rule in ("#production-priorities", "an isolated sample, an integrated change",
-                     "stop optional work and shrink the team", "cannot price a task"):
-            self.assertIn(rule, progress)
-
-    def test_cosmetic_work_waits_for_the_whole_game_across_scoped_reads(self):
-        for ref in ("SKILL.md#continue-across-packages", "WORKFLOW.md#production-priorities",
-                    "QUEUE.md#priority-in-play", "references/production.md#build-one-section",
-                    "references/team.md#rules-for-everyone",
-                    "references/independent-check.md#severe-faults"):
-            with self.subTest(ref=ref):
-                section = self.read_skill_section(ref).lower()
-                self.assertIn("cosmetic", section)
-                self.assertIn("final pass", section)
-        priorities = self.read_skill_section("WORKFLOW.md#production-priorities")
-        self.assertIn("all planned content and features", priorities)
-        self.assertIn("playable end to end", priorities)
-        self.assertIn("before release checks", priorities)
-        self.assertNotIn("next pass on that area", priorities)
-        self.assertIn("only exit", self.read_skill_section("QUEUE.md#priority-in-play"))
-
-    def test_scene_rounds_and_bundled_verification_preserve_blockers(self):
-        finish = self.read_skill_section("QUEUE.md#finish-the-review")
-        for rule in ("two correction rounds", "same playable moment", "new IDs",
-                     "keep blockers open", "two-failed-corrections"):
-            self.assertIn(rule, finish)
-        package = self.read_skill_section("WORKFLOW.md#work-in-packages")
-        for rule in ("each failure and protected case", "their interaction",
-                     "integrated package", "required reruns"):
-            self.assertIn(rule, package)
-        check = self.read_skill_section("references/testing.md#godot")
-        self.assertIn("WORKFLOW.md#work-in-packages", check)
-
-    def test_campaign_order_survives_planning_assignment_and_takeover(self):
-        for ref in ("SKILL.md#continue-across-packages", "WORKFLOW.md#production-priorities",
-                    "references/concept.md#roadmap", "references/production.md#plan-the-game-in-play-order",
-                    "references/studio.md#standing-teams", "QUEUE.md#before-choosing-work"):
-            with self.subTest(ref=ref):
-                section = self.read_skill_section(ref).lower()
-                self.assertIn("shared development build", section)
-                self.assertNotIn("before building the rest section by section", section)
-        route = self.read_skill_section("references/production.md#plan-the-game-in-play-order")
-        for rule in ("reuse existing assets", "every required route", "before series production",
-                     "final balance", "explicit"):
-            self.assertIn(rule, route.lower())
-        section = self.read_skill_section("references/production.md#build-one-section")
-        self.assertIn("next section", section)
-        self.assertIn("independent", section)
-        self.assertNotIn("Once it works, integrate the required art", section)
-
-    def test_progress_requires_a_connected_route_and_distinct_play_time(self):
-        progress = self.read_skill_section("WORKFLOW.md#progress-and-cost").lower()
-        for rule in ("newly connected", "playable minutes", "retries", "reused",
-                     "unknown", "first gap"):
-            self.assertIn(rule, progress)
-        acceptance = self.read_skill_section("references/acceptance.md#close-a-package")
-        for rule in ("normal entry", "state", "first decision", "isolated"):
-            self.assertIn(rule, acceptance.lower())
 
     def test_decisive_instructions_survive_section_selection(self):
         # These omissions previously passed the link and delivery checks.

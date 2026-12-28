@@ -8,7 +8,7 @@ The skills name no models, only the *cheapest*, *middle* and *strongest* class o
 
 ## Fixed settings for a standing team
 
-For long-running sessions, keep the lead stable and start with at most two active workers unless the project specifies a different limit. These examples illustrate the [skill defaults](../skills/game-factory/references/team.md#choose-model-and-effort). Actual savings depend on retries and review time.
+For long-running sessions, keep the lead stable and [scale the team by the kind of work](../skills/game-factory/references/studio.md#scale-the-team). These examples illustrate the [skill defaults](../skills/game-factory/references/team.md#choose-model-and-effort). Actual savings depend on retries and review time.
 
 | Role | Anthropic example | OpenAI example | Relative class and effort |
 |---|---|---|---|

@@ -6,7 +6,7 @@ Writers know the intention, so they read it into the text. A plan can be convinc
 
 **The way of telling belongs to the project.** Cutscenes, dialogue, text, objects in the world, rules of play or almost no words: each can work. Look up in the project file or concept which means this game uses, how much, what players may skip and the intended tone. If unclear, state what the game does today and ask once if the choice matters. Record the decision where authorized or return it directly. The check does not prefer a style. It asks whether the chosen one delivers the story consistently.
 
-**Size.** One quest or a short game: steps 1, 3 and 4 on half a page. Whatever the size, new story content and its script still get the [check by someone else](independent-check.md); a short piece makes that reading short, not optional. Hardly any story: check only that the player knows the goal and why it matters. Deliberate mystery and dream logic are fine; then check that players notice the question and know what to do next.
+**Size.** One quest or a short game: steps 1, 3 and 4 on half a page. A story that much will be built on gets one [reading by someone else](independent-check.md#who-and-when) before production. A few lines do not need it. Hardly any story: check only that the player knows the goal and why it matters. Deliberate mystery and dream logic are fine; then check that players notice the question and know what to do next.
 
 ## 1. Collect what the player really receives
 

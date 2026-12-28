@@ -4,7 +4,7 @@
 
 ## Design and intended effects
 
-The [Director](../skills/game-factory/references/studio.md#prepare-the-work-package) selects a small set of sources for each decision. A [specialist](../skills/game-factory/references/roles.md) checks those sources against the actual work and flags material gaps before depending on them. A [reviewer](../skills/game-factory/references/independent-check.md#order) first observes what a player receives, then tests the assumptions, the result and the evidence against the project's standards.
+The [Director](../skills/game-factory/references/studio.md#4-assign-specialists) selects a small set of sources for each decision. A [specialist](../skills/game-factory/references/roles.md) checks those sources against the actual work and flags material gaps before depending on them. A [reviewer](../skills/game-factory/references/independent-check.md#order) first observes what a player receives, then tests the assumptions, the result and the evidence against the project's standards.
 
 | Intended improvement | How it might fail | What to observe |
 |---|---|---|

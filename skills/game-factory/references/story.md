@@ -80,6 +80,6 @@ Write directly in the game's language. Always [edit player text](#edit-player-te
 
 **Required for all new or revised text players see or hear, including short UI labels.** Before showing it to the user, run the edit pass for each text language in `.gamefactory/settings.md`. Use [humanizer-de](https://github.com/marmbiz/humanizer-de) for German, [humanizer](https://github.com/blader/humanizer) for English and a language-specific guide for other languages.
 
-Load the installed guide first. Gamefactory setup can locate the English guide. Otherwise read the linked source and licence. Install only with consent. If the pass is impossible, read the text aloud and disclose the gap at handover.
+Load the installed guide first. [Fetch the English guide](tools.md#outside-guides) with the Gamefactory setup. For another language read the linked source and licence and propose it to the user before installing. If the pass is impossible, read the text aloud and disclose the gap at handover.
 
 Preserve meaning, names, facts, jokes and placeholders. Check labels against the action, terminology and available space. Read dialogue aloud in the scene after editing. In documents preserve identifiers, commands, acceptance criteria and the force of requirements. Never run a prose edit over machine-readable files.

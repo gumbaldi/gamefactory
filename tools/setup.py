@@ -1,7 +1,8 @@
 """Install outside tools and guides into a storage place you choose, and update, move or remove them.
 
 The tools are listed in tools.json beside this file, their repository, commit and license in
-sources.json. Nothing is installed, moved or removed without --yes. Each tool gets one folder:
+sources.json. Nothing is installed, moved or removed without --yes, except that 'get' fetches guides
+marked as small. Each tool gets one folder:
 
   <storage>/<tool>/gamefactory-tool.json   proof that this setup made the folder
   <storage>/<tool>/versions/<version>/     code (the outside repository), runtime, data
@@ -1080,6 +1081,9 @@ def cmd_where(args, tools, config):
         if root and tool["name"] in config["installed"] and not root.exists():
             print("%s is recorded at %s, but the folder is not there %s" % (tool["name"], root, GONE % tool["name"]))
         else:
+            if tool.get("small"):
+                print("%s is not installed. Fetch this small guide: setup.py get %s" % (tool["name"], tool["name"]))
+                return 1
             print(tool["name"] + " is not installed. Offer it with its size; never install unasked.")
         offer(tool)
         print(WAIT)
@@ -1105,6 +1109,22 @@ def cmd_where(args, tools, config):
         print("set these environment variables for its scripts:")
     for key, value in record["env"].items():
         print("  %s=%s" % (key, value))
+
+
+def cmd_get(args, tools, config):
+    """Small guides are text only and pinned, so they are fetched when needed. The rest needs consent."""
+    tool = tools[args.tool]
+    root, marker = installed(config, tool)
+    if tool.get("small") and not complete(root, (marker or {}).get("active")):
+        if not storage_of(config, tool["name"]):
+            base = os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share"
+            place = check_place(Path(base) / "gamefactory")
+            place.mkdir(parents=True, exist_ok=True)
+            with settings(config):
+                config["places"][tool["name"]] = str(place)
+        args.yes, args.python = True, None
+        cmd_install(args, tools, config)
+    return cmd_where(args, tools, config)
 
 
 def main(argv=None):
@@ -1138,6 +1158,7 @@ def main(argv=None):
     add("move", cmd_move, "move a tool to another storage place", yes=True).add_argument("folder")
     add("remove", cmd_remove, "delete a tool the setup installed", yes=True)
     add("where", cmd_where, "show how to use an installed tool")
+    add("get", cmd_get, "like where, but fetches a small guide first if it is missing")
     args = parser.parse_args(argv)
     try:
         tools = load_tools(args.definitions, args.register)

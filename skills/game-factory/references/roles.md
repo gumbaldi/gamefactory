@@ -2,21 +2,15 @@
 
 **Checking blind?** Start with the [free observation](independent-check.md#order). Defer the rest of this guide, project background and craft questions until that observation is returned.
 
-Read this introduction, your entries and the assigned sections. Use **Always** for the relevant work and only the rows that apply. Recover missing or truncated text before relying on it. Flag unresolved gaps and continue unaffected work. If working alone, own the [workflow](../WORKFLOW.md).
+Read your entry and the sections it names for this task, not everything. The knowledge serves the game: use what fits, leave what does not, and trust your judgment as a specialist. Working alone, take one role after another and follow the [workflow](../WORKFLOW.md).
 
-Use [only assigned findings](../QUEUE.md#before-choosing-work) and the related constraints. On takeover or resume compare the assigned revisions, open findings and decisions with current inputs. Flag affected approvals to the owner before relying on them.
+- **Before you start,** look at the current game and the sources of your assignment. What must stay true? What would a player notice if you got it wrong? [Check subject facts](documentation.md#check-specialist-knowledge) that matter. [Look for blind spots](design-checks.md#look-for-blind-spots) in a new core interaction.
+- **Before a costly production run** or when someone else will make it, [describe the piece](descriptions.md).
+- **While you work,** try it in the running game early and often, [as a player would](testing.md#verify-an-action). A command that succeeds can still show a broken result.
+- **Deeper knowledge** for your topic may exist as an [outside guide](tools.md#outside-guides). Fetch it when the task needs it.
+- **When you return,** say what is different for the player, what you decided, what you tested, what is open and what you missed in your assignment. Follow the [rules for everyone](team.md#rules-for-everyone).
 
-Use the configured storage for [temporary files](documentation.md#manage-temporary-files). Clean up your own work after its last use and hand off anything still needed.
-
-**Before planning or making a change**, match the decision to the roles below, even if the package is missing a role. For mixed or uncertain work identify the controlling input, what must stay true and how to test it. Verify the named sources against the current game. If something material is missing or conflicts, check the project index or the actual consumer. [Verify subject facts](documentation.md#check-specialist-knowledge) within scope. Take unresolved decisions to the owner with a proposal. Continue independent work. Do not silently change a decision or expand write access.
-
-For a first core interaction or uncertain convention [challenge what the tests miss](design-checks.md#look-for-blind-spots). Use genre evidence when the standard is unclear. Return the player need, a possible blind spot, the reason to preserve or revise our approach and a test. [Distinguish activation, outcome and perception](testing.md#verify-an-action) even if automated checks pass.
-
-For new content read the relevant entries in the game's [quality page](quality-page.md), including shared constraints. Before writing a production brief use [Describe a piece](descriptions.md). Wait for its [independent check](independent-check.md) before producing. Use [tests](testing.md) suited to the claim. Install nothing without consent.
-
-For a runnable fix or proposal, test the exact returned change within permissions. Compare the actual player outcome with the goal and a protected case. For implemented logic fixes include [regression evidence](acceptance.md#close-a-package). A successful command can still show a broken result. Recheck edits or mark the test open.
-
-Before handover check the final work against each applicable section. Cite each section with the check or change it informed. Group shared evidence. Preserve exceptions. Report your decisions, revision, gaps, missing or unnecessary inputs and proposed interface or documentation changes. Report all issues to the owner, including minor findings and residuals. Flag [problems caused by Gamefactory](documentation.md#skill-feedback). Leave the owner's record to the owner.
+Put [temporary files](documentation.md#manage-temporary-files) in the configured place and remove your own. On takeover read the [open work](../QUEUE.md#before-choosing-work) for your part.
 
 ### Role boundaries
 

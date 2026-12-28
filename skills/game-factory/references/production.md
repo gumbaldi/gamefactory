@@ -2,27 +2,30 @@
 
 ## Plan the game in play order
 
-For a game, campaign or substantial rework, start with the [vision](concept.md#vision). Describe what players do, what draws them onward and what they are working toward. Sketch the whole journey in a few lines in the existing plan. For each major turn, name what changes in the player's goals, knowledge, abilities or relationships and why the next action follows. For an open game, use dependencies and possible orders. A repeatable game can progress through mastery or changing choices without a plot.
+Start from the [vision](concept.md#vision): what players do, what draws them on, what changes. Then build in the order that answers the biggest open question of this game first.
 
-Work backward from important outcomes. Where must players first encounter a rule, person, object or question for the later moment to work? Put the setup in the earlier section and link its consequence. Check what players can infer there and what should only make sense later. Essential information must survive skipping optional material. If a later decision changes the premise, revisit just the affected earlier moments.
+| Kind of game | Build first | Then |
+|---|---|---|
+| Lives from repeating: puzzle, racing, sport, card, arcade, roguelike, builder, strategy | one round, track or match in simple form, until the user wants to play it again | variety, growth, then content and look |
+| Lives from a journey: campaign, adventure, story, role play | the core action in one place, briefly. Then the whole way from start to end, simple but connected | story beats and events, then final places and assets |
+| Lives from people: co-op, versus, online | two real players in one simple round over a real connection | rules, maps, then comfort and server care |
+| Lives from words or choices | one chapter with real choices as plain text | the other branches, then pictures and sound |
 
-For a new game or substantial rebuild, use this order within the agreed scope. Preserve explicit project priorities and approvals. A focused repair stays local.
+Mixed games start with the part that is new or uncertain. A rebuild whose core already works goes straight to the connected way.
 
-1. **Connect the whole game.** Keep one shared development build with a repeatable start. Connect it to the [voice and pointing recorder](player-feedback.md#choose-how-to-connect-the-game) as soon as it can be played, so every session with the user counts. Preserve the working baseline and protect existing saves. Reuse existing assets and systems. Build all planned layouts in simple geometry with real controls, encounters, essential cues and consequences. Exercise saving, multiplayer and accessibility early where they shape the design. Extend the path in play order through every required route. An inherited route can bridge a gap while its replacement stays due.
-2. **Prove continuity.** Play from the normal start to the intended ending in that build. Check branches, failure, retry and state across transitions. For an open or repeatable game, demonstrate the full progression loop and its alternatives. Resolve risks early with the smallest useful test. Bring its result back into the build. Keep disconnected work out of [progress totals](../WORKFLOW.md#progress-and-cost).
-3. **Produce final assets.** Once all planned layouts and connections work, including required replacements, get approval for a [representative sample](concept.md#one-part-in-final-quality) before series production. Reuse matching approvals. Work through the [inventory](acceptance.md#plan-the-coverage) by asset family, including models, textures, animation and audio. Verify each affected use in play.
-4. **Tune the complete game.** Do final balance and cosmetic polish against the integrated game, then run release checks. Fix broken progression, unreadable threats and other current blockers as soon as they appear.
+For every kind:
+
+- **One shared development build** that always starts. Reuse existing assets and systems. Connect the [voice and pointing recorder](player-feedback.md#choose-how-to-connect-the-game) as soon as it can be played.
+- **Try saves, network, input and the target device early** where the design depends on them.
+- **Plan backwards from the great moments.** What must players have met or learned before, so that they work? It must also hold for those who skip optional parts.
+- **Final assets come after the rough version has been played.** Get one [sample](concept.md#one-part-in-final-quality) approved before a series, then work through the [inventory](acceptance.md#plan-the-coverage). If the user cannot play for a while, ask early whether you may go on without it.
+- **Balance and polish** come last on the complete game, followed by the release checks.
 
 ## Build one section
 
-Before committing to layout or final assets, settle the first three decisions together in the current brief. A few sentences can cover them. Get [independent clearance](independent-check.md#who-and-when) before producing final content. A [rough layout](player-feedback.md#rough-or-final) can be built and played first.
+Before building, answer in a few sentences: What do players want here, what do they do, what resists, what is different at the end? For a story who wants what, and what is revealed? Derive the space and timing from that, not the other way round.
 
-1. **Entry and exit.** What just happened? What does the player want now? What do they actually do, what resists them, and what changes by the end? Give them a reason to continue.
-2. **Life and events.** For a story-led section, work out motives, reveals, required setups and local activity now. A side character can have a small problem, two lines and a reaction. Let some details exist just for humor or atmosphere. [Check the story](story-check.md) in play order before production. For other games specify the decisions, pressure and feedback that carry this part.
-3. **Space and timing.** Derive places, sightlines, paths, encounters and quiet moments from those actions. For play without a map derive the order of options and feedback. If existing geometry gets in the way, compare moving the event with reshaping the space. Surface scope conflicts before forcing a scene to fit.
-4. **Connect and play.** Use real controls and temporary cues in the [shared development build](#plan-the-game-in-play-order). Revise action, staging and layout together. [Judge the section](acceptance.md#judge-the-scene) through the first decision in the next section or its ending. Keep required independent checks and [acceptance](acceptance.md#close-a-package) before dependent work. Once the rough route passes, extend it. Keep final art, sound and performance requirements linked to their later checks. Leave cosmetic polish for the [final pass on the whole game](../WORKFLOW.md#production-priorities).
-
-Use the existing milestone and handoff. Reuse sound decisions for a focused change. Keep future payoffs due at integration. Do not start a parallel checklist or require a whole campaign rewrite for a local repair.
+Build it rough with real controls and cues, play it into the next section, and change action, space and timing together. [Judge it](acceptance.md#judge-the-scene) and give it to the user. Keep what later scenes need from it on the list. A local repair needs none of this.
 
 ## Producer and project management
 

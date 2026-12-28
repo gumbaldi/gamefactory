@@ -21,7 +21,7 @@ The player's confirmed points outrank findings by checkers on taste, pace and di
 
 Every new section starts **rough**: simple layout, existing or provisional assets, meant to be played and changed. Mark it as rough in the existing plan. It needs the checks in step 2 of the loop and no others.
 
-It becomes **final work** when the user has played it and accepts its route, or tells you to go on without playing. Note who decided and when. From then on both [independent checks](independent-check.md#who-and-when) apply to its content. Before that, make no final assets or series for it. The Director cannot promote a section alone.
+It becomes **final work** when the user has played it and accepts its route, or tells you to go on without playing. Note who decided and when. Final assets and [one independent look](independent-check.md#who-and-when) follow. If the user cannot play for a while, ask early whether you may go on without it, so nothing waits needlessly.
 
 ## Choose how to connect the game
 

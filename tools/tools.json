@@ -7,6 +7,7 @@
   },
   "tools": {
     "humanizer": {
+      "small": true,
       "purpose": "edit pass for English player-facing text against signs of AI writing",
       "also": "nothing",
       "skill": ".",
@@ -22,6 +23,7 @@
       }
     },
     "awesome-gamedev-agent-skills": {
+      "small": true,
       "purpose": "17 outside guides that go deeper than our pages: sound, hit feedback, level design, performance, physics, character AI, generated maps and genres",
       "also": "the rest of the project, 83 skills in all (82 and a router), which are not checked",
       "skill": "skills",

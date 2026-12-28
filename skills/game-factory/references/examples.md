@@ -2,7 +2,7 @@
 
 ## A short sorting game
 
-The last free slot should force a choice. An independent brief checker describes the proposed rule freely, [plays a paper round](concept.md#attack-the-rules) and checks the brief against the intent and agreed quality. After clearance the Game Director builds the prototype alone and tests whether saving that slot is worthwhile. A fresh UI/UX checker [checks the result](independent-check.md). If the first misplaced item remains puzzling, correct and retest it. Unaided play with people remains a separate check.
+The last free slot should force a choice. The Game Director [plays a paper round](concept.md#attack-the-rules), builds one simple round alone and tests whether saving that slot is worthwhile. Then the user [plays, talks and points](player-feedback.md). If the first misplaced item puzzles them, change that and let them play again. Content and look come once they ask for another round.
 
 ## Several agents in the same Art role
 
@@ -20,7 +20,7 @@ The three modelers work independently using the same role guide and placeholder 
 
 ## A walk through town with a phone call
 
-The scene plan, including the route and call, has independent clearance. The package says: a phone rings at the door, a brother explains the bet while the player walks to the pier, a guard waves them in, and all of it survives saving. It is written in a data file and two scripts, so it looks like programming.
+The user has accepted the rough version of this scene. The package says: a phone rings at the door, a brother explains the bet while the player walks to the pier, a guard waves them in, and all of it survives saving. It is written in a data file and two scripts, so it looks like programming.
 
 | Agent | Roles | Owned area | Acceptance criteria |
 |---|---|---|---|

@@ -1,16 +1,14 @@
-# Studio assignments
+# Studio
+
+How the Director gets the right people for a job. Alone, use the same roles one after another.
 
 ## 1. Identify the playable moment
 
-A new project, a large rework or a large addition starts with [From vision to roadmap](concept.md): tell the situation apart, then agree on vision, checked concept and roadmap. A small task does not. At each milestone and before expensive series production, let the user try the game in a short [course check](concept.md#course-check-with-the-user).
-
-Use the game's [current sources and settings](documentation.md#use-one-set-of-facts) and normal project process. Verify branch, runtime, mode and tests against the intended game. Clarify ambiguous targets. Keep durable references usable from a fresh clone. Missing profiles need not block work.
-
-Name the player, intended experience, action and scene. Set scope, quality to preserve, device, budget and an observable success criterion. Set [performance budgets](budgets.md) before committing to a style. Test the riskiest design assumption with the cheapest playable experiment that can resolve it.
+Name who plays, what they do there and what should be different afterwards. For a new game start with the [vision](concept.md). Check branch, build and mode against the intended game. Test the riskiest assumption first with the cheapest thing that can be played. Set a [performance budget](budgets.md) before settling on a style.
 
 ## 2. Choose the team
 
-As Game Director, own priorities and integration. [Choose a team](#coordinate) before assigning work. Use [production and testing](production.md) for milestones and releases. Choose disciplines by player impact. Consult relevant [role entries](roles.md) and leave detailed craft reading to the worker unless a decision depends on it.
+Pick the few disciplines that decide this result. One person can cover several. Start someone separately when the knowledge or the amount of work is worth a fresh context.
 
 | Specialist role | When does a separate agent help? |
 |---|---|
@@ -24,20 +22,11 @@ As Game Director, own priorities and integration. [Choose a team](#coordinate) b
 | [IT operations](roles.md#it-operations) | The game offers something over a network: at the concept and before each release. A small project does it as a step, not as an extra agent. |
 | [Testing and Analysis](roles.md#testing-and-analysis) | An independent check, measurement or player study could change the acceptance decision. |
 
-For a unit of play include Level Design for placement, pacing and triggers even in scripts. Programming owns implementation, interfaces and saves. Use [role boundaries](roles.md#role-boundaries) for mixed work. Give each decision one owner. A fixed input needs a reference and check, not another worker.
-
-[Bundle related edits and tests](../WORKFLOW.md#work-in-packages) with one owner. Split only for independently verifiable work or a needed second opinion. A worker can cover several roles. Several workers can cover one role with separate outputs. Skip delegation for minor corrections and role lists. Justify costly duplication. See [staffing examples](examples.md).
-
-## 3. Prepare the specialists and their collaboration
-
-- Before the first launch use [team guidance](team.md) to check capabilities, budget and communication. For each assignment choose [model and effort](team.md#choose-model-and-effort) by decision complexity. Observe slot limits. Give interdependent workers the shared interface, contacts and [communication rules](team.md#rules-for-everyone).
-- Plan separate brief and result checkers for new content. Flag untested capabilities and outstanding human tests or approvals.
-- Use project methods first. Select [tools by role](tools.md) only as needed. For 3D work choose the [reference path](reference-art.md#choose-the-path) and use the [Blender workshop](blender.md) where applicable. Supply the [chosen storage location](documentation.md#manage-temporary-files) for all temporary files and [measure one sample](production.md#long-computations) before slow series work.
-- Point visual specialists to [visual design](visual.md) and targeted fixes to [improvement](improve.md). For independent criticism use game-critic. Resolve paths from available installations or adjacent skills. If optional help is missing, use the relevant role guidance and name the gap. A skill grants no extra permissions.
+Fixed inputs need no specialist. Give each decision one owner. [Staffing examples](examples.md).
 
 ### Select a technical guide by risk
 
-Use the relevant row when the [role guide](roles.md) needs a more specific method. Outside guides are optional. Check [availability and consent](tools.md#outside-guides) before offering or installing one.
+Use the relevant row when the [role guide](roles.md) needs a more specific method. [Fetch the outside guide](tools.md#outside-guides) named there when the task goes beyond our section.
 
 | Need | Read |
 |---|---|
@@ -60,50 +49,29 @@ Use the relevant row when the [role guide](roles.md) needs a more specific metho
 | Voice performance, Qwen3-TTS, adaptive music, spatial mixing, effects and Web Audio | [Audio production](audio-production.md). For casting and reusable voice profiles, have Audio use game-voice-production when available. |
 | Godot, Node and browser tests, evidence of proficiency | [Testing and acceptance](testing.md), [Examine a running game](analysis.md) |
 
+## 3. Prepare the specialists and their collaboration
+
+- Choose [model and effort](team.md#choose-model-and-effort) by the hardest decision in the task and set both explicitly at launch.
+- Agree on names, units, formats and one small sample before people build on each other's work.
+- Separate their areas: each file, scene or shared setting has one writer.
+- Use tools that work here. For 3D objects see the [reference path](reference-art.md#choose-the-path) and [Blender](blender.md), for pictures [visual design](visual.md), for everything else [tools by role](tools.md).
+- Give everyone the place for [temporary files](documentation.md#manage-temporary-files).
+
 ## 4. Assign specialists
 
-Before a batch and on takeover or resume, check inherited roles, settings and evidence against the game. Ensure each package names its [roles](roles.md) in the current plan before launch. Fill only gaps within permission. Keep private settings and temporary addresses out of the plan. Use project-relative paths. Only supply an absolute path after verifying it in the worker's environment.
+A good assignment fits in a short message. Say what the player should experience, leave the way to the specialist, and name only what they cannot know.
 
-### Prepare the work package
+> You own [result for the player]. Read your role [entry] and [sections]. Facts and decisions that bind you: [few lines with sources]. Keep working: [neighbor that must not break]. Your area: [files]. Decide details yourself. Ask me if a decision changes the game beyond this. Try it in the running game before you return. Return what you made, where it is, what you decided, what you tested and what is still open, in under 200 words.
 
-The Director [selects the inputs](documentation.md#hand-knowledge-to-a-specialist). Trace the change through the player action to the later consequence. What could break even if the local test passes? Check that source. Give the worker its location and revision, the decisive fact and any exception. Identify writable inputs separately from consumers to verify.
+Include [Level Design](roles.md#level-design) when places, triggers or pacing change, also in scripts and data. For someone who should judge without knowing the plan use the [messages for a checker](independent-check.md#assignment-for-the-checker) instead.
 
-Use the existing task. Supply only what a fresh worker lacks. For each risk name the required project and craft sections by path and heading, including for informed reviewers. Keep dependencies, interfaces, protected behavior, limits and a discriminating case. A small task can fit in a sentence and a test.
-
-Before dividing design work, [challenge the intended effect](design-checks.md#look-for-blind-spots). Give affected makers the same decision and the reason it matters. For a [playable section](production.md#build-one-section), give Level Design the actions and story beats to stage. Give final art the tested layout and timing to preserve. Keep findings and references out of a blind first impression.
-
-For a plan that will drive production, the [brief checker](independent-check.md#check-a-description-before-it-is-produced) also challenges missing roles, inputs and downstream effects. Use that review for the whole plan. Avoid a separate reviewer for routine assignments.
-
-### Launch
-
-For a blind check use the [staged messages](independent-check.md#assignment-for-the-checker) alone. Check [context inheritance](independent-check.md#order) first. Hold the background and craft questions for the second message.
-
-For makers and planners adapt the package into a direct message. Omit supplied details.
-
-> You own [decision]. Use [role introduction, relevant sections and current sources]. Follow [permissions, limits, dependencies]. Check [failure and protected case] through [consumer]. Return [result, revision, own decisions, evidence by source, gaps, unnecessary inputs and documentation changes] to [owner]. Wait for independent brief clearance before production. Do not recruit.
-
-For runnable corrections include the [exact-change test](../SKILL.md#before-handover) in the message itself. For implemented logic fixes request the [regression test and both outcomes](acceptance.md#close-a-package). A later owner check does not replace them.
-
-Before launch, check [subscription limits](../WORKFLOW.md#subscription-limits) and [track the expected return](../QUEUE.md#when-attention-shifts) on the existing work item. Match each consequential decision to its source, exception and observed result. Inspect the actual sources and consumers, including the required production method. For a gap, reopen only the affected check and its dependents. Where trusted tool output is available, [check section delivery](../RECORDS.md#section-delivery) for disputed or repeatedly missed inputs.
-
-Before **every launch**, including a replacement, compare the actual message with the package for its phase. Can a fresh worker locate the inputs and know which decisions it owns? Check the pending [model and effort](team.md#choose-model-and-effort) separately. After launch compare any reported settings with the request and resolve mismatches before relying on the result. Keep this check in the assignment itself unless a [separate record](../RECORDS.md) helps.
-
-Delegate selected independent tasks when permitted and available. Planning-only assignments are read-only. When working solo, perform the roles sequentially and disclose the limits. Without another checker report “not checked by anyone else” and leave new content unfinished.
+Check [subscription limits](../WORKFLOW.md#subscription-limits) before a launch. On return look at the result in the game, not only at the report. Then [integrate it](acceptance.md#integrate-and-report) and start the next [package](../WORKFLOW.md#work-in-packages).
 
 ### Coordinate
 
-Choose the smallest team that can advance the [current priority](../QUEUE.md#priority-in-play) within permission and budget. Count delegated work too. Keep required independent checkers separate from production in every mode.
+The Director starts fresh specialists, answers their questions, integrates and ends them after their package. A correction to the same package goes back to the same person. Put no layer of leads in between unless several large areas exceed what one Director can oversee.
 
-- **Solo.** The Director performs the production roles.
-- **Studio (default).** The Director starts fresh specialists for separable results, usually two or three at a time. Verify each return in context, end that worker and [start the next package](../WORKFLOW.md#keep-working). [Scale](#scale-the-team) with the kind of work.
-- **Large Studio.** One lead and a [standing team](#standing-teams) of the size explicitly approved for this project. Reuse the appointed roles. Prefer Studio when the [budget is tight](team.md#can-this-project-fit-the-budget). A mode grants no permission to recruit.
-
-In all modes follow these rules. Put no layer of leads between Director and specialists unless several large areas exceed what one Director can oversee.
-
-- Give each worker a separate scratch directory. Require cleanup on return or failure. Take ownership of retained handoffs and abandoned attempts, then verify cleanup after the last consumer finishes.
-- Agree on units, axes, filenames, events, ownership, and a small sample handoff before parallel production. Follow stricter project rules for branches, separate checkouts, ports, assets, and approvals. Work sequentially when adequate isolation is unavailable. Preserve others' work.
-- Give each shared file, scene, export, registry or protocol one writer. Test a handoff before dependent work. Reassess [cost and role](team.md#choose-model-and-effort) when duties change. Schedule [shared test slots](../RECORDS.md#shared-test-slots) separately from staff. If an input changes, notify consumers, pause affected work and repeat dependent checks.
-- Verify tools, permissions, versions, and the import path before use. Tools in the role guides are options. Prefer working project workflows. If a capability is missing, deliver a verifiable intermediate result and name the gap. Never invent renders, recordings, or tests. For a new visual direction, evaluate one sample in context and follow project approval rules before producing a series.
+Each specialist works in an own folder or working copy. Preserve other people's work. Test a handoff before others build on it. If returns pile up, integrate first and start nothing new.
 
 ### Scale the team
 
@@ -128,15 +96,4 @@ For a wide series:
 
 ### Standing teams
 
-The lead owns priorities, shared changes, decisions across assignments, integration, acceptance and version control. Preserve user approvals. An optional observer can flag gaps and advise the lead in the existing channel. Keep that role read-only and out of dispatch. Anyone exposed to the brief is ineligible for a blind reading.
-
-For a campaign, give each worker the entry point and revision of the [shared development build](production.md#plan-the-game-in-play-order). Assign a connected stretch of play with its incoming and outgoing state. Workers can test in isolation. Return changes and build inputs that reproduce the result without private copies. Verify the joins before extending the route.
-
-**Keep the roles, renew the context.** A standing worker is a fixed responsibility, not one endless conversation. A session that lives through many packages pays for its whole history again with every step. Start each package in a fresh context with the assignment and the linked project facts. Continue an existing context only for a correction to the same package. If the tool cannot renew a worker without the user, do it together with the Director after the next [session with the player](player-feedback.md#the-loop).
-
-Apply the current active worker limit within the approved roster. If no limit is set, [scale by the kind of work](#scale-the-team). Check [fixed session settings and task requirements](team.md#choose-model-and-effort) before assigning work. Reassign only active workers to packages that serve the [next production outcome](../WORKFLOW.md#production-priorities) or another explicit goal. On a reduction, collect outgoing work and release resources safely. Keep reserves idle across restarts until eligible again.
-
-1. Assign an outcome such as restoring a route from entry through the first decision after loading. Within the approved area one worker traces the cause, compares options, implements [compatible fixes together](../WORKFLOW.md#work-in-packages), adds regressions and [retests](testing.md#build-a-reproducible-case) the failures, interactions and protected neighbors. Use [one return](team.md#rules-for-everyone) with evidence per ID.
-2. On each return or blocker, match it to the task. Keep unverified results pending with the lead and preserve the original inputs and evidence. **Immediately assign the next eligible independent package** to the available worker in a fresh context, even before a long integration. Check permissions, budget, dependencies, suitability and write conflicts first. Keep blocked work owned. Never build on an unchecked return. If nothing qualifies, leave the worker available until a dependency, decision or new finding changes that.
-3. While waiting for a slot, prepare independent checks within the assignment. Hand the slot directly to the next eligible owner. Let the lead [verify the integrated result](acceptance.md#integrate-and-report) and handle conflicts. If the lead falls behind, prioritize clearing pending results over starting more work.
-4. On takeover, use [active task queries](../QUEUE.md#before-choosing-work), outstanding messages and [slot status](../RECORDS.md#shared-test-slots) to reconstruct assignments. Match each ID to the live owner, tested inputs, partial work, pending return and next permitted action. Reconcile conflicting claims with the lead before restarting affected work. Follow [recovery](../WORKFLOW.md#handoff-and-recovery) for holds and changed inputs.
+If the user has set up long-running workers, treat them as fixed responsibilities, not endless conversations. A session that lives through many packages pays for its whole history again with every step. Start each package in a fresh context. The Director keeps integration, shared files and version control. [Shared test slots](../RECORDS.md#shared-test-slots) help when a test machine is scarce.

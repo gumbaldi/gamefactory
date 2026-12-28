@@ -26,7 +26,7 @@ Take the look from the [style guide](style-guide.md) and the level from the [qua
 - **Correct by replacing.** Delete the old wording. Never leave it next to the new one.
 - **Series:** write one shared part and a short difference for each piece.
 
-Then someone else [checks the description](independent-check.md#check-a-description-before-it-is-produced). Produce after that. To let another agent or program make a picture, see [Get the pictures](reference-art.md#get-the-pictures).
+Read it once as a stranger: what would come out of this text? Before costly production or a long series [someone else checks it](independent-check.md#check-a-description-before-it-is-produced). To let another agent or program make a picture, see [Get the pictures](reference-art.md#get-the-pictures).
 
 ## Add for its kind
 

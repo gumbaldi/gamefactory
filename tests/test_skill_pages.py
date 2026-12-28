@@ -33,36 +33,31 @@ class SkillPageTests(unittest.TestCase):
             with self.subTest(page=page):
                 self.assertIn(SKILL / "WORKFLOW.md", {path for _, _, path, _ in local_links(page)})
 
-    def test_playable_handoffs_and_complete_reviews_reach_coverage(self):
-        acceptance = SKILL / "references/acceptance.md"
-        for name in ("SKILL", "WORKFLOW", "references/improve", "references/concept",
-                     "references/independent-check", "references/roles"):
-            page = SKILL / (name + ".md")
-            with self.subTest(page=name):
-                links = {(path, anchor) for _, _, path, anchor in local_links(page)}
-                self.assertIn((acceptance, "verify-playable-coverage"), links)
-                if name in ("SKILL", "WORKFLOW", "references/independent-check"):
-                    self.assertIn((acceptance, "plan-the-coverage"), links)
-        for name in ("visual-review", "audio-production", "independent-check"):
-            page = SKILL / "references" / (name + ".md")
-            with self.subTest(page=name):
-                self.assertIn((acceptance, "inspect-each-use"),
-                              {(path, anchor) for _, _, path, anchor in local_links(page)})
+    def test_the_directors_rules_stay_short(self):
+        """Every rule costs attention in every game. For a new one, shorten or drop an old one."""
+        pages = ["SKILL", "WORKFLOW", "QUEUE", "references/studio", "references/team", "references/production",
+                 "references/acceptance", "references/independent-check"]
+        words = {name: len((SKILL / (name + ".md")).read_text(encoding="utf-8").split()) for name in pages}
+        self.assertLess(words["SKILL"], 1100, words)
+        self.assertLess(sum(words.values()), 9600, words)
 
-    def test_recovery_and_craft_checks_are_reachable(self):
-        for name in ("SKILL", "WORKFLOW", "references/roles"):
-            page = SKILL / (name + ".md")
-            with self.subTest(page=name):
-                links = {(path.name, anchor) for _, _, path, anchor in local_links(page) if path}
-                self.assertIn(("QUEUE.md", "before-choosing-work"), links)
-                self.assertIn(("design-checks.md", "look-for-blind-spots"), links)
-                if name == "SKILL":
-                    self.assertIn(("roles.md", "roles-and-their-pages"), links)
-                    self.assertIn(("roles.md", "role-boundaries"), links)
-                if name != "WORKFLOW":
-                    self.assertIn(("testing.md", "verify-an-action"), links)
-                else:
-                    self.assertIn(("documentation.md", "verify-a-shared-handoff"), links)
+    def test_the_director_finds_every_discipline_from_the_entry_page(self):
+        roles = SKILL / "references/roles.md"
+        linked = {anchor for _, _, path, anchor in local_links(SKILL / "SKILL.md") if path == roles}
+        for role in ("game-design", "level-design", "story", "art", "uiux", "audio", "programming",
+                     "testing-and-analysis"):
+            self.assertIn(role, linked)
+
+    def test_fixed_limits_are_on_the_entry_page(self):
+        limits = (SKILL / "SKILL.md").read_text(encoding="utf-8").split("## Fixed limits")[1]
+        for rule in ("80% used in 5 hours", "97% used in 7 days", "only with consent", "only with permission",
+                     "Never commit secrets", "Never claim a test"):
+            self.assertIn(rule, limits)
+
+    def test_the_building_order_depends_on_the_game(self):
+        text = (SKILL / "references/production.md").read_text(encoding="utf-8")
+        for kind in ("puzzle", "racing", "strategy", "campaign", "online", "words or choices"):
+            self.assertIn(kind, text)
 
     def test_subscription_pause_is_reachable_before_work_and_delegation(self):
         for name in ("SKILL", "references/team", "references/studio"):
@@ -70,69 +65,15 @@ class SkillPageTests(unittest.TestCase):
                 links = {(path, anchor) for _, _, path, anchor in local_links(SKILL / (name + ".md"))}
                 self.assertIn((SKILL / "WORKFLOW.md", "subscription-limits"), links)
 
-    def test_priority_and_cost_checks_are_reachable_at_decision_points(self):
-        routes = {
-            ("references/studio.md", "coordinate"): ("SKILL",),
-            ("references/studio.md", "standing-teams"): (
-                "QUEUE", "WORKFLOW", "references/studio", "references/team"),
-            ("RECORDS.md", "shared-test-slots"): ("references/studio", "references/team"),
-            ("references/testing.md", "build-a-reproducible-case"): (
-                "references/studio", "references/testing", "references/playtesting"),
-            ("references/acceptance.md", "integrate-and-report"): ("references/studio",),
-            ("references/documentation.md", "manage-temporary-files"): (
-                "SKILL", "WORKFLOW", "references/roles", "references/studio",
-                "../game-critic/SKILL", "../game-voice-production/SKILL"),
-            ("references/production.md", "plan-the-game-in-play-order"): (
-                "SKILL", "references/concept", "references/improve", "references/roles"),
-            ("references/production.md", "build-one-section"): (
-                "SKILL", "WORKFLOW", "references/studio", "references/roles", "references/design"),
-            ("references/design-checks.md", "look-for-blind-spots"): (
-                "SKILL", "references/studio", "references/descriptions", "references/acceptance"),
-            ("references/acceptance.md", "judge-the-scene"): (
-                "SKILL", "WORKFLOW", "references/independent-check"),
-            ("references/testing.md", "verify-an-action"): ("references/acceptance",),
-            ("references/audio-production.md", "music-and-effects"): (
-                "references/roles", "references/studio", "references/free-tools",
-                "references/tools", "references/descriptions"),
-            ("references/free-tools.md", "music-and-sound"): ("references/audio-production",),
-            ("references/tools.md", "installed-outside-tools"): ("references/audio-production",),
-            ("references/team.md", "choose-model-and-effort"): ("SKILL", "WORKFLOW", "references/studio"),
-            ("QUEUE.md", "priority-in-play"): ("SKILL", "references/improve", "references/studio"),
-            ("WORKFLOW.md", "progress-and-cost"): ("SKILL", "QUEUE", "references/team"),
-            ("WORKFLOW.md", "production-priorities"): (
-                "SKILL", "QUEUE", "WORKFLOW", "references/team", "references/studio"),
-            ("WORKFLOW.md", "work-in-packages"): ("QUEUE", "references/acceptance"),
-        }
-        for (page, section), callers in routes.items():
-            for name in callers:
-                with self.subTest(caller=name, section=section):
-                    links = {(path, anchor) for _, _, path, anchor in local_links(SKILL / (name + ".md"))}
-                    self.assertIn((SKILL / page, section), links)
-
     def test_project_budget_and_exploration_have_direct_routes(self):
         budget = (SKILL / "references/team.md", "project-budget")
         explore = (SKILL / "references/design.md", "explore-player-actions")
-        for name, targets in (("SKILL", {budget, explore}), ("WORKFLOW", {budget}),
+        for name, targets in (("SKILL", {budget, explore}),
                               ("references/concept", {budget, explore}),
                               ("references/roles", {explore}), ("references/design", {budget})):
             with self.subTest(page=name):
                 links = {(path, anchor) for _, _, path, anchor in local_links(SKILL / (name + ".md"))}
                 self.assertFalse(targets - links, targets - links)
-
-    def test_package_checks_are_reachable_at_assignment_and_acceptance(self):
-        for name in ("SKILL", "WORKFLOW", "QUEUE", "references/improve", "references/roles", "references/studio"):
-            with self.subTest(page=name):
-                page = SKILL / (name + ".md")
-                links = {(path.name, anchor) for _, _, path, anchor in local_links(page) if path}
-                if name != "QUEUE":
-                    self.assertIn(("acceptance.md", "close-a-package"), links)
-                if name in ("SKILL", "QUEUE", "references/studio"):
-                    self.assertIn(("WORKFLOW.md", "work-in-packages"), links)
-        for name in ("SKILL", "references/acceptance"):
-            with self.subTest(page=name):
-                links = {(path.name, anchor) for _, _, path, anchor in local_links(SKILL / (name + ".md")) if path}
-                self.assertIn(("documentation.md", "save-a-recovery-point"), links)
-                self.assertIn(("QUEUE.md", "when-attention-shifts"), links)
 
     def test_key_pages_are_within_two_links(self):
         near, queue = set(), [SKILL / "SKILL.md"]
