@@ -12,14 +12,15 @@ When the method is open, build simple shapes directly in code when a few measure
 |---|---|
 | Change to an existing model, such as "make this crate 10 cm taller" | No artist, no new sheet, no team. If a fact sheet or job file exists, change the value there first. Edit the model's source or build script, [check the parts and size](blender.md#check-that-all-parts-hold-together), then check the look and collision in the game. |
 | Small props that repeat, such as crates and bottles | One shared picture sheet and one shared fact sheet for the group. No separate artist. |
-| New important single object: hero prop, vehicle, weapon, landmark, character | All steps below. |
+| New object that carries the game and is seen close up again and again: main character, main vehicle or weapon | All steps below. |
+| Any other single object | One design, blockout, details, export check. Leave out alternatives, sheets and rounds the object does not need. |
 
 ## Steps for an important object
 
 Reuse approved inputs. Start at the first missing step and verify that the sheets and brief are current and cleared before modeling.
 
 1. **Designs.** Make two or three different designs, each as a three-quarter view (front and one side visible).
-2. **Choice.** The user chooses one. If the user told you to decide alone, choose, give the reason and record it.
+2. **Choice.** Choose the one that best fits the agreed direction and note the reason in a line. The user chooses only what they [wanted to decide personally](player-feedback.md#what-reaches-the-user).
 3. **More views.** Check side, front, back and any needed top view. Derive only missing views from the chosen picture.
 4. **Fact sheet.** Fill in the [template](#fact-sheet-template) and the job file.
 5. **Blockout.** Model the main shapes only. Forms that flow into each other in the picture, such as a fender and its headlight brow, belong to one continuous surface. Do not place them against each other as separate pieces.
@@ -29,7 +30,7 @@ Reuse approved inputs. Start at the first missing step and verify that the sheet
 9. **Check the export.** Check the file with [check_budget.py](../scripts/check_budget.py). For a standalone preview inspect renders at target scale and leave game placement and runtime checks open. For integration take pictures from the player's camera at the closest and usual viewing distances and check [the heaviest scene and first appearance](budgets.md#carry-the-budget-into-the-work).
 10. **Review**, as described under [Handover](#handover).
 
-**Stop rule.** A round is one correction of the detailed model followed by new pictures and numbers. Blockout tries do not count; repairs for a failed check or a fault seen in the game do. After five rounds, or when a round brings no visible gain, go back to the blockout or ask the user. The overlap number judges proportions in the blockout. Later it hardly moves, even when the model gets clearly better or worse, so the pictures decide. A severe fault or a finding [below the level](independent-check.md#below-the-level) that survives [two corrections](independent-check.md#two-failed-corrections) goes to the user before that.
+**Stop rule.** A round is one correction of the detailed model followed by new pictures and numbers. Blockout tries do not count; repairs for a failed check or a fault seen in the game do. After five rounds, or when a round brings no visible gain, go back to the blockout, simplify the design or keep the better version and move on. The overlap number judges proportions in the blockout. Later it hardly moves, even when the model gets clearly better or worse, so the pictures decide. A severe fault or a finding [below the level](independent-check.md#below-the-level) that survives [two corrections](independent-check.md#two-failed-corrections) gets a simpler replacement that works, noted as open.
 
 ## Get the pictures
 
@@ -80,7 +81,7 @@ Separate design from modeling. Reuse an approved design without a new art assign
 
 - **The modeler receives** the chosen three-quarter view, the model sheet, the fact sheet, the job file, the export target and the paths to write. The modeler must look at the pictures, not only read the text.
 - **The modeler returns, each round,** comparison pictures, the numbers from both scripts and the open conflicts.
-- **The reviewer** did not build the model. This look is required for every new object players see, and matters most for an important one: a model can pass every script and still show holes, ragged seams and loose-looking parts. The reviewer first looks only at the in-game pictures or standalone export views and says what they see, then at the chosen view, the sheet and the fact sheet, last at the quality page, and names each deviation by its visible place, such as "rear wheel arch, left side: flat instead of round". When a build fails, write these places and the construction method to use into the next assignment before you choose a stronger model.
+- **The reviewer** did not build the model. Use one for hero objects and for the first piece of a series. Everything else is looked at together [in the walk through the stretch](player-feedback.md#test-and-improve-per-stretch). A model can pass every script and still show holes, ragged seams and loose-looking parts. The reviewer first looks only at the in-game pictures or standalone export views and says what they see, then at the chosen view, the sheet and the fact sheet, last at the quality page, and names each deviation by its visible place, such as "rear wheel arch, left side: flat instead of round". When a build fails, write these places and the construction method to use into the next assignment before you choose a stronger model.
 
 This is the 3D case of the [check by someone else](independent-check.md), which says when a piece goes back, what the handover says and what applies with only one agent.
 

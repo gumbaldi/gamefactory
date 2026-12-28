@@ -8,7 +8,7 @@ Which speech tool: [free tools](free-tools.md#speech). For a casting or dialogue
 
 For a recurring speaker, [trace the actual playback paths](acceptance.md#inspect-each-use) across the build before claiming voice consistency.
 
-**One line with an approved voice.** Reuse the authorized profile and settings. Check the [script and line](../WORKFLOW.md) on their actual revisions. Get independent script clearance before recording, then a different listener for identity, words, delivery and timing. Keep untested mix or runtime claims open. Reopen casting only if the voice decision changes.
+**One line with an approved voice.** Reuse the authorized profile and settings. Check the [script and line](../WORKFLOW.md) on their actual revisions. Record a whole scene or batch together. Check words, length and errors for the batch, then hear the scene once in the game. The user hears it in play and does not approve single takes. Reopen casting only if the voice decision changes.
 
 **Casting and system checks.** Use the relevant steps for a new profile, changed generator or runtime system.
 

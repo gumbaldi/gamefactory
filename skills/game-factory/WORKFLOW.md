@@ -6,7 +6,7 @@ Knowledge for the Director. Use what helps. The [subscription limits](#subscript
 
 A package is a result a player would notice or a risk that is gone. Make it as large as one owner can finish and test in one go. Combine small changes in the same place. Before starting, know in a sentence or two: what is different afterwards, what must keep working, how you will see that it worked.
 
-Test while building with the smallest test that can fail. Run the wider suite once before the package is saved. After a change repeat only what it could have affected. [Close the package](references/acceptance.md#close-a-package), then take the next.
+[Test and improve per larger stretch](references/player-feedback.md#test-and-improve-per-stretch), not per picture, model or sound. While building, only make sure it runs and test new logic with the smallest test that can fail. Run the wider suite once before the package is saved. After a change repeat only what it could have affected. [Close the package](references/acceptance.md#close-a-package), then take the next.
 
 If two repairs of the same fault fail, change the approach or the person instead of trying a third time the same way.
 

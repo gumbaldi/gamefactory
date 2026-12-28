@@ -32,7 +32,7 @@ Turn dialogue IDs into a recording list with situation, relationship, intent, pr
 
 ## Voice acting
 
-Keep a separate voice profile for each character. One Audio agent can cover multiple characters or alternatives. Work out breath groups, subtext, emphasis, pauses, and changes in intensity. Deliver a performance script with marked alternatives. When an authorized voice tool or supplied recordings are available, also provide clearly named takes with provenance and permitted uses. Label synthetic samples. Without audio, listening approval remains open. Check consistency across lines, timing, and intelligibility against gameplay sounds.
+Keep a separate voice profile for each character. One Audio agent can cover multiple characters or alternatives. Work out breath groups, subtext, emphasis, pauses, and changes in intensity. Deliver a performance script with marked alternatives. When an authorized voice tool or supplied recordings are available, also provide clearly named takes with provenance and permitted uses. Label synthetic samples. Without audio say that nobody has listened yet. Check consistency across lines, timing, and intelligibility against gameplay sounds.
 
 ## Audio programming and mixing
 

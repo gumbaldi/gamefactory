@@ -7,11 +7,11 @@ Whoever made a piece knows what it is meant to show and reads that into it. A fr
 | Moment | Why it pays |
 |---|---|
 | Before producing much from a plan or script: the story, the plan of the whole game, voice recordings, a long series | a mistake would be copied many times |
-| After the first piece of a series | the sample sets the level for all |
+| After the first piece of a large or costly series | the sample sets the level for all |
 | Once per section the user has [accepted](player-feedback.md#rough-or-final), before it counts as final, and once before a release | story logic, order and use across the whole stretch |
 | Code that can lose saves, open security holes or let players' games drift apart | ordinary tests miss these |
 
-Everything else needs no separate checker: rough builds, single small pieces, corrections. The Director looks at them in the game. **Where another page asks for an independent check, this table decides whether it is due.** Bundle what is due into one look. The checker did not make the piece. If nobody is available, say “not checked by anyone else” and go on.
+Everything else needs no separate checker: rough builds, single small pieces, corrections. The Director looks at them in the game. **Where another page asks for an independent check, this table decides whether it is due.** Bundle what is due into one look at a larger stretch. **Never one check per asset.** The checker did not make the piece. If nobody is available, say “not checked by anyone else” and go on.
 
 For a level, planned or built, the checker recalculates times and distances with [level design](design.md#level-design) and, with enemies, [encounter design](design.md#encounter-design).
 
@@ -25,7 +25,7 @@ A short [quality page](quality-page.md) says what is intended in this game and w
 
 | Effort | Which pieces | How |
 |---|---|---|
-| **Important** | main characters, style samples, story pictures, whatever the user is to approve | one by one and closely |
+| **Important** | main characters, the sample that sets the style | closely |
 | **Series** | many pieces of one kind | one shared description and one sample first; the series starts after the sample has passed, and is then checked in a bundle |
 | **Small** | such as crates, icons, footsteps | they wait and go together through a short check: one assignment, one line per piece, same order and same reasons to go back |
 
@@ -43,7 +43,7 @@ Distinguish three claims. **Independent** means the checker did not make the wor
    - Would it be in this spot, on this side, at this time? Can each person be here, and why are they here?
 4. Last give the sections of the quality page for the piece's areas and “Fits together”. Each entry is answered with **met**, **not met** or **cannot be judged**, and with the place.
 
-**Sound:** verify listening access. A cue sheet and measured values establish timing and levels only. Name who actually listened and in what mix. Leave audible qualities open without listening. Preserve any requirement for human approval.
+**Sound:** verify listening access. A cue sheet and measured values establish timing and levels only. Name who actually listened and in what mix. Leave audible qualities open without listening. If the user should hear it, they hear it in the next play session.
 
 ### Test the premise
 

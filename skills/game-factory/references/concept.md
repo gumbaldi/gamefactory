@@ -145,7 +145,7 @@ Name at most three things that would sink the plan if false. **"Is it fun?"** (f
 
 ## One part in final quality
 
-Before content is produced in series, make one small part as it shall ship (look, sound, controls, one stretch of play) on the weakest device. The user accepts it. Take the time it cost and correct the amounts in points 15, 16 and 20. Prototypes and jams skip this.
+Before content is produced in series, make one small part as it shall ship (look, sound, controls, one stretch of play) on the weakest device. Show it to the user once, as one bundle to play, and [take the direction from what they say](player-feedback.md#from-remarks-to-direction). After that the series runs [without approval of single pieces](player-feedback.md#what-reaches-the-user). Take the time it cost and correct the amounts in points 15, 16 and 20. Prototypes and jams skip this.
 
 ## Roadmap
 

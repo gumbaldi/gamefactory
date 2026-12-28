@@ -31,6 +31,28 @@ After three rounds compare points settled, points that came back and effort spen
 
 The player's confirmed points outrank findings by checkers on taste, pace and difficulty. Broken saves, crashes, blocked progress and [severe faults](independent-check.md#severe-faults) are always fixed. Ask a fresh person before a section counts as finished, since someone who knows the game no longer sees what is unclear. If nobody is available, say so and let the user decide.
 
+## What reaches the user
+
+The user sets the direction and judges larger stretches in play. They do not inspect parts.
+
+| Goes to the user | Does not. The Director decides and goes on |
+|---|---|
+| **Look and sound of the game,** once, as one bundle: a short playable stretch where pictures, shapes, sound and voices work together. Again only if the direction changes | Single models, pictures, textures, sounds, takes, lines, menus and animations, also of main characters |
+| **A larger finished stretch,** such as a section, a chapter, a new system with its content, or several rounds | Every package, every fix, every variant |
+| **Directions** taken from their remarks, and a promise that no longer holds | How a direction is carried out |
+| Spending, publishing, deleting | Anything easy to undo within the agreed direction |
+
+Choose among variants yourself by the agreed direction, in the place where they will be used, and move on. If the user wants to decide something personally, such as the face of the hero, they say so in the [start check](concept.md#the-start-check). Ask for no approval of single pieces otherwise, **also where a guide speaks of approval, a choice or an audition.** What nobody has listened to is named in one line at the next session.
+
+## Test and improve per stretch
+
+Checking each piece as it is made costs more than it finds. Work in this rhythm:
+
+1. **Build a larger stretch in one go.** Meanwhile only make sure it runs. New rules, saves and network code get their technical tests at once.
+2. **Walk through it once as a player** and look at everything together: shapes, pictures, sound, texts, story, pace. Note what bothers you, sorted by effect.
+3. **Improve it in one round.** Fix what breaks play and what clearly disturbs, wherever it occurs. Then run the technical tests for the stretch.
+4. **Go on** to the next stretch or hand it to the user. No second round for small things. They go to the [final pass](../WORKFLOW.md#production-priorities).
+
 ## Rough or final
 
 Every new section starts **rough**: simple layout, existing or provisional assets, meant to be played and changed. Mark it as rough in the existing plan. It needs the checks in step 2 of the loop and no others.

@@ -58,6 +58,15 @@ class SkillPageTests(unittest.TestCase):
         self.assertNotIn(-1, places)
         self.assertEqual(places, sorted(places))
 
+    def test_single_pieces_are_not_put_before_the_user(self):
+        """The user judges larger stretches in play. Guides that make pieces must not ask for approval of each."""
+        rule = (SKILL / "references/player-feedback.md", "what-reaches-the-user")
+        pages = [SKILL / "SKILL.md", SKILL.parent / "game-voice-production/SKILL.md",
+                 *(SKILL / "references" / (n + ".md") for n in ("concept", "reference-art"))]
+        for page in pages:
+            with self.subTest(page=page.name):
+                self.assertIn(rule, {(path, anchor) for _, _, path, anchor in local_links(page)})
+
     def test_fixed_limits_are_on_the_entry_page(self):
         limits = (SKILL / "SKILL.md").read_text(encoding="utf-8").split("## Fixed limits")[1]
         for rule in ("80% used in 5 hours", "97% used in 7 days", "only with consent", "only with permission",

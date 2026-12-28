@@ -18,7 +18,7 @@ For every kind:
 - **One shared development build** that always starts. Reuse existing assets and systems. Connect the [voice and pointing recorder](player-feedback.md#choose-how-to-connect-the-game) as soon as it can be played.
 - **Try saves, network, input and the target device early** where the design depends on them.
 - **Plan backwards from the great moments.** What must players have met or learned before, so that they work? It must also hold for those who skip optional parts.
-- **Final assets come after the rough version has been played.** Get one [sample](concept.md#one-part-in-final-quality) approved before a series, then work through the [inventory](acceptance.md#plan-the-coverage). If the user cannot play for a while, ask early whether you may go on without it.
+- **Final assets come after the rough version has been played.** Show the user one [sample of look and sound together](concept.md#one-part-in-final-quality), then work through the [inventory](acceptance.md#plan-the-coverage). If the user cannot play for a while, ask early whether you may go on without it.
 - **Balance and polish** come last on the complete game, followed by the release checks.
 
 ### A journey in detail
@@ -29,7 +29,7 @@ Work backward from important outcomes. Where must players first encounter a rule
 
 1. **Connect the whole game.** Keep one shared development build with a repeatable start. Connect it to the [voice and pointing recorder](player-feedback.md#choose-how-to-connect-the-game) as soon as it can be played, so every session with the user counts. Preserve the working baseline and protect existing saves. Reuse existing assets and systems. Build all planned layouts in simple geometry with real controls, encounters, essential cues and consequences. Exercise saving, multiplayer and accessibility early where they shape the design. Extend the path in play order through every required route. An inherited route can bridge a gap while its replacement stays due.
 2. **Prove continuity.** Play from the normal start to the intended ending in that build. Check branches, failure, retry and state across transitions. For an open or repeatable game, demonstrate the full progression loop and its alternatives. Resolve risks early with the smallest useful test. Bring its result back into the build. Keep disconnected work out of [progress totals](../WORKFLOW.md#progress-and-cost).
-3. **Produce final assets.** Once all planned layouts and connections work, including required replacements, get approval for a [representative sample](concept.md#one-part-in-final-quality) before series production. Reuse matching approvals. Work through the [inventory](acceptance.md#plan-the-coverage) by asset family, including models, textures, animation and audio. Verify each affected use in play.
+3. **Produce final assets.** Once all planned layouts and connections work, including required replacements, show the user one [sample of look and sound together](concept.md#one-part-in-final-quality) if they have not seen the direction yet. Then produce without asking about single pieces. Work through the [inventory](acceptance.md#plan-the-coverage) by asset family, including models, textures, animation and audio. Verify each affected use in play.
 4. **Tune the complete game.** Do final balance and cosmetic polish against the integrated game, then run release checks. Fix broken progression, unreadable threats and other current blockers as soon as they appear.
 
 ## Build one section

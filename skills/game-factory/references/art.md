@@ -33,7 +33,7 @@ Translate readability and the intended emotion into rules for shape language, co
 
 ## Concept art
 
-Explore silhouette, proportion, function, and material transitions in small monochrome sketches. Develop the chosen direction from several views in Krita or Blender. Before an important object is modeled, follow [Reference pictures and handover for 3D objects](reference-art.md): designs, the user's choice, model sheet and fact sheet.
+Explore silhouette, proportion, function, and material transitions in small monochrome sketches. Develop the chosen direction from several views in Krita or Blender. Before an important object is modeled, follow [Reference pictures and handover for 3D objects](reference-art.md): designs, a choice, model sheet and fact sheet.
 
 ## 2D art and sprites
 

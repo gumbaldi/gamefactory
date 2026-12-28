@@ -86,8 +86,8 @@ More workers help only while independent packages are ready and returns can be c
 
 For a wide series:
 
-- Get the [sample approved](concept.md#one-part-in-final-quality) first. Write one numbered list of jobs with prompt, target file and state, so an interrupted run continues without repeating finished ones.
-- Give each worker one job and its own folder. Choose the cheapest class that can operate the tool. Nobody in the series edits the game. One owner looks at every piece, sorts out failures and imports the rest.
+- Settle the direction with one [sample](concept.md#one-part-in-final-quality) first. Then the series runs without further approval. Write one numbered list of jobs with prompt, target file and state, so an interrupted run continues without repeating finished ones.
+- Give each worker one job and its own folder. Choose the cheapest class that can operate the tool. Nobody in the series edits the game. One owner looks over the whole batch side by side, removes clear failures and imports the rest. Judge it in the game, not piece by piece.
 - Double the width only after a round without errors, rejected requests or a growing pile of unchecked results. Halve it when one appears.
 
 **Before a reset.** If the user wants the remaining allowance used, take work that is already planned and prepared, wide series first. Measure the use of one round. Start only as many rounds as fit below the [pause limits](../WORKFLOW.md#subscription-limits) and finish before the reset. Integration and judgment can follow afterwards. An approaching reset alone extends neither scope nor budget.
