@@ -119,7 +119,7 @@ The design library and the Game Director's model level were [compared only on pa
 
 ## More
 
-- [Which model should run the Game Director?](docs/models.md)
+- [Which model should run the Game Director?](docs/models.md) · [Local usage report](docs/models.md#local-usage-report)
 - [Large outside tools](docs/outside-tools.md), for example for sound
 - [Outside sources and updates](docs/sources.md)
 

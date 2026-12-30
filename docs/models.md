@@ -32,3 +32,18 @@ OpenAI's classes follow its [model guide](https://learn.chatgpt.com/docs/model-s
 - The Game Director [chooses each worker's model and effort](../skills/game-factory/references/team.md#choose-model-and-effort) by task.
 
 The [evidence](evidence.md) explains what was compared and where the results are limited.
+
+## Local usage report
+
+Run the optional [session reader](../tools/session_usage.py) from this repository with Python 3.9 or later. Give it the exact working directory of the game. It reads local logs and prints a table. It saves nothing and runs only when invoked.
+
+```sh
+python3 tools/session_usage.py /path/to/game
+python3 tools/session_usage.py /path/to/game --since 2026-12-01 --sessions
+```
+
+The date includes samples from midnight UTC, even in sessions started earlier. Each row groups a source, role, model and recorded effort. Add `--sessions` to see individual IDs. A session can span rows. Samples are distinct usage updates or replies. New input includes cache writes. Output already includes any reasoning counted there.
+
+The reader looks under `$CODEX_HOME/sessions` and the matching project in `$CLAUDE_CONFIG_DIR/projects` (defaults under `~/.codex` and `~/.claude`). It covers all recorded activity in that directory, including work outside the skill. Other working directories, deleted logs and missing counters can leave gaps. A question mark means an unknown label. Counter gaps include only the last reported sample.
+
+Use comparable tasks and check acceptance and rework separately. Token counts alone cannot establish quality, prices or the share of a subscription used. A session ID can help locate the corresponding review. Keep reports local.
