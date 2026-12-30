@@ -70,7 +70,7 @@ Each run reads the current Markdown and writes `.gamefactory/report-current.html
 
 To generate the same report directly from this repository, run `python3 skills/game-factory/assets/report.py --project <game-root>`. Keep the script copy and the generated report private, out of Git and out of published builds. Preserve tracked records in the same folder.
 
-- Start with the project's state page (`state.md`, `STAND.md`, `status.md` or `type: State`). It can link to the current roadmap, package index, tasks and findings. Keep these links in the existing documentation. No extra report record is needed.
+- Use `state.md` for a new state page. The viewer also recognizes existing pages such as `status.md`, `resume.md` or any Markdown page with `type: State` in its header. Link to the current roadmap, package index, tasks and findings from the state page. No extra report record is needed.
 - The overview shows the documented focus, work in progress, next steps and decisions. Expand a stage for outstanding tasks, prerequisites, associated findings and completed tasks. A linked package index takes precedence over old milestone lists. Stages without task evidence remain unscored.
 - For a step-based plan, the viewer reads `Step | Start when | Deliver and demonstrate` and `Step | Depends on | Player outcome`. It expands linked Markdown sections, highlights the step linked by `**Active**` on the state page and keeps findings separate from the schedule. Refresh an older local script by copying the current version again.
 - An outlined stage can show a planned step count and a `Batch | Package order` sequence from the roadmap. A preceding sentence beginning with “Provisional” can explain when detailed planning starts. Only actual task records enter the totals.

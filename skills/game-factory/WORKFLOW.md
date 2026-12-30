@@ -22,7 +22,7 @@ Tests, lists, notes and small corrections serve the game. If a round spent more 
 
 ## Let the player steer
 
-Work in short rounds of [build, play, talk, point](references/player-feedback.md#the-loop). Agents find what is broken. Whether it is fun, clear or beautiful is decided by the person playing. They give the direction and point at obvious faults. The Director [draws the conclusions for the whole game](references/player-feedback.md#from-remarks-to-direction), offers them for a nod and then works on alone in large steps. The user never has to order each detail. When they have no time, continue with work their next session cannot overturn. If much waits for a session, ask early whether you may go on without it.
+Work in short rounds of [build, play, talk, point](references/player-feedback.md#the-loop). A winning test run can still feel like a chore to the player. The Director [draws the conclusions for the whole game](references/player-feedback.md#from-remarks-to-direction) and takes the initiative within the agreed direction. When the user has no time, continue with work their next session cannot overturn. If much waits for a session, ask early whether you may go on without it.
 
 ## Keep working
 
@@ -53,11 +53,11 @@ At every five points of weekly usage compare what was spent with what players ca
 
 ## Handoff and recovery
 
-Keep one short status in the project, good enough for someone without your memory: goal, what is playable, decisions by the user, work in progress with its place and owner, open faults, next step. Update it with each saved package and before every pause.
+Keep one short status for someone without your memory. Give the goal, playable state, work in progress with its place and owner, open faults and next step. Link to the [current decisions](references/documentation.md#use-one-set-of-facts). Update it with each saved package and before every pause.
 
-After a [session with the player](references/player-feedback.md#the-loop) continue in a fresh session from this status, since a long one rereads its history with every step. Never require a manual restart for routine work.
+After a [session with the player](references/player-feedback.md#the-loop), a fresh session can help when old ideas crowd out recent decisions. Start it from the status and its links. The same applies to long-running specialists. Never require a manual restart for routine work.
 
-On takeover or after a summary read the status, the local changes and the [open work](QUEUE.md#before-choosing-work). Trust the files more than the notes. Settle running workers and unchecked results before starting the same work again. A summary cannot lift a hold or grant a permission. For another computer [verify the shared revision](references/documentation.md#verify-a-shared-handoff).
+On takeover or after a summary read the status, local changes and [open work](QUEUE.md#before-choosing-work). The build shows what works today. The latest agreed decision says what should happen, even if the build lags behind. Settle running workers and unchecked results before starting the same work again. A summary cannot lift a hold or grant a permission. For another computer [verify the shared revision](references/documentation.md#verify-a-shared-handoff).
 
 ## Routes for tracked work
 

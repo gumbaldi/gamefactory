@@ -8,24 +8,25 @@ Let a person play a build, say what they think and point at what they mean. Buil
 2. **Check that the session can happen.** The build starts, the route can be finished, progress is safe and nothing crashes. Fix what fails. Leave out verdicts on fun or taste.
 3. **Play for 10 to 15 minutes.** The player presses one key whenever something comes to mind. The game stops, the microphone opens and the mouse becomes a pointer. The same key goes on with the game. Do not explain or defend anything before or during play.
 4. **Confirm.** The player sees each remark with its picture, corrects misheard words and may mark what matters most. That is all they have to do.
-5. **Take the direction from it.** [Work out what the remarks mean for the whole game](#from-remarks-to-direction), decide, and offer the directions for a nod.
-6. **Record, then start fresh.** Write the result into the [handoff](../WORKFLOW.md#handoff-and-recovery): the directions, confirmed points in the player's words with object and place, what was praised, accepted sections, the next step and where the recording lies. Save it as a [recovery point](documentation.md#save-a-recovery-point). Then continue in a new session that reads only this record and what it links. Renew long-running workers at the same time. Start it yourself where supported. Otherwise give the user one line to paste.
+5. **Take the direction from it.** [Work out what the remarks mean for the whole game](#from-remarks-to-direction).
+6. **Keep the result.** Preserve what the player praised or accepted and their confirmed remarks in their words, with the object, place and any recording location. Link the result and [current decisions](documentation.md#use-one-set-of-facts) from the [handoff](../WORKFLOW.md#handoff-and-recovery) with the next step. Save a [recovery point](documentation.md#save-a-recovery-point).
 7. **Work on alone, in large steps.** Fix the points everywhere they apply, then build on through as many packages as the plan allows, following the directions. The next session should show clearly more game, not the same place with three repairs. Show the most important corrections as before and after, taken with [`view`](#adapter).
 
 Ask for the next session when there is something new worth playing or when the answer changes what is built next.
 
 ## From remarks to direction
 
-The player says what they notice at one spot. They should not have to point at every other spot, or at every next step. Read all remarks of a session together, with the praise and the earlier directions, before changing anything.
+Read the remarks together with the praise and earlier decisions. The player knows what it felt like. You can often see why it happened and what a change would cost elsewhere.
 
-1. **Sort each remark.** It is a fault, a wish for this spot, a sign of a wider direction, or praise. One remark can be two of these.
-2. **Faults: find the family.** Ask what caused it and what else has the same cause or would look, sound or play equally wrong. Search the whole game for it, in data, scenes and scripts and by looking. Fix all of them and the source that would produce it again, such as a template, a shared material or a placement rule. Add a test where one can catch it. If a lamp hangs in the air, check everything that hangs. If one character knows a secret too early, check who knows what everywhere.
-3. **Direction: say it as a rule.** Ask what the player seems to want behind several remarks. “The harbor is dead”, “nice, the cook is swearing” and “why is nobody here” together mean that places should show people going about their own business. Write down the rule, the words it rests on, where it applies and where it does not.
-4. **Decide what follows.** Which parts of the plan change, come earlier or fall away? Choose yourself within the [promises](concept.md#compare-with-the-promises) and the budget.
-5. **Offer it for a nod.** Two to five directions in plain words, each with “This is what I take from it” and what will change in the game. Use [a page](decisions.md) if there is something to see. Do not list every detail and do not ask how.
-6. **Go on without waiting.** Start at once with faults and with everything that is easy to undo. Only work that is expensive, hard to undo or changes a fixed promise waits for the nod. If the user corrects a direction, change the rule and what was built from it.
+**A wish can point to a different problem.** “Could we slow down the kitchen? I never see what my partner needs.” Slowing the whole game would spoil the rush the other cook loves. If orders disappear as soon as someone picks them up, leaving the unfinished dishes visible might give both cooks time to plan. A quicker win tells little here. Seeing one cook start the garnish while the other still has both hands full would be a good sign.
 
-**Do not overdo it.** Praise for one thing is no order to put it everywhere. It says which quality to reach, in a form that fits each place. A single remark on taste is tried in one more place before it changes the whole game. If a remark contradicts an earlier one, the newer one counts, and you say so. Player and Director can both be wrong about the cause, so test it before rebuilding much.
+**One cause can affect many places.** Fix the cause and the other places it affects. If a lamp floats, look at what else uses the same placement rule. If one character knows a secret too early, check who knows what elsewhere. Add a test where one can catch it.
+
+**A direction can grow from several remarks.** “The harbor is dead”, “nice, the cook is swearing” and “why is nobody here” suggest places should show people going about their own business. That may change the next town and leave the abandoned lighthouse perfectly quiet.
+
+**Use your judgment.** Within the [promises](concept.md#compare-with-the-promises) and budget, choose what to try, bring forward or drop. Explain a trade-off when it matters and recommend a way through it. Go ahead with fixes and reversible work within the agreed direction. When you infer a new direction, get the user's agreement before expensive or hard-to-undo work. Only the user can change a fixed promise.
+
+**Do not overdo it.** Praise for one thing is no order to put it everywhere. Try a preference in one more place before applying it throughout. A new idea can coexist with an earlier decision until the user actually revises it. If the cause is uncertain, test it before rebuilding much.
 
 After three rounds compare points settled, points that came back and effort spent. If the same point returns twice, ask what the player expected before changing it again.
 
