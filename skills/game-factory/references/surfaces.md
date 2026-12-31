@@ -33,6 +33,7 @@ Node materials can be rendered directly in Cycles (Blender's physically based re
 | Metal is black in the color picture | A diffuse color pass has no color for metal. Send color, roughness and metallic through an emission (light emitting) shader, as the script does. |
 | Blurry texture at the planned size | The UV layout leaves much of the picture empty. In one trial repacking raised the used share from 36 to 60 percent. |
 | Holes or flat spots where detail should be | The detail stands farther off the game mesh than the rays reach (`reach`, 2 cm by default). |
+| The texture sits wrong on the model | The game mesh has two UV maps: the bake writes into the active one, the model shows the one set for rendering. Make one map both. The script stops and says so. |
 | Relief looks wrong in the engine | Faces with more than four corners make the glTF export drop tangents (directions the normal map needs). Triangulate them on the game mesh before baking. |
 
 Try a small size first. In one trial, baking a mesh of about 10,000 triangles at 4096 pixels took about seven minutes on a processor.

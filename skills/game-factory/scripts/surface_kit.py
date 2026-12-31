@@ -23,6 +23,19 @@ GLTF_GROUP = "glTF Material Output"  # the glTF exporter reads occlusion from a 
 RAY_KINDS = ("diffuse", "glossy", "transmission", "volume_scatter", "shadow")
 
 
+def load_picture(path, colorspace):
+    """The image of a picture file, read as colorspace. An image already there is not changed."""
+    wanted = os.path.realpath(bpy.path.abspath(path))
+    for image in bpy.data.images:
+        if image.source == "FILE" and image.colorspace_settings.name == colorspace:
+            found = bpy.path.abspath(image.filepath, library=image.library)
+            if os.path.realpath(found) == wanted:
+                return image
+    image = bpy.data.images.load(path)
+    image.colorspace_settings.name = colorspace
+    return image
+
+
 class Surface:
     """A new material built from masks. Every method returns a node socket to plug in further."""
 
@@ -159,8 +172,7 @@ class Surface:
     def photo(self, path, per_metre, data=False, on=None):
         """A picture file laid over the object from three sides. data=True for non-color pictures."""
         node = self.node("ShaderNodeTexImage")
-        node.image = bpy.data.images.load(path, check_existing=True)
-        node.image.colorspace_settings.name = "Non-Color" if data else "sRGB"
+        node.image = load_picture(path, "Non-Color" if data else "sRGB")
         node.projection = "BOX"
         node.projection_blend = 0.25
         self.link(self.scaled(self.pos if on is None else on, per_metre), node.inputs[0])
@@ -305,8 +317,16 @@ def check_mesh(obj):
 
 def check_uv(obj):
     check_mesh(obj)
-    if not obj.data.uv_layers:
+    layers = obj.data.uv_layers
+    if not layers:
         raise ValueError('Game mesh "%s" has no UV map. Unwrap it first.' % obj.name)
+    # The bake writes into the active map; image nodes and the glTF export read the one set
+    # for rendering. Which of the two is meant cannot be guessed.
+    shown = next(layer for layer in layers if layer.active_render)
+    if layers.active.name != shown.name:
+        raise ValueError('Game mesh "%s" has the UV map "%s" active (baked into) but "%s" set for '
+                         "rendering (shown with). Make one map both, simplest by removing the "
+                         "other one." % (obj.name, layers.active.name, shown.name))
 
 
 def check(low, highs, resolution):
@@ -423,16 +443,22 @@ def bake_scene(low, highs, materials, resolution, reach, samples):
     hidden = [(obj, obj.hide_render) for obj in scene.objects]
     selected = [obj for obj in layer.objects if obj.select_get()]
     active = layer.objects.active
-    settings = [(scene.render, "engine", "CYCLES"), (scene.render, "use_bake_multires", False),
-                (scene.cycles, "use_denoising", False), (scene.cycles, "film_exposure", 1.0),
-                (scene.cycles, "samples", None)]  # None: set per pass, only restored here
+    # What would change the pictures, with the value it has during the bake.
+    settings = [(scene.render, "engine", "CYCLES"),
+                (scene.render, "use_bake_multires", False),
+                (scene.render, "use_simplify", False),  # it can drop subdivision of the detail
+                (scene.cycles, "use_denoising", False),
+                (scene.cycles, "film_exposure", 1.0),
+                (scene.cycles, "sample_clamp_direct", 0.0),  # 0 is off
+                (scene.cycles, "sample_clamp_indirect", 0.0),
+                (layer, "material_override", None)]  # None: every object shows its own
     old = [(owner, name, getattr(owner, name)) for owner, name, _ in settings]
+    old.append((scene.cycles, "samples", scene.cycles.samples))  # set for each pass
     world, made_world = scene.world, None
     images, temporary, mesh, material, distance = [], None, None, None, None
     try:
         for owner, name, value in settings:
-            if value is not None:
-                setattr(owner, name, value)
+            setattr(owner, name, value)
         if not world:
             made_world = scene.world = bpy.data.worlds.new("surface_kit")
         distance = scene.world.light_settings.distance

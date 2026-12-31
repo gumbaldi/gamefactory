@@ -118,9 +118,12 @@ def scene_state():
                              o.visible_shadow, o.visible_diffuse] for o in scene.objects},
         "active": layer.objects.active.name if layer.objects.active else None,
         "engine": scene.render.engine,
+        "override": layer.material_override.name if layer.material_override else None,
         "cycles": [scene.cycles.samples, scene.cycles.use_denoising, scene.cycles.film_exposure,
-                   scene.cycles.device],
+                   scene.cycles.device, scene.cycles.sample_clamp_direct,
+                   scene.cycles.sample_clamp_indirect],
         "multires": scene.render.use_bake_multires,
+        "simplify": [scene.render.use_simplify, scene.render.simplify_subdivision_render],
         "world": [scene.world.name, scene.world.light_settings.distance] if scene.world else None,
         "bake": [scene.render.bake.target, scene.render.bake.normal_space,
                  scene.render.bake.normal_g, scene.render.bake.use_cage, scene.render.bake.margin],
@@ -163,6 +166,9 @@ scene.render.bake.normal_space, scene.render.bake.normal_g = "OBJECT", "NEG_Y"
 scene.render.bake.use_cage, scene.render.bake.margin = True, 0
 scene.render.use_bake_multires, scene.cycles.film_exposure = True, 3.0
 scene.cycles.samples, scene.cycles.use_denoising = 77, True
+scene.cycles.sample_clamp_direct = scene.cycles.sample_clamp_indirect = 0.05
+bpy.context.view_layer.material_override = bpy.data.materials.new("override")
+scene.render.use_simplify, scene.render.simplify_subdivision_render = True, 0
 for obj in scene.objects:
     obj.select_set(obj == other)
 bpy.context.view_layer.objects.active = other
@@ -215,6 +221,24 @@ surface = surface_kit.Surface("floor")
 high = copy_of(low, surface.finish(surface.rained_on(), 0.5))
 images = pictures(surface_kit.bake(low, [high], "floor", str(folder / "floor"), 64))
 RESULT["floor"] = [pixel(images[kind], low, 0, (0, 0, 0))[0] for kind in ("orm", "basecolor")]
+
+# A scene simplified for quicker renders still bakes the subdivided detail.
+def bumpy(simplify):
+    fresh()
+    low = plane("bumpy")
+    bpy.context.scene.render.use_simplify = simplify
+    bpy.context.scene.render.simplify_subdivision_render = 0
+    high = copy_of(low)
+    high.data.clear_geometry()
+    high.data.from_pydata([(-0.5, -0.5, 0), (0.5, -0.5, 0), (0.5, 0.5, 0), (-0.5, 0.5, 0),
+                           (0, 0, 0.08)], [], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)])
+    high.data.materials.append(painted("bumpy"))
+    modifier = high.modifiers.new("smooth", "SUBSURF")
+    modifier.levels = modifier.render_levels = 3
+    paths = surface_kit.bake(low, [high], "bumpy", str(folder / "bumpy"), 32, reach=0.1)
+    return pictures(paths)["normal"]
+
+RESULT["simplify"] = float(abs(bumpy(True) - bumpy(False)).max())
 
 # Masks with a direction on a cube, five per bake: three in the color, two in roughness and
 # metallic.
@@ -307,6 +331,32 @@ RESULT["copy_name"] = second.data.materials[0].name
 second.location.x = 2
 RESULT["all"] = sorted(surface_kit.bake(low, [high, second], "all", str(folder / "all"), 32))
 
+# One picture file as color and as data, in one material and in a second one, while the scene
+# already uses it in another way.
+fresh()
+low = plane("tiled")
+tile = bpy.data.images.new("tile", 4, 4)
+tile.pixels.foreach_set([0.5, 0.5, 0.5, 1.0] * 16)
+tile.filepath_raw, tile.file_format = str(folder / "grey.png"), "PNG"
+tile.save()
+bpy.data.images.remove(tile)
+earlier = bpy.data.images.load(str(folder / "grey.png"))
+earlier.colorspace_settings.name = "Non-Color"
+one, two = surface_kit.Surface("one"), surface_kit.Surface("two")
+color = one.photo(str(folder / "grey.png"), 1.0)
+rough = one.photo(str(folder / "grey.png"), 1.0, data=True)
+again = two.photo(str(folder / "grey.png"), 2.0)
+RESULT["photo_spaces"] = [socket.node.image.colorspace_settings.name
+                          for socket in (color, rough, again)]
+RESULT["photo_earlier"] = [earlier.colorspace_settings.name,
+                           any(socket.node.image == earlier for socket in (color, again))]
+RESULT["photo_shared"] = [color.node.image == again.node.image,
+                          color.node.image == rough.node.image, rough.node.image == earlier]
+high = copy_of(low, one.finish(color, rough))
+images = pictures(surface_kit.bake(low, [high], "tiled", str(folder / "tiled"), 16))
+RESULT["photo_baked"] = [pixel(images["basecolor"], low, 0, (0, 0, 0))[0],
+                         pixel(images["orm"], low, 0, (0, 0, 0))[1]]
+
 # Wrong input: a message, no picture, nothing changed.
 fresh()
 low = plane("game")
@@ -326,7 +376,11 @@ hidden.hide_set(True)
 bare = plane("bare", uv=False)
 no_material = copy_of(low)
 no_material.name = "naked"
+split = plane("split")  # baked into one UV map, shown with the other
+split.data.uv_layers.new(name="atlas")
+split.data.uv_layers.active_index = 1
 CASES = {
+    "two_uv_maps": (split, [good], 64),
     "foreign": (low, [good, copy_of(low, foreign)], 64),
     "cut": (low, [copy_of(low, cut)], 64),
     "empty_slot": (low, [good, empty_slot], 64),
@@ -346,6 +400,11 @@ for name, (game, highs, size) in CASES.items():
     message = failure(lambda: surface_kit.bake(game, highs, name, str(out), size))
     RESULT["failures"][name] = {"message": message, "written": out.exists(),
                                 "unchanged": before == scene_state()}
+
+before = scene_state()
+message = failure(lambda: surface_kit.put_on(split, {}))
+RESULT["failures"]["two_uv_maps_put_on"] = {"message": message, "written": False,
+                                            "unchanged": before == scene_state()}
 
 bpy.context.view_layer.objects.active = good
 bpy.ops.object.mode_set(mode="EDIT")
@@ -423,6 +482,17 @@ class BakeTests(unittest.TestCase):
         self.near(self.reload["color"], [srgb(v) for v in (0.6, 0.2, 0.1)])
         self.assertEqual(self.result["copy_name"], "everything.001")
 
+    def test_one_picture_as_color_and_as_data(self):
+        self.assertEqual(self.result["photo_spaces"], ["sRGB", "Non-Color", "sRGB"])
+        self.assertEqual(self.result["photo_earlier"], ["Non-Color", False])
+        # The two color uses share one image, the data use takes the one that was there.
+        self.assertEqual(self.result["photo_shared"], [True, False, True])
+        # A grey of 0.5: read as color it goes back into the color picture as it was.
+        self.near(self.result["photo_baked"], [0.5, 0.5])
+
+    def test_a_simplified_scene_bakes_like_any_other(self):
+        self.assertLess(self.result["simplify"], 0.01)
+
     def test_every_mask_and_pattern_bakes(self):
         self.assertEqual(self.result["all"], ["basecolor", "normal", "orm"])
 
@@ -487,6 +557,8 @@ class BakeTests(unittest.TestCase):
             "same": ('"game"', "Make a copy"),
             "hidden": ('"hidden"', "Show it first"),
             "edit_mode": ("EDIT_MESH", "Switch to object mode"),
+            "two_uv_maps": ('"split"', '"atlas"', '"UVMap"', "removing the other"),
+            "two_uv_maps_put_on": ('"split"', '"atlas"', '"UVMap"', "removing the other"),
         }
         self.assertEqual(set(wanted), set(self.result["failures"]))
         for name, words in wanted.items():
