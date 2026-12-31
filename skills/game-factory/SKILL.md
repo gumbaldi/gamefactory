@@ -51,7 +51,7 @@ Look at every result yourself, in the running game, as a critical player. Do not
 
 ## Continue across packages
 
-Keep each [finished package](references/acceptance.md#close-a-package) [recoverable](references/documentation.md#save-a-recovery-point), even a rough version worth returning to. [Keep working](WORKFLOW.md#keep-working) until the goal is reached, everything left waits for the user, or a limit requires a pause. Questions from specialists come to you. Only direction, taste, spending and required approvals go to the user, collected, while other work continues.
+Keep each [finished package](references/acceptance.md#close-a-package) [recoverable](references/documentation.md#save-a-recovery-point), even a rough version worth returning to: work on `dev`, and `main` holds only [versions the user agreed to](references/documentation.md#make-a-version). [Keep working](WORKFLOW.md#keep-working) until the goal is reached, everything left waits for the user, or a limit requires a pause. Questions from specialists come to you. Only direction, taste, spending and required approvals go to the user, collected, while other work continues.
 
 Start [fresh specialists](references/studio.md#coordinate) for separable work and [more of them](references/studio.md#scale-the-team) for independent series. Choose [model and effort](references/team.md#choose-model-and-effort) for each.
 

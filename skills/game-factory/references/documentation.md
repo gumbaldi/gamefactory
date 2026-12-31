@@ -129,11 +129,25 @@ For a template of the rules in that file, a worked feature example and checks as
 
 ## Save a recovery point
 
-Use the game's version control rules and existing permissions. The Game Director coordinates one writer for shared commits. Before a risky rework verify that the last good state is recoverable. Inspect staged changes and outgoing history before committing. Preserve unrelated work. If the outgoing history includes private commits, keep the package local and flag the push as pending. Do not fork or rewrite the branch to bypass that hold.
+The project's own rules and the user's permissions come first. Where a project has no rules for version control, these work well for a game:
 
-After each [verified package](acceptance.md#close-a-package), [update status and clear obsolete scratch files](#after-a-task). A rough build the player wants to keep is already worth recovering. Could another session restore it if the next experiment fails? With commit authority, save the package together with its tests and relevant shared records, including new files it depends on. One commit can cover the whole bundle. Exclude secrets, private notes and local artifacts. If it only exists in the working tree, say so in the handoff.
+- **`dev` is for work, `main` for versions.** Build on `dev`. `main` only ever holds states that run and that the user agreed to call a version. A separate branch pays off for a risky rework or when several agents change the same files, and goes away after its merge. Before such a rework make sure the last good state can be restored.
+- **Ask once.** At the start or on takeover ask whether you may commit after each finished package and push to `dev` without asking again. Write the answer into the project's agent rules. Without an answer, commit locally on `dev` unless the project forbids it.
+- **Say what is unsaved.** If a rule holds commits back while finished work piles up, tell the user what would be lost and ask for a standing permission. In one project more than two days of work existed only as changed files on one computer.
 
-With push authority, push to the agreed work branch and confirm the exact commit on the actual remote. Reuse standing permission. Never force a push or publish other people's pending commits. If the destination changed or the push failed, preserve the local commit, report what remains local and resolve the discrepancy before claiming delivery. Continue independent work. A push grants no release permission.
+After each [verified package](acceptance.md#close-a-package), [update status and clear obsolete scratch files](#after-a-task), then save it. A rough build the player wants to keep is already worth recovering. Could another session restore it if the next experiment fails? One commit holds one package with its tests, shared records and every new file it depends on. Its message says what changed for the player or the project. Stage the files by name, read the staged change and commit what you tested, not what changed since. Leave out secrets, private notes and local artifacts. If something only exists in the working tree, say so in the handoff.
+
+One person, usually the Game Director, writes the shared commits. Fetch before you start and before you push. Preserve unrelated work. If the outgoing history includes private commits, keep the package local and flag the push as pending. Do not fork or rewrite the branch to bypass that hold. After a push confirm the exact commit on the actual remote. Never force a push or publish other people's pending commits. If the destination changed or the push failed, preserve the local commit, report what remains local and resolve the discrepancy before claiming delivery. Continue independent work. A push grants no release permission.
+
+## Make a version
+
+A version is a state worth going back to and showing to others. When a milestone runs, suggest one to the user in a sentence: what is new in play and what is still rough. After their yes:
+
+1. Start from a clean `dev`. The full test suite passes and the game [works from a normal start](../SKILL.md#before-handover).
+2. Merge `dev` into `main` with a merge commit and mark it with an annotated tag such as `v0.3.0`. The tag's text says what is new to play and which faults are known. Together the tags are the game's history of versions, so no separate list is needed.
+3. Push `main` and the tag if pushing is allowed, and go on in `dev`.
+
+Before the first release count up the middle number for each milestone and the last one for a repair. Anything given to players is built from a tag, so a fault report can be matched to its state. An urgent repair starts from `main`, becomes a version of its own and is merged back into `dev`. A version is no permission to publish the game.
 
 ## Verify a shared handoff
 

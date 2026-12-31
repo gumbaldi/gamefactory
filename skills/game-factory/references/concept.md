@@ -32,7 +32,7 @@ Only make new samples within permission and budget. Use a playable sketch when f
 
 Once per new game or major rework, work through this in detail. It takes one conversation, and everything later is measured against it. Never load it for routine work.
 
-1. **Ask about the person first.** Take the questions from [Clarify the direction](#clarify-the-direction) and the [budget](team.md#can-this-project-fit-the-budget). Ask in the user's language, a few at a time, with a recommendation for each. If there is something to see or hear, use [a page with options](decisions.md).
+1. **Ask about the person first.** Take the questions from [Clarify the direction](#clarify-the-direction) and the [budget](team.md#can-this-project-fit-the-budget). Include whether you may [save finished work](documentation.md#save-a-recovery-point) without asking each time. Ask in the user's language, a few at a time, with a recommendation for each. If there is something to see or hear, use [a page with options](decisions.md).
    - What do you want from this project: a finished game for others, something to play with friends, learning, trying an idea?
    - What should players feel, do and tell others afterwards?
    - Which games come close, and what should be different here?
