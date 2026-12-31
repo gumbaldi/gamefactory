@@ -91,6 +91,7 @@ Pictures, models, materials, animation, light, effects.
 | A room picture for a point-and-click adventure | [Stage picture](design-library/stage-picture.md) |
 | A new 3D object or a change to one | [Reference pictures and handover](reference-art.md) and [Blender workshop](blender.md) |
 | A figure, face, rig, movement, generated model, shader | [Characters and surfaces](characters.md) |
+| Materials, wear, dirt or baked textures of a 3D object | [Believable surfaces](surfaces.md) |
 | Limits for triangles, textures, effects | [Performance budgets](budgets.md) |
 | A new look, or no written style yet | [Style guide](style-guide.md) |
 | A picture, texture, figure or graphic to hand over, or to compare with the approved look | [Visual review](visual-review.md) |

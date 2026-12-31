@@ -128,6 +128,8 @@ For a skinned character, inspect weight isolation and normalize deform groups. T
 3. Use a Principled BSDF for portable glTF materials. Keep color textures in their intended color space. Load roughness, metallic and tangent normal data as Non-Color. Feed the normal texture through a Normal Map node. For standard packed glTF data, roughness is green and metallic is blue. Verify the destination's normal convention with a raised detail lit from opposite sides. Bake unsupported procedural layers.
 4. Distinguish coated paint from exposed metal through roughness and material response. Ground wear in contact, moisture, impacts and maintenance. Compare a broad soft light and a grazing highlight. Check the material in the game's lighting and color management before accepting a studio render.
 
+For marks with a cause, comparison with photos, baking faults and an optional script see [Believable surfaces](surfaces.md).
+
 ## Reproducible handoff
 
 For scripted work prefer explicit data ownership, named collections and a separate export selection. Avoid relying on the active editor, selection or mode. Update the view layer before reading transforms. Run trusted scripts in an isolated output directory. Example invocation for a project-provided script that reads arguments after the separator.

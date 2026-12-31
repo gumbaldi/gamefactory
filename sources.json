@@ -1082,6 +1082,18 @@
         "skills/game-factory/references/player-feedback.md",
         "skills/game-factory/scripts/playtest_transcribe.py"
       ]
+    },
+    {
+      "id": "wikimedia-commons",
+      "repository": "https://commons.wikimedia.org/",
+      "license": "free licenses and public domain, per file",
+      "reviewed": "2026-12-31",
+      "stored": [],
+      "status": "linked",
+      "use": "Linked as a place to look at photos of real things; nothing of it goes into a game or a repository.",
+      "used_in": [
+        "skills/game-factory/references/surfaces.md"
+      ]
     }
   ]
 }
