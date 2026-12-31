@@ -1,3 +1,17 @@
+- batchNumber: 8
+  batch: 008-2026-12-31-believable-surfaces
+  branch: cfq/008-2026-12-31-believable-surfaces
+  base: f78534102
+  started: 2026-12-31
+  status: done
+  finished: 2026-12-31
+  phases:
+    - phase: "01-surface-page-and-optional-toolkit-script-m"
+      status: "green"
+      summary: "Add a page on believable surfaces and an optional Blender script for it"
+    - phase: "02-close-three-silent-faults-in-the-bake-s"
+      status: "green"
+      summary: "Stop the surface bake from giving wrong pictures without a message"
 - batchNumber: 5
   batch: 005-2026-12-24-guard-tests
   branch: cfq/005-2026-12-24-guard-tests
