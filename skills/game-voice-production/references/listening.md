@@ -41,7 +41,7 @@ What worked with Qwen3-TTS Base in German and English. Keep the display text as 
 
 Raising or stretching a word afterwards sounded distorted.
 
-Models with their own marks for stress exist, such as [CosyVoice 3](https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512) with `<strong>` and [Fish Audio S2 Pro](https://huggingface.co/fishaudio/s2-pro) with `[emphasis]` and a license that needs an agreement for commercial use. Both pages read 2027-01-01. Not tried here, and their effect in German is open.
+Models with their own marks for stress exist, such as [CosyVoice 3](https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512) with `<strong>` and [Fish Audio S2 Pro](https://huggingface.co/fishaudio/s2-pro) with `[emphasis]` and a license that needs an agreement for commercial use. Both pages read 2027-01-01. Not tried here, and their effect in German is open. CosyVoice 3 clones a voice and does not design one, so it cannot supply a kind of voice that has no reference yet.
 
 ## Grow the library in batches
 
@@ -54,6 +54,8 @@ Once the user has agreed to extend the library and to the computing time, this c
 5. **Qualify the survivors** with Base and new lines in every language they should speak, such as German and English. Use `--language` for the second one. A voice that is flawless in one language can have a strong accent in the other. Note the result per language.
 6. **Compare neighbours.** Let the listener hear the nearest voices side by side and keep the one that is more useful. The distance between speaker embeddings only finds candidates. In one library different people were as close as one person in two moods. Heard in pairs and mixed with known pairs, the same voice got 8 to 10 of 10 and a man against a woman 0 or 1.
 
+Watch the yield. Five batches of forty ideas with one generator gave 27, 22, 24, 21 and 18 new voices, and in the last one only four of sixteen women were new. When a group you need stops growing, change the generator instead of adding near copies.
+
 Work in a separate database with `--db` and copy only the accepted voices. Each running model takes about 5 GB of memory. Check what is free first, leave room for other programs and run one process if in doubt. Two at once on a busy 16 GB computer were slower and were ended by the system.
 
 ### What shapes a designed voice
@@ -62,7 +64,7 @@ From 66 takes of 22 ideas with Qwen3-TTS VoiceDesign 1.7B in German (2027-01-01)
 
 - **The line matters more than the instruction.** A neutral announcement made almost every voice sound like a pleasant announcer. A line the character would really say raised distinctness from 4.8 to 6.5 of 10 in ten failed voices. A better instruction with the neutral line gave 4.4 and plain retries 3.8.
 - **Sex came out right** in all 22 first takes, when the instruction began with “A woman of …” or “A man of …”.
-- **Age is pulled towards 25 to 45.** An ordered 74 was heard as 32. In-character lines and an instruction in Chinese reached the late fifties at best, and turned a grandmother into a man twice. For a truly old voice use another generator or an authorized recording, and do not file a middle-aged voice as old.
+- **Age is pulled towards 25 to 45.** An ordered 74 was heard as 32. In-character lines and an instruction in Chinese reached the late fifties at best, and turned a grandmother into a man twice. For a truly old voice use another generator, such as the untested [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) (designs voices by age and tone, lists German, Apache-2.0, about 5 GB, read 2027-01-01), or an authorized recording, and do not file a middle-aged voice as old.
 - **Children** failed with “a boy of ten” and worked with “eight years old”, “child's voice” and an excited line about climbing. Small boys and girls sound alike.
 - **Describe sound, not biography:** pitch, breath, roughness, tempo, attack, phrase endings.
 - **A designed voice calms down once Base speaks new lines.** Plain text brought every voice closer to a normal reading. A child of seven became a teenager, and a grown woman in English. Describe the voice by its new lines, not by the reference, and write lines in character.

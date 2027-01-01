@@ -1110,6 +1110,18 @@
       ]
     },
     {
+      "id": "voxcpm2",
+      "repository": "https://huggingface.co/openbmb/VoxCPM2",
+      "license": "Apache-2.0",
+      "reviewed": "2027-01-01",
+      "stored": [],
+      "status": "linked",
+      "use": "Named as an untested speech model that designs voices from a description.",
+      "used_in": [
+        "skills/game-voice-production/references/listening.md"
+      ]
+    },
+    {
       "id": "fish-audio-s2-pro",
       "repository": "https://huggingface.co/fishaudio/s2-pro",
       "license": "Fish Audio Research License",
