@@ -24,11 +24,11 @@ First test a single clean cue. Then compare a second performance by the same aut
 
 This is a version-sensitive experiment using the prompt object's fields. The acting cue can still influence timbre. Compare identity-only, performance-only and split variants on identical unseen words. Reject drift, doubled syllables, inherited breaths or an unconvincing accent. Store each accepted performance variant separately. Effects and breath inserts belong on independent mix tracks.
 
-**Moods of one character** (calm, cheerful, afraid, angry, sad, whispering; three voices, German, heard blind by a model on 2027-01-01):
+**Moods of one character** (calm, cheerful, afraid, angry, sad, whispering; two voices, German, heard blind by a model on 2027-01-01):
 
 - An acted cue from a newly designed speaker plays strongly, but sounded like someone else in calm, panic and sadness, even with the speaker embedding of the character.
 - Let the character speak strongly written lines through Base, a few takes each, and keep the strongest. That stayed the same person and is the simplest way to a strong mood.
-- Such a take as the cue, with the embedding of the character, raised the strength of new lines only slightly, from about 5.0 to 5.4 of 10 over twelve lines. It helped most with fear and anger in the rough voice and hardly in the soft one. Without the embedding the rough voice drifted.
+- Such a take as the cue, with the embedding of the character, raised the strength of new lines only slightly, from 4.9 to 5.4 of 10 over twelve lines. It helped most with fear and anger in the rough voice and hardly in the soft one. Without the embedding the rough voice drifted.
 - A real whisper did not come out in any way. It stayed a tense low voice.
 
 ## Audition the hardest line first
