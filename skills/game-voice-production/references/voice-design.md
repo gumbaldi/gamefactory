@@ -54,7 +54,8 @@ Only add D if a compatible clone of the same authorized voice is available. Use 
 |---|---|
 | Pleasant narrator instead of a shout | Give a distant listener and a deadline. Record an urgent cue and compare projection at equal loudness. Gain changes playback level. |
 | Voice changes on each line | Freeze the approved waveform and transcript. Check language, model and seed. Compare a clean neutral anchor with an expressive one. |
-| Name reads incorrectly | Keep the display spelling. Try two spoken spellings or word boundaries on the same line. Isolate the disputed consonant and ask a fluent listener. ASR may normalize both to one spelling. |
+| Name reads incorrectly | Keep the display spelling. Try two spoken spellings or word boundaries on the same line. Isolate the disputed consonant and ask a fluent listener. ASR may normalize both to one spelling. See [words that go wrong](listening.md#words-that-go-wrong). |
+| The stress falls on the wrong word | Put the word in quotation marks and choose among [several takes](listening.md#words-that-go-wrong). |
 | Slow delivery or lost ending | Shorten the script or cue, check the token cap, and listen for a cut-off tail. Trim only confirmed dead gaps. Preserve breaths and stops. |
 | Repetition or missing words | Check reference transcription first. Compare a shorter sentence, then one seed change. Test a small repetition penalty change only after these controls. |
 | Voice vanishes in combat | Audition dry and in the busiest scene, check competing frequencies, ducking and interruption. Keep the clean master. |
@@ -63,4 +64,4 @@ Only add D if a compatible clone of the same authorized voice is available. Use 
 
 The runner records both talker and subtalker sampling. The starting values in [profiles.py](../scripts/profiles.py) use sampling, top-k 50, top-p 1.0, temperature 0.9 on both stages and a talker repetition penalty of 1.05. The 160-token limit is a short-line budget. Increase it in a new recipe if needed. Hold the subtalker fixed when testing talker temperature. Do not equate a seed with a speaker identifier. Verify accepted changes across unseen lines and multiple seeds.
 
-The technical check rejects non-finite, near-silent and very short output. The writer limits peak to 0.92 and RMS to 0.10 before PCM16 conversion. This does not guarantee perceptual loudness matching. Compare level-matched takes with headphones and in the target mix. Use independent transcription to flag words for review. It cannot certify accent, emotion or identity. Keep the veto and the reason for rejected takes so the next audition targets the actual problem.
+The technical check rejects non-finite, near-silent and very short output. The writer limits peak to 0.92 and RMS to 0.10 before PCM16 conversion. This does not guarantee perceptual loudness matching. Compare level-matched takes with headphones and in the target mix. Use [independent transcription](listening.md) to flag words for review. It cannot certify accent, emotion or identity. Keep the veto and the reason for rejected takes so the next audition targets the actual problem.

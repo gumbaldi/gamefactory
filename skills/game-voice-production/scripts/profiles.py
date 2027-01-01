@@ -128,17 +128,27 @@ def main():
     choice.add_argument("--qualify", type=Path, help="Local JSON array of proposed profiles")
     choice.add_argument("--bundle", type=Path, help="Standalone JSON recipe exported from the listening page")
     choice.add_argument("--profile", help="Speak using a validated profile ID or unique name")
-    parser.add_argument("--text", required=True)
-    parser.add_argument("--output", type=Path, help="New WAV path for a single render")
+    parser.add_argument("--text", required=True, action="append",
+                        help="The line. Repeat to try other spellings or punctuation of it")
+    parser.add_argument("--output", type=Path, help="New WAV path. Several takes are numbered: line-1.wav, line-2.wav")
+    parser.add_argument("--takes", type=int, default=1, help="Takes of each text, with the seed counted up")
+    parser.add_argument("--language", help="Speak a line in another language than the profile's")
+    parser.add_argument("--temperature", type=float, help="Try another talker temperature for these takes")
     parser.add_argument("--threads", type=int, default=3)
     parser.add_argument("--authorized-reference", action="store_true")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    if not args.text.strip() or args.threads < 1:
-        parser.error("Provide a line and a positive thread count")
+    texts = [text.strip() for text in args.text]
+    if not all(texts) or args.threads < 1 or args.takes < 1 or (args.temperature is not None and args.temperature <= 0):
+        parser.error("Provide a line and a positive thread count, takes and temperature")
+    if args.qualify and (len(texts) > 1 or args.takes > 1 or args.language or args.temperature):
+        parser.error("A profile is qualified with one line and its own settings")
     if not args.qualify and not args.output and not args.check:
         parser.error("Provide --output for the new line")
-    if args.output and (args.qualify or args.output.exists()):
+    outputs = [args.output]
+    if args.output and len(texts) * args.takes > 1:
+        outputs = [args.output.with_stem(f"{args.output.stem}-{i}") for i in range(1, len(texts) * args.takes + 1)]
+    if args.output and (args.qualify or any(path.exists() for path in outputs)):
         parser.error("Use a new output file with --profile or --bundle")
     os.umask(0o077)
     db = None if args.bundle else connect(args.db)
@@ -157,7 +167,7 @@ def main():
     if not recipes:
         parser.error("No profile supplied")
     for recipe in recipes:
-        if args.qualify and args.text.strip().casefold() == recipe["transcript"].casefold():
+        if args.qualify and texts[0].casefold() == recipe["transcript"].casefold():
             parser.error("Use a new line to demonstrate the voice")
         for field in recipe["hashes"]:
             if take(db, recipe[field])["digest"] != recipe["hashes"][field]:
@@ -180,20 +190,33 @@ def main():
         if args.qualify and db.execute("SELECT 1 FROM profiles WHERE id=?", (key,)).fetchone():
             print("Already qualified",key,flush=True)
             continue
-        audio, gain = render(db, engine, recipe, args.text.strip(), torch, np, sf)
+        if not args.qualify:
+            # Trying things out never touches the profile. The recipe below is a copy.
+            trial = dict(recipe, language=args.language or recipe["language"], settings=dict(recipe["settings"]))
+            if args.temperature:
+                trial["settings"]["temperature"] = args.temperature
+            jobs = [(text, number) for text in texts for number in range(args.takes)]
+            for path, (text, number) in zip(outputs, jobs):
+                trial["seed"] = (recipe["seed"] + number) % 2**32
+                try:
+                    audio, gain = render(db, engine, trial, text, torch, np, sf)
+                except ValueError as problem:
+                    if len(jobs) == 1:
+                        raise
+                    print(key, path, "failed:", problem, flush=True)
+                    continue
+                with path.open("xb") as target:
+                    target.write(audio)
+                print(key, recipe["name"], path, "gain", gain, "seed", trial["seed"], json.dumps(text, ensure_ascii=False), flush=True)
+            continue
+        audio, gain = render(db, engine, recipe, texts[0], torch, np, sf)
         meta = dict(model=model, revision=revision, origin=recipe["origin"], profile=recipe["name"],
-                    recipe_id=key, text=args.text.strip(), usage=recipe["usage"], synthetic=True,
-                    gain=gain, language=recipe["language"], parent=recipe["reference"],
-                    status="Tested" if args.qualify else "Render")
-        if args.qualify:
-            with db:
-                sample = store(db, meta, audio)
-                db.execute("INSERT INTO profiles VALUES (?,?,?,?)", (key,encode(recipe),sample,model))
-            print(key, recipe["name"], sample, flush=True)
-        else:
-            with args.output.open("xb") as target:
-                target.write(audio)
-            print(key, recipe["name"], args.output, "gain", gain, flush=True)
+                    recipe_id=key, text=texts[0], usage=recipe["usage"], synthetic=True,
+                    gain=gain, language=recipe["language"], parent=recipe["reference"], status="Tested")
+        with db:
+            sample = store(db, meta, audio)
+            db.execute("INSERT INTO profiles VALUES (?,?,?,?)", (key,encode(recipe),sample,model))
+        print(key, recipe["name"], sample, flush=True)
 
 
 if __name__ == "__main__":

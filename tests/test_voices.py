@@ -347,6 +347,27 @@ class SpeechGateTests(CommandFixture):
         self.assertEqual(self.count("takes"), 1)
 
 
+@unittest.skipIf(numpy is None, "numpy is not installed")
+class SeveralTakesTests(CommandFixture):
+    def test_numbered_takes_leave_the_profile_alone(self):
+        key, recipe = self.recipe()
+        before = self.db.execute("SELECT recipe FROM profiles").fetchone()[0]
+        out = self.command(*self.speak("--text", "Good-bye.", "--takes", "2", "--profile", key, "--language", "German",
+                                       "--temperature", "0.7", "--output", self.folder / "a.wav", "--authorized-reference"))
+        self.assertEqual(sorted(p.name for p in self.folder.glob("a*.wav")), [f"a-{i}.wav" for i in (1, 2, 3, 4)])
+        self.assertEqual([row["torch"] - recipe["seed"] for row in self.seen], [0, 1, 0, 1])
+        self.assertIn('"Good-bye."', out)
+        self.assertEqual(self.db.execute("SELECT recipe FROM profiles").fetchone()[0], before)
+
+    def test_refuses_before_loading(self):
+        key, _ = self.recipe()
+        (self.folder / "a-2.wav").write_bytes(b"precious")
+        self.refused("new output file", *self.speak("--takes", "2", "--profile", key, "--output", self.folder / "a.wav",
+                                                    "--authorized-reference"))
+        self.refused("its own settings", *self.speak("--takes", "2", "--qualify", self.json_file("q.json", [self.spec])))
+        self.assertEqual(self.loads, [])
+
+
 class DamagedTakeTests(CommandFixture):
     def test_export_refuses_a_damaged_take(self):
         self.change_take(wav(9))

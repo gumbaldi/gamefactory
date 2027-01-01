@@ -15,8 +15,8 @@ Use [temporary storage](../game-factory/references/documentation.md#manage-tempo
 
 1. Read [the library guide](references/library.md). Run `python3 scripts/library.py list` from the skill folder. Match the requested name, origin, model and revision. Use the profile ID when names overlap. Check usage and current project approval. Flag changed source references before replacing an established voice.
 2. Run `scripts/speak --profile "PROFILE NAME" --text "NEW LINE" --output line.wav --authorized-reference` with an authorized voice, a fresh path and the profile language. Use `--bundle profile.json` in place of `--profile` for a downloaded profile. Never substitute a similar voice on a missing dependency or mismatch.
-3. Check words, duration, start and tail. Compare identity against the anchor and delivery against the scene. Test in the actual game mix when in scope. Report the profile ID, generator, output location, evidence and pending listening decisions. Only claim listening if someone actually heard the take.
+3. Check words, duration, start and tail. [Two helpers](references/listening.md) can do this without a person, one of them free on this computer. Compare identity against the anchor and delivery against the scene. Test in the actual game mix when in scope. Report the profile ID, generator, output location, evidence and pending listening decisions. Only claim listening if someone actually heard the take.
 
 ## Cast or develop a voice
 
-Follow [casting and qualification](references/casting.md) before creating candidates, listing a voice or starting a batch. Keep unreviewed takes separate from approved profiles.
+Follow [casting and qualification](references/casting.md) before creating candidates, listing a voice or starting a batch. Keep unreviewed takes separate from approved profiles. To judge many voices, improve them or [extend the library in batches](references/listening.md#grow-the-library-in-batches), use a model that hears.

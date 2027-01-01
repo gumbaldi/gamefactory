@@ -1074,13 +1074,15 @@
       "id": "faster-whisper",
       "repository": "https://github.com/SYSTRAN/faster-whisper",
       "license": "MIT",
-      "reviewed": "2026-12-28",
+      "reviewed": "2027-01-01",
       "stored": [],
       "status": "linked",
-      "use": "Optional offline speech recognition with word times for playtest recordings. Tested in version 1.2.1 with av 16.0.1.",
+      "use": "Optional offline speech recognition: word times for playtest recordings, word check for generated lines. Tested in version 1.2.1 with av 16.0.1.",
       "used_in": [
         "skills/game-factory/references/player-feedback.md",
-        "skills/game-factory/scripts/playtest_transcribe.py"
+        "skills/game-factory/scripts/playtest_transcribe.py",
+        "skills/game-voice-production/references/listening.md",
+        "skills/game-voice-production/scripts/check_speech.py"
       ]
     },
     {
@@ -1093,6 +1095,42 @@
       "use": "Linked as a place to look at photos of real things; nothing of it goes into a game or a repository.",
       "used_in": [
         "skills/game-factory/references/surfaces.md"
+      ]
+    },
+    {
+      "id": "cosyvoice3",
+      "repository": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+      "license": "Apache-2.0",
+      "reviewed": "2027-01-01",
+      "stored": [],
+      "status": "linked",
+      "use": "Named as an untested speech model with marks for stress.",
+      "used_in": [
+        "skills/game-voice-production/references/listening.md"
+      ]
+    },
+    {
+      "id": "fish-audio-s2-pro",
+      "repository": "https://huggingface.co/fishaudio/s2-pro",
+      "license": "Fish Audio Research License",
+      "reviewed": "2027-01-01",
+      "stored": [],
+      "status": "linked",
+      "use": "Named as an untested speech model with marks for stress. Commercial use needs an agreement.",
+      "used_in": [
+        "skills/game-voice-production/references/listening.md"
+      ]
+    },
+    {
+      "id": "video-understanding-guide",
+      "repository": "https://developers.openai.com/api/docs/guides/tools-video-perception",
+      "license": "linked only",
+      "reviewed": "2027-01-01",
+      "stored": [],
+      "status": "linked",
+      "use": "Shows pictures and sound of a scene in matching short stretches, the idea behind scene_sheets.py.",
+      "used_in": [
+        "skills/game-factory/scripts/scene_sheets.py"
       ]
     }
   ]
