@@ -52,7 +52,7 @@ Once the user has agreed to extend the library and to the computing time, this c
 3. **Judge blind** what each take sounds like. File it under what is heard, not under what was ordered. In one library two of thirteen voices were heard as the other sex from their description and a “young” one as about fifty.
 4. **Improve once or twice** with concrete suggestions. If the character is still wrong, change the idea.
 5. **Qualify the survivors** with Base and new lines in every language they should speak, such as German and English. Use `--language` for the second one. A voice that is flawless in one language can have a strong accent in the other. Note the result per language.
-6. **Compare neighbours.** Let the listener hear the nearest voices side by side and keep the one that is more useful.
+6. **Compare neighbours.** Let the listener hear the nearest voices side by side and keep the one that is more useful. The distance between speaker embeddings only finds candidates. In one library different people were as close as one person in two moods. Heard in pairs and mixed with known pairs, the same voice got 8 to 10 of 10 and a man against a woman 0 or 1.
 
 Work in a separate database with `--db` and copy only the accepted voices. Each running model takes about 5 GB of memory. Check what is free first, leave room for other programs and run one process if in doubt. Two at once on a busy 16 GB computer were slower and were ended by the system.
 
@@ -67,6 +67,8 @@ From 66 takes of 22 ideas with Qwen3-TTS VoiceDesign 1.7B in German (2027-01-01)
 - **Describe sound, not biography:** pitch, breath, roughness, tempo, attack, phrase endings.
 - **A designed voice calms down once Base speaks new lines.** Plain text brought every voice closer to a normal reading. A child of seven became a teenager, and a grown woman in English. Describe the voice by its new lines, not by the reference, and write lines in character.
 - **English from a German reference** was clean in seven of nineteen accepted voices, slightly foreign in six and clearly German in six. Words were right in all of them.
+- **An English reference gives clean English** with the ordered regional accent, in fourteen of fourteen voices. Twelve of them had an accent in German. Choose the reference in the language the character speaks most.
+- **Women and children end up alike more often than men.** In a batch of forty, nine of eleven lookalikes were women or girls. Exaggerated characters stood out most.
 - Laughs and sighs in the reference come back in later lines. Keep them out unless they belong to the character.
 
 A listening model can say that a voice is clear, native and distinct. Whether it is the right voice for a character shows in the scene. Mark such entries as machine-checked until a person has heard them.
