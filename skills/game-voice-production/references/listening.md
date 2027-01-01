@@ -65,6 +65,8 @@ From 66 takes of 22 ideas with Qwen3-TTS VoiceDesign 1.7B in German (2027-01-01)
 - **Age is pulled towards 25 to 45.** An ordered 74 was heard as 32. In-character lines and an instruction in Chinese reached the late fifties at best, and turned a grandmother into a man twice. For a truly old voice use another generator or an authorized recording, and do not file a middle-aged voice as old.
 - **Children** failed with “a boy of ten” and worked with “eight years old”, “child's voice” and an excited line about climbing. Small boys and girls sound alike.
 - **Describe sound, not biography:** pitch, breath, roughness, tempo, attack, phrase endings.
+- **A designed voice calms down once Base speaks new lines.** Plain text brought every voice closer to a normal reading. A child of seven became a teenager, and a grown woman in English. Describe the voice by its new lines, not by the reference, and write lines in character.
+- **English from a German reference** was clean in seven of nineteen accepted voices, slightly foreign in six and clearly German in six. Words were right in all of them.
 - Laughs and sighs in the reference come back in later lines. Keep them out unless they belong to the character.
 
 A listening model can say that a voice is clear, native and distinct. Whether it is the right voice for a character shows in the scene. Mark such entries as machine-checked until a person has heard them.
