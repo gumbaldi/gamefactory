@@ -67,9 +67,13 @@
       "design_seed": null,
       "design_settings": null,
       "successful_renders": 1,
-      "observed_traits": null,
-      "rating": null,
-      "lessons": null
+      "observed_traits": "Full, clear, firm male voice, about 34. Strong German accent in English.",
+      "languages": {
+        "German": 10,
+        "English": 5
+      },
+      "rating": 2,
+      "lessons": "Heard by a model, not by a person. The rough texture of the reference was lost in calm lines."
     },
     {
       "id": "de-02",
@@ -81,9 +85,13 @@
       "design_seed": null,
       "design_settings": null,
       "successful_renders": 1,
-      "observed_traits": null,
-      "rating": null,
-      "lessons": null
+      "observed_traits": "Clear, bright, firm female voice, about 28, around 320 to 430 Hz.",
+      "languages": {
+        "German": 10,
+        "English": 9
+      },
+      "rating": 2,
+      "lessons": "Heard by a model, not by a person. “Low alto” and “smoky” in the prompt did not survive the order for shouted, clipped commands. Ask for the register in a calm line first."
     },
     {
       "id": "de-03",
@@ -95,9 +103,13 @@
       "design_seed": null,
       "design_settings": null,
       "successful_renders": 1,
-      "observed_traits": null,
-      "rating": null,
-      "lessons": null
+      "observed_traits": "Bright, assertive, slightly husky female voice, about 24.",
+      "languages": {
+        "German": 10,
+        "English": 8
+      },
+      "rating": 3,
+      "lessons": "Heard by a model, not by a person. Projection raised the pitch and made the voice younger than ordered."
     },
     {
       "id": "de-04",
@@ -109,9 +121,13 @@
       "design_seed": null,
       "design_settings": null,
       "successful_renders": 1,
-      "observed_traits": null,
-      "rating": null,
-      "lessons": null
+      "observed_traits": "Youthful, bright, energetic male voice, slightly rough, about 26. Clean in English too.",
+      "languages": {
+        "German": 10,
+        "English": 10
+      },
+      "rating": 4,
+      "lessons": "Heard by a model, not by a person. Panic in the reference stays as energy in calm lines."
     },
     {
       "id": "de-05",
@@ -123,9 +139,13 @@
       "design_seed": null,
       "design_settings": null,
       "successful_renders": 1,
-      "observed_traits": null,
-      "rating": null,
-      "lessons": null
+      "observed_traits": "Warm, clear, rounded female voice, about 31. Clean in English too.",
+      "languages": {
+        "German": 10,
+        "English": 10
+      },
+      "rating": 2,
+      "lessons": "Heard by a model, not by a person. The character followed the acting reference, not the light identity reference."
     },
     {
       "id": "de-06",
@@ -137,9 +157,13 @@
       "design_seed": null,
       "design_settings": null,
       "successful_renders": 1,
-      "observed_traits": null,
-      "rating": null,
-      "lessons": null
+      "observed_traits": "Broad, resonant, grainy male voice, about 46.",
+      "languages": {
+        "German": 10,
+        "English": 8
+      },
+      "rating": 2,
+      "lessons": "Heard by a model, not by a person. Seventy years in the prompt were heard as middle-aged. Breath and gravel alone do not sound old."
     },
     {
       "id": "de-07",
@@ -150,10 +174,32 @@
       "design_revision": null,
       "design_seed": null,
       "design_settings": null,
-      "successful_renders": 2,
-      "observed_traits": null,
-      "rating": null,
-      "lessons": null
+      "successful_renders": 1,
+      "observed_traits": "Bright, slightly nasal male tenor, animated, about 24.",
+      "languages": {
+        "German": 10,
+        "English": 8
+      },
+      "rating": 4,
+      "lessons": "Heard by a model, not by a person. The urgency of the reference carries over."
+    },
+    {
+      "id": "de-07b",
+      "preset": "de-call",
+      "target": "Young, urgent and breathless voice",
+      "reference_model": null,
+      "design_prompt": null,
+      "design_revision": null,
+      "design_seed": null,
+      "design_settings": null,
+      "successful_renders": 1,
+      "observed_traits": "Deep, dark, dry, slow male voice, about 47.",
+      "languages": {
+        "German": 10,
+        "English": 10
+      },
+      "rating": 1,
+      "lessons": "Heard by a model, not by a person. Filed under a target it never met. The reference itself was unclear at the start."
     },
     {
       "id": "de-08",
@@ -165,9 +211,13 @@
       "design_seed": null,
       "design_settings": null,
       "successful_renders": 1,
-      "observed_traits": null,
-      "rating": null,
-      "lessons": null
+      "observed_traits": "Very high, sweet, childlike voice, about 10, around 430 Hz.",
+      "languages": {
+        "German": 10,
+        "English": 10
+      },
+      "rating": 1,
+      "lessons": "Heard by a model, not by a person. “Young, lively and bright” in a two-word reference became a child. Name the age, ask for an adult voice and use a longer reference."
     },
     {
       "id": "de-09",
@@ -178,10 +228,32 @@
       "design_revision": null,
       "design_seed": null,
       "design_settings": null,
-      "successful_renders": 2,
-      "observed_traits": null,
-      "rating": null,
-      "lessons": null
+      "successful_renders": 1,
+      "observed_traits": "Husky, energetic, breathless female voice, about 30, around 320 Hz.",
+      "languages": {
+        "German": 10,
+        "English": 7
+      },
+      "rating": 1,
+      "lessons": "Heard by a model, not by a person. “Young male, bright” gave a woman. Put the sex first and say that the voice is clearly male."
+    },
+    {
+      "id": "de-09b",
+      "preset": "de-call",
+      "target": "Bright, excited young male voice",
+      "reference_model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "design_prompt": "Young male, bright, excited German fan",
+      "design_revision": null,
+      "design_seed": null,
+      "design_settings": null,
+      "successful_renders": 1,
+      "observed_traits": "Youthful, bright, slightly pinched male voice, about 20.",
+      "languages": {
+        "German": 10,
+        "English": 9
+      },
+      "rating": 3,
+      "lessons": "Heard by a model, not by a person. Same prompt, right sex, but as high as a woman. One prompt gives different people, so judge each take."
     },
     {
       "id": "de-10",
@@ -193,9 +265,13 @@
       "design_seed": null,
       "design_settings": null,
       "successful_renders": 1,
-      "observed_traits": null,
-      "rating": null,
-      "lessons": null
+      "observed_traits": "Warm, soft, intimate male voice, about 33, around 110 Hz.",
+      "languages": {
+        "German": 10,
+        "English": 8
+      },
+      "rating": 1,
+      "lessons": "Heard by a model, not by a person. A short prompt with the sex in the middle of it gave a man. Check sex and pitch before filing a voice."
     },
     {
       "id": "de-11",
@@ -207,9 +283,13 @@
       "design_seed": null,
       "design_settings": null,
       "successful_renders": 1,
-      "observed_traits": null,
-      "rating": null,
-      "lessons": null
+      "observed_traits": "Deep, dry, rough male voice, about 50. Germanic accent in English.",
+      "languages": {
+        "German": 10,
+        "English": 7
+      },
+      "rating": 4,
+      "lessons": "Heard by a model, not by a person. Calm lines keep the texture and lose the impatience."
     }
   ]
 }

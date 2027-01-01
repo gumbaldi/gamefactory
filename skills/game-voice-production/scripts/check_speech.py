@@ -100,12 +100,15 @@ def main():
     from faster_whisper.audio import decode_audio
     model = WhisperModel(args.model, device="cpu", compute_type="int8", cpu_threads=args.threads,
                          local_files_only=not args.download)
+    # Write numbers out, or "twelve" comes back as "12" and looks like a fault.
+    known = model.hf_tokenizer
+    digits = [n for n in range(known.get_vocab_size()) if any(c.isdigit() for c in known.decode([n], skip_special_tokens=True))]
     marked = 0
     for path, text, language in jobs:
         sound = decode_audio(str(path), sampling_rate=RATE)
         # The expected text is not passed on as a hint. The model would repeat it instead of listening.
         parts, _ = model.transcribe(sound, language=language, word_timestamps=True, beam_size=5,
-                                    condition_on_previous_text=False)
+                                    condition_on_previous_text=False, suppress_tokens=[-1, *digits])
         heard = [{"word": word.word, "probability": word.probability} for part in parts for word in part.words or []]
         remarks = compare(text, heard) + edges(sound)
         marked += bool(remarks)

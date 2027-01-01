@@ -13,7 +13,7 @@ Use [temporary storage](../game-factory/references/documentation.md#manage-tempo
 
 ## Give an existing voice a new line
 
-1. Read [the library guide](references/library.md). Run `python3 scripts/library.py list` from the skill folder. Match the requested name, origin, model and revision. Use the profile ID when names overlap. Check usage and current project approval. Flag changed source references before replacing an established voice.
+1. Read [the library guide](references/library.md). For a new character ask for what you need, for example `python3 scripts/library.py find low rough calm --sex female --age 50-80 --language English`. It returns the few voices that fit, with their ID and how native they sound in each tested language. For a known voice run `python3 scripts/library.py list` and match name, origin, model and revision. Use the profile ID when names overlap. Check usage and current project approval. Flag changed source references before replacing an established voice.
 2. Run `scripts/speak --profile "PROFILE NAME" --text "NEW LINE" --output line.wav --authorized-reference` with an authorized voice, a fresh path and the profile language. Use `--bundle profile.json` in place of `--profile` for a downloaded profile. Never substitute a similar voice on a missing dependency or mismatch.
 3. Check words, duration, start and tail. [Two helpers](references/listening.md) can do this without a person, one of them free on this computer. Compare identity against the anchor and delivery against the scene. Test in the actual game mix when in scope. Report the profile ID, generator, output location, evidence and pending listening decisions. Only claim listening if someone actually heard the take.
 

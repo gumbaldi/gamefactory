@@ -17,6 +17,17 @@ Open `audition.html` in the private root. Filter by model revision, collection o
 
 Browser notes and stars are local to the page and browser. Export reviews before moving or regenerating the page. Import the exported JSON with `python3 scripts/library.py review /path/to/casting-reviews.json` and rebuild the page. This replaces reviews for the included demo IDs. A star is a shortlist preference. Record production approval in the project's own process.
 
+A direction says what was ordered, not what came out. Record what a voice sounds like with `python3 scripts/library.py heard results.json`. `list` and the page show it, and the recipe stays as it is.
+
+```json
+[{"id": "PROFILE_ID", "listener": "model, 2027-01-01", "sex": "female", "age": 40,
+  "pitch": 190, "character": "low, dry, calm", "native": {"English": 10, "German": 6}, "notes": "Breath before long sentences"}]
+```
+
+`native` says how native the voice sounds in each language it was tried in, from 0 to 10. A missing language was not tried. `pitch` is the median in Hz and optional. `library.py find` filters by these fields and returns one JSON object per line with `age` as a number. An age that misses the range by up to five years still counts, since apparent age is an estimate. It matches words in `character`, `notes` and the name, so a few plain words for the character help most.
+
+Cast by this line. If a voice is not what its name or direction promises, correct the entry and design another voice for the original idea.
+
 ## Generate new words
 
 ```sh

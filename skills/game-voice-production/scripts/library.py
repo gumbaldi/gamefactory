@@ -6,6 +6,7 @@ import hashlib
 import io
 import json
 import os
+import re
 from pathlib import Path
 import sqlite3
 import wave
@@ -29,7 +30,11 @@ CREATE TABLE IF NOT EXISTS reviews (
     take_id TEXT PRIMARY KEY REFERENCES takes(id),
     favorite INTEGER NOT NULL, notes TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS heard (
+    voice TEXT PRIMARY KEY REFERENCES profiles(id), traits TEXT NOT NULL
+);
 """
+SEXES = ("male", "female", "unclear")
 
 
 def connect(path):
@@ -104,6 +109,66 @@ def review(db, path):
                    (required(item, "id"), item["favorite"], item["notes"]))
 
 
+def hear(db, path):
+    """Record what a voice sounds like, beside the direction it was ordered with."""
+    items = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(items, list) or not items:
+        raise ValueError("Expected an array of listening results")
+    for item in items:
+        traits = {k: v for k, v in item.items() if k != "id"}
+        for k in ("listener", "character"):
+            required(traits, k)
+        if set(traits) - {"listener", "character", "sex", "age", "pitch", "native", "notes"}:
+            raise ValueError("Unexpected listening field")
+        if traits.get("sex") not in SEXES or type(traits.get("age")) is not int:
+            raise ValueError("Give sex as " + ", ".join(SEXES) + " and the apparent age as a number")
+        if type(traits.get("pitch", 1)) is not int or traits.get("pitch", 1) < 1:
+            raise ValueError("Give the median pitch in whole Hz")
+        native = traits.get("native", {})
+        if not isinstance(native, dict) or any(type(v) is not int or not 0 <= v <= 10 for v in native.values()):
+            raise ValueError("Give native as languages with 0 to 10")
+        if not db.execute("SELECT 1 FROM profiles WHERE id=?", (required(item, "id"),)).fetchone():
+            raise ValueError("Unknown profile ID " + item["id"])
+        db.execute("INSERT OR REPLACE INTO heard VALUES (?,?)", (item["id"], encode(traits)))
+
+
+def in_short(raw):
+    """One readable line of a listening result."""
+    if not raw:
+        return "not heard yet"
+    traits = json.loads(raw)
+    native = ", ".join(f"{k} {v}/10" for k, v in traits.get("native", {}).items())
+    pitch = f", {traits['pitch']} Hz" if "pitch" in traits else ""
+    return f"{traits['sex']}, about {traits['age']}{pitch}, {traits['character']}" + (f" ({native})" if native else "")
+
+
+def find(db, words="", sex=None, age=None, language=None, native=8, limit=5):
+    """Return the few voices that fit best, with what speaks for and against them."""
+    wanted = {w for w in re.findall(r"\w+", words.casefold()) if len(w) > 2}
+    found = []
+    for row in db.execute("""SELECT p.id,t.profile,t.metadata,h.traits FROM profiles p
+            JOIN takes t ON p.demo=t.id JOIN heard h ON h.voice=p.id"""):
+        traits = json.loads(row["traits"])
+        if sex and traits["sex"] != sex:
+            continue
+        if language and traits.get("native", {}).get(language, 0) < native:
+            continue
+        away = max(age[0] - traits["age"], traits["age"] - age[1], 0) if age else 0
+        if away > 5:
+            continue
+        text = " ".join((row["profile"], traits["character"], traits.get("notes", ""))).casefold()
+        hits = sum(w in text for w in wanted)
+        found.append((-hits, away, row["profile"], dict(traits, id=row["id"], name=row["profile"],
+                     usage=json.loads(row["metadata"])["usage"])))
+    return [item for *_, item in sorted(found, key=lambda entry: entry[:3])[:limit]]
+
+
+def span(text):
+    """Read an age such as 40 or 50-80."""
+    low, _, high = text.partition("-")
+    return int(low), int(high or low)
+
+
 def take(db, key):
     row = db.execute("SELECT * FROM takes WHERE id=?", (key,)).fetchone()
     if not row or hashlib.sha256(row["audio"]).hexdigest() != row["digest"]:
@@ -119,14 +184,15 @@ def catalog(db, output, model=None, revision=None):
     if revision and not model:
         raise ValueError("Choose --model with --revision")
     items = []
-    for row in db.execute("""SELECT t.id,metadata,digest,favorite,notes,p.recipe FROM profiles p
-            JOIN takes t ON p.demo=t.id LEFT JOIN reviews r ON r.take_id=t.id
+    for row in db.execute("""SELECT t.id,metadata,digest,favorite,notes,p.recipe,h.traits FROM profiles p
+            JOIN takes t ON p.demo=t.id LEFT JOIN reviews r ON r.take_id=t.id LEFT JOIN heard h ON h.voice=p.id
             WHERE (? IS NULL OR t.model=?) AND (? IS NULL OR revision=?)
             ORDER BY origin,profile""", (model, model, revision, revision)):
         recipe = json.loads(row["recipe"])
         meta = {**json.loads(row["metadata"]), **recipe}
         inputs = {field:attachment(db, recipe[field]) for field in recipe["hashes"]}
         items.append(dict(id=row["id"], meta=meta, sha256=row["digest"],
+                          heard=in_short(row["traits"]) + (" · by " + json.loads(row["traits"])["listener"] if row["traits"] else ""),
                           favorite=bool(row["favorite"]), notes=row["notes"] or "",
                           bundle=encode(dict(id=meta["recipe_id"], recipe=recipe, inputs=inputs)), wav=attachment(db, row["id"])))
     if not items:
@@ -144,9 +210,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", type=Path, default=HOME/"voices.sqlite3")
     commands = parser.add_subparsers(dest="action", required=True)
-    for action in ("import", "review"):
+    for action in ("import", "review", "heard"):
         commands.add_parser(action).add_argument("file", type=Path)
     commands.add_parser("list")
+    search = commands.add_parser("find", help="Show the few voices that fit a character")
+    search.add_argument("words", nargs="*", help="words for the sound, such as low rough calm")
+    search.add_argument("--sex", choices=SEXES)
+    search.add_argument("--age", type=span, help="apparent age, such as 40 or 50-80")
+    search.add_argument("--language", help="language the voice has to speak, such as German")
+    search.add_argument("--native", type=int, default=8, help="how native it has to sound, 0 to 10")
+    search.add_argument("--limit", type=int, default=5)
     commands.add_parser("inputs")
     page = commands.add_parser("page")
     page.add_argument("--output", type=Path, default=HOME/"audition.html")
@@ -161,6 +234,8 @@ def main():
             print(*import_manifest(db, args.file), sep="\n")
         elif args.action == "review":
             review(db, args.file)
+        elif args.action == "heard":
+            hear(db, args.file)
         elif args.action == "page":
             if args.output.resolve() == args.db.resolve():
                 raise ValueError("Output must differ from the database")
@@ -169,10 +244,17 @@ def main():
         elif args.action == "inputs":
             for row in db.execute("SELECT id,model,revision,origin,profile FROM takes ORDER BY origin,profile"):
                 print(*row, sep="\t")
+        elif args.action == "find":
+            found = find(db, " ".join(args.words), args.sex, args.age, args.language, args.native, args.limit)
+            for item in found:
+                print(encode(item))
+            if not found:
+                print("No voice fits. Loosen --age or --native, or design one.")
         elif args.action == "list":
-            for row in db.execute("""SELECT p.id,t.model,revision,origin,profile,coalesce(favorite,0)
-                    FROM profiles p JOIN takes t ON p.demo=t.id LEFT JOIN reviews ON take_id=t.id ORDER BY t.model,revision,origin,profile"""):
-                print(*row, sep="\t")
+            for row in db.execute("""SELECT p.id,t.model,revision,origin,t.profile,coalesce(favorite,0),traits
+                    FROM profiles p JOIN takes t ON p.demo=t.id LEFT JOIN reviews ON take_id=t.id
+                    LEFT JOIN heard h ON h.voice=p.id ORDER BY t.model,revision,origin,t.profile"""):
+                print(*row[:-1], in_short(row["traits"]), sep="\t")
         else:
             if not db.execute("SELECT 1 FROM takes WHERE id=?", (args.id,)).fetchone():
                 parser.error("Unknown take ID")

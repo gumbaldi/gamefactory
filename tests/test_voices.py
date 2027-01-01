@@ -95,6 +95,28 @@ class VoiceTests(VoiceFixture):
         with self.assertRaises(ValueError):
             library.catalog(self.db, self.folder / "other.html", "Test", "R2")
 
+    def test_heard_traits_stand_beside_the_direction(self):
+        recipe = dict(self.spec, model="m", revision="r", hashes={})
+        self.db.execute("INSERT OR IGNORE INTO profiles VALUES (?,?,?,?)", ("p1", library.encode(recipe), self.anchor, "m"))
+        path = self.folder / "heard.json"
+        good = dict(id="p1", listener="model", sex="female", age=40, character="low and dry", native={"English": 9})
+        path.write_text(json.dumps([good]))
+        library.hear(self.db, path)
+        traits = self.db.execute("SELECT traits FROM heard").fetchone()[0]
+        self.assertEqual(library.in_short(traits), "female, about 40, low and dry (English 9/10)")
+        self.assertEqual(library.in_short(None), "not heard yet")
+        ask = lambda *words, **limits: [item["id"] for item in library.find(self.db, *words, **limits)]
+        self.assertEqual(ask("dry voice", sex="female", age=(42, 60), language="English"), ["p1"])
+        self.assertEqual(ask(language="German"), [])
+        voice = library.find(self.db)[0]
+        self.assertEqual((voice["age"], voice["sex"], voice["native"]), (40, "female", {"English": 9}))
+        self.assertEqual(ask(sex="male") + ask(age=(60, 70)), [])
+        self.assertEqual(library.span("50-80") + library.span("40"), (50, 80, 40, 40))
+        for wrong in (dict(id="missing"), dict(sex="old"), dict(age="40"), dict(native={"English": 11}), dict(extra=1)):
+            path.write_text(json.dumps([{**good, **wrong}]))
+            with self.subTest(wrong), self.assertRaises(ValueError):
+                library.hear(self.db, path)
+
     def test_portable_split_preserves_recipe_and_detects_changes(self):
         identity = library.store(self.db, self.meta, wav(2))
         key, _ = self.qualify(identity=identity)

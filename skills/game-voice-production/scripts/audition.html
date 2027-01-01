@@ -88,7 +88,8 @@ function card(t){
  element('h2',el,m.profile)
  element('div',el,concise(t)+' · '+m.language+' · '+m.duration.toFixed(2)+' s','meta').title=model(t)
  element('small',el,'ID '+m.recipe_id+' · '+filters.status(t))
- if(m.direction)element('div',el,m.direction,'meta').style.marginTop='10px'
+ element('div',el,'Heard as: '+t.heard).style.marginTop='10px'
+ if(m.direction)element('div',el,'Ordered as: '+m.direction,'meta').style.marginTop='6px'
  element('p',el,m.text).lang=LANGS[m.language.toLowerCase()]||''
  const a=element('audio',el);a.controls=true;a.preload='none';a.src='data:audio/wav;base64,'+t.wav
  a.onplay=()=>{if(playing!==a)stop();playing=a;el.classList.add('playing')}
@@ -119,7 +120,7 @@ function draw(){
  stop();$('grid').replaceChildren()
  const query=$('search').value.toLowerCase().trim()
  const list=data.filter(t=>(!favorites||t.favorite)&&Object.entries(filters).every(([id,get])=>!$(id).value||get(t)===$(id).value)
- &&JSON.stringify([t.id,t.meta,t.notes]).toLowerCase().includes(query))
+ &&JSON.stringify([t.id,t.meta,t.notes,t.heard]).toLowerCase().includes(query))
  $('count').textContent=list.length+' of '+data.length+' profiles'
  for(const t of list)card(t)
  if(!list.length)element('p',$('grid'),'No matching profiles. Try Reset.')

@@ -7,6 +7,7 @@ Search [voice-catalog.json](voice-catalog.json) by target, observed traits or mo
 - The target describes intent. Only a listening review can establish observed traits. A null value means unknown or unreviewed.
 - The reference model created the original conditioning voice when known. The design prompt belongs to that stage. Historical design revisions, seeds and controls are missing. Never infer them from the dialogue generator.
 - The included Qwen Base presets use private reference audio and a transcript. They generated new speech with the recorded settings. The seed alone cannot reproduce a speaker. Use the [private library](library.md) for synthesis.
+- `languages` tells how native the voice sounded per language, from 0 to 10. A language that is missing was not tried.
 - Successful renders count distinct qualified demos grouped by shared target, reference model, prompt and preset. Different private speakers can share one entry. Duration and identity depend on the input. The longer preset raises the token limit and also changes the seed, so these trials cannot isolate either effect.
 
 ## Record a reusable result

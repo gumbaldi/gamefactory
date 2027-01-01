@@ -29,7 +29,7 @@ If you can open sound files yourself, do that. Otherwise [ask_senses.py](../../g
 - **Ask for changes, not only for a verdict.** Say which controls the generator really has, for example the text it reads, language, temperature, seed, reference, and for a designed voice the instruction. Ask for two or three concrete changes with a reason, as fields. Say what has already failed.
 - **Test the advice against luck.** Render the suggestions and as many plain retries with other seeds. Judge them together, blind. In a trial on two misread words four of six suggestions worked and none of six retries did. For stress the advice was less reliable.
 
-Apparent ages repeat within about five years. Measure pitch, length and level instead of asking for them.
+Apparent ages repeat within about five years for the same recording. Another line by the same voice can sound ten years older or younger. Measure pitch, length and level instead of asking for them.
 
 ## Words that go wrong
 
@@ -48,10 +48,23 @@ Models with their own marks for stress exist, such as [CosyVoice 3](https://hugg
 Once the user has agreed to extend the library and to the computing time, this can run on its own.
 
 1. **Plan for difference.** List what the library lacks by sex, age, register, texture, temper and accent. Ten clearly different voices serve a cast better than thirty similar ones.
-2. **Design a few takes per idea** with [VoiceDesign](voice-design.md) and drop the broken ones with the word check.
+2. **Design a take per idea** with [VoiceDesign](voice-design.md) and drop the broken ones with the word check. [What shapes a designed voice](#what-shapes-a-designed-voice) saves rounds.
 3. **Judge blind** what each take sounds like. File it under what is heard, not under what was ordered. In one library two of thirteen voices were heard as the other sex from their description and a “young” one as about fifty.
 4. **Improve once or twice** with concrete suggestions. If the character is still wrong, change the idea.
 5. **Qualify the survivors** with Base and new lines in every language they should speak, such as German and English. Use `--language` for the second one. A voice that is flawless in one language can have a strong accent in the other. Note the result per language.
 6. **Compare neighbours.** Let the listener hear the nearest voices side by side and keep the one that is more useful.
+
+Work in a separate database with `--db` and copy only the accepted voices. Each running model takes about 5 GB of memory. Check what is free first, leave room for other programs and run one process if in doubt. Two at once on a busy 16 GB computer were slower and were ended by the system.
+
+### What shapes a designed voice
+
+From 66 takes of 22 ideas with Qwen3-TTS VoiceDesign 1.7B in German (2027-01-01), heard blind by a model:
+
+- **The line matters more than the instruction.** A neutral announcement made almost every voice sound like a pleasant announcer. A line the character would really say raised distinctness from 4.8 to 6.5 of 10 in ten failed voices. A better instruction with the neutral line gave 4.4 and plain retries 3.8.
+- **Sex came out right** in all 22 first takes, when the instruction began with “A woman of …” or “A man of …”.
+- **Age is pulled towards 25 to 45.** An ordered 74 was heard as 32. In-character lines and an instruction in Chinese reached the late fifties at best, and turned a grandmother into a man twice. For a truly old voice use another generator or an authorized recording, and do not file a middle-aged voice as old.
+- **Children** failed with “a boy of ten” and worked with “eight years old”, “child's voice” and an excited line about climbing. Small boys and girls sound alike.
+- **Describe sound, not biography:** pitch, breath, roughness, tempo, attack, phrase endings.
+- Laughs and sighs in the reference come back in later lines. Keep them out unless they belong to the character.
 
 A listening model can say that a voice is clear, native and distinct. Whether it is the right voice for a character shows in the scene. Mark such entries as machine-checked until a person has heard them.
