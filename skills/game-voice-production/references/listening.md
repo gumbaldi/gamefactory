@@ -67,7 +67,8 @@ From 66 takes of 22 ideas with Qwen3-TTS VoiceDesign 1.7B in German (2027-01-01)
 - **Describe sound, not biography:** pitch, breath, roughness, tempo, attack, phrase endings.
 - **A designed voice calms down once Base speaks new lines.** Plain text brought every voice closer to a normal reading. A child of seven became a teenager, and a grown woman in English. Describe the voice by its new lines, not by the reference, and write lines in character.
 - **English from a German reference** was clean in seven of nineteen accepted voices, slightly foreign in six and clearly German in six. Words were right in all of them.
-- **An English reference gives clean English** with the ordered regional accent, in fourteen of fourteen voices. Twelve of them had an accent in German. Choose the reference in the language the character speaks most.
+- **An English reference gives clean English,** but the voice then mostly has an accent in German, in twelve of fourteen voices. Choose the reference in the language the character speaks most.
+- **Regional accents do not arrive.** Scottish, Irish, Welsh, London, Australian, Jamaican and Indian English were ordered, and a model heard General American every time. Bavarian and Viennese became Standard German. Berlin dialect written into the line was heard in the reference and was gone in new lines. Do not name a voice after an accent nobody has heard.
 - **Women and children end up alike more often than men.** In a batch of forty, nine of eleven lookalikes were women or girls. Exaggerated characters stood out most.
 - Laughs and sighs in the reference come back in later lines. Keep them out unless they belong to the character.
 
