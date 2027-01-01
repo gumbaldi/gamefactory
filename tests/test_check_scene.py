@@ -38,6 +38,15 @@ model("closed.blend", CUBE, ("twig", (0, -2, 1), (0, -1.001, 1)))
 model("open.blend", CUBE[:5])
 model("pierced.blend", CUBE, ("twig", (0, -2, 1), (0, -.5, 1)))
 model("sheet.blend", CUBE, sheet=[(0, 1, 2, 3), (3, 2, 1, 0)])
+# A door 1 m wide and 4 cm thick in front of the house, its hinge at x = 2, and a post in its way.
+DOOR = [(x, y, z) for x in (2, 3) for y in (-2.04, -2) for z in (0, 2)]
+POST = [(x, y, z) for x in (1.95, 2.05) for y in (-2.85, -2.75) for z in (0, 2)]
+HINGE = [(x, y, z) for x in (1.98, 2.02) for y in (-2.02, -1.98) for z in (.5, .6)]
+bpy.ops.wm.read_factory_settings(use_empty=True)
+add("door", DOOR, CUBE)
+add("iron", HINGE + POST, CUBE + [tuple(i + 8 for i in face) for face in CUBE])
+add("post", [(x + 9, y, z) for x, y, z in POST], CUBE)
+bpy.ops.wm.save_as_mainfile(filepath=folder + "/door.blend")
 model("back.blend", CUBE, sheet=[(3, 2, 1, 0)])
 """
 
@@ -86,7 +95,23 @@ class SceneTests(unittest.TestCase):
         self.check("back.blend", *seen_from_behind, "--two-sided", "sheet")
         self.check("back.blend", *seen_from_behind, "--two-sided", "sheet paint")
 
+    def test_moving_part(self):
+        output = self.check("door.blend", "--turn=door@2,-2,0@z@-120", code=6)
+        self.assertIn("MOVING door over 120 degrees: hits", output)
+        # The hinge belongs to the same object as the post, and only the post is in the way.
+        self.assertRegex(output, r"iron / iron paint after (6\d|7\d)% of the way")
+        self.assertRegex(output, r"is that meant\? iron / iron paint near .*m from the hinge line")
+        self.assertIn("nothing new", self.check("door.blend", "--turn=door@2,-2,0@z@-70"))
+        self.assertIn("nothing new", self.check("door.blend", "--turn=door@2,-2,0@z@90"))
+        self.check("door.blend", "--turn=door@2,-2,0@z@-120", "--ignore", "iron")
+        self.assertIn("nothing new", self.check("door.blend", "--slide=door@1,0,0"))
+        self.assertIn("over 1.00 m: hits", self.check("door.blend", "--slide=door@0,-1,0", "--slide=post@-9,0,0",
+                                                     "--slide=post@1,0,0", code=6))
+
     def test_bad_input(self):
+        self.assertIn("--turn needs", self.check("door.blend", "--turn=door@2,-2@z@90", code=2))
+        self.assertIn("--slide needs", self.check("door.blend", "--slide=door@0,0,0", code=2))
+        self.assertIn("no such object or material: gate", self.check("door.blend", "--slide=gate@0,1,0", code=2))
         self.assertIn("no such object or material: nothing", self.check("closed.blend", "--soft", "nothing", code=2))
         self.assertIn("three numbers", self.check("closed.blend", "--eye=1,2", code=2))
         self.assertIn("at least one", self.check("closed.blend", code=2))

@@ -15,7 +15,7 @@ Everything else needs no separate checker: rough builds, single small pieces, co
 
 For a level, planned or built, the checker recalculates times and distances with [level design](design.md#level-design) and, with enemies, [encounter design](design.md#encounter-design).
 
-Special procedures: a [story](story-check.md#2-read-it-blind) station by station, a level with [scenes along a route](design.md#scenes-along-a-route), a room of a point-and-click adventure with [the stage picture](design-library/stage-picture.md) and [replies to wrong tries](design-library/wrong-tries.md), a [3D object](reference-art.md#handover).
+Special procedures: a [story](story-check.md#2-read-it-blind) station by station, a level with [scenes along a route](design.md#scenes-along-a-route), a room of a point-and-click adventure with [the stage picture](design-library/stage-picture.md) and [replies to wrong tries](design-library/wrong-tries.md), a [3D object](reference-art.md#handover), a [place that should seem real](world.md#would-it-work-if-it-were-real).
 
 ## The level: what counts as good enough
 

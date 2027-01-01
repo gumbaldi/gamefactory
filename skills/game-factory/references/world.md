@@ -43,13 +43,20 @@ Players notice a broken rule of the real world even when every surface looks goo
 - **Separate.** Leaves end before a closed window. Curtains hang clear of the flowerpot.
 - **Closed.** A house has side walls, a back and boards below the tiles, as far as anyone can look from the ground, also steeply upwards and between two houses.
 
-[check_scene.py](../scripts/check_scene.py) searches for the last two. From places where the player can stand it looks in all directions and reports every surface seen from behind, which means a hole. It also reports soft things that pass through solid ones. Export the scene or the part in question and use Blender axes in metres:
+Whoever built a scene overlooks such faults, even knowing these questions. Two things helped, each where it pays:
+
+**A fresh look.** Give someone who did not build it only pictures from the player's eye and the questions above, without saying what you suspect. In one trial this found six of nine known faults in two minutes, a pipe in front of a shutter among them, and several new ones. A mirror mounted backwards only came up in a second look at the vehicle alone, part by part. So give an important object its own look up close. Wipers that were too short were still missed: where a size decides whether a thing works, calculate it. Check what was found in the scene before changing anything. In a [study of image models](https://arxiv.org/html/2505.15952v2) (read 2027-01-01) false alarms were common.
+
+**A search in the geometry.** [check_scene.py](../scripts/check_scene.py) finds holes, things that pass through each other and moving parts that are blocked. From places where the player can stand it looks in all directions and reports every surface seen from behind, which means a hole. It also reports soft things that pass through solid ones. Export the scene or the part in question and use Blender axes in metres:
 
 ```sh
 python3 path/to/game-factory/scripts/check_scene.py street.glb --eye=0,-4,1.65 --eye=6,-3,1.65 \
   --ignore leaves --two-sided curtain
 python3 path/to/game-factory/scripts/check_scene.py street.glb --soft leaves --ignore ground
+python3 path/to/game-factory/scripts/check_scene.py street.glb --turn=shutter@2.65,-.05,0@z@-180
 ```
+
+The last line swings a shutter around its hinge line and names what it hits. It also lists what the shutter touches from the start: close to the hinge line that is the hinge, farther out something is in the way.
 
 Single looks along an edge can be harmless, so look at the reported place. In one trial the same search counted 172 looks through gaps before the corrections and 7 after them, and 4,130 edges of plants inside solid things before and 16 after. Most of these nobody had pointed out. [check_parts.py](blender.md#check-that-all-parts-hold-together) finds parts that hang in the air.
 
