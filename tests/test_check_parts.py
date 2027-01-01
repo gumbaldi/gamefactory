@@ -1,14 +1,16 @@
 """Check check_parts.py with small models that Blender builds once per class."""
 import json
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 
 SCRIPT = Path(__file__).resolve().parents[1] / "skills/game-factory/scripts/check_parts.py"
-BLENDER = shutil.which("blender")
+sys.path.insert(0, str(SCRIPT.parent))
+from render_views import background_env, default_blender  # noqa: E402
+
+BLENDER = default_blender()
 
 # Every model has a 2 x 1 x 1 m box as "body"; boxes are (name, low corner, high corner).
 BUILD = r"""
@@ -67,7 +69,7 @@ class PartsTests(unittest.TestCase):
         build.write_text(BUILD, encoding="utf-8")
         subprocess.run([BLENDER, "--background", "--factory-startup", "--python-exit-code", "1",
                         "--python", str(build), "--", str(cls.root)], check=True,
-                       capture_output=True)
+                       capture_output=True, env=background_env())
 
     def check(self, model, *args, code=0, **job):
         extra = []

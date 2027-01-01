@@ -47,9 +47,11 @@ Try a small size first. In one trial, baking a mesh of about 10,000 triangles at
 - Patterns: `noise`, and `photo` for a picture file. A `photo` picture goes into the game, so it needs a license that allows this.
 - `bake(...)` writes color, normals, and one picture with occlusion, roughness and metallic in red, green and blue. It bakes nothing else, such as glow or transparency. `put_on(...)` replaces the materials of the game mesh with one that shows the three.
 
-Positions are world positions in metres, the Z axis pointing up. `bake` needs a UV map on the game mesh and kit materials on all detailed copies, and names what is wrong before it changes anything. After the bake the scene is as before. Tested with Blender 4.5.
+Positions are world positions in metres, the Z axis pointing up. `bake` needs a UV map on the game mesh and kit materials on all detailed copies, and names what is wrong before it changes anything. After the bake the scene is as before.
 
-Two optional mesh attributes let a pattern follow each piece: `part`, the position of a point on its own piece, and `seed`, one random number per piece. Write them before the pieces are joined. Then grain runs along every beam and every stone gets its own tone. An example that runs, with `blender --background --factory-startup --python-exit-code 1 --python example.py`:
+Two optional mesh attributes let a pattern follow each piece. `part` is the position of a point on its own piece and `seed` is one random number per piece. Write them before the pieces are joined. Then grain runs along every beam and every stone gets its own tone.
+
+Run the example with [Blender 5.2 LTS](blender.md) using `blender-5.2 --background --factory-startup --python-exit-code 1 --python example.py`. Substitute your Blender executable if it has another name.
 
 ```python
 import random

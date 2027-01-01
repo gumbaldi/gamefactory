@@ -41,6 +41,8 @@ func _initialize() -> void:
         return
     var doc := GLTFDocument.new()
     var state := GLTFState.new()
+    # Keep embedded textures in memory. Extraction needs the editor's import pipeline.
+    state.handle_binary_image = GLTFState.HANDLE_BINARY_EMBED_AS_UNCOMPRESSED
     var err := doc.append_from_file(args[0], state)
     if err != OK:
         printerr(error_string(err))

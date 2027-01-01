@@ -56,6 +56,7 @@ Exit codes: 0 done, 2 bad input, 3 Blender not found, 4 Blender failed.
 """
 import argparse
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -104,11 +105,22 @@ def axis_name(vector):
     return ("+" if vector[index] > 0 else "-") + "XYZ"[index]
 
 
+def default_blender():
+    """Prefer the LTS executable when several versions share PATH."""
+    return shutil.which("blender-5.2") or shutil.which("blender")
+
+
 def find_blender(name):
-    blender = shutil.which(name)
+    blender = default_blender() if name is None else shutil.which(name)
     if not blender:
-        raise Failure(MISSING_DEPENDENCY, "Blender not found: %s (use --blender)" % name)
+        raise Failure(MISSING_DEPENDENCY, "Blender not found: %s (use --blender)" %
+                      (name or "blender-5.2 or blender"))
     return blender
+
+
+def background_env():
+    """Avoid waiting for an audio server during silent renders in restricted environments."""
+    return {"ALSOFT_DRIVERS": "null", **os.environ}
 
 
 def run_blender(blender, script, order):
@@ -116,7 +128,7 @@ def run_blender(blender, script, order):
     return subprocess.run([blender, "--background", "--factory-startup", "--disable-autoexec",
                            "--python-exit-code", "1", "--python", str(Path(script).resolve()),
                            "--", json.dumps(order)], capture_output=True, text=True,
-                          errors="replace")
+                          errors="replace", env=background_env())
 
 
 def blender_failure(run):
@@ -142,7 +154,7 @@ def main(argv):
                                           "(write --forward=-Y for negative axes)")
     parser.add_argument("--views", default=",".join(VIEWS))
     parser.add_argument("--res", type=int, default=1024, help="width and height of each picture")
-    parser.add_argument("--blender", default="blender")
+    parser.add_argument("--blender", help="executable (default: blender-5.2, then blender)")
     args = parser.parse_args(argv)
 
     model = check_model(args.model)

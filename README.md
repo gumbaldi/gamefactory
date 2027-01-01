@@ -80,6 +80,8 @@ To generate the same report directly from this repository, run `python3 skills/g
 
 You need Git, Python 3, Claude Code or Codex, and Linux (also WSL, Windows Subsystem for Linux). Other systems are not tried.
 
+For 3D work, use **Blender 5.2 LTS**. The [Blender workshop](skills/game-factory/references/blender.md) explains how to select a version when several are installed.
+
 **Image generation is optional.** New pictures, such as concept art or model templates, come from an image tool of your agent, from another program you agree to use, or from you. No particular subscription is required. Without any picture source the agent says what is missing and asks you for pictures or for your go to work without them; results are then usually weaker in look and proportions.
 
 ```bash
