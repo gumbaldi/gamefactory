@@ -39,6 +39,16 @@ def with_pause(path, folder):
     return copy
 
 
+def beside(listing, name, endings):
+    """Resolve an entry of a list. The files leave this computer, so a list may only name
+    pictures and sounds in its own folder."""
+    base = listing.parent.resolve()
+    target = (base / name).resolve()
+    if not target.is_relative_to(base) or target.suffix.lower() not in endings:
+        raise ValueError(f"Not a picture or sound beside {listing}: {name}")
+    return target
+
+
 def items_of(paths, folder=None):
     """Turn files into the parts of a question. Loose files are numbered, their names stay hidden."""
     parts, count = [], 0
@@ -52,9 +62,9 @@ def items_of(paths, folder=None):
                 if "text" in entry:
                     parts.append({"type": "text", "text": entry["text"]})
                 elif "image" in entry:
-                    add("localImage", path.parent / entry["image"])
+                    add("localImage", beside(path, entry["image"], PICTURES))
                 else:
-                    add("localAudio", path.parent / entry["audio"])
+                    add("localAudio", beside(path, entry["audio"], SOUNDS))
             continue
         kind = ("localImage" if path.suffix.lower() in PICTURES else
                 "localAudio" if path.suffix.lower() in SOUNDS else None)

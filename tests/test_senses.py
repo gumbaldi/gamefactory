@@ -117,6 +117,18 @@ class AskTests(Folder):
             with self.assertRaises(ValueError):
                 ask_senses.items_of([self.folder / name])
 
+    def test_a_list_reaches_only_media_in_its_own_folder(self):
+        inside = self.folder / "scene"
+        inside.mkdir()
+        sound(self.folder / "private.wav", 0.1)
+        (inside / "notes.txt").write_text("x")
+        (inside / "link.wav").symlink_to(self.folder / "private.wav")
+        for entry in ({"audio": "../private.wav"}, {"audio": str(self.folder / "private.wav")},
+                      {"audio": "link.wav"}, {"image": "notes.txt"}):
+            (inside / "scene.json").write_text(json.dumps([entry]))
+            with self.subTest(entry), self.assertRaisesRegex(ValueError, "beside"):
+                ask_senses.items_of([inside / "scene.json"])
+
 
 if __name__ == "__main__":
     unittest.main()
