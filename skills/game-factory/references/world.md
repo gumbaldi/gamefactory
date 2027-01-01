@@ -39,7 +39,7 @@ When asked to implement, develop one representative area first. Compare before a
 Players notice a broken rule of the real world even when every surface looks good. Good questions for each thing: what holds it, what is it for, and could it do that job from where it is?
 
 - **Held.** A gutter hangs directly below the edge of the tiles, on brackets. A running board and a bumper have arms. Shrubs grow out of earth, not out of paving.
-- **Fit for the job.** A mirror shows its glass to the driver. Wipers are long enough for the windscreen. A door has room to open.
+- **Fit for the job.** A mirror shows its glass to the driver. Wipers are long enough for the windscreen. Doors and shutters have room to open and close, so no pipe runs in front of an open shutter.
 - **Separate.** Leaves end before a closed window. Curtains hang clear of the flowerpot.
 - **Closed.** A house has side walls, a back and boards below the tiles, as far as anyone can look from the ground, also steeply upwards and between two houses.
 
