@@ -64,7 +64,7 @@ From 66 takes of 22 ideas with Qwen3-TTS VoiceDesign 1.7B in German (2027-01-01)
 
 - **The line matters more than the instruction.** A neutral announcement made almost every voice sound like a pleasant announcer. A line the character would really say raised distinctness from 4.8 to 6.5 of 10 in ten failed voices. A better instruction with the neutral line gave 4.4 and plain retries 3.8.
 - **Sex came out right** in all 22 first takes, when the instruction began with “A woman of …” or “A man of …”.
-- **Age is pulled towards 25 to 45.** An ordered 74 was heard as 32. In-character lines and an instruction in Chinese reached the late fifties at best, and turned a grandmother into a man twice. For a truly old voice use another generator, such as the untested [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) (designs voices by age and tone, lists German, Apache-2.0, about 5 GB, read 2027-01-01), or an authorized recording, and do not file a middle-aged voice as old.
+- **Age is pulled towards 25 to 45.** An ordered 74 was heard as 32. In-character lines and an instruction in Chinese reached the late fifties at best, and turned a grandmother into a man twice. An authorized recording may be a better starting point for a truly old voice. File a middle-aged voice under its apparent age.
 - **Children** failed with “a boy of ten” and worked with “eight years old”, “child's voice” and an excited line about climbing. Small boys and girls sound alike.
 - **Describe sound, not biography:** pitch, breath, roughness, tempo, attack, phrase endings.
 - **A designed voice calms down once Base speaks new lines.** Plain text brought every voice closer to a normal reading. A child of seven became a teenager, and a grown woman in English. Describe the voice by its new lines, not by the reference, and write lines in character.
@@ -77,3 +77,27 @@ From 66 takes of 22 ideas with Qwen3-TTS VoiceDesign 1.7B in German (2027-01-01)
 - Laughs and sighs in the reference come back in later lines. Keep them out unless they belong to the character.
 
 A listening model can say that a voice is clear, native and distinct. Whether it is the right voice for a character shows in the scene. Mark such entries as machine-checked until a person has heard them.
+
+## What changed with VoxCPM2
+
+In a small trial with [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) (Apache-2.0, about 5 GB, read 2027-01-01), a listening model judged two designs for each of ten roles without seeing their descriptions. One design per role spoke new lines in German and English using the recorded design as its reference.
+
+**Age.** The two German men requested at 82 sounded 53 and 36. The two grandmothers requested at 78 sounded 57 and 42. A rough, dry voice requested at 50 sounded 65 in one take. The oldest voice heard on the new lines sounded 55.
+
+**Low voices.** A dark female voice stayed low on new lines in German and English (median pitch 139 and 158 Hz), though it sounded smoother and less distinctive in both. A rough female voice went from 159 Hz to 252 in German and 166 in English. When the same reference also served as a continuation prompt with its transcript, the readings were 158 and 161 Hz. The smoky quality returned in German and speaker match rose from 6 to 9 out of 10, but the pauses grew long and the English had a stronger German accent. This is worth a comparison when the voice changes register.
+
+**Children.** Both children still sounded young in both languages. The intended boy sounded like a girl. Heard side by side, the two children sounded almost like the same person in German (9 out of 10 for similarity) and more distinct in English (4). A cast that works in one language can be hard to follow in another.
+
+**Accents.** Indian English came through in both designs and stayed in the new English line. Both Scottish requests sounded Irish, then the selected voice sounded American on new words. The Bavarian colouring faded after the opening phrase and disappeared in the new line.
+
+### Playing a mood
+
+One synthetic speaker and six German lines were heard blind in the same comparison. The listener scored intensity and similarity to the original speaker separately, each out of ten.
+
+| How the line was made | Mean intensity | Mean speaker match |
+|---|---:|---:|
+| Qwen Base, original reference and expressive text | 4.5 | 9.7 |
+| Qwen Base, acted cue and the character's speaker embedding | 5.0 | 8.5 |
+| VoxCPM2, original reference and a style instruction | 8.5 | 8.0 |
+
+Anger worked especially well with the style instruction, scoring 9 on both measures. Panic scored 10 and 8. A breathy whisper came through clearly, though speaker match fell to 7. A strong score can mean the wrong feeling. The sad line sounded indignant and the relaxed line sounded forceful. For this speaker the plain Qwen reading was closer to both.

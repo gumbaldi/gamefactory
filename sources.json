@@ -1116,7 +1116,7 @@
       "reviewed": "2027-01-01",
       "stored": [],
       "status": "linked",
-      "use": "Named as an untested speech model that designs voices from a description.",
+      "use": "Trial of voice design, speech from reference audio and acting directions.",
       "used_in": [
         "skills/game-voice-production/references/listening.md"
       ]
