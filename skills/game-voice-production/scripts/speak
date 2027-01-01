@@ -3,9 +3,8 @@
 set -eu
 home=${GAMEFACTORY_VOICES:-"$HOME/.local/share/gamefactory/voices"}
 python=${GAMEFACTORY_TTS_PYTHON:-"$home/runtime/python/bin/python"}
-base=${GAMEFACTORY_TTS_BASE:-"$home/runtime/base"}
-if [ ! -x "$python" ] || [ ! -d "$base" ]; then
-    echo "Set GAMEFACTORY_TTS_PYTHON and GAMEFACTORY_TTS_BASE to a local Python interpreter and Qwen Base folder." >&2
+if [ ! -x "$python" ]; then
+    echo "Set GAMEFACTORY_TTS_PYTHON to a local Python interpreter with the profile's speech runtime." >&2
     exit 1
 fi
-exec "$python" -B "$(dirname "$(readlink -f "$0")")/profiles.py" "$base" "$@"
+exec "$python" -B "$(dirname "$(readlink -f "$0")")/profiles.py" "$@"

@@ -1,6 +1,6 @@
 ---
 name: game-voice-production
-description: Design and cast original game voices, maintain a private model-specific voice library, and generate new dialogue from reusable profiles. Use for voice acting, Qwen3-TTS VoiceDesign and Base, character identity, delivery, audition comparisons, pronunciation checks and continuity across sessions.
+description: Design and cast original game voices, maintain a private model-specific voice library, and generate new dialogue from reusable profiles. Use for voice acting, Qwen3-TTS VoiceDesign and Base, VoxCPM2, character identity, delivery, audition comparisons, pronunciation checks and continuity across sessions.
 ---
 
 # Game voice production

@@ -29,7 +29,8 @@ textarea{width:100%;margin-top:9px;font-size:14px}.stats{margin:15px 0}.notice{f
 <div class="chips"><button id="stars" aria-pressed="false">★ Favorites</button><button id="save" class="dark">Export reviews</button></div></header>
 <p class="notice">Compare voices with A and B. Give the profile name or ID and a new line to $game-voice-production. Download Profile for use with a matching local generator. The file contains private voice references. Export favorites and notes to update the library.</p>
 <div class="tools">
-<label>Model &amp; revision<select id="model"></select></label>
+<label>Reference model<select id="reference"></select></label>
+<label>Dialogue model &amp; revision<select id="model"></select></label>
 <label>Collection<select id="origin"></select></label>
 <label>Voice control<select id="status"></select></label>
 <label>Find a voice<input type="search" id="search" placeholder="Name, words, direction…"></label>
@@ -44,7 +45,7 @@ const $=id=>document.getElementById(id)
 const data=JSON.parse($('data').textContent)
 const key=t=>'gf-voice:'+t.id
 const model=t=>t.meta.model+' · '+t.meta.revision
-const concise=t=>t.meta.model.split('/').pop().replace('Qwen3-TTS-12Hz-','')+' · '+(t.meta.revision.length>20?t.meta.revision.slice(0,18)+'…':t.meta.revision)
+const concise=t=>t.meta.model.split('/').pop()+' · '+(t.meta.revision.length>20?t.meta.revision.slice(0,18)+'…':t.meta.revision)
 const slots={A:null,B:null}
 let playing=null, favorites=false
 function element(tag,parent,text,cls=''){
@@ -75,7 +76,8 @@ for(const t of data){
  }catch{}
 }
 const LANGS={chinese:'zh',english:'en',japanese:'ja',korean:'ko',german:'de',french:'fr',russian:'ru',portuguese:'pt',spanish:'es',italian:'it'}
-const filters={model,origin:t=>t.meta.origin,status:t=>t.meta.identity?'Split identity and delivery':'Single reference'}
+const filters={model,reference:t=>t.meta.source_models.reference.model,origin:t=>t.meta.origin,
+ status:t=>t.meta.identity?'Split identity and delivery':t.meta.settings.continuation?'Reference and transcript':'Single reference'}
 for(const [id,get] of Object.entries(filters)){
  const select=$(id);select.add(new Option('All',''))
  for(const value of [...new Set(data.map(get))].sort()) select.add(new Option(value,value))
@@ -86,7 +88,12 @@ function card(t){
  element('small',row,m.origin)
  element('span',row,'Render tested','badge active')
  element('h2',el,m.profile)
- element('div',el,concise(t)+' · '+m.language+' · '+m.duration.toFixed(2)+' s','meta').title=model(t)
+ for(const [role,source] of Object.entries(m.source_models)){
+  const label=role==='identity'?'Identity':m.identity?'Performance':'Reference'
+  element('div',el,label+' · '+source.model,'meta').title=source.revision
+ }
+ element('div',el,'Dialogue · '+concise(t),'meta').title=model(t)
+ element('div',el,m.language+' · '+m.duration.toFixed(2)+' s','meta')
  element('small',el,'ID '+m.recipe_id+' · '+filters.status(t))
  element('div',el,'Heard as: '+t.heard).style.marginTop='10px'
  if(m.direction)element('div',el,'Ordered as: '+m.direction,'meta').style.marginTop='6px'

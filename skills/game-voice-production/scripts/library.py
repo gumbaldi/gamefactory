@@ -142,11 +142,24 @@ def in_short(raw):
     return f"{traits['sex']}, about {traits['age']}{pitch}, {traits['character']}" + (f" ({native})" if native else "")
 
 
-def find(db, words="", sex=None, age=None, language=None, native=8, limit=5):
+def source_models(db, recipe):
+    """Keep the original input models separate from the renderer, even for split voices."""
+    sources = {}
+    for field in ("reference", "identity"):
+        if field in recipe:
+            row = db.execute("SELECT model,revision FROM takes WHERE id=?", (recipe[field],)).fetchone()
+            if not row:
+                raise ValueError(f"Missing {field} take")
+            sources[field] = dict(row)
+    return sources
+
+
+def find(db, words="", sex=None, age=None, language=None, native=8, limit=5,
+         model=None, source_model=None):
     """Return the few voices that fit best, with what speaks for and against them."""
     wanted = {w for w in re.findall(r"\w+", words.casefold()) if len(w) > 2}
     found = []
-    for row in db.execute("""SELECT p.id,t.profile,t.metadata,h.traits FROM profiles p
+    for row in db.execute("""SELECT p.id,p.recipe,t.profile,t.metadata,h.traits FROM profiles p
             JOIN takes t ON p.demo=t.id JOIN heard h ON h.voice=p.id"""):
         traits = json.loads(row["traits"])
         if sex and traits["sex"] != sex:
@@ -156,9 +169,16 @@ def find(db, words="", sex=None, age=None, language=None, native=8, limit=5):
         away = max(age[0] - traits["age"], traits["age"] - age[1], 0) if age else 0
         if away > 5:
             continue
+        recipe = json.loads(row["recipe"])
+        if model and model.casefold() not in recipe["model"].casefold():
+            continue
+        sources = source_models(db, recipe)
+        if source_model and not any(source_model.casefold() in s["model"].casefold() for s in sources.values()):
+            continue
         text = " ".join((row["profile"], traits["character"], traits.get("notes", ""))).casefold()
         hits = sum(w in text for w in wanted)
         found.append((-hits, away, row["profile"], dict(traits, id=row["id"], name=row["profile"],
+                     model=recipe["model"], revision=recipe["revision"], source_models=sources,
                      usage=json.loads(row["metadata"])["usage"])))
     return [item for *_, item in sorted(found, key=lambda entry: entry[:3])[:limit]]
 
@@ -189,12 +209,14 @@ def catalog(db, output, model=None, revision=None):
             WHERE (? IS NULL OR t.model=?) AND (? IS NULL OR revision=?)
             ORDER BY origin,profile""", (model, model, revision, revision)):
         recipe = json.loads(row["recipe"])
-        meta = {**json.loads(row["metadata"]), **recipe}
+        sources = source_models(db, recipe)
+        meta = {**json.loads(row["metadata"]), **recipe, "source_models": sources}
         inputs = {field:attachment(db, recipe[field]) for field in recipe["hashes"]}
         items.append(dict(id=row["id"], meta=meta, sha256=row["digest"],
                           heard=in_short(row["traits"]) + (" · by " + json.loads(row["traits"])["listener"] if row["traits"] else ""),
                           favorite=bool(row["favorite"]), notes=row["notes"] or "",
-                          bundle=encode(dict(id=meta["recipe_id"], recipe=recipe, inputs=inputs)), wav=attachment(db, row["id"])))
+                          bundle=encode(dict(id=meta["recipe_id"], recipe=recipe, inputs=inputs,
+                                             source_models=sources)), wav=attachment(db, row["id"])))
     if not items:
         raise ValueError("No matching qualified profiles")
     template = Path(__file__).with_name("audition.html").read_text(encoding="utf-8")
@@ -220,6 +242,8 @@ def main():
     search.add_argument("--language", help="language the voice has to speak, such as German")
     search.add_argument("--native", type=int, default=8, help="how native it has to sound, 0 to 10")
     search.add_argument("--limit", type=int, default=5)
+    search.add_argument("--model", help="Part of the model name for new dialogue")
+    search.add_argument("--source-model", help="Part of the reference or identity model name")
     commands.add_parser("inputs")
     page = commands.add_parser("page")
     page.add_argument("--output", type=Path, default=HOME/"audition.html")
@@ -245,16 +269,18 @@ def main():
             for row in db.execute("SELECT id,model,revision,origin,profile FROM takes ORDER BY origin,profile"):
                 print(*row, sep="\t")
         elif args.action == "find":
-            found = find(db, " ".join(args.words), args.sex, args.age, args.language, args.native, args.limit)
+            found = find(db, " ".join(args.words), args.sex, args.age, args.language, args.native, args.limit,
+                         args.model, args.source_model)
             for item in found:
                 print(encode(item))
             if not found:
                 print("No voice fits. Loosen --age or --native, or design one.")
         elif args.action == "list":
-            for row in db.execute("""SELECT p.id,t.model,revision,origin,t.profile,coalesce(favorite,0),traits
+            for row in db.execute("""SELECT p.id,t.model,revision,origin,t.profile,coalesce(favorite,0),traits,p.recipe
                     FROM profiles p JOIN takes t ON p.demo=t.id LEFT JOIN reviews ON take_id=t.id
                     LEFT JOIN heard h ON h.voice=p.id ORDER BY t.model,revision,origin,t.profile"""):
-                print(*row[:-1], in_short(row["traits"]), sep="\t")
+                sources = source_models(db, json.loads(row["recipe"]))
+                print(*row[:-2], in_short(row["traits"]), encode(sources), sep="\t")
         else:
             if not db.execute("SELECT 1 FROM takes WHERE id=?", (args.id,)).fetchone():
                 parser.error("Unknown take ID")

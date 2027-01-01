@@ -2,7 +2,7 @@
 
 For reusable settings and listening findings, see the [shared voice catalog](voice-catalog.md).
 
-Run examples from the skill folder. Keep working files in a private directory. The default root is `~/.local/share/gamefactory/voices`. Set `GAMEFACTORY_VOICES` to select another library. Catalog operations need Python 3.10+ and SQLite. Synthesis also needs the local Qwen runtime.
+Run examples from the skill folder. Keep working files in a private directory. The default root is `~/.local/share/gamefactory/voices`. Set `GAMEFACTORY_VOICES` to select another library. Catalog operations need Python 3.10+ and SQLite. Synthesis needs the runtime recorded in the profile.
 
 ## Choose a profile
 
@@ -10,10 +10,14 @@ Run examples from the skill folder. Keep working files in a private directory. T
 voices=${GAMEFACTORY_VOICES:-"$HOME/.local/share/gamefactory/voices"}
 work=$(mktemp -d)
 python3 scripts/library.py list
+python3 scripts/library.py find low --model VoxCPM2 --language German
+python3 scripts/library.py find --source-model VoiceDesign --model Base
 python3 scripts/library.py page
 ```
 
 Open `audition.html` in the private root. Filter by model revision, collection or reference type. Put two profiles in A and B. Compare the same sentence at matched listening levels. Use **Profile** to download a standalone JSON recipe with embedded conditioning audio. **Demo WAV** saves the listening example. The page itself contains every exported reference. Protect it like the database. Keep both out of public hosting and source control.
+
+The **dialogue model** (`model`, `revision`) speaks new lines. The **reference model** made the recording used to condition it. A split profile also has a separate identity recording. The page, profile download, list and search expose these inputs as `source_models`, with a model and revision for each. Older exports may lack this history. A known dialogue model cannot establish who made an unknown recording. Both search filters match part of a name, ignoring case. `--source-model` matches either input.
 
 Browser notes and stars are local to the page and browser. Export reviews before moving or regenerating the page. Import the exported JSON with `python3 scripts/library.py review /path/to/casting-reviews.json` and rebuild the page. This replaces reviews for the included demo IDs. A star is a shortlist preference. Record production approval in the project's own process.
 
@@ -39,7 +43,10 @@ scripts/speak --bundle /path/to/profile.json --text "Stay in your car." \
 
 Use an exact ID for ambiguous names. Add `--check` to verify the recipe, checkpoint, dependency versions and input hashes without loading the engine or speaking. A normal render writes only the requested new WAV. Add `--takes 4` for several takes with the seed counted up, repeat `--text` to compare spellings, and use `--language` or `--temperature` for a trial. The files are numbered and the profile stays as it is. Save the profile ID, seed, input text, any pronunciation edits, measured duration and mix changes with the delivery record. Bundle rendering uses an in-memory database and works without the source library.
 
-The Linux launcher expects `runtime/python/bin/python` and `runtime/base` under the private root. Override with `GAMEFACTORY_TTS_PYTHON` and `GAMEFACTORY_TTS_BASE`. For other platforms run the equivalent `python scripts/profiles.py /path/to/Base` with the same options. Use trusted local Qwen weights, including speech_tokenizer, and a compatible [qwen-tts installation](https://github.com/QwenLM/Qwen3-TTS#quickstart). The tested adapter uses qwen-tts 0.1.1 on CPU with bfloat16, SDPA and three threads. Match the exact versions in each recipe. Use a writable NUMBA_CACHE_DIR if the runtime is read-only. No model weights or Python packages travel in a profile. Hashes detect accidental changes and do not authenticate the creator.
+The Linux launcher expects `runtime/python/bin/python` under the private root. Override with `GAMEFACTORY_TTS_PYTHON`. Elsewhere run `python scripts/profiles.py` with the same options. The profile or bundle selects the engine. A positional checkpoint folder overrides its default. Use trusted local files and match the exact versions in each recipe. Use a writable NUMBA_CACHE_DIR if the runtime is read-only. No model weights or Python packages travel in a profile. Hashes detect accidental changes and do not authenticate the creator.
+
+- **Qwen3-TTS Base** uses `runtime/base` or `GAMEFACTORY_TTS_BASE`, including speech_tokenizer, and a compatible [qwen-tts installation](https://github.com/QwenLM/Qwen3-TTS#quickstart). The tested adapter uses qwen-tts 0.1.1 on CPU with bfloat16, SDPA and three threads.
+- **[VoxCPM2](https://huggingface.co/openbmb/VoxCPM2)** uses `runtime/voxcpm2` or `GAMEFACTORY_VOXCPM2`, including the tokenizer and audio decoder. The CPU adapter uses [voxcpm](https://github.com/OpenBMB/VoxCPM) 2.0.3 in the interpreter or under `runtime/voxcpm-2.0.3`, with eight threads by default. It infers the language from the text. Temperature and a separate identity recording are unavailable. See the [listening trial](listening.md#what-changed-with-voxcpm2) for the effect of using the transcript.
 
 ## Add a voice
 
@@ -77,7 +84,7 @@ Run `python3 scripts/library.py import /path/to/manifest.json`. Check the words 
 }]
 ```
 
-4. Use new text common to the comparison. A successful render registers a profile and one demo. Repeating an identical recipe skips it. Generate other lines using the ID.
+4. Use new text common to the comparison. A successful render registers a profile and one demo. Repeating an identical recipe skips it. Generate other lines using the ID. For VoxCPM2 add `--engine voxcpm2` to both qualification commands and replace the Qwen settings above with `{}` for audio alone or `{"continuation": true}` for audio plus transcript. The latter uses the reference as the beginning of the utterance as well as a voice sample.
 
 ```sh
 scripts/speak --qualify "$work/recipes.json" --text "Wait for the green light." --check

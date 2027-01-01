@@ -29,6 +29,7 @@ sys.path.insert(0, str(SCRIPTS))
 import library
 import profiles
 import qwen_cast
+import vox_cpm
 sys.path.pop(0)
 
 
@@ -80,6 +81,31 @@ class VoiceFixture(unittest.TestCase):
         return json.loads(raw)
 
 class VoiceTests(VoiceFixture):
+    def test_source_models_survive_search_and_export_without_changing_the_recipe(self):
+        source = library.store(self.db, dict(self.meta, model="Unknown generator", revision="unverified"), wav(4))
+        identity = library.store(self.db, dict(self.meta, model="Voice designer", revision="v2"), wav(5))
+        key, _ = self.qualify(reference=source, identity=identity)
+        self.db.execute("INSERT INTO heard VALUES (?,?)", (key, library.encode(dict(
+            sex="male", age=42, character="low", listener="test"))))
+        item, = library.find(self.db, model="test", source_model="DESIGN")
+        self.assertEqual((item["id"], item["model"], item["revision"]), (key, "Test", "R1"))
+        self.assertEqual(item["source_models"], {
+            "reference": dict(model="Unknown generator", revision="unverified"),
+            "identity": dict(model="Voice designer", revision="v2")})
+        self.assertFalse(library.find(self.db, model="designer"))
+        self.assertFalse(library.find(self.db, source_model="Test"))
+        card, = self.page()
+        self.assertEqual(card["meta"]["source_models"], item["source_models"])
+        bundle = json.loads(card["bundle"])
+        db, recipe = profiles.unpack(bundle, "Test", "R1", {})
+        self.addCleanup(db.close)
+        self.assertEqual(profiles.key_for(recipe), key)
+        self.assertEqual(library.source_models(db, recipe), item["source_models"])
+        del bundle["source_models"]
+        db, recipe = profiles.unpack(bundle, "Test", "R1", {})
+        self.addCleanup(db.close)
+        self.assertEqual(library.source_models(db, recipe)["identity"]["model"], "Unknown generator")
+
     def test_only_qualified_profiles_and_review(self):
         with self.assertRaises(ValueError):
             self.page()
@@ -306,6 +332,72 @@ class CommandFixture(VoiceFixture):
 
     def assert_private(self, path, mode=0o600):
         self.assertEqual(path.stat().st_mode & 0o777, mode, path.name)
+
+
+class VoxTests(CommandFixture):
+    def setUp(self):
+        super().setUp()
+        self.vox = self.folder / "vox"
+        self.vox.mkdir()
+        self.patch(mock.patch.dict(os.environ, {"GAMEFACTORY_VOXCPM2": str(self.vox)}))
+        self.patch(mock.patch.object(vox_cpm, "version", lambda name: "test"))
+        (self.vox / "config.json").write_text('{"architecture":"voxcpm2"}')
+        for name in ("model.safetensors", "audiovae.pth", "tokenizer.json"):
+            (self.vox / name).write_bytes(b"fixture")
+
+    def test_vox_fingerprint_and_settings(self):
+        model, revision = vox_cpm.checkpoint(self.vox)
+        for name in ("model.safetensors", "audiovae.pth", "tokenizer.json"):
+            path = self.vox / name
+            path.write_bytes(b"changed")
+            self.assertNotEqual(vox_cpm.checkpoint(self.vox)[1], revision)
+            path.unlink()
+            with self.assertRaisesRegex(ValueError, "Missing"):
+                vox_cpm.checkpoint(self.vox)
+            path.write_bytes(b"fixture")
+        for changes in (dict(identity=self.anchor), dict(settings={"temperature": 0.9}),
+                        dict(settings={"continuation": 1}), dict(settings={"inference_timesteps": 0})):
+            with self.assertRaises(ValueError):
+                profiles.build_recipe(self.db, dict(self.spec, **changes), model, revision, {})
+
+    @unittest.skipUnless(numpy, "numpy is not installed")
+    def test_vox_profile_and_bundle_select_their_own_engine(self):
+        calls = []
+
+        def generate(**args):
+            reference = Path(args["reference_wav_path"])
+            self.assertEqual(reference.read_bytes(), wav(1))
+            self.assertEqual(args["prompt_wav_path"], str(reference))
+            self.assertEqual(args["prompt_text"], self.spec["transcript"])
+            calls.append(reference)
+            return self.samples
+
+        engine = types.SimpleNamespace(tts_model=types.SimpleNamespace(sample_rate=48000), generate=generate)
+        spec = self.json_file("vox.json", [dict(self.spec, settings=dict(continuation=True))])
+        with mock.patch.object(vox_cpm, "load", return_value=engine):
+            self.command(*self.speak("--engine", "voxcpm2", "--qualify", spec,
+                                     "--authorized-reference", folder=self.vox))
+            key, = self.db.execute("SELECT id FROM profiles").fetchone()
+            page = self.folder / "page.html"
+            library.catalog(self.db, page)
+            card, = json.loads(page.read_text().split('id="data">', 1)[1].split('</script>', 1)[0])
+            self.assertEqual(card["meta"]["model"], vox_cpm.MODEL)
+            self.assertEqual(card["meta"]["source_models"]["reference"]["model"], "Test")
+            bundle = self.json_file("portable.json", json.loads(card["bundle"]))
+            for flag, value in (("--profile", key), ("--bundle", bundle)):
+                output = self.folder / (flag + ".wav")
+                self.command(profiles.main, "--db", self.dbfile, flag, value, "--text", "New line.",
+                             "--output", output, "--authorized-reference")
+                with wave.open(str(output)) as track:
+                    self.assertEqual(track.getframerate(), 48000)
+            self.refused("temperature", profiles.main, "--db", self.dbfile, "--profile", "Actor",
+                         "--text", "Test", "--temperature", "0.5", "--check")
+            (self.vox / "tokenizer.json").write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "mismatch"):
+                self.command(profiles.main, "--db", self.dbfile, "--profile", key, "--text", "Test", "--check")
+        self.assertEqual(len(calls), 3)
+        self.assertTrue(all(not path.exists() for path in calls))
+        self.assertFalse(self.loads)
 
 
 class SpeechGateTests(CommandFixture):
