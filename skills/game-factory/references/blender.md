@@ -2,7 +2,7 @@
 
 Use **Blender 5.2 LTS** by default. The model checks and surface helpers also work with 5.3 and 4.5 LTS. Keep the project's chosen version when it has one.
 
-`render_views.py` and `check_parts.py` look for `blender-5.2` first and then `blender` on PATH. Pass `--blender /path/to/blender` to select a specific executable. For scripts you run directly, replace `blender-5.2` in the examples with the name or path of your installation.
+`render_views.py`, `check_parts.py` and `check_scene.py` look for `blender-5.2` first and then `blender` on PATH. Pass `--blender /path/to/blender` to select a specific executable. For scripts you run directly, replace `blender-5.2` in the examples with the name or path of your installation.
 
 If a silent background job hangs with a PulseAudio error, set `ALSOFT_DRIVERS=null` for that process. The two checks above already do this when no driver is set.
 
@@ -97,7 +97,7 @@ Some parts stand apart on purpose, such as a hovering light or a separate projec
 
 Exit codes: `0` passed; `2` bad input or unknown name; `3` Blender missing; `4` Blender failed or the model has no mesh; `6` floating parts or wrong size.
 
-Fix a finding in the build script and run it again: edit the build script, never regenerate it from scratch, because that loses earlier corrections. Limits: an open shell does not count as closed, so a part inside it is reported. Touching says nothing about whether the joint looks right. Every rendered mesh counts for the size, also separate parts.
+Fix a finding in the build script and run it again: edit the build script, never regenerate it from scratch, because that loses earlier corrections. Limits: an open shell does not count as closed, so a part inside it is reported. Touching says nothing about whether the joint looks right or [would work](world.md#would-it-work-if-it-were-real). Every rendered mesh counts for the size, also separate parts.
 
 ## Build editable geometry
 

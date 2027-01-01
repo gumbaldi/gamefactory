@@ -24,6 +24,18 @@ What helped most in the trials: put a close-up preview next to the photo, name t
 
 Node materials can be rendered directly in Cycles (Blender's physically based renderer), without any baking: add a camera and a light, hide the game mesh and render the detailed copy. Look close up and from the playing distance, where small marks may vanish and large areas may turn flat. In one trial a round took about a minute on 16 processor threads. In a preview every visible object casts shade; the script's bake counts only the detailed copies.
 
+## Large surfaces from tiles
+
+A house front or a street is too large for its own detailed picture. This way gave marks with a cause from ordinary tiled textures in a real-time scene:
+
+- **One small place map for the whole front or street** says where something happens: streaks below sills, damp at the foot of the wall, lost plaster, water, moss. It is painted or computed from the actual windows, pipes and low spots. A few centimetres per pixel are enough.
+- **The height of the tiled texture draws the border.** Compare the two in the shader: water fills the joints before it covers the stones, and moss starts in the gaps. The border is then as sharp as the tile.
+- **Wet and porous gets darker and shinier.** Lower both color and roughness, and let one flat water level decide which stones stick out (after [S. Lagarde, Water drop 3b](https://seblagarde.wordpress.com/2013/04/14/water-drop-3b-physically-based-wet-surfaces/), read 2027-01-01).
+- **One random number per piece** shifts the tone of every stone, board and leaf a little.
+- **Relief from the same height.** Where the player comes close, moving the mesh by the tile's own height keeps shape and picture together.
+
+Browsers often allow only 16 textures per material, and the engine takes some of them. In one trial a material above the limit turned plain grey on a real graphics card, while software rendering showed it correctly. Pack masks into unused color channels, and look at web materials on a real card.
+
 ## Baking faults and how they look
 
 | What you see | Cause and cure |

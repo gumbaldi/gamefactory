@@ -34,4 +34,29 @@ When asked to implement, develop one representative area first. Compare before a
 | Sliding feet, clipping or camera jumps | Step through frames to compare ground contact, movement speed, animation transitions and camera collision. |
 | Unstable edges, ghosting or incorrect transparency | Compare motion with a still frame. Vary antialiasing, particles, draw order and alpha import separately. |
 
+### Would it work if it were real?
+
+Players notice a broken rule of the real world even when every surface looks good. Good questions for each thing: what holds it, what is it for, and could it do that job from where it is?
+
+- **Held.** A gutter hangs directly below the edge of the tiles, on brackets. A running board and a bumper have arms. Shrubs grow out of earth, not out of paving.
+- **Fit for the job.** A mirror shows its glass to the driver. Wipers are long enough for the windscreen. A door has room to open.
+- **Separate.** Leaves end before a closed window. Curtains hang clear of the flowerpot.
+- **Closed.** A house has side walls, a back and boards below the tiles, as far as anyone can look from the ground, also steeply upwards and between two houses.
+
+[check_scene.py](../scripts/check_scene.py) searches for the last two. From places where the player can stand it looks in all directions and reports every surface seen from behind, which means a hole. It also reports soft things that pass through solid ones. Export the scene or the part in question and use Blender axes in metres:
+
+```sh
+python3 path/to/game-factory/scripts/check_scene.py street.glb --eye=0,-4,1.65 --eye=6,-3,1.65 \
+  --ignore leaves --two-sided curtain
+python3 path/to/game-factory/scripts/check_scene.py street.glb --soft leaves --ignore ground
+```
+
+Single looks along an edge can be harmless, so look at the reported place. In one trial the same search counted 172 looks through gaps before the corrections and 7 after them, and 4,130 edges of plants inside solid things before and 16 after. Most of these nobody had pointed out. [check_parts.py](blender.md#check-that-all-parts-hold-together) finds parts that hang in the air.
+
+### Plants and windows seen up close
+
+- **Plants.** Pictures of whole twigs look flat as soon as the player walks past. Trunk, limbs and twigs with single bent leaves, cut as solid geometry without transparency, kept their depth. In one trial about 60,000 leaves with six triangles each held 60 frames per second in a browser on a mid-range desktop card from 2017. Measure on the target device.
+- **Windows.** A black pane looks dead by day. Where the player can come close, put a simple room behind the glass: walls, floor, curtains, a lamp, a few pieces of furniture, with light baked into the vertices. For windows out of reach a shader can compute a plain room behind the pane (interior mapping).
+- **Shadows that stop in mid-wall** at a fixed distance from the camera come from the seam between two shadow maps. Blend them, give both the same bias, or use one map if the place is small enough.
+
 After a fix, repeat the same walkthrough and check a second angle. When adding detail, compare frame times, memory and loading behavior. Reject improvements to still images that obscure enemies or introduce stutter. Report technical defects, artistic suggestions and unverified hypotheses separately.
