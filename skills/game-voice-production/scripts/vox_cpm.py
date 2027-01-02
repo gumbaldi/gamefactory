@@ -65,6 +65,9 @@ def load(folder, torch):
 
 def generate(engine, recipe, text, audio):
     settings = dict(recipe["settings"])
+    style = settings.pop("style", None)
+    if style:
+        text = f"({style}){text}"
     with tempfile.TemporaryDirectory(prefix="voice-reference-") as directory:
         path = Path(directory) / "reference.wav"
         path.write_bytes(audio)

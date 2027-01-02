@@ -88,6 +88,8 @@ Run `python3 scripts/library.py import /path/to/manifest.json`. Check the words 
 
 4. Use new text common to the comparison. A successful render registers a profile and one demo. Repeating an identical recipe skips it. Generate other lines using the ID. For VoxCPM2 add `--engine voxcpm2` to both qualification commands and replace the Qwen settings above with `{}` for audio alone or `{"continuation": true}` for audio plus transcript. The latter uses the reference as the beginning of the utterance as well as a voice sample.
 
+   If a VoxCPM2 voice needs the same direction on every line, include it in the recipe settings, for example `{"style": "soft, dry rasp, measured pace"}`. The renderer adds the parentheses and sends the cue with each line. Keep the spoken text and transcript free of that cue. The descriptive `direction` field alone has no effect. Use style only with audio alone. In continuation trials the speaker read the instructions aloud, so the runner rejects the combination. Check that the voice holds on different sentences before keeping the profile.
+
 ```sh
 scripts/speak --qualify "$work/recipes.json" --text "Wait for the green light." --check
 scripts/speak --qualify "$work/recipes.json" --text "Wait for the green light." --authorized-reference

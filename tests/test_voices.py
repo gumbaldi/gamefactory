@@ -360,6 +360,35 @@ class VoxTests(CommandFixture):
             with self.assertRaises(ValueError):
                 profiles.build_recipe(self.db, dict(self.spec, **changes), model, revision, {})
 
+    def test_vox_style_is_optional_and_round_trips_with_the_profile(self):
+        model, revision = vox_cpm.checkpoint(self.vox)
+        def build(settings):
+            return profiles.build_recipe(self.db, dict(self.spec, settings=settings), model, revision, {})
+
+        plain = build({})
+        self.assertNotIn("style", plain["settings"])
+        styled = build({"style": "soft, dry rasp"})
+        self.assertNotEqual(profiles.key_for(plain), profiles.key_for(styled))
+        bundle = dict(id=profiles.key_for(styled), recipe=styled,
+                      inputs={"reference": library.attachment(self.db, self.anchor)})
+        db, restored = profiles.unpack(bundle, model, revision, {})
+        self.addCleanup(db.close)
+        engine = mock.Mock()
+        for recipe, expected in ((plain, "Wait."), (restored, "(soft, dry rasp)Wait."),
+                                 (restored, "(soft, dry rasp)Wait.")):
+            vox_cpm.generate(engine, recipe, "Wait.", wav(1))
+            args = engine.generate.call_args.kwargs
+            self.assertEqual(args["text"], expected)
+            self.assertNotIn("style", args)
+        self.assertEqual(profiles.key_for(restored), bundle["id"])
+        for invalid in ("", " ", " untrimmed", "two\nlines", "nested (cue)", "cue)", 1, None):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                build({"style": invalid})
+        with self.assertRaises(ValueError):
+            self.recipe(settings={"style": "soft"})
+        with self.assertRaisesRegex(ValueError, "continuation"):
+            build({"style": "soft", "continuation": True})
+
     @unittest.skipUnless(numpy, "numpy is not installed")
     def test_vox_profile_and_bundle_select_their_own_engine(self):
         calls = []

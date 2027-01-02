@@ -37,9 +37,17 @@ def build_recipe(db, spec, model, revision, runtime):
         raise ValueError("VoxCPM2 takes one reference without a separate identity")
     defaults = vox_cpm.DEFAULTS if model == vox_cpm.MODEL else DEFAULTS
     extra = spec.get("settings", {})
-    if not isinstance(extra, dict) or set(extra) - set(defaults):
+    optional = {"style"} if model == vox_cpm.MODEL else set()
+    if not isinstance(extra, dict) or set(extra) - set(defaults) - optional:
         raise ValueError("Invalid generation settings")
     for field, value in extra.items():
+        if field == "style":
+            # Keep the field absent on existing recipes so their IDs stay stable.
+            if extra.get("continuation"):
+                raise ValueError("VoxCPM2 can speak the style instruction in continuation mode")
+            if not required(extra, field).isprintable() or "(" in value or ")" in value:
+                raise ValueError("Use a single style instruction without parentheses")
+            continue
         default = defaults[field]
         if type(value) is not type(default) or (type(default) is not bool and not 0 < value < float("inf")):
             raise ValueError(f"Invalid value for {field}")
