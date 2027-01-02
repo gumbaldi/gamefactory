@@ -29,7 +29,9 @@ If you can open sound files yourself, do that. Otherwise [ask_senses.py](../../g
 - **Ask for changes, not only for a verdict.** Say which controls the generator really has, for example the text it reads, language, temperature, seed, reference, and for a designed voice the instruction. Ask for two or three concrete changes with a reason, as fields. Say what has already failed.
 - **Test the advice against luck.** Render the suggestions and as many plain retries with other seeds. Judge them together, blind. In a trial on two misread words four of six suggestions worked and none of six retries did. For stress the advice was less reliable.
 
-Apparent ages repeat within about five years for the same recording. Another line by the same voice can sound ten years older or younger. Measure pitch, length and level instead of asking for them.
+In these trials, estimates of apparent age usually varied by about five years for the same recording. A change of line could shift the estimate much further. Measure pitch, length and level instead of asking for them.
+
+**Listen separately for recording quality and delivery.** In a blind German trial on 2027-01-02, a listening model rated both naturalness and speaker match at 9/10 for one voice. Asked specifically about room sound and whether the question invited an answer, it heard a slightly hollow sound and a statement-like ending. Compare the reference with the new lines to hear where a fault first appears.
 
 ## Words that go wrong
 
@@ -51,7 +53,7 @@ Once the user has agreed to extend the library and to the computing time, this c
 2. **Design a take per idea** with [VoiceDesign](voice-design.md) and drop the broken ones with the word check. [What shapes a designed voice](#what-shapes-a-designed-voice) saves rounds.
 3. **Judge blind** what each take sounds like. File it under what is heard, not under what was ordered. In one library two of thirteen voices were heard as the other sex from their description and a “young” one as about fifty.
 4. **Improve once or twice** with concrete suggestions. If the character is still wrong, change the idea.
-5. **Qualify the survivors** with Base and new lines in every language they should speak, such as German and English. Use `--language` for the second one. A voice that is flawless in one language can have a strong accent in the other. Note the result per language.
+5. **Qualify the survivors** on new lines with the chosen dialogue model, Qwen3-TTS Base or VoxCPM2. For an important role, [compare both](casting.md#choose-a-dialogue-model-for-an-important-role). Try every intended language using `--language` and record each result. A voice that is flawless in one language can have a strong accent in another.
 6. **Compare neighbours.** Let the listener hear the nearest voices side by side and keep the one that is more useful. The distance between speaker embeddings only finds candidates. In one library different people were as close as one person in two moods. Heard in pairs and mixed with known pairs, the same voice got 8 to 10 of 10 and a man against a woman 0 or 1.
 
 Watch the yield. Five batches of forty ideas with one generator gave 27, 22, 24, 21 and 18 new voices, and in the last one only four of sixteen women were new. When a group you need stops growing, try a different line and direction in VoiceDesign or leave that gap open.
@@ -64,7 +66,7 @@ From 66 takes of 22 ideas with Qwen3-TTS VoiceDesign 1.7B in German (2027-01-01)
 
 - **The line matters more than the instruction.** A neutral announcement made almost every voice sound like a pleasant announcer. A line the character would really say raised distinctness from 4.8 to 6.5 of 10 in ten failed voices. A better instruction with the neutral line gave 4.4 and plain retries 3.8.
 - **Sex came out right** in all 22 first takes, when the instruction began with “A woman of …” or “A man of …”.
-- **Age is pulled towards 25 to 45.** An ordered 74 was heard as 32. In-character lines and an instruction in Chinese reached the late fifties at best, and turned a grandmother into a man twice. An authorized recording may be a better starting point for a truly old voice. File a middle-aged voice under its apparent age.
+- **Age is pulled towards 25 to 45.** An ordered 74 was heard as 32. In-character lines and an instruction in Chinese reached the late fifties at best, and turned a grandmother into a man twice. File a voice under its apparent age on new lines. If no VoiceDesign reference keeps the age the role needs, leave the gap open.
 - **Children** failed with “a boy of ten” and worked with “eight years old”, “child's voice” and an excited line about climbing. Small boys and girls sound alike.
 - **Describe sound, not biography:** pitch, breath, roughness, tempo, attack, phrase endings.
 - **A designed voice calms down once Base speaks new lines.** Plain text brought every voice closer to a normal reading. A child of seven became a teenager, and a grown woman in English. Describe the voice by its new lines, not by the reference, and write lines in character.
@@ -81,6 +83,8 @@ A listening model can say that a voice is clear, native and distinct. Whether it
 ## What changed with VoxCPM2
 
 **Reference quality.** In a German comparison on 2027-01-02, VoxCPM2 read the same sentence from four Qwen VoiceDesign references and three VoxCPM2 references. The listener preferred the VoiceDesign sources for sound quality after reporting a metallic, reverberant quality across variants of the other voices. The speakers and their design instructions also differed. Use VoiceDesign alone for new references and keep VoxCPM2 available for dialogue. The design experiments below are historical.
+
+**Age on new lines.** In a separate blind trial on the same day, a listening model estimated two Qwen VoiceDesign speakers at 57. On two new German lines per speaker, its estimates ranged from 33 to 41 with Qwen Base and 26 to 43 with VoxCPM2 using the transcript. Neither speaker consistently sounded as old as the reference with acting directions either. These results describe two speakers.
 
 In a small trial with [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) (Apache-2.0, about 5 GB, read 2027-01-01), a listening model judged two designs for each of ten roles without seeing their descriptions. One design per role spoke new lines in German and English using the recorded design as its reference.
 

@@ -1116,7 +1116,7 @@
       "reviewed": "2027-01-01",
       "stored": [],
       "status": "linked",
-      "use": "Local voice design, speech from reference audio and acting directions.",
+      "use": "Local dialogue from Qwen VoiceDesign references, with optional acting directions. Earlier voice design trials are documented for comparison.",
       "used_in": [
         "skills/game-voice-production/references/library.md",
         "skills/game-voice-production/references/listening.md"
