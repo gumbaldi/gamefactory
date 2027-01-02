@@ -2,7 +2,7 @@
 
 [Overview](../README.md)
 
-This page is for people who maintain Gamefactory.
+To install or update a tool for your game, use [the setup commands](outside-tools.md#commands). The steps below are for maintainers who select and record which versions Gamefactory distributes.
 
 Gamefactory leads the work and keeps its own methods. Where others maintain specialist knowledge better, we use theirs. [sources.json](../sources.json), the register, names each outside project: its address, its license, what we use and where. A project that we install or read for ideas also has the exact version (a Git commit). One that we only link to (status `linked`, see [below](#status-values-in-the-register)) has none, and some of these say `see repository` or `see site` instead of a license name. Look the license up there before you use more than the link. Articles are cited where they are used.
 
@@ -27,7 +27,7 @@ Exit code 0 means that every source was checked. News are not an error. 1 means 
 ## Take over a change
 
 1. **Judge.** Open the listed changes at the source. Outside skills are instructions from strangers. Read the full text and every script before using it, and check that the license still fits.
-2. **Take over.** For a tool that the setup installs, the new `commit` in the register is all it takes. Users then run `setup.py update`, see [large outside tools](outside-tools.md#how-it-behaves). Never edit installed files. Our additions belong in our own guides. Rewrite single ideas briefly in our own words and name the source there.
+2. **Take over.** For a tool that the setup installs, the new `commit` in the register is all it takes. Users then run `python3 tools/setup.py update NAME --yes`, see [large outside tools](outside-tools.md#how-it-behaves). Never edit installed files. Our additions belong in our own guides. Rewrite single ideas briefly in our own words and name the source there.
 3. **Record.** Set `commit` and `reviewed` (the date of your look) in the register, also when you took nothing over. Update `status`, `use` and `used_in`. Then run the command and the tests again:
 
    ```bash

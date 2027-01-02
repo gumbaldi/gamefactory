@@ -62,7 +62,7 @@ Ask for a plain background, even light, the whole object and no text or labels. 
 
 For the model sheet, use the chosen picture as input and ask for orthographic views (no perspective), the same scale in all views and a common ground line. Ask for the views one by one, or check them against each other before modeling. The comparison script reads one sheet picture, so put separate views side by side into one file.
 
-Even good prompts give sheets that are not to scale. In one trial, a car was drawn about 40 percent too wide in the front view compared with its length in the side view. **Never take a dimension from a picture.**
+The front and side views of the same object can disagree even on a carefully prompted sheet. Use the sheet for shape and the agreed measurements for scale. **Never take a dimension from a picture.**
 
 ## When sources contradict each other
 

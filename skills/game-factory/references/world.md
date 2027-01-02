@@ -43,9 +43,9 @@ Players notice a broken rule of the real world even when every surface looks goo
 - **Separate.** Leaves end before a closed window. Curtains hang clear of the flowerpot.
 - **Closed.** A house has side walls, a back and boards below the tiles, as far as anyone can look from the ground, also steeply upwards and between two houses.
 
-Whoever built a scene overlooks such faults, even knowing these questions. Two things helped, each where it pays:
+An object can look convincing from the angle used to build it. Check its function from the player’s usual position and from the side.
 
-**A fresh look.** Give someone who did not build it only pictures from the player's eye and the questions above, without saying what you suspect. In one trial this found six of nine known faults in two minutes, a pipe in front of a shutter among them, and several new ones. A mirror mounted backwards only came up in a second look at the vehicle alone, part by part. So give an important object its own look up close. Wipers that were too short were still missed: where a size decides whether a thing works, calculate it. Check what was found in the scene before changing anything. In a [study of image models](https://arxiv.org/html/2505.15952v2) (read 2027-01-01) false alarms were common.
+**A fresh look.** Give someone who did not build it only pictures from the player's eye and the questions above, without saying what you suspect. Then inspect an important object up close, part by part. Check which way the mirror faces. Where size determines function, measure the sweep of the wipers against the windscreen. Confirm each report in the scene before changing anything. In a [study of image models](https://arxiv.org/html/2505.15952v2) (read 2027-01-01) false alarms were common.
 
 **A search in the geometry.** [check_scene.py](../scripts/check_scene.py) finds holes, things that pass through each other and moving parts that are blocked. From places where the player can stand it looks in all directions and reports every surface seen from behind, which means a hole. It also reports soft things that pass through solid ones. Export the scene or the part in question and use Blender axes in metres:
 
@@ -58,11 +58,11 @@ python3 path/to/game-factory/scripts/check_scene.py street.glb --turn=shutter@2.
 
 The last line swings a shutter around its hinge line and names what it hits. It also lists what the shutter touches from the start: close to the hinge line that is the hinge, farther out something is in the way.
 
-Single looks along an edge can be harmless, so look at the reported place. In one trial the same search counted 172 looks through gaps before the corrections and 7 after them, and 4,130 edges of plants inside solid things before and 16 after. Most of these nobody had pointed out. [check_parts.py](blender.md#check-that-all-parts-hold-together) finds parts that hang in the air.
+Single looks along an edge can be harmless, so look at the reported place. Compare the same viewpoints before and after a fix. Several reports may point to the same gap. [check_parts.py](blender.md#check-that-all-parts-hold-together) finds parts that hang in the air.
 
 ### Plants and windows seen up close
 
-- **Plants.** Pictures of whole twigs look flat as soon as the player walks past. Trunk, limbs and twigs with single bent leaves, cut as solid geometry without transparency, kept their depth. In one trial about 60,000 leaves with six triangles each held 60 frames per second in a browser on a mid-range desktop card from 2017. Measure on the target device.
+- **Plants.** Pictures of whole twigs look flat as soon as the player walks past. Give nearby plants depth with a trunk, branches and individual bent leaves cut from solid geometry. This avoids transparent layers. Compare frame times with the flat version on the target device.
 - **Windows.** A black pane looks dead by day. Where the player can come close, put a simple room behind the glass: walls, floor, curtains, a lamp, a few pieces of furniture, with light baked into the vertices. For windows out of reach a shader can compute a plain room behind the pane (interior mapping).
 - **Shadows that stop in mid-wall** at a fixed distance from the camera come from the seam between two shadow maps. Blend them, give both the same bias, or use one map if the place is small enough.
 

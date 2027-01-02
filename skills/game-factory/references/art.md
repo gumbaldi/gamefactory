@@ -65,7 +65,7 @@ Use this before you replace models or textures. The order of steps is adapted fr
 
 **Style first.** The project's style rules win over every value here. A stylized or ink-outlined look may want flat colours or hard shading. Then skip each step that fights the look. Tone mapping and colour adjustment change palette colours.
 
-**Renderer.** Godot has several renderers. A web export uses Compatibility, a desktop game often uses Forward+. Tune in the renderer that ships. The same settings gave a clearly brighter picture in Compatibility.
+**Renderer.** Godot has several renderers. A web export uses Compatibility, a desktop game often uses Forward+. Tune in the renderer that ships. Match camera position and exposure when comparing renderers. Compatibility can look brighter with the same settings.
 
 1. Fix two or three camera views: a corner with two walls, a close view of objects on the ground, a long view. Save a picture of each.
 2. Do one step, take the same pictures, compare. Keep the step only if it solves a problem you can name.
@@ -75,14 +75,14 @@ Use this before you replace models or textures. The order of steps is adapted fr
 | 1. Sun | All faces look equally bright | `DirectionalLight3D` low (about 30 degrees) and from the side, warm `light_color`, `shadow_enabled` | both |
 | 2. Sky | Shadows are black | `ProceduralSkyMaterial`; on `Environment`: `background_mode = BG_SKY`, `ambient_light_source = AMBIENT_SOURCE_SKY` | both |
 | 3. Tone mapping | Bright faces turn into flat white | `tonemap_mode = TONE_MAPPER_AGX`; then small changes to `tonemap_exposure` and `adjustment_*` | both |
-| 4. Ambient occlusion (SSAO) | Objects seem to float | `ssao_enabled`; set `ssao_radius` to the scene's scale | Forward+. In Compatibility the test showed almost no change |
-| 5. Indirect light from the screen (SSIL) | Dark contacts have no bounced light | `ssil_enabled`; the effect was very small | Forward+ only |
-| 6. Global illumination (SDFGI), **proposal** | Light does not bounce from surface to surface | `sdfgi_enabled` | Forward+ only |
+| 4. Ambient occlusion (SSAO) | Objects seem to float | `ssao_enabled`; set `ssao_radius` to the scene's scale | Forward+ |
+| 5. Indirect light from the screen (SSIL) | Dark contacts have no bounced light | `ssil_enabled`. Compare the light beside a colored object | Forward+ only |
+| 6. Global illumination (SDFGI), **optional** | Light does not bounce from surface to surface | `sdfgi_enabled` | Forward+ only |
 | 7. Fog | The background is as strong as the foreground | `fog_enabled`, `fog_mode = FOG_MODE_DEPTH`, `fog_depth_begin` behind the play area, `fog_depth_end` | both |
 
-SDFGI is only a proposal. In our test it made the shaded walls almost black and showed no clear colour bounce. Try it on the real scene and drop it if shadows get worse. More fog is not better: paths and targets must stay readable.
+Compare the scene with SDFGI on and off at the same exposure. Look for light reflected onto nearby walls and detail in the shadows. Leave SDFGI off if it darkens the shadows without a visible benefit. Keep paths and targets readable through fog.
 
-Checked with Godot 4.7.2 on a small scene of boxes, with software rendering. This says nothing about frame time. Measure that on the target device.
+With these Godot 4.7.2 settings, compare [frame time](budgets.md#godot) on the target device at the intended resolution.
 
 ## Visual effects
 

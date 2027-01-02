@@ -26,7 +26,7 @@ Without `--yes`, `install` only shows what it would do and ends with exit code 3
 - **Start small.** The default of each tool is its smallest useful set. Add more when a task needs it. `install sfx-skill --variant recordings` adds field recordings, `install music-skill --add orchestra` adds single sound banks or a group, and `--variant full` adds them all. What is already there is used again.
 - Installing can take several minutes, longer for large sets, and can run in the background.
 - **One tool elsewhere.** `path --tool NAME FOLDER` gives one tool its own place. The choice is kept in `~/.config/gamefactory/tools.json` (or the file that the variable `GAMEFACTORY_SETUP_CONFIG` names), never in this repository.
-- **Nothing changes without `--yes`:** nothing is installed, moved or removed. `install NAME --variant V` picks another set. `list` shows the sets, with the sizes counted at install (`list --measure` counts again).
+- **Choose a variant.** Preview the size and components with `install NAME --variant V`. Add `--yes` to install it. Use `list` for recorded sizes and `list --measure` to measure again.
 - **Update.** `update NAME` moves to the version that [sources.json](../sources.json) now records. It keeps unchanged data and leaves the old version in use if it fails. If only settings of a tool changed, nothing is downloaded or built again. News from the outside projects are only reported by [check_sources.py](sources.md#look-for-news).
 - **Move and remove.** `move NAME FOLDER` moves without downloading again. If it is interrupted, repeat it. `remove NAME` deletes only what the setup created.
 - **The drive or folder has another path now** (for example a new drive letter): run `path --tool NAME FOLDER` with the new path, and the setup finds the installation again.
@@ -39,4 +39,10 @@ Without `--yes`, `install` only shows what it would do and ends with exit code 3
 - `ace-step` also needs a C++ compiler and `make`.
 - `moss-sound` needs Python 3.12 and about 11 GB of free memory.
 
-Tried on Linux x86-64 (the usual 64-bit PC processors). `ace-step` and `moss-sound` are set up for Linux x86-64 only. For `music-skill` on macOS, first install FluidSynth (a program that plays sound banks) with a package manager. Windows and macOS are not tried.
+Linux x86-64 is required for `ace-step` and `moss-sound`. For `music-skill` on macOS, install FluidSynth with a package manager first. On WSL choose a storage folder with Linux file permissions.
+
+## Check a setup before using it
+
+Run `python3 tools/setup.py list` to see the registered names and variants. Replace the example storage folder with one outside Git. Preview the install and check the space it needs. After installing, use `python3 tools/setup.py where NAME` to find the runtime and environment variables for that tool. Try one small job in the [working directory](../skills/game-factory/references/documentation.md#manage-temporary-files) before a batch.
+
+To preview an update, run `python3 tools/setup.py update NAME`. Add `--yes` to apply it. After a move or a change of interpreter, run `python3 tools/setup.py where NAME` again.

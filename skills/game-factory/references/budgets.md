@@ -107,10 +107,10 @@ For a graphics change, replay the same camera movement at the same resolution an
 
 ## Godot
 
-Checked with 4.7.2 on small test scenes. Draw calls were counted with a software renderer and say nothing about frame time. Facts partly adapted from [GodotPrompter](https://github.com/jame581/GodotPrompter) (MIT license).
+Use the same camera path on the target device for each renderer you ship. The examples below apply to Godot 4.7.2. Measure draw calls and frame time separately. Some techniques come from [GodotPrompter](https://github.com/jame581/GodotPrompter) (MIT license).
 
-- The editor import of glTF makes automatic distance versions ("Generate LODs", on by default). A GLB whose root node was the mesh itself got none in our test, so check the imported result.
-- A GLB loaded while the game runs with `GLTFDocument` got **no** distance versions. `ImporterMesh.generate_lods` can build them; tested with the editor program only, not an exported game.
-- 100 boxes sharing one mesh and material took 1 draw call in Forward+ and 100 in the Mobile and Compatibility renderers. A `MultiMesh` took 1 in all three, but drew all instances although half were out of view. Split large groups by area.
-- 100 sprites with one texture took 1 draw call; with two textures alternating, 100.
-- Not checked here (effect on the picture or speed): `lod_bias`, `rendering/mesh_lod/lod_change/threshold_pixels` (default 1.0), `visibility_range_begin`/`end` for your own distance versions, and occlusion culling (off by default; needs the project setting and `OccluderInstance3D`).
+- **Imported meshes.** Check the levels of detail (LODs) in the imported scene, especially when the root of a GLB is itself a mesh. Inspect each distance even with “Generate LODs” enabled.
+- **Runtime loading.** When loading a GLB through `GLTFDocument`, check whether the mesh has LODs. For missing levels try `ImporterMesh.generate_lods` and confirm the result in the exported game.
+- **Repeated meshes.** Compare a row of identical objects sharing a mesh and material with a `MultiMesh`. Automatic batching depends on the renderer. A single group can draw every instance even when half are off screen. Split large groups by visible area and compare Forward+, Mobile and Compatibility where relevant.
+- **Sprites.** Compare a row that shares one texture with a row alternating between two. A texture change can break a batch. Keep the required draw order when packing sprites together.
+- **Distance and visibility.** Tune `lod_bias` and `rendering/mesh_lod/lod_change/threshold_pixels` against visible changes in silhouette. Use `visibility_range_begin` and `visibility_range_end` for custom distance versions. Occlusion culling needs both the project setting and an `OccluderInstance3D`. Check the cost on the target device.

@@ -4,7 +4,7 @@ How to judge and design the surface of a 3D object: color, shine, wear, dirt. Ev
 
 ## Every mark has a cause
 
-Dirt, rust, moss or a polished spot looks believable when something explains it. Soft noise spread evenly over an object looks artificial, because hardly anything in the world acts evenly everywhere. The same dirt, placed by cause, looked right in a trial. Questions that help for each mark:
+Dirt, rust, moss or a polished spot looks believable when something explains it. Soft noise spread evenly over an object looks artificial, because hardly anything in the world acts evenly everywhere. Ask these questions for each mark.
 
 - **Where does it come from?** Spray off a wheel, rain, hands, boots, a leaking joint, a rusting nail.
 - **Which way does it act?** Upward from the ground, downward with water, outward from a turning part, from the weather side.
@@ -18,37 +18,36 @@ A clean or new surface is a valid answer too.
 
 One or two photos of real things show what memory gets wrong, such as the color of old wood or the shape of lichen. Free archives such as [Wikimedia Commons](https://commons.wikimedia.org/) have many. The photos are only to look at: they go neither into the game nor into a repository. For a drawn or simplified style, the game's style pictures take the place of photos.
 
-What helped most in the trials: put a close-up preview next to the photo, name the largest differences and correct them. Do this once per object, before baking, not once per detail.
+Put a close-up preview next to the photo and correct the largest differences before baking. Judge the object as a whole.
 
 ## Look before you bake
 
-Node materials can be rendered directly in Cycles (Blender's physically based renderer), without any baking: add a camera and a light, hide the game mesh and render the detailed copy. Look close up and from the playing distance, where small marks may vanish and large areas may turn flat. In one trial a round took about a minute on 16 processor threads. In a preview every visible object casts shade; the script's bake counts only the detailed copies.
+Node materials can be rendered directly in Cycles (Blender's physically based renderer), without any baking: add a camera and a light, hide the game mesh and render the detailed copy. Look close up and from the playing distance, where small marks may vanish and large areas may turn flat. In a preview every visible object casts shade. The script's bake counts only the detailed copies.
 
 ## Large surfaces from tiles
 
-A house front or a street is too large for its own detailed picture. This way gave marks with a cause from ordinary tiled textures in a real-time scene:
-
+For a large facade or street, combine a small map of where stains occur with a repeating texture that supplies the fine detail.
 - **One small place map for the whole front or street** says where something happens: streaks below sills, damp at the foot of the wall, lost plaster, water, moss. It is painted or computed from the actual windows, pipes and low spots. A few centimetres per pixel are enough.
 - **The height of the tiled texture draws the border.** Compare the two in the shader: water fills the joints before it covers the stones, and moss starts in the gaps. The border is then as sharp as the tile.
 - **Wet and porous gets darker and shinier.** Lower both color and roughness, and let one flat water level decide which stones stick out (after [S. Lagarde, Water drop 3b](https://seblagarde.wordpress.com/2013/04/14/water-drop-3b-physically-based-wet-surfaces/), read 2027-01-01).
 - **One random number per piece** shifts the tone of every stone, board and leaf a little.
 - **Relief from the same height.** Where the player comes close, moving the mesh by the tile's own height keeps shape and picture together.
 
-Browsers often allow only 16 textures per material, and the engine takes some of them. In one trial a material above the limit turned plain grey on a real graphics card, while software rendering showed it correctly. Pack masks into unused color channels, and look at web materials on a real card.
+A web material can turn plain grey on the target graphics card if it uses more texture slots than the hardware allows. The engine reserves some slots for its own use. Pack masks into unused color channels and try the material on the target device, even when the software preview looks right.
 
 ## Baking faults and how they look
 
 | What you see | Cause and cure |
 |---|---|
 | Black or very dark patches where the surface is open | The game mesh lies on the detailed copy and shades it. Hide it from the render; the script does that. |
-| Speckles in the color | Too few samples (rays per pixel) for a mask that uses occlusion (the shade in gaps). With the script, 3 samples per pixel were clean in a trial, 1 was not. |
+| Speckles in the color | An occlusion mask can be noisy at one sample per pixel. Try three samples and compare the same patch before increasing the sample count for the full bake. |
 | Metal is black in the color picture | A diffuse color pass has no color for metal. Send color, roughness and metallic through an emission (light emitting) shader, as the script does. |
-| Blurry texture at the planned size | The UV layout leaves much of the picture empty. In one trial repacking raised the used share from 36 to 60 percent. |
+| Blurry texture at the planned size | Check for unused space in the UV layout. Repack the islands with enough padding and compare at the same texture size. |
 | Holes or flat spots where detail should be | The detail stands farther off the game mesh than the rays reach (`reach`, 2 cm by default). |
 | The texture sits wrong on the model | The game mesh has two UV maps: the bake writes into the active one, the model shows the one set for rendering. Make one map both. The script stops and says so. |
 | Relief looks wrong in the engine | Faces with more than four corners make the glTF export drop tangents (directions the normal map needs). Triangulate them on the game mesh before baking. |
 
-Try a small size first. In one trial, baking a mesh of about 10,000 triangles at 4096 pixels took about seven minutes on a processor.
+Start with a small bake to check placement, seams and material channels. Time a sample on the machine that will bake the full set before choosing the final resolution.
 
 ## The script
 

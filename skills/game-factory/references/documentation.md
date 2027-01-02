@@ -142,7 +142,7 @@ The project's own rules and the user's permissions come first. Where a project h
 
 - **`dev` is for work, `main` for versions.** Build on `dev`. `main` only ever holds states that run and that the user agreed to call a version. A separate branch pays off for a risky rework or when several agents change the same files, and goes away after its merge. Before such a rework make sure the last good state can be restored.
 - **Ask once.** At the start or on takeover ask whether you may commit after each finished package and push to `dev` without asking again. Write the answer into the project's agent rules. Without an answer, commit locally on `dev` unless the project forbids it.
-- **Say what is unsaved.** If a rule holds commits back while finished work piles up, tell the user what would be lost and ask for a standing permission. In one project more than two days of work existed only as changed files on one computer.
+- **Say what is unsaved.** If a rule holds commits back while finished work piles up, tell the user what would be lost and ask for a standing permission.
 
 After each [verified package](acceptance.md#close-a-package), [update status and clear obsolete scratch files](#after-a-task), then save it. A rough build the player wants to keep is already worth recovering. Could another session restore it if the next experiment fails? One commit holds one package with its tests, shared records and every new file it depends on. Its message says what changed for the player or the project. Stage the files by name, read the staged change and commit what you tested, not what changed since. Leave out secrets, private notes and local artifacts. If something only exists in the working tree, say so in the handoff.
 

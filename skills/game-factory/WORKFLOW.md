@@ -31,7 +31,7 @@ A finished package, a commit, a report or an open question is no reason to stop.
 1. **Keep about three packages ready** in the plan. Refill from the goal, the player's points and open faults, within the agreed scope.
 2. **On every return** check it, integrate it, save it and start the next one.
 3. **Decide what you can.** Answer specialists from the plan and earlier decisions. For a choice that is easy to undo, take the best option, mark it provisional and go on. Collect real user questions with a recommendation and [show them on one page](references/decisions.md).
-4. **Lock the goal in,** since good intentions have failed here. If the tool can keep a session working until a condition is met, set it at the start of a longer run. If only the user can set it, give them the line. Set it again in every fresh session. For example:
+4. **Set a finish condition.** If the agent can keep a session working toward a goal, set it at the start of a longer run. If only the user can set it, give them the wording. Set it again in each fresh session. For example,
 
 > The packages listed in [plan] are verified and saved. Or all remaining work waits for the user, with the questions listed. Or a subscription limit requires a pause and resumption is arranged.
 

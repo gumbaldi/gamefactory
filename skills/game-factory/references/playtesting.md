@@ -36,14 +36,14 @@ For menus, check reachability of each required control separately from escape. U
 
 ## Let a model watch a scene
 
-A model that takes pictures and sound can watch a recorded scene like a critical player. It notices what single pictures and code tests miss: a camera that jumps for a moment, a hit without a sound, something driven through, a flat stretch. Useful for a finished stretch before the user plays it, a cutscene, or a moment that feels wrong without a known reason.
+A short recording can reveal a camera jump, a silent hit or a collision the player barely notices at speed. A model that sees and hears can help locate the moment before a play session or when a scene feels wrong. Choose a clip that you may share with the service.
 
 1. Record 10 to 60 seconds of real play with sound, in the normal view. Many engines can write numbered pictures and a WAV file at a fixed rate, which stays smooth on a slow computer. In Godot that is `--write-movie out.png --fixed-fps 30`.
-2. `python3 scripts/scene_sheets.py RECORDING OUT` lays out ten pictures per second and cuts the sound to match.
-3. Give `OUT/scene.json` to a model that sees and hears, for example with `python3 scripts/ask_senses.py`. Say what kind of game it is and what is rough on purpose. Ask what happens, then for faults with their time, then for pace and the one change that would help most. Do not name a suspected fault. Allow “nothing wrong” as an answer.
+2. `python3 scripts/scene_sheets.py RECORDING OUT` lays out ten pictures per second and cuts the sound to match. The script needs Pillow and, for video input, `av`.
+3. Write the question in `question.txt`. Give `OUT/scene.json` to a model that sees and hears, for example with `python3 scripts/ask_senses.py --ask question.txt --out answer.json OUT/scene.json`. Say what kind of game it is and what is rough on purpose. Ask what happens, then for faults with their time, then for pace and the one change that would help most. Do not name a suspected fault. Allow “nothing wrong” as an answer.
 4. Look at each named moment yourself before changing anything.
 
-In a trial (2027-01-01) a 12-second drive had four planted faults. All four were found, and nothing was reported in the faultless version. Three pictures per second missed the short camera jump. With the sound in one piece at the end the timing was judged wrongly, so keep pictures and sound in short stretches. For exact timing compare the event log with the sound file. The pictures and sound go to the service behind the model. Twelve seconds took about 27,000 tokens, more than half of them fixed cost per question, so choose the moments.
+Choose a short stretch around the decision. Each request has a setup cost and sends the selected pictures and audio to the model service. Keep the sound with its matching frames. Sparse sampling can hide a brief camera jump. For exact timing compare the event log with the sound file.
 
 It does not feel the controls and does not replace [play by a person](player-feedback.md). Its remarks on fun and pace are one opinion.
 
