@@ -14,9 +14,10 @@ import json
 from pathlib import Path
 import subprocess
 import sys
-import tempfile
 import threading
 import wave
+
+from scratch import temporary_directory
 
 PICTURES = {".png", ".jpg", ".jpeg", ".webp"}
 PAUSE = 0.5  # seconds of silence after a loose recording
@@ -111,7 +112,7 @@ class Server:
 
 
 def ask(question, parts, schema, model, effort, seconds, command=("codex", "app-server")):
-    with tempfile.TemporaryDirectory() as empty:
+    with temporary_directory("senses", private=True) as empty:
         server = Server(command)
         clock = threading.Timer(seconds, server.process.kill)
         clock.start()
@@ -161,7 +162,7 @@ def main():
         parser.error("Choose a new output file")
     try:
         schema = json.loads(args.schema.read_text(encoding="utf-8")) if args.schema else None
-        with tempfile.TemporaryDirectory() as folder:
+        with temporary_directory("senses", private=True) as folder:
             answer, model, used = ask(args.ask.read_text(encoding="utf-8"), items_of(args.files, folder),
                                       schema, args.model, args.effort, args.seconds)
     except (ValueError, KeyError) as problem:

@@ -31,9 +31,9 @@ import json
 import math
 from pathlib import Path
 import sys
-import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # Blender does not add it
+from scratch import temporary_directory
 from render_views import (BAD_INPUT, OK, Failure, blender_failure, check_model, evaluated_meshes,
                           find_blender, load_model, read_json, run_blender)
 
@@ -93,7 +93,7 @@ def main(argv):
     if args.rays < 1:
         raise Failure(BAD_INPUT, "--rays must be above 0")
 
-    with tempfile.TemporaryDirectory() as folder:
+    with temporary_directory("check-scene") as folder:
         result = Path(folder) / "scene.json"
         run = run_blender(find_blender(args.blender), __file__, {
             "model": str(model), "result": str(result), "eyes": eyes, "rays": args.rays,

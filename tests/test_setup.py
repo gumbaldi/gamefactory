@@ -385,13 +385,9 @@ class SetupTests(unittest.TestCase):
         self.setup_tool(0, "move", "fake", target, "--yes")
         self.check_moved(target)
 
-    @unittest.skipUnless(os.path.isdir("/dev/shm") and os.stat("/dev/shm").st_dev
-                         != os.stat(tempfile.gettempdir()).st_dev, "needs a second drive")
     def test_move_to_another_drive(self):
+        target = self.second_drive()
         self.install("--variant", "big")
-        folder = tempfile.TemporaryDirectory(dir="/dev/shm")
-        self.addCleanup(folder.cleanup)
-        target = Path(folder.name).resolve()
         self.setup_tool(0, "move", "fake", target, "--yes")
         self.check_moved(target)
 
@@ -633,10 +629,10 @@ class SetupTests(unittest.TestCase):
 
 
     def second_drive(self):
-        if not (os.path.isdir("/dev/shm")
-                and os.stat("/dev/shm").st_dev != os.stat(tempfile.gettempdir()).st_dev):
+        drive = os.environ.get("GAMEFACTORY_TEST_DRIVE", "/dev/shm")
+        if not os.path.isdir(drive) or os.stat(drive).st_dev == os.stat(self.root).st_dev:
             self.skipTest("needs a second drive")
-        folder = tempfile.TemporaryDirectory(dir="/dev/shm")
+        folder = tempfile.TemporaryDirectory(dir=drive)
         self.addCleanup(folder.cleanup)
         return Path(folder.name).resolve()
 

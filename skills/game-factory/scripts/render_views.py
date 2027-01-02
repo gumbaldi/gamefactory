@@ -125,10 +125,14 @@ def background_env():
 
 def run_blender(blender, script, order):
     """Run a script of this folder inside Blender; order reaches it as JSON."""
-    return subprocess.run([blender, "--background", "--factory-startup", "--disable-autoexec",
-                           "--python-exit-code", "1", "--python", str(Path(script).resolve()),
-                           "--", json.dumps(order)], capture_output=True, text=True,
-                          errors="replace", env=background_env())
+    from scratch import job_environment, temporary_directory
+    with temporary_directory("blender") as folder:
+        env = job_environment(folder, os.environ.get("GAMEFACTORY_WORK", folder))
+        env.setdefault("ALSOFT_DRIVERS", "null")
+        return subprocess.run([blender, "--background", "--factory-startup", "--disable-autoexec",
+                               "--python-exit-code", "1", "--python", str(Path(script).resolve()),
+                               "--", json.dumps(order)], capture_output=True, text=True,
+                              errors="replace", env=env)
 
 
 def blender_failure(run):

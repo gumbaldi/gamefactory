@@ -127,3 +127,42 @@ runpy.run_path(sys.argv[0], run_name="__main__")
                 self.assertIn("replacement rejected", run.stderr)
                 self.assertEqual(path.read_bytes(), before)
                 self.assertEqual(list(path.parent.iterdir()), [path])
+
+    def test_retained_work_has_a_label_and_separate_disposable_files(self):
+        for result in (0, 7):
+            run = self.job("--keep", "--until", "review is complete", result=result)
+            self.assertEqual(run.returncode, result, run.stderr)
+            work, temp = map(Path, run.stdout.splitlines())
+            self.assertEqual(work.parent, self.game)
+            self.assertEqual(temp.parent, work)
+            self.assertFalse(temp.exists())
+            record = json.loads((work / ".gamefactory-work.json").read_text())
+            self.assertEqual(record["state"], "failed" if result else "finished")
+            self.assertEqual(record["until"], "review is complete")
+            self.assertNotIn("command", record)
+
+    def test_allocate_retained_work_and_override_without_command(self):
+        self.env["GAMEFACTORY_STORAGE"] = str(self.home)
+        args = [sys.executable, "-B", str(RUNNER), "--keep", "example", "check"]
+        run = subprocess.run(args, env=self.env, text=True, capture_output=True, check=True)
+        work = Path(run.stdout.strip())
+        self.assertEqual(work.parent, self.home / "work" / "example")
+        self.assertTrue(work.is_dir())
+        self.assertNotEqual(self.job("--local", "--keep").returncode, 0)
+
+    def test_disposable_caches_and_nested_helpers_use_the_job(self):
+        code = """
+import os, sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+from scratch import temporary_directory
+work = Path(os.environ["GAMEFACTORY_WORK"])
+for key in ("NUMBA_CACHE_DIR", "MPLCONFIGDIR", "PIP_CACHE_DIR", "npm_config_cache"):
+    assert work in Path(os.environ[key]).parents
+with temporary_directory("nested") as temp:
+    assert Path(temp).parent == work
+assert not Path(temp).exists()
+"""
+        subprocess.run([sys.executable, "-B", str(RUNNER), "example", "check", "--", sys.executable,
+                        "-c", code, str(RUNNER.parent)], env=self.env, check=True, capture_output=True)
+        self.assertFalse(list(self.game.iterdir()))

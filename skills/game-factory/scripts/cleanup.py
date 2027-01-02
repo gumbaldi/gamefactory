@@ -3,14 +3,16 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
+import hashlib
 import json
 import os
 from pathlib import Path
 import shutil
+import socket
 import subprocess
 import sys
 
-from scratch import configured_storage
+from scratch import MARKER, configured_storage, label, task_parent
 
 CACHES = {"__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".DS_Store", "Thumbs.db"}
 # Settings, private notes and engine data. Ignored by Git is not the same as unused.
@@ -39,20 +41,31 @@ def walk(path):
     if path.is_symlink() or not path.is_dir():
         yield path
         return
-    for folder, folders, files in os.walk(path):
+    def fail(error):
+        raise error
+    for folder, folders, files in os.walk(path, onerror=fail):
+        folders.sort()
+        files.sort()
         for name in files + [name for name in folders if (Path(folder) / name).is_symlink()]:
             yield Path(folder) / name
 
 
 def measure(path):
-    """Number of files, bytes, newest change, whether a Git repository lies inside, and all sizes."""
+    """Number of files, bytes, newest change, whether protected data lies inside, and all sizes."""
     files, size, newest, nested, sizes = 0, 0, 0, False, set()
+    signature = hashlib.sha256()
     for file in walk(path):
         info = file.lstat()
+        signature.update(os.fsencode(file.relative_to(path)) + b"\0")
+        signature.update(str((info.st_dev, info.st_ino, info.st_mode, info.st_size,
+                              info.st_mtime_ns, info.st_ctime_ns)).encode())
         files, size, newest = files + 1, size + info.st_size, max(newest, info.st_mtime_ns)
-        nested = nested or ".git" in file.relative_to(path).parts
+        parts = file.relative_to(path).parts
+        nested = nested or bool(PROTECTED.intersection(parts)) or (len(parts) > 1 and file.name == MARKER)
         sizes.add(info.st_size)
-    return [files, size, newest or path.lstat().st_mtime_ns], nested, sizes
+    info = path.lstat()
+    signature.update(str((info.st_ino, info.st_ctime_ns)).encode())
+    return [files, size, newest or info.st_mtime_ns, signature.hexdigest()], nested, sizes
 
 
 def look(path):
@@ -82,9 +95,14 @@ def used_paths():
         if not process.name.isdigit() or int(process.name) in (os.getpid(), os.getppid()):
             continue
         try:
-            used.add(os.readlink(process / "cwd"))
-            used.update(part.decode(errors="ignore") for part in (process / "cmdline").read_bytes().split(b"\0")
-                        if part.startswith(b"/"))
+            cwd = os.readlink(process / "cwd")
+            used.add(cwd)
+            for raw in (process / "cmdline").read_bytes().split(b"\0"):
+                arg = os.fsdecode(raw)
+                if arg.startswith("-"):
+                    arg = arg.partition("=")[2]
+                if arg:
+                    used.add(os.path.normpath(os.path.join(cwd, arg)))
             used.update(os.readlink(handle) for handle in (process / "fd").iterdir())
         except OSError:
             continue
@@ -130,24 +148,78 @@ def candidates(repo, folders):
                 yield path, "work"
 
 
-def survey(repo, folders):
+def job_info(path):
+    """Treat unknown and interrupted jobs conservatively. Never read a linked marker."""
+    marker = path / MARKER
+    if path.is_symlink() or not path.is_dir():
+        return None
+    if marker.is_symlink():
+        return "keep", "linked job marker"
+    if not marker.exists():
+        return None
+    try:
+        if not marker.is_file() or marker.stat().st_size > 8192:
+            raise ValueError()
+        data = json.loads(marker.read_text(encoding="utf-8"))
+        state = data["state"]
+        if state not in ("running", "kept", "finished", "failed"):
+            raise ValueError()
+        reason = f"{data['task']} ({state})"
+        if data.get("until"):
+            reason += f", keep until {data['until']}"
+        if state == "running" and data.get("host") == socket.gethostname() and Path("/proc/self").exists():
+            pid = data.get("pid")
+            if isinstance(pid, int) and pid > 0 and not Path(f"/proc/{pid}").exists():
+                return "ask", f"{data['task']} (interrupted, check for surviving workers)"
+        return ("keep" if state == "running" else "ask"), reason
+    except (OSError, ValueError, KeyError, TypeError):
+        return "keep", "unknown job marker"
+
+
+def survey(repo, folders, inventory=()):
     repo = Path(git(repo, "rev-parse", "--show-toplevel").decode().strip()).resolve()
+    for folder in folders:
+        # A caller may name a subdirectory of a job as --folder. Treat the job as a unit.
+        ancestors = (parent for parent in folder.parents if parent not in repo.parents)
+        if (folder == folder.parent or folder == repo or folder in repo.parents
+                or folder.resolve() != folder or PROTECTED.intersection(folder.parts)
+                or job_info(folder) or any(job_info(parent) for parent in ancestors)):
+            raise ValueError(f"Use --inventory for protected or nested paths: {folder}")
     blobs, used = saved_blobs(repo), used_paths()
     head = git(repo, "rev-parse", "HEAD").decode().strip()
     yesterday = (datetime.now() - timedelta(days=1)).timestamp() * 1e9
     items, found = [], list(dict.fromkeys(candidates(repo, folders)))
+    for root in inventory:
+        if root.resolve() != root or root == root.parent:
+            raise ValueError(f"Choose a specific directory without links: {root}")
+        found = [(path, kind) for path, kind in found
+                 if path != root and root not in path.parents and path not in root.parents]
+        found.extend((path, "inventory") for path in sorted(root.iterdir()))
     listed = {path for path, _ in found}
     found = [entry for entry in found if not listed & set(entry[0].parents)]  # skip parts of a listed folder
     with ThreadPoolExecutor(8) as pool:  # slow drives answer several requests at once
         measured = list(pool.map(lambda entry: measure(entry[0]), found))
-    for (path, kind), ((files, size, newest), nested, sizes) in zip(found, measured):
-        item = {"path": str(path), "kind": kind, "look": [files, size, newest], "files": files, "bytes": size,
+    for (path, kind), (snapshot, nested, sizes) in zip(found, measured):
+        files, size, newest = snapshot[:3]
+        item = {"path": str(path), "kind": kind, "look": snapshot, "files": files, "bytes": size,
                 "changed": datetime.fromtimestamp(newest / 1e9).strftime("%Y-%m-%d"), "why": []}
         fresh = newest > yesterday
         if used is None:
             item["why"].append("running programs could not be checked")
         elif in_use(path, used):
             item.update(verdict="keep", why=["a running program uses it"])
+            items.append(item)
+            continue
+        job = job_info(path)
+        if kind == "inventory" or path.name in PROTECTED or (nested and kind != "worktree"):
+            item.update(verdict="keep", why=["inventory only" if kind == "inventory" else "protected project data"])
+            items.append(item)
+            continue
+        if job:
+            verdict, reason = job
+            if verdict == "ask" and mentions(repo, path):
+                verdict, reason = "keep", reason + ", named in project notes"
+            item.update(verdict=verdict, why=[reason, *item["why"]])
             items.append(item)
             continue
         if kind == "cache":
@@ -168,8 +240,6 @@ def survey(repo, folders):
                 continue
             clear = saved and not named and not fresh and used is not None
             reason = "same content is saved in Git" if saved else "exists only here"
-            if nested:
-                item["why"].append("contains a Git repository of its own")
             if named:
                 item["why"].append("named in " + ", ".join(named))
         if fresh:
@@ -179,7 +249,8 @@ def survey(repo, folders):
     items.sort(key=lambda item: (item["verdict"], -item["bytes"]))
     for number, item in enumerate(items, 1):
         item["id"] = f"{item['verdict'][0]}{number}"
-    return {"repo": str(repo), "folders": [str(folder) for folder in folders], "items": items}
+    return {"repo": str(repo), "folders": [str(folder) for folder in folders],
+            "inventory": [str(folder) for folder in inventory], "items": items}
 
 
 def amount(size):
@@ -211,7 +282,10 @@ def remove(plan, wanted):
     """Delete chosen items if they are still what was listed."""
     by_id = {item["id"]: item for item in plan["items"]}
     repo, used, failed = Path(plan["repo"]), used_paths(), 0
-    roots = [repo, *map(Path, plan["folders"])]
+    folders = list(map(Path, plan["folders"]))
+    roots = [repo, *folders]
+    inventory = list(map(Path, plan.get("inventory", [])))
+    current = {item["path"]: item for item in survey(repo, folders, inventory)["items"]}
     for name in wanted:
         item = by_id.get(name)
         if not item:
@@ -220,8 +294,11 @@ def remove(plan, wanted):
             continue
         path = Path(item["path"])
         try:
-            if item["verdict"] == "keep" or in_use(path, used):
-                raise ValueError("a running program uses it")
+            now = current.get(str(path))
+            job = job_info(path)
+            if (not now or now["kind"] != item["kind"] or now["verdict"] != item["verdict"]
+                    or item["verdict"] == "keep" or in_use(path, used) or (job and job[0] == "keep")):
+                raise ValueError("protected, in use or no longer a matching candidate")
             if look(path) != item["look"]:
                 raise ValueError("changed since it was listed")
             if item["kind"] == "worktree":
@@ -244,9 +321,12 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     listing = commands.add_parser("list", help="write a plan, delete nothing")
     listing.add_argument("repo", type=Path)
-    listing.add_argument("--game", help="name of the folder below work/ in the general storage")
+    listing.add_argument("--storage", help="override general storage for --game")
+    listing.add_argument("--game", type=label, help="name of the folder below work/ in the general storage")
     listing.add_argument("--folder", type=Path, action="append", default=[], help="another folder with working files")
-    listing.add_argument("--plan", type=Path, required=True, help="where to write the plan")
+    listing.add_argument("--inventory", type=Path, action="append", default=[],
+                         help="also measure this folder's children, always keep them")
+    listing.add_argument("--plan", type=Path, help="where to write the plan")
     listing.add_argument("--page", type=Path, help="also write the open cases as input for decide.py")
     listing.add_argument("--title", default="Clean up")
     delete = commands.add_parser("delete", help="delete items of a plan")
@@ -259,14 +339,17 @@ def main(argv=None):
         for name in args.ids:
             wanted += [item["id"] for item in plan["items"] if item["verdict"] == "clear"] if name == "clear" else [name]
         return 1 if remove(plan, wanted) else 0
-    folders = [folder.resolve() for folder in args.folder]
+    folders = [folder.absolute() for folder in args.folder]
+    if args.storage and not args.game:
+        parser.error("--storage needs --game")
     if args.game:
-        storage = configured_storage()
+        storage = args.storage or configured_storage()
         if not storage:
             raise SystemExit("No general storage is configured. Use --folder")
-        folders.append((Path(storage) / "work" / args.game).resolve())
-    plan = survey(args.repo, folders)
-    args.plan.write_text(json.dumps(plan, indent=1), encoding="utf-8")
+        folders.append(task_parent(storage, args.game, create=False))
+    plan = survey(args.repo, folders, [folder.absolute() for folder in args.inventory])
+    if args.plan:
+        args.plan.write_text(json.dumps(plan, indent=1), encoding="utf-8")
     if args.page:
         args.page.write_text(json.dumps(choice_page(plan, args.title), indent=1, ensure_ascii=False), encoding="utf-8")
     for verdict in ("clear", "ask", "keep"):
@@ -278,4 +361,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        sys.exit(f"Cleanup stopped: {error}")

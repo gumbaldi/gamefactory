@@ -31,7 +31,7 @@ Without `--yes`, `install` only shows what it would do and ends with exit code 3
 - **Move and remove.** `move NAME FOLDER` moves without downloading again. If it is interrupted, repeat it. `remove NAME` deletes only what the setup created.
 - **The drive or folder has another path now** (for example a new drive letter): run `path --tool NAME FOLDER` with the new path, and the setup finds the installation again.
 - **Python is gone.** The settings file also records the Python each tool uses. If it is gone, `install NAME --python PATH --yes` names another one. With another Python version, the Python packages are built again.
-- Everything large, downloads and caches included, stays in the chosen place. Two exceptions: the settings file stays in your home folder, and Git uses the system's temporary folder for a moment, because it cannot work on a Windows drive seen from WSL (Windows Subsystem for Linux).
+- The chosen place holds installed tools, downloads, caches and separate [working directories](../skills/game-factory/references/documentation.md#manage-temporary-files). The settings file stays in your home folder. Setup uses disposable native directories for Git and a private empty Python working directory. Some Windows mounts under WSL (Windows Subsystem for Linux) lack the necessary permissions.
 
 ## What you need
 
