@@ -10,7 +10,9 @@ from pathlib import Path
 import platform
 import random
 import sys
+from time import perf_counter
 
+import voice_run
 import vox_cpm
 from library import HOME, connect, store, required, encode, take, source_models, is_archived
 from qwen_cast import checkpoint, configure_inference
@@ -165,7 +167,7 @@ def main():
     parser.add_argument("--threads", type=int)
     parser.add_argument("--authorized-reference", action="store_true")
     parser.add_argument("--check", action="store_true")
-    args = parser.parse_args()
+    args = voice_run.parse_args(parser)
     if args.engine and not args.qualify:
         parser.error("--engine is only for qualification. Existing profiles select their own generator.")
     texts = [text.strip() for text in args.text]
@@ -233,12 +235,23 @@ def main():
     import torch
     import soundfile as sf
     torch.set_num_threads(args.threads)
+    start = perf_counter()
     if use_vox:
         engine = vox_cpm.load(folder, torch)
     else:
         from qwen_tts import Qwen3TTSModel
         engine = Qwen3TTSModel.from_pretrained(str(folder.resolve()), device_map="cpu",
                                                dtype=torch.bfloat16, attn_implementation="sdpa")
+    if args.timing:
+        voice_run.report(start)
+
+    def generate(trial, text):
+        start = perf_counter()
+        audio, gain = render(db, engine, trial, text, torch, np, sf)
+        if args.timing:
+            voice_run.report(start, audio)
+        return audio, gain
+
     for recipe in recipes:
         key = key_for(recipe)
         if args.qualify and db.execute("SELECT 1 FROM profiles WHERE id=?", (key,)).fetchone():
@@ -253,7 +266,7 @@ def main():
             for path, (text, number) in zip(outputs, jobs):
                 trial["seed"] = (recipe["seed"] + number) % 2**32
                 try:
-                    audio, gain = render(db, engine, trial, text, torch, np, sf)
+                    audio, gain = generate(trial, text)
                 except ValueError as problem:
                     if len(jobs) == 1:
                         raise
@@ -263,7 +276,7 @@ def main():
                     target.write(audio)
                 print(key, recipe["name"], path, "gain", gain, "seed", trial["seed"], json.dumps(text, ensure_ascii=False), flush=True)
             continue
-        audio, gain = render(db, engine, recipe, texts[0], torch, np, sf)
+        audio, gain = generate(recipe, texts[0])
         meta = dict(model=model, revision=revision, origin=recipe["origin"], profile=recipe["name"],
                     recipe_id=key, text=texts[0], usage=recipe["usage"], synthetic=True,
                     gain=gain, language=recipe["language"], parent=recipe["reference"], status="Tested")

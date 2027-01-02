@@ -2,13 +2,13 @@
 
 For reusable settings and listening findings, see the [shared voice catalog](voice-catalog.md).
 
-Run examples from the skill folder. Keep working files in a private directory. The default root is `~/.local/share/gamefactory/voices`. Set `GAMEFACTORY_VOICES` to select another library. Catalog operations need Python 3.10+ and SQLite. Synthesis needs the runtime recorded in the profile.
+Run examples from the skill folder. Use a retained directory on [private storage](../../game-factory/references/documentation.md#manage-temporary-files) for work in progress. Replace `GAME` with the project identifier. On a shared drive choose a private location with `--storage ROOT`. The default library root is `~/.local/share/gamefactory/voices`. Set `GAMEFACTORY_VOICES` to select another library. Catalog operations need Python 3.10+ and SQLite. Synthesis needs the runtime recorded in the profile.
 
 ## Choose a profile
 
 ```sh
 voices=${GAMEFACTORY_VOICES:-"$HOME/.local/share/gamefactory/voices"}
-work=$(mktemp -d)
+work=$(python3 -B ../game-factory/scripts/scratch.py --private --keep --until "casting is settled" GAME casting) || exit 1
 python3 scripts/library.py list
 python3 scripts/library.py find low --language German
 python3 scripts/library.py find --source-model VoiceDesign --model Base

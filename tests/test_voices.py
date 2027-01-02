@@ -27,8 +27,10 @@ except ImportError:
 SCRIPTS = Path(__file__).resolve().parents[1] / "skills/game-voice-production/scripts"
 sys.path.insert(0, str(SCRIPTS))
 import library
+import neighbours
 import profiles
 import qwen_cast
+import voice_run
 import vox_cpm
 sys.path.pop(0)
 
@@ -614,6 +616,31 @@ class ValidationTests(CommandFixture):
 
 @unittest.skipUnless(numpy, "numpy is not installed, so no rendering can run")
 class RenderTests(CommandFixture):
+    def test_timing_separates_load_and_render_without_changing_profiles(self):
+        key, recipe = self.recipe(seed=7)
+        for command in (self.speak("--profile", key, "--output", self.folder / "result.wav"),
+                        self.cast([self.job()])):
+            with contextlib.redirect_stderr(io.StringIO()) as log:
+                self.command(*command, "--authorized-reference", "--timing")
+            load, take = map(json.loads, log.getvalue().splitlines())
+            self.assertEqual(list(load), ["load_seconds"])
+            self.assertEqual(take["speech_seconds"], 1.)
+            self.assertEqual(take["speech_rtf"], take["render_seconds"])
+        self.assertEqual(profiles.lookup(self.db, key), (key, recipe))
+
+    def test_timing_keeps_internal_pauses_and_ignores_padding(self):
+        out = io.BytesIO()
+        with wave.open(out, "wb") as w:
+            w.setparams((1, 2, 24000, 0, "NONE", "NONE"))
+            quiet = bytes(24000)
+            tone = bytes([0, 10]) * 12000
+            w.writeframes(quiet + tone + quiet + tone + quiet)
+        measured = voice_run.timing(out.getvalue(), 3.)
+        self.assertEqual(measured["audio_seconds"], 2.5)
+        self.assertAlmostEqual(measured["speech_seconds"], 1.5, delta=.05)
+        self.assertAlmostEqual(measured["speech_rtf"], 2., delta=.08)
+        self.assertIsNone(voice_run.timing(wav(0), 1.)["speech_rtf"])
+
     def test_offline_seed_and_storage_with_a_profile(self):
         key, _ = self.recipe(seed=7)
         output = self.folder / "new.wav"
@@ -845,6 +872,108 @@ class LibraryCommandTests(CommandFixture):
             with self.assertRaises(ValueError):
                 library.store(self.db, meta, audio)
         self.assertEqual(self.count("takes"), 1)
+
+
+class NeighbourTests(VoiceFixture):
+    def test_only_active_synthetic_demos_are_encoded_without_changing_the_database(self):
+        self.qualify(name="Unmarked")
+        self.meta["synthetic"] = True
+        key, demo = self.qualify()
+        archived = library.store(self.db, dict(self.meta, model="Other model"), wav(4))
+        self.qualify(name="Archived", reference=archived)
+        self.db.commit()
+        path = self.folder / "db"
+        before = path.read_bytes()
+        embed = mock.Mock(return_value="vector")
+        self.assertEqual(neighbours.vectors(path, embed), {key: "vector"})
+        embed.assert_called_once_with(library.take(self.db, demo)["audio"])
+        self.assertEqual(path.read_bytes(), before)
+        with self.db:
+            self.db.execute("UPDATE takes SET audio=? WHERE id=?", (wav(2), demo))
+        with self.assertRaisesRegex(ValueError, "damaged"):
+            neighbours.vectors(path, embed)
+        embed.assert_called_once()
+
+    @unittest.skipUnless(numpy, "needs numpy")
+    def test_shortlist_excludes_self_and_has_no_similarity_cutoff(self):
+        pool = {key: numpy.array(vector) for key, vector in
+                dict(me=[1, 0], other=[0, 1], closer=[.8, .6]).items()}
+        self.assertEqual(neighbours.nearest("me", pool["me"], pool, 1), [{"id": "closer", "cosine": .8}])
+
+    @unittest.skipUnless(numpy, "needs numpy")
+    def test_trial_and_library_have_separate_shortlists(self):
+        self.addCleanup(os.umask, os.umask(0o077))
+        self.meta["synthetic"] = True
+        existing, _ = self.qualify(name="Library")
+        self.db.commit()
+        main = self.folder / "db"
+        trial = self.folder / "trial"
+        trial.write_bytes(main.read_bytes())
+        self.db = library.connect(trial)
+        self.addCleanup(self.db.close)
+        self.db.execute("DELETE FROM profiles")
+        first, _ = self.qualify(name="First")
+        second, _ = self.qualify(name="Second")
+        self.db.commit()
+        output = io.StringIO()
+        args = ["neighbours", "--db", str(main), "--trial-db", str(trial), first]
+        with mock.patch.object(sys, "argv", args), contextlib.redirect_stdout(output), \
+                mock.patch.object(neighbours, "encoder", return_value=lambda _: numpy.array([1.])):
+            neighbours.main()
+        self.assertEqual(json.loads(output.getvalue()), dict(id=first, library=[dict(id=existing, cosine=1.)],
+                                                            trial=[dict(id=second, cosine=1.)]))
+
+
+@unittest.skipUnless(sys.platform.startswith("linux"), "the guard requires Linux")
+class GuardTests(CommandFixture):
+    def test_guard_supervises_both_commands_once_without_importing_models(self):
+        key, _ = self.recipe()
+        for command in (self.speak("--profile", key), self.cast([self.job()])):
+            with mock.patch.object(voice_run, "supervise", return_value=7) as guard:
+                with self.assertRaises(SystemExit) as result:
+                    self.command(*command, "--guarded")
+                self.assertEqual(result.exception.code, 7)
+                self.assertEqual(guard.call_args.args[0], [sys.executable, "-B", "script", *map(str, command[1:])])
+                self.command(*command, "--guarded", "--check")
+                guard.assert_called_once()
+        self.assertEqual(self.loads, [])
+
+    @mock.patch.object(voice_run.time, "sleep")
+    def test_start_requires_stable_headroom_and_current_oom_baseline(self, sleep):
+        self.patch(mock.patch.object(sys, "stderr", io.StringIO()))
+        ready = (8000, 47, .2)
+        with mock.patch.object(voice_run, "memory", side_effect=[ready] * 4 + [(7799, 47, .2)] + [ready] * 10):
+            self.assertEqual(voice_run.wait_ready(), 47)
+        self.assertEqual(sleep.call_count, 13)
+        with mock.patch.object(voice_run, "memory", side_effect=[ready, (8500, 48, 0)]):
+            with self.assertRaisesRegex(RuntimeError, "OOM"):
+                voice_run.wait_ready()
+
+    def test_another_guard_is_refused_before_wait_or_launch(self):
+        import fcntl
+        with open(voice_run.__file__, "rb") as lock, mock.patch.object(voice_run, "wait_ready") as ready:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            with self.assertRaisesRegex(RuntimeError, "Another guarded"):
+                voice_run.supervise(["test"])
+            ready.assert_not_called()
+
+    @mock.patch.object(voice_run, "wait_ready", return_value=11)
+    @mock.patch.object(voice_run.subprocess, "Popen")
+    def test_pressure_or_oom_kills_and_reaps_only_our_child(self, launch, ready):
+        for stats, rss, anon in [((4000, 11, 0), 1, 1), ((8000, 12, 0), 1, 1),
+                                 ((8000, 11, 5), 1, 1), ((8000, 11, 0), 6260, 1),
+                                 ((8000, 11, 0), 5000, 2500)]:
+            child = launch.return_value = mock.Mock(pid=1234)
+            child.poll.return_value = None
+            status = f"VmRSS: {rss * 1024} kB\nRssAnon: {anon * 1024} kB"
+            with mock.patch.object(voice_run, "memory", return_value=stats), \
+                    mock.patch.object(voice_run.time, "sleep", side_effect=AssertionError("Guard missed the limit")), \
+                    mock.patch.object(Path, "read_text", return_value=status):
+                with self.assertRaisesRegex(RuntimeError, "limit reached"):
+                    voice_run.supervise(["test"])
+            child.kill.assert_called_once_with()
+            child.wait.assert_called_once_with()
+            self.assertFalse(Path(launch.call_args.kwargs["env"]["GAMEFACTORY_SCRATCH"]).exists())
 
 
 class AuditionPageTests(unittest.TestCase):

@@ -54,11 +54,29 @@ Once the user has agreed to extend the library and to the computing time, this c
 3. **Judge blind** what each take sounds like. File it under what is heard, not under what was ordered. In one library two of thirteen voices were heard as the other sex from their description and a “young” one as about fifty.
 4. **Improve once or twice** with concrete suggestions. If the character is still wrong, change the idea.
 5. **Qualify the survivors** on new lines with the chosen dialogue model, Qwen3-TTS Base or VoxCPM2. For an important role, [compare both](casting.md#choose-a-dialogue-model-for-an-important-role). Try every intended language using `--language` and record each result. A voice that is flawless in one language can have a strong accent in another.
-6. **Compare neighbours.** Let the listener hear the nearest voices side by side and keep the one that is more useful. The distance between speaker embeddings only finds candidates. In one library different people were as close as one person in two moods. Heard in pairs and mixed with known pairs, the same voice got 8 to 10 of 10 and a man against a woman 0 or 1.
+6. **[Compare neighbours](#shortlist-voices-for-blind-listening).** Let the listener hear the nearest voices side by side and keep the one that is more useful. In one library different people were as close as one person in two moods. Heard in pairs and mixed with known pairs, the same voice got 8 to 10 of 10 and a man against a woman 0 or 1.
 
 Watch the yield. Five batches of forty ideas with one generator gave 27, 22, 24, 21 and 18 new voices, and in the last one only four of sixteen women were new. When a group you need stops growing, try a different line and direction in VoiceDesign or leave that gap open.
 
-Work in a separate database with `--db` and copy only the accepted voices. Each running model takes about 5 GB of memory. Check what is free first, leave room for other programs and run one process if in doubt. Two at once on a busy 16 GB computer were slower and were ended by the system.
+Work in a separate database with `--db` and copy only the accepted voices. Each running model takes about 5 GB of memory. Check what is free first, leave room for other programs and [run one process](#synthesis-on-a-busy-computer) if in doubt. Two at once on a busy 16 GB computer were slower and were ended by the system.
+
+### Shortlist voices for blind listening
+
+After [qualification](library.md#add-a-voice), use the local Qwen Base runtime to find likely neighbours by sound.
+
+```sh
+"$TTS_PYTHON" scripts/neighbours.py --trial-db "$work/trial.sqlite3" PROFILE_ID ANOTHER_ID
+```
+
+For each trial ID this returns the nearest two other profile IDs and cosine scores in each database. Change the count with `--limit`, select the main library with `--db`, or omit `--trial-db` to compare within one library. It reads active profiles with explicitly synthetic demos, uses only the Base speaker encoder and keeps vectors in memory. Use the same trusted Base folder as for dialogue, with a single `model.safetensors` file. Keep IDs and results private.
+
+Use the ranking to pick pairs. In a blind trial a model rated two voices 9/10 for sounding alike even though a cosine cutoff of 0.98 would have missed the pair. Compare the same words at matched levels, shuffle the clips, mix in known pairs and hide the IDs and scores from the listener. Only a listening comparison can tell whether a player could confuse the two.
+
+### Synthesis on a busy computer
+
+For a small CPU batch on Linux, add `--guarded` to `scripts/speak` or `qwen_cast.py`. Only one guarded command can run per installation. It waits up to 30 minutes for at least 7800 MiB available and low memory pressure, then runs the usual loader with a 7680 MiB address space limit. It stops its own child if available memory falls below 4608 MiB, the system OOM count changes, pressure rises above 4% or the child exceeds 6250 MiB resident or 2450 MiB anonymous memory. It needs Linux pressure reporting. Sampling cannot prevent every spike or see a lower container limit. A long line may hit the limit. After a stop check completed takes and resume with the missing ones.
+
+To compare speed, add `--timing` to either command. Read the JSON lines on standard error in render order. Set aside `load_seconds` and the first warm-up take. Divide total `render_seconds` by total `speech_seconds` over the same remaining lines. For a single take this is `speech_rtf`. The speech estimate spans the first through last active frame, keeping pauses (40 ms RMS window, 10 ms step, 34 dB below peak RMS). Use `audio_seconds` for full playback. In one eight-line comparison, counting the silence around the words made one engine appear 26% slower even though their times per second of speech were close.
 
 ### What shapes a designed voice
 
