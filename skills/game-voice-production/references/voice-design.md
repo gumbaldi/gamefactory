@@ -6,7 +6,7 @@
 |---|---|---|
 | Discover a timbre and performance | [VoiceDesign 1.7B](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign), text plus instruction | Actual rendered anchor, verbatim instruction, seed, text, settings and checkpoint |
 | Speak new lines with an approved voice | [Base](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base), reference audio plus accurate transcript | Input hashes, language, full recipe and new-line test |
-| Compare built-in speakers | [CustomVoice](https://github.com/QwenLM/Qwen3-TTS#customvoice), supported speaker and model-specific instruction | Separate experiment requiring its own adapter before catalog use |
+| Compare dialogue delivery | [Qwen3-TTS Base and VoxCPM2](casting.md#choose-a-dialogue-model-for-an-important-role) using the same VoiceDesign recording | Separate recipes and the chosen dialogue profile |
 
 The [official examples](https://github.com/QwenLM/Qwen3-TTS) cover creating a voice, making a clone prompt and reusing that prompt. The following audition procedure is studio practice. Treat acoustic descriptions as hypotheses to test.
 
@@ -15,7 +15,7 @@ The [official examples](https://github.com/QwenLM/Qwen3-TTS) cover creating a vo
 1. Define three audible contrasts with the nearest cast member. Try register, texture and phrase ending. Avoid a chain of contradictory mood adjectives. Give a listener, distance, stakes, pace, stress and where the energy changes. See [live session direction](https://voiceactingclub.com/livesession/).
 2. Write a short anchor that exercises the actual language, consonants, vowels and intended register. Include a believable turn of thought. Keep scene directions out of spoken text. Keep a clean single speaker, no reverb or effects. Use explicit language. Test instruction language as a separate variable with matched text and seeds.
 3. Example instruction for an urgent call. “A middle-aged woman with a clear low alto and a slight rasp. Call to a driver across two lanes. Hit the first word hard, take a small breath and keep projecting through the last word. Quick precise consonants. Dry close recording.” For a quieter alternative change only the projection sentence. Test the same pair on two more seeds before attributing a difference to the instruction.
-4. Save the best actual performance. A new VoiceDesign request can change identity even when the description is identical. Use Base for continuity. Keep one neutral cue and an energetic cue if both survive comparison. Match each transcript to its own cue including audible restarts and repetitions.
+4. Save the best actual performance. A new VoiceDesign request can change identity even when the description is identical. Reuse that recording with the selected dialogue model for continuity. Keep one neutral cue and an energetic cue if both survive comparison. Match each transcript to its own cue including audible restarts and repetitions.
 5. Probe with a short command, a restrained sentence with an unfamiliar proper name and a longer line that changes emotional direction. Listen blind against the original and the nearest competing voice. Log exact words, identity, accent, onset, pauses, final consonant, duration and fatigue. Require all critical words and timing. Rank acting only after those checks pass.
 
 ## Separate identity from delivery when necessary
@@ -60,6 +60,7 @@ Only add D if a compatible clone of the same authorized voice is available. Use 
 | Symptom | Controlled trial |
 |---|---|
 | Pleasant narrator instead of a shout | Give a distant listener and a deadline. Record an urgent cue and compare projection at equal loudness. Gain changes playback level. |
+| Metallic sound or apparent room echo across readings | Listen to the unprocessed reference. Compare the same line on both dialogue models. If the coloration follows the reference, choose another dry VoiceDesign recording before trying EQ. |
 | Voice changes on each line | Freeze the approved waveform and transcript. Check language, model and seed. Compare a clean neutral anchor with an expressive one. |
 | Name reads incorrectly | Keep the display spelling. Try two spoken spellings or word boundaries on the same line. Isolate the disputed consonant and ask a fluent listener. ASR may normalize both to one spelling. See [words that go wrong](listening.md#words-that-go-wrong). |
 | The stress falls on the wrong word | Put the word in quotation marks and choose among [several takes](listening.md#words-that-go-wrong). |

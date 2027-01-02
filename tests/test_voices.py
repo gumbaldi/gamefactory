@@ -60,7 +60,7 @@ class VoiceFixture(unittest.TestCase):
         self.folder = Path(temp.name)
         self.db = library.connect(self.folder / "db")
         self.addCleanup(self.db.close)
-        self.meta = dict(model="Test", revision="R1", origin="Lab", profile="Actor",
+        self.meta = dict(model="Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", revision="R1", origin="Lab", profile="Actor",
                          language="English", text="Hello.", usage="Trial", status="Reference")
         self.anchor = library.store(self.db, self.meta, wav(1))
         self.spec = dict(name="Actor", origin="Lab", language="English", reference=self.anchor,
@@ -69,14 +69,14 @@ class VoiceFixture(unittest.TestCase):
     def qualify(self, **overrides):
         recipe = profiles.build_recipe(self.db, {**self.spec, **overrides}, "Test", "R1", {})
         key = profiles.key_for(recipe)
-        meta = dict(self.meta, text="Goodbye.", recipe_id=key, status="Tested")
+        meta = dict(self.meta, model="Test", text="Goodbye.", recipe_id=key, status="Tested")
         demo = library.store(self.db, meta, wav(3))
         self.db.execute("INSERT INTO profiles VALUES (?,?,?,?)", (key, library.encode(recipe), demo, "Test"))
         return key, demo
 
-    def page(self):
+    def page(self, *, archive=False):
         path = self.folder / "out.html"
-        library.catalog(self.db, path, "Test", "R1")
+        library.catalog(self.db, path, "Test", "R1", archive=archive)
         raw = path.read_text().split('id="data">', 1)[1].split('</script>', 1)[0]
         return json.loads(raw)
 
@@ -87,14 +87,15 @@ class VoiceTests(VoiceFixture):
         key, _ = self.qualify(reference=source, identity=identity)
         self.db.execute("INSERT INTO heard VALUES (?,?)", (key, library.encode(dict(
             sex="male", age=42, character="low", listener="test"))))
-        item, = library.find(self.db, model="test", source_model="DESIGN")
+        self.assertFalse(library.find(self.db, model="test", source_model="DESIGN"))
+        item, = library.find(self.db, model="test", source_model="DESIGN", archive=True)
         self.assertEqual((item["id"], item["model"], item["revision"]), (key, "Test", "R1"))
         self.assertEqual(item["source_models"], {
             "reference": dict(model="Unknown generator", revision="unverified"),
             "identity": dict(model="Voice designer", revision="v2")})
-        self.assertFalse(library.find(self.db, model="designer"))
-        self.assertFalse(library.find(self.db, source_model="Test"))
-        card, = self.page()
+        self.assertFalse(library.find(self.db, model="designer", archive=True))
+        self.assertFalse(library.find(self.db, source_model="Test", archive=True))
+        card, = self.page(archive=True)
         self.assertEqual(card["meta"]["source_models"], item["source_models"])
         bundle = json.loads(card["bundle"])
         db, recipe = profiles.unpack(bundle, "Test", "R1", {})
@@ -345,6 +346,14 @@ class VoxTests(CommandFixture):
         for name in ("model.safetensors", "audiovae.pth", "tokenizer.json"):
             (self.vox / name).write_bytes(b"fixture")
 
+    def test_vox_dialogue_cannot_use_vox_design_for_new_casts(self):
+        source = library.store(self.db, dict(self.meta, model=vox_cpm.MODEL), wav(6))
+        self.db.commit()
+        spec = self.json_file("bad.json", [dict(self.spec, reference=source)])
+        self.refused("direct Qwen VoiceDesign", *self.speak(
+            "--engine", "voxcpm2", "--qualify", spec, "--check", folder=self.vox))
+        self.assertEqual(self.count("profiles"), 0)
+
     def test_vox_fingerprint_and_settings(self):
         model, revision = vox_cpm.checkpoint(self.vox)
         for name in ("model.safetensors", "audiovae.pth", "tokenizer.json"):
@@ -411,7 +420,7 @@ class VoxTests(CommandFixture):
             library.catalog(self.db, page)
             card, = json.loads(page.read_text().split('id="data">', 1)[1].split('</script>', 1)[0])
             self.assertEqual(card["meta"]["model"], vox_cpm.MODEL)
-            self.assertEqual(card["meta"]["source_models"]["reference"]["model"], "Test")
+            self.assertEqual(card["meta"]["source_models"]["reference"]["model"], self.meta["model"])
             bundle = self.json_file("portable.json", json.loads(card["bundle"]))
             for flag, value in (("--profile", key), ("--bundle", bundle)):
                 output = self.folder / (flag + ".wav")
@@ -430,6 +439,20 @@ class VoxTests(CommandFixture):
 
 
 class SpeechGateTests(CommandFixture):
+    def test_only_direct_voice_design_inputs_qualify_for_base(self):
+        for model in (vox_cpm.MODEL, "Unknown generator", "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+                      "Other/VoiceDesign", self.meta["model"] + "-copy"):
+            source = library.store(self.db, dict(self.meta, model=model, parent=self.anchor), wav(4))
+            self.db.commit()
+            for field in ("reference", "identity"):
+                with self.subTest(model=model, field=field):
+                    spec = self.json_file("bad.json", [self.spec, dict(self.spec, **{field: source})])
+                    self.refused("direct Qwen VoiceDesign", *self.speak("--qualify", spec, "--check"))
+        self.assertEqual(self.count("profiles"), 0)
+        self.assertFalse(self.loads)
+        key, _ = self.recipe(reference=source)
+        self.assertIn("1 profiles", self.command(*self.speak("--profile", key, "--check")))
+
     """Refusals of the two speech scripts. None of them may load a model."""
 
     def tearDown(self):
@@ -682,6 +705,27 @@ class RenderTests(CommandFixture):
 class LibraryCommandTests(CommandFixture):
     def library(self, *args, db=None):
         return self.command(library.main, "--db", db or self.dbfile, *args)
+
+    def test_archive_keeps_old_ids_out_of_casting_and_reset(self):
+        old = library.store(self.db, dict(self.meta, model=vox_cpm.MODEL), wav(7))
+        active, _ = self.qualify()
+        archived, _ = self.qualify(identity=old)
+        for key in (active, archived):
+            self.db.execute("INSERT INTO heard VALUES (?,?)", (key, library.encode(dict(
+                sex="male", age=42, character="low", listener="test"))))
+        self.db.commit()
+        with mock.patch.object(library, "HOME", self.folder):
+            for flags, expected, filename in (([], active, "audition.html"),
+                                               (["--archive"], archived, "archive.html")):
+                self.assertEqual(self.library("list", *flags).split("\t")[0], expected)
+                self.assertEqual(len(self.library("list", *flags).splitlines()), 1)
+                self.assertEqual(json.loads(self.library("find", *flags))["id"], expected)
+                self.library("page", *flags)
+                raw = (self.folder / filename).read_text().split('id="data">', 1)[1].split('</script>', 1)[0]
+                card, = json.loads(raw)
+                self.assertEqual(card["meta"]["recipe_id"], expected)
+        self.assertIn("No voice fits", self.library("find", "--source-model", "VoxCPM2"))
+        self.assertEqual(self.count("profiles"), 2)
 
     def test_export_never_overwrites_and_is_private(self):
         target = self.folder / "export"

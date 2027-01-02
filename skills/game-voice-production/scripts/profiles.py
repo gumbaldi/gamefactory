@@ -12,7 +12,7 @@ import random
 import sys
 
 import vox_cpm
-from library import HOME, connect, store, required, encode, take
+from library import HOME, connect, store, required, encode, take, source_models, is_archived
 from qwen_cast import checkpoint, configure_inference
 
 DEFAULTS = dict(do_sample=True, top_k=50, top_p=1.0, temperature=0.9,
@@ -216,6 +216,8 @@ def main():
     if not recipes:
         parser.error("No profile supplied")
     for recipe in recipes:
+        if args.qualify and is_archived(source_models(db, recipe)):
+            parser.error("New profiles require direct Qwen VoiceDesign takes for the reference and any identity")
         if args.qualify and texts[0].casefold() == recipe["transcript"].casefold():
             parser.error("Use a new line to demonstrate the voice")
         for field in recipe["hashes"]:

@@ -2,6 +2,7 @@
 
 Consult the [shared voice catalog](voice-catalog.md) before new trials. After qualification and listening, propose reusable settings and findings. Update the shared catalog only with explicit write scope. Keep unreviewed traits unknown.
 
+- For new roles, use only direct Qwen3-TTS VoiceDesign recordings for the speaker and any separate performance cue. Ask for one speaker on a close, dry microphone. Reject metallic ringing or audible room reflections in the reference. If a voice is missing, design it there or leave the gap open. Keep archived profiles for continuity with existing roles.
 - Start from the player's situation. Define who speaks to whom, the action the line should cause, the key word and the available seconds. Compare the nearest existing profiles on the same line before designing another.
 - Follow [the Qwen workshop](voice-design.md) to create short controlled trials. Use original synthetic voices or authorized references. Track allowed uses, language, acting cue, speaker identity and provenance separately. Keep requests for recognizable impersonations out of original casting prompts.
 - A library entry requires a working generator, exact checkpoint fingerprint, compatible runtime, generation settings, conditioning inputs and a successful render of new words. A design prompt and seed alone cannot establish continuity. Candidate takes and archived game audio stay outside the selectable list.
@@ -10,7 +11,7 @@ Consult the [shared voice catalog](voice-catalog.md) before new trials. After qu
 
 ## Choose a dialogue model for an important role
 
-When casting or recasting an important character, take the strongest authorized voice and compare **Qwen3-TTS Base** and **VoxCPM2** on three lines from the role. Use the same speaker recording, language and spoken words for both. Pick lines the reference does not contain. Start with the hardest of the three.
+When casting or recasting an important character, take the strongest authorized VoiceDesign reference and compare **Qwen3-TTS Base** and **VoxCPM2** on three lines from the role. Use the same speaker recording, language and spoken words for both. Pick lines the reference does not contain. Start with the hardest of the three.
 
 | Line | Listen for |
 |---|---|

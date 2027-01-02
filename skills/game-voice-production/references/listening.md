@@ -54,7 +54,7 @@ Once the user has agreed to extend the library and to the computing time, this c
 5. **Qualify the survivors** with Base and new lines in every language they should speak, such as German and English. Use `--language` for the second one. A voice that is flawless in one language can have a strong accent in the other. Note the result per language.
 6. **Compare neighbours.** Let the listener hear the nearest voices side by side and keep the one that is more useful. The distance between speaker embeddings only finds candidates. In one library different people were as close as one person in two moods. Heard in pairs and mixed with known pairs, the same voice got 8 to 10 of 10 and a man against a woman 0 or 1.
 
-Watch the yield. Five batches of forty ideas with one generator gave 27, 22, 24, 21 and 18 new voices, and in the last one only four of sixteen women were new. When a group you need stops growing, change the generator instead of adding near copies.
+Watch the yield. Five batches of forty ideas with one generator gave 27, 22, 24, 21 and 18 new voices, and in the last one only four of sixteen women were new. When a group you need stops growing, try a different line and direction in VoiceDesign or leave that gap open.
 
 Work in a separate database with `--db` and copy only the accepted voices. Each running model takes about 5 GB of memory. Check what is free first, leave room for other programs and run one process if in doubt. Two at once on a busy 16 GB computer were slower and were ended by the system.
 
@@ -79,6 +79,8 @@ From 66 takes of 22 ideas with Qwen3-TTS VoiceDesign 1.7B in German (2027-01-01)
 A listening model can say that a voice is clear, native and distinct. Whether it is the right voice for a character shows in the scene. Mark such entries as machine-checked until a person has heard them.
 
 ## What changed with VoxCPM2
+
+**Reference quality.** In a German comparison on 2027-01-02, VoxCPM2 read the same sentence from four Qwen VoiceDesign references and three VoxCPM2 references. The listener preferred the VoiceDesign sources for sound quality after reporting a metallic, reverberant quality across variants of the other voices. The speakers and their design instructions also differed. Use VoiceDesign alone for new references and keep VoxCPM2 available for dialogue. The design experiments below are historical.
 
 In a small trial with [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) (Apache-2.0, about 5 GB, read 2027-01-01), a listening model judged two designs for each of ten roles without seeing their descriptions. One design per role spoke new lines in German and English using the recorded design as its reference.
 

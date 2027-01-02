@@ -10,10 +10,14 @@ Run examples from the skill folder. Keep working files in a private directory. T
 voices=${GAMEFACTORY_VOICES:-"$HOME/.local/share/gamefactory/voices"}
 work=$(mktemp -d)
 python3 scripts/library.py list
-python3 scripts/library.py find low --model VoxCPM2 --language German
+python3 scripts/library.py find low --language German
 python3 scripts/library.py find --source-model VoiceDesign --model Base
 python3 scripts/library.py page
 ```
+
+For new casting, `find`, `list` and `page` select profiles whose reference and any separate identity were made directly with Qwen3-TTS VoiceDesign. Either dialogue engine can use an eligible reference. A dialogue render used as a new reference does not qualify, even if its parent came from VoiceDesign.
+
+For an existing role, `list --archive`, `find --archive` and `page --archive` show only excluded profiles. The archive page defaults to `archive.html`. Existing IDs and bundles still work with their original engines. Keep archived references out of new casts.
 
 Open `audition.html` in the private root. Filter by model revision, collection or reference type. Put two profiles in A and B. Compare the same sentence at matched listening levels. Use **Profile** to download a standalone JSON recipe with embedded conditioning audio. **Demo WAV** saves the listening example. The page itself contains every exported reference. Protect it like the database. Keep both out of public hosting and source control.
 
@@ -50,7 +54,7 @@ The Linux launcher expects `runtime/python/bin/python` under the private root. O
 
 ## Add a voice
 
-For an [important role](casting.md#choose-a-dialogue-model-for-an-important-role), use the same private `--db "$work/trial.sqlite3"` for both candidates. Pass it before the action in `library.py` and to each `scripts/speak` or `qwen_cast.py` command. Create or import the authorized reference once. Qualify each model on the same new line and use its own profile ID for the other two lines. Before clearing the trial directory, save the chosen profile as a private bundle from the trial listening page and verify it with `scripts/speak --bundle` and `--check` on a new line.
+For an [important role](casting.md#choose-a-dialogue-model-for-an-important-role), use the same private `--db "$work/trial.sqlite3"` for both candidates. Pass it before the action in `library.py` and to each `scripts/speak` or `qwen_cast.py` command. Create or import the authorized Qwen VoiceDesign reference once. Qualify each model on the same new line and use its own profile ID for the other two lines. Before clearing the trial directory, save the chosen profile as a private bundle from the trial listening page and verify it with `scripts/speak --bundle` and `--check` on a new line.
 
 1. Audition original candidates in a compatible VoiceDesign runtime. Set `TTS_PYTHON` to its Python executable and `DESIGN` to its VoiceDesign directory. The [example jobs](auditions.json) hold text and seed fixed. Inspect with `--check` first, then render. Keep the printed take IDs.
 
@@ -61,12 +65,12 @@ python3 scripts/library.py inputs
 python3 scripts/library.py export TAKE_ID "$work/candidate"
 ```
 
-2. Alternatively, import an authorized clean mono PCM16 reference. Save the following array as a private `manifest.json` beside its WAV. Specify the actual source and verified revision when available. Mark gaps in historical provenance explicitly. These fields describe the input. The subsequent qualification step measures the generator used for all future lines.
+2. To reuse an existing Qwen VoiceDesign take, import the WAV and manifest from the export above. For a manually assembled manifest, use the actual generator ID and revision. Never relabel a recording to make it eligible. Other inputs can be imported for historical records. The following example illustrates the format for a direct mono PCM16 design. Replace the revision with the recorded fingerprint.
 
 ```json
 [{
   "file": "anchor.wav", "origin": "Studio", "profile": "Night dispatcher A",
-  "model": "Original studio recording", "revision": "session-01",
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", "revision": "RECORDED_CHECKPOINT_REVISION",
   "language": "English", "text": "Stop, the bridge is open! Give me ten seconds.",
   "usage": "Authorized for internal synthesis trials only", "status": "Reference"
 }]
@@ -74,7 +78,7 @@ python3 scripts/library.py export TAKE_ID "$work/candidate"
 
 Run `python3 scripts/library.py import /path/to/manifest.json`. Check the words the speaker actually said and use the returned take ID. A candidate may have an imperfect transcript even if the script looks correct.
 
-3. Save a private recipe array as `$work/recipes.json`. Replace TAKE_ID with the selected input. Set `usage` within the permissions for all sources. Optional `identity` takes a second ID for the experimental split described in the [workshop](voice-design.md). The direction is descriptive metadata for the actor. Base receives the audio, transcript, target language, new text and settings.
+3. Save a private recipe array as `$work/recipes.json`. Replace TAKE_ID with the selected input. Set `usage` within the permissions for all sources. Optional `identity` takes a second direct VoiceDesign ID for the experimental split described in the [workshop](voice-design.md). The direction is descriptive metadata for the actor. Base receives the audio, transcript, target language, new text and settings.
 
 ```json
 [{

@@ -154,8 +154,15 @@ def source_models(db, recipe):
     return sources
 
 
+def is_archived(sources):
+    """Every direct input can color the sound, including a separate performance cue."""
+    return "reference" not in sources or any(
+        not re.fullmatch(r"Qwen/Qwen3-TTS-12Hz-\d+(?:\.\d+)?B-VoiceDesign", source["model"])
+        for source in sources.values())
+
+
 def find(db, words="", sex=None, age=None, language=None, native=8, limit=5,
-         model=None, source_model=None):
+         model=None, source_model=None, *, archive=False):
     """Return the few voices that fit best, with what speaks for and against them."""
     wanted = {w for w in re.findall(r"\w+", words.casefold()) if len(w) > 2}
     found = []
@@ -173,6 +180,8 @@ def find(db, words="", sex=None, age=None, language=None, native=8, limit=5,
         if model and model.casefold() not in recipe["model"].casefold():
             continue
         sources = source_models(db, recipe)
+        if is_archived(sources) != archive:
+            continue
         if source_model and not any(source_model.casefold() in s["model"].casefold() for s in sources.values()):
             continue
         text = " ".join((row["profile"], traits["character"], traits.get("notes", ""))).casefold()
@@ -200,7 +209,7 @@ def attachment(db, key):
     return base64.b64encode(take(db, key)["audio"]).decode("ascii")
 
 
-def catalog(db, output, model=None, revision=None):
+def catalog(db, output, model=None, revision=None, *, archive=False):
     if revision and not model:
         raise ValueError("Choose --model with --revision")
     items = []
@@ -210,6 +219,8 @@ def catalog(db, output, model=None, revision=None):
             ORDER BY origin,profile""", (model, model, revision, revision)):
         recipe = json.loads(row["recipe"])
         sources = source_models(db, recipe)
+        if is_archived(sources) != archive:
+            continue
         meta = {**json.loads(row["metadata"]), **recipe, "source_models": sources}
         inputs = {field:attachment(db, recipe[field]) for field in recipe["hashes"]}
         items.append(dict(id=row["id"], meta=meta, sha256=row["digest"],
@@ -220,7 +231,7 @@ def catalog(db, output, model=None, revision=None):
     if not items:
         raise ValueError("No matching qualified profiles")
     template = Path(__file__).with_name("audition.html").read_text(encoding="utf-8")
-    page = template.replace("__TAKES__", encode(items).replace("<", "\\u003c"))
+    page = template.replace("__ARCHIVE__", encode(archive)).replace("__TAKES__", encode(items).replace("<", "\\u003c"))
     if output.suffix.lower() != ".html":
         raise ValueError("Use an .html path for the private listening page")
     output.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -234,7 +245,7 @@ def main():
     commands = parser.add_subparsers(dest="action", required=True)
     for action in ("import", "review", "heard"):
         commands.add_parser(action).add_argument("file", type=Path)
-    commands.add_parser("list")
+    listing = commands.add_parser("list")
     search = commands.add_parser("find", help="Show the few voices that fit a character")
     search.add_argument("words", nargs="*", help="words for the sound, such as low rough calm")
     search.add_argument("--sex", choices=SEXES)
@@ -246,9 +257,12 @@ def main():
     search.add_argument("--source-model", help="Part of the reference or identity model name")
     commands.add_parser("inputs")
     page = commands.add_parser("page")
-    page.add_argument("--output", type=Path, default=HOME/"audition.html")
+    page.add_argument("--output", type=Path)
     page.add_argument("--model")
     page.add_argument("--revision")
+    for command in (listing, search, page):
+        command.add_argument("--archive", action="store_true",
+                             help="Show only historical profiles outside the Qwen VoiceDesign cast")
     export = commands.add_parser("export")
     export.add_argument("id")
     export.add_argument("directory", type=Path)
@@ -261,26 +275,30 @@ def main():
         elif args.action == "heard":
             hear(db, args.file)
         elif args.action == "page":
+            if args.output is None:
+                args.output = HOME / ("archive.html" if args.archive else "audition.html")
             if args.output.resolve() == args.db.resolve():
                 raise ValueError("Output must differ from the database")
-            catalog(db, args.output, args.model, args.revision)
+            catalog(db, args.output, args.model, args.revision, archive=args.archive)
             print(args.output)
         elif args.action == "inputs":
             for row in db.execute("SELECT id,model,revision,origin,profile FROM takes ORDER BY origin,profile"):
                 print(*row, sep="\t")
         elif args.action == "find":
             found = find(db, " ".join(args.words), args.sex, args.age, args.language, args.native, args.limit,
-                         args.model, args.source_model)
+                         args.model, args.source_model, archive=args.archive)
             for item in found:
                 print(encode(item))
             if not found:
-                print("No voice fits. Loosen --age or --native, or design one.")
+                print("No archived voice fits." if args.archive else
+                      "No voice fits. Loosen --age or --native, or design one with Qwen VoiceDesign.")
         elif args.action == "list":
             for row in db.execute("""SELECT p.id,t.model,revision,origin,t.profile,coalesce(favorite,0),traits,p.recipe
                     FROM profiles p JOIN takes t ON p.demo=t.id LEFT JOIN reviews ON take_id=t.id
                     LEFT JOIN heard h ON h.voice=p.id ORDER BY t.model,revision,origin,t.profile"""):
                 sources = source_models(db, json.loads(row["recipe"]))
-                print(*row[:-2], in_short(row["traits"]), encode(sources), sep="\t")
+                if is_archived(sources) == args.archive:
+                    print(*row[:-2], in_short(row["traits"]), encode(sources), sep="\t")
         else:
             if not db.execute("SELECT 1 FROM takes WHERE id=?", (args.id,)).fetchone():
                 parser.error("Unknown take ID")

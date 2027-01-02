@@ -42,6 +42,14 @@ textarea{width:100%;margin-top:9px;font-size:14px}.stats{margin:15px 0}.notice{f
 <script type="application/json" id="data">__TAKES__</script>
 <script>
 const $=id=>document.getElementById(id)
+const archive=__ARCHIVE__
+if(archive){
+ document.title='Gamefactory · Voice archive'
+ document.querySelector('h1').textContent='Voice archive'
+ document.querySelector('.notice').textContent='For continuity with existing roles only. These profiles lack a direct Qwen VoiceDesign source for at least one input. Use the casting page for new roles.'
+}else{
+ document.querySelector('.notice').prepend('All voices use Qwen VoiceDesign references. ')
+}
 const data=JSON.parse($('data').textContent)
 const key=t=>'gf-voice:'+t.id
 const model=t=>t.meta.model+' · '+t.meta.revision
@@ -86,7 +94,7 @@ for(const [id,get] of Object.entries(filters)){
 function card(t){
  const m=t.meta, el=element('article',$('grid')),row=element('div',el,undefined,'row')
  element('small',row,m.origin)
- element('span',row,'Render tested','badge active')
+ element('span',row,archive?'Archived':'Render tested',archive?'badge':'badge active')
  element('h2',el,m.profile)
  for(const [role,source] of Object.entries(m.source_models)){
   const label=role==='identity'?'Identity':m.identity?'Performance':'Reference'

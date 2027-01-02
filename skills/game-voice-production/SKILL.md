@@ -19,4 +19,4 @@ Use [temporary storage](../game-factory/references/documentation.md#manage-tempo
 
 ## Cast or develop a voice
 
-Follow [casting and qualification](references/casting.md) before creating candidates, listing a voice or starting a batch. For an important role, [compare both dialogue models on three lines](references/casting.md#choose-a-dialogue-model-for-an-important-role). Keep unreviewed takes separate from approved profiles. To judge many voices, improve them or [extend the library in batches](references/listening.md#grow-the-library-in-batches), use a model that hears.
+Use only Qwen3-TTS VoiceDesign for new voice references. Qwen3-TTS Base and VoxCPM2 speak the dialogue. Follow [casting and qualification](references/casting.md) before creating candidates, listing a voice or starting a batch. For an important role, [compare both dialogue models on three lines](references/casting.md#choose-a-dialogue-model-for-an-important-role). Keep unreviewed takes separate from approved profiles. To judge many voices, improve them or [extend the library in batches](references/listening.md#grow-the-library-in-batches), use a model that hears.
