@@ -60,7 +60,9 @@ Calls for Claude Code. In Codex, write `$` instead of `/`.
 | compare a later build | `/game-critic Repeat the benchmark from .gamefactory/reviews/start.json. Explain gains and regressions.` |
 | give a character a voice | `/game-voice-production Design and compare original voices for this scene.` |
 
-Set up the speech models locally. Qwen3-TTS VoiceDesign creates new voices. Qwen3-TTS Base or VoxCPM2 speaks the dialogue. For an important role, [compare both on three lines](skills/game-voice-production/references/casting.md#choose-a-dialogue-model-for-an-important-role). The [private voice library](skills/game-voice-production/references/library.md) records which model made the reference and which speaks the lines. Keep recordings, exported profiles and listening pages out of Git.
+**[Browse the voice catalog](skills/game-voice-production/references/voice-catalog.md)** by sound, age and language. The [JSON catalog](skills/game-voice-production/references/voice-catalog.json) includes the known model versions and settings for each profile.
+
+Set up the speech models locally. Qwen3-TTS VoiceDesign creates new voices. Qwen3-TTS Base or VoxCPM2 speaks the dialogue. For an important role, [compare both on three lines](skills/game-voice-production/references/casting.md#choose-a-dialogue-model-for-an-important-role). Keep recordings, exported profiles and listening pages in the [private voice library](skills/game-voice-production/references/library.md) outside Git.
 
 ## View project status offline
 

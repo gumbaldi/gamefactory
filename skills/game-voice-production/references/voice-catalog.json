@@ -16,6 +16,22 @@
         "torch": "2.16.0+cpu",
         "transformers": "4.57.3"
       }
+    },
+    "voxcpm2-v1": {
+      "model": "openbmb/VoxCPM2",
+      "revision": "sha256:a1ffa45baeb84a05992ff9c15834859034f86dd952e2668312ec8e3436829c20",
+      "method": "voxcpm2-reference-v1",
+      "runtime": {
+        "device": "cpu",
+        "dtype": "bfloat16",
+        "numpy": "2.4.6",
+        "python": "3.11.13",
+        "soundfile": "0.14.0",
+        "threads": 8,
+        "torch": "2.16.0+cpu",
+        "transformers": "4.57.3",
+        "voxcpm": "2.0.3"
+      }
     }
   },
   "presets": {
@@ -54,8 +70,2600 @@
         "top_k": 50,
         "top_p": 1.0
       }
+    },
+    "en-base": {
+      "generator": "qwen-base-1.7b-v1",
+      "language": "English",
+      "seed": 1977,
+      "settings": {
+        "do_sample": true,
+        "max_new_tokens": 185,
+        "non_streaming_mode": false,
+        "repetition_penalty": 1.05,
+        "subtalker_dosample": true,
+        "subtalker_temperature": 0.9,
+        "subtalker_top_k": 50,
+        "subtalker_top_p": 1.0,
+        "temperature": 0.9,
+        "top_k": 50,
+        "top_p": 1.0
+      }
+    },
+    "de-base": {
+      "generator": "qwen-base-1.7b-v1",
+      "language": "German",
+      "seed": 1977,
+      "settings": {
+        "do_sample": true,
+        "max_new_tokens": 185,
+        "non_streaming_mode": false,
+        "repetition_penalty": 1.05,
+        "subtalker_dosample": true,
+        "subtalker_temperature": 0.9,
+        "subtalker_top_k": 50,
+        "subtalker_top_p": 1.0,
+        "temperature": 0.9,
+        "top_k": 50,
+        "top_p": 1.0
+      }
+    },
+    "de-vox-continuation": {
+      "generator": "voxcpm2-v1",
+      "language": "German",
+      "seed": 7,
+      "settings": {
+        "cfg_value": 2.0,
+        "continuation": true,
+        "inference_timesteps": 10,
+        "max_len": 400,
+        "retry_badcase_max_times": 1
+      }
     }
   },
+  "design_presets": {
+    "voicedesign-135": {
+      "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "revision": "sha256:36f2bebc64343f60ce0ec2721397f9d13f0bf275525d4912a93e7f76e7e8bc7f",
+      "runtime": {
+        "attention": "sdpa",
+        "device": "cpu",
+        "dtype": "bfloat16",
+        "numpy": "2.4.6",
+        "python": "3.11.13",
+        "qwen_tts": "0.1.1",
+        "soundfile": "0.14.0",
+        "threads": 8,
+        "torch": "2.16.0+cpu",
+        "transformers": "4.57.3"
+      },
+      "settings": {
+        "do_sample": true,
+        "max_new_tokens": 135,
+        "non_streaming_mode": true,
+        "repetition_penalty": 1.05,
+        "subtalker_dosample": true,
+        "subtalker_temperature": 0.9,
+        "subtalker_top_k": 50,
+        "subtalker_top_p": 1.0,
+        "temperature": 0.9,
+        "top_k": 50,
+        "top_p": 1.0
+      }
+    },
+    "voicedesign-190": {
+      "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "revision": "sha256:36f2bebc64343f60ce0ec2721397f9d13f0bf275525d4912a93e7f76e7e8bc7f",
+      "runtime": {
+        "attention": "sdpa",
+        "device": "cpu",
+        "dtype": "bfloat16",
+        "numpy": "2.4.6",
+        "python": "3.11.13",
+        "qwen_tts": "0.1.1",
+        "soundfile": "0.14.0",
+        "threads": 8,
+        "torch": "2.16.0+cpu",
+        "transformers": "4.57.3"
+      },
+      "settings": {
+        "do_sample": true,
+        "max_new_tokens": 190,
+        "non_streaming_mode": true,
+        "repetition_penalty": 1.05,
+        "subtalker_dosample": true,
+        "subtalker_temperature": 0.9,
+        "subtalker_top_k": 50,
+        "subtalker_top_p": 1.0,
+        "temperature": 0.9,
+        "top_k": 50,
+        "top_p": 1.0
+      }
+    },
+    "voicedesign-220": {
+      "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "revision": "sha256:36f2bebc64343f60ce0ec2721397f9d13f0bf275525d4912a93e7f76e7e8bc7f",
+      "runtime": null,
+      "settings": {
+        "do_sample": true,
+        "max_new_tokens": 220,
+        "non_streaming_mode": true,
+        "repetition_penalty": 1.05,
+        "subtalker_dosample": true,
+        "subtalker_temperature": 0.9,
+        "subtalker_top_k": 50,
+        "subtalker_top_p": 1.0,
+        "temperature": 0.9,
+        "top_k": 50,
+        "top_p": 1.0
+      }
+    },
+    "voicedesign-legacy": {
+      "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "revision": null,
+      "runtime": null,
+      "settings": null
+    }
+  },
+  "profiles": [
+    {
+      "id": "V001",
+      "listener": "model",
+      "sex": "female",
+      "age": 10,
+      "pitch_hz": 328,
+      "observed_traits": "High, soft, airy, small rounded childlike voice. Sweet, tentative, gently enthusiastic",
+      "languages": {
+        "English": 10,
+        "German": 7
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 1035,
+      "design_prompt": "A woman of 26. American. Quick, high, slightly nasal voice, clear consonants, excited, tumbling over facts. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V002",
+      "listener": "model",
+      "sex": "female",
+      "age": 10,
+      "pitch_hz": null,
+      "observed_traits": "Very high, sweet, childlike, singsong",
+      "languages": {
+        "English": 10,
+        "German": 10
+      },
+      "design_preset": "voicedesign-legacy",
+      "design_language": "German",
+      "design_seed": null,
+      "design_prompt": "Young woman, lively and bright, native German",
+      "preset": "de-call",
+      "trial": "de-08"
+    },
+    {
+      "id": "V003",
+      "listener": "model",
+      "sex": "female",
+      "age": 11,
+      "pitch_hz": 393,
+      "observed_traits": "Very high, bright, small, slightly nasal, childlike. Cheerful, eager, playfully persuasive",
+      "languages": {
+        "English": 10,
+        "German": 5
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 1030,
+      "design_prompt": "A girl of 17. Californian teenager. Bright, nasal voice with vocal fry and rising endings. Chatty, dramatic, amused. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V004",
+      "listener": "model",
+      "sex": "female",
+      "age": 16,
+      "pitch_hz": 308,
+      "observed_traits": "High, thin, bright, cheerful, eager, childlike",
+      "languages": {
+        "English": 10,
+        "German": 10
+      },
+      "design_preset": "voicedesign-190",
+      "design_language": "German",
+      "design_seed": 8111,
+      "design_prompt": null,
+      "preset": "de-base",
+      "design_summary": "Excited eight-year-old boy, high clear voice, boasting and out of breath after running."
+    },
+    {
+      "id": "V005",
+      "listener": "model",
+      "sex": "female",
+      "age": 16,
+      "pitch_hz": 273,
+      "observed_traits": "High, thin, light, shy, tentative",
+      "languages": {
+        "English": 6,
+        "German": 10
+      },
+      "design_preset": "voicedesign-190",
+      "design_language": "German",
+      "design_seed": 4107,
+      "design_prompt": "A young woman of nineteen. Very soft, breathy, light voice. Shy and hesitant, speaks quietly, trails off a little. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V006",
+      "listener": "model",
+      "sex": "female",
+      "age": 17,
+      "pitch_hz": 358,
+      "observed_traits": "High, bright, penetrating, slightly metallic edge. Brisk, emphatic, impatiently enthusiastic",
+      "languages": {
+        "English": 10,
+        "German": 6
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 2029,
+      "design_prompt": "A woman of 49. Scottish accent, rolled r. Warm, sturdy, slightly rough voice. Hearty, blunt, motherly. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V007",
+      "listener": "model",
+      "sex": "female",
+      "age": 17,
+      "pitch_hz": 292,
+      "observed_traits": "High, very bright, youthful, thin and twangy. Bouncy, eager, almost cartoonishly optimistic",
+      "languages": {
+        "English": 10,
+        "German": 8
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 2039,
+      "design_prompt": "A woman of 25. Overbright, sparkling, singing smile voice. Plastic perfection, a crack of madness below. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V008",
+      "listener": "model",
+      "sex": "female",
+      "age": 19,
+      "pitch_hz": 342,
+      "observed_traits": "High, youthful, thin, bright forward resonance. Animated, emphatic, slightly impatient",
+      "languages": {
+        "English": 10,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1011,
+      "design_prompt": "A woman of 33. Bright, tight, urgent voice, projected against noise. Fast, clear, pushing forward. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V009",
+      "listener": "model",
+      "sex": "female",
+      "age": 20,
+      "pitch_hz": 363,
+      "observed_traits": "High, bright, clear, youthful, forward ringing. Bouncy, enthusiastic, expectant",
+      "languages": {
+        "English": 10,
+        "German": 5
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 2026,
+      "design_prompt": "A woman of 20. Extremely high, tiny, tinkling cartoon voice. Bossy, quick, furious in miniature. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V010",
+      "listener": "model",
+      "sex": "female",
+      "age": 21,
+      "pitch_hz": 282,
+      "observed_traits": "High-middle pitch, rounded, soft, bright head resonance. Sweet, patient, lilting, carefully articulated",
+      "languages": {
+        "English": 10,
+        "German": 4
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 2024,
+      "design_prompt": "A woman of 32. American, Deep South. Honeyed, slow, melodic voice with long vowels. Sweet on top, steel below. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V011",
+      "listener": "model",
+      "sex": "female",
+      "age": 22,
+      "pitch_hz": 342,
+      "observed_traits": "High, thin, bright, breathy, slightly pinched. Breathless, urgent, emotionally eager, almost pleading",
+      "languages": {
+        "English": 10,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1013,
+      "design_prompt": "A woman of 27. Choked, wet, trembling voice, crying while talking. Gasps, pitch breaks upward. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V012",
+      "listener": "model",
+      "sex": "female",
+      "age": 22,
+      "pitch_hz": 289,
+      "observed_traits": "High-mid pitch, bright, youthful, forward ringing resonance. Cheerful, eager, animated invitation",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1015,
+      "design_prompt": "A woman of 56. Cracked, croaking, hoarse voice that jumps between high and low. Cackling, wheezing, greedy, drawn vowels. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V013",
+      "listener": "model",
+      "sex": "female",
+      "age": 23,
+      "pitch_hz": 342,
+      "observed_traits": "High, bright, penetrating, forward, slightly nasal. Animated, impatient, almost shouting, playful finish",
+      "languages": {
+        "English": 7,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1016,
+      "design_prompt": "A woman of 36. Hard, loud, metallic voice, pressed from the throat. Short commands, no patience. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V014",
+      "listener": "model",
+      "sex": "female",
+      "age": 23,
+      "pitch_hz": 235,
+      "observed_traits": "Mid-high pitch, bright, light, clean forward resonance. Friendly, upbeat, gently questioning",
+      "languages": {
+        "English": 10,
+        "German": 4
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 1027,
+      "design_prompt": "A woman of 24. Torn, smoky, rhythmic young voice, airy and rough at once. Flowing, syncopated, urgent. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V015",
+      "listener": "model",
+      "sex": "female",
+      "age": 23,
+      "pitch_hz": 214,
+      "observed_traits": "Mid-high, soft, airy, lightly nasal with a creaky undertone. Tentative, relaxed, slightly disengaged, rising inflections",
+      "languages": {
+        "English": 10,
+        "German": 4
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 2021,
+      "design_prompt": "A woman of 26. Raspy, nasal, vocal fry, lazy and low. Smirking, dragging endings. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V016",
+      "listener": "model",
+      "sex": "female",
+      "age": 24,
+      "pitch_hz": null,
+      "observed_traits": "Bright, assertive, slightly husky, youthful",
+      "languages": {
+        "English": 8,
+        "German": 10
+      },
+      "design_preset": "voicedesign-legacy",
+      "design_language": "German",
+      "design_seed": null,
+      "design_prompt": "German woman, 33. Assertive female middle register. A composed, controlled first phrase, then a short urgent command to start running. Quick, punchy, clear and loud. Native German, close dry mic, natural acting in a fight, no narration.",
+      "preset": "de-call",
+      "trial": "de-03"
+    },
+    {
+      "id": "V017",
+      "listener": "model",
+      "sex": "female",
+      "age": 24,
+      "pitch_hz": 273,
+      "observed_traits": "Bright, clear, cheerful, brisk, slightly nasal",
+      "languages": {
+        "English": 6,
+        "German": 10
+      },
+      "design_preset": "voicedesign-190",
+      "design_language": "German",
+      "design_seed": 5033,
+      "design_prompt": "A grown woman of twenty-nine. Full, warm adult voice in the middle register, clearly not a child. Brisk, friendly, quick-witted, used to talking over a busy room. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V018",
+      "listener": "model",
+      "sex": "female",
+      "age": 24,
+      "pitch_hz": 308,
+      "observed_traits": "High, bright, penetrating, nasal, insistent, excited",
+      "languages": {
+        "English": 5,
+        "German": 10
+      },
+      "design_preset": "voicedesign-190",
+      "design_language": "German",
+      "design_seed": 6109,
+      "design_prompt": "An excitable 57-year-old woman with a high, penetrating nasal voice. A thin metallic ring over a worn, slightly raspy vowel sound. Sharp attacks, occasional little catches in the throat. Words tumble out in quick uneven clusters. Intrusive curiosity sends each successive question higher. Close dry microphone, one speaker.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V019",
+      "listener": "model",
+      "sex": "female",
+      "age": 24,
+      "pitch_hz": 285,
+      "observed_traits": "Upper-mid pitch, bright, penetrating, slightly nasal edge. Fast, assertive, impatient, almost challenging",
+      "languages": {
+        "English": 6,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 2020,
+      "design_prompt": "A woman of 52. Sharp, brittle, high, aristocratic voice. Clipped rhythm, icy, counting everything. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V020",
+      "listener": "model",
+      "sex": "female",
+      "age": 25,
+      "pitch_hz": 311,
+      "observed_traits": "Medium-high pitch, bright, clear, forward resonance. Brisk, cheerful, matter-of-fact",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 2017,
+      "design_prompt": "A woman of 47. Broad, loud, cackling voice, brassy and quick. Gasps, lowers to a mock secret, bursts out again. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V021",
+      "listener": "model",
+      "sex": "female",
+      "age": 25,
+      "pitch_hz": 190,
+      "observed_traits": "Mid pitch, smooth, light, softly resonant. Casual, understated, quick and conversational",
+      "languages": {
+        "English": 10,
+        "German": 6
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 2036,
+      "design_prompt": "A woman of 34. Australian accent. Sunny, sturdy, slightly husky voice. Relaxed, practical, cheerful about danger. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V022",
+      "listener": "model",
+      "sex": "female",
+      "age": 25,
+      "pitch_hz": 187,
+      "observed_traits": "Soft mid-high pitch, very airy, close, whispery. Hushed, intimate, slightly anxious",
+      "languages": {
+        "English": 10,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 1034,
+      "design_prompt": "A woman of 33. Low, scorched, grainy chest voice. Blunt, heavy breath, spits words out. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V023",
+      "listener": "model",
+      "sex": "female",
+      "age": 27,
+      "pitch_hz": 228,
+      "observed_traits": "Mid-high pitch, bright, focused, crisp consonants. Brisk, matter-of-fact, lightly impatient",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 2004,
+      "design_prompt": "A woman of 26. Hoarse, sandy, half-broken young voice, medium-low. Fast, sly, grin in the voice. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V024",
+      "listener": "model",
+      "sex": "female",
+      "age": 28,
+      "pitch_hz": null,
+      "observed_traits": "Clear, bright, firm, polished",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-legacy",
+      "design_language": "German",
+      "design_seed": null,
+      "design_prompt": "A mature German woman, 42, resonant low female alto. Very distinct natural adult female voice with smoky texture. Firm, unimpressed, clipped consonants and decisive endings. Short sharp orders. Native German, close dry mic, natural acting in a fight, no narration.",
+      "preset": "de-call",
+      "trial": "de-02"
+    },
+    {
+      "id": "V025",
+      "listener": "model",
+      "sex": "female",
+      "age": 28,
+      "pitch_hz": 173,
+      "observed_traits": "Mid pitch, light, smooth, slightly breathy. Casual, understated, mildly expectant",
+      "languages": {
+        "English": 10,
+        "German": 5
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 1027,
+      "design_prompt": "A woman of 38. Grainy, smoky, tense voice, low-medium. Exhausted urgency, clipped. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V026",
+      "listener": "model",
+      "sex": "female",
+      "age": 28,
+      "pitch_hz": 233,
+      "observed_traits": "Mid-high, airy, delicate, lightly textured. Breathless, earnest, slightly anxious, friendly",
+      "languages": {
+        "English": 7,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 2022,
+      "design_prompt": "A woman of 54. Brittle, thin, quiet voice with a dry crackle. Controlled grief, careful, pauses before hard words. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V027",
+      "listener": "model",
+      "sex": "female",
+      "age": 28,
+      "pitch_hz": 224,
+      "observed_traits": "Mid-high, light, smooth, slightly airy. Gentle, tentative, quietly inviting",
+      "languages": {
+        "English": 10,
+        "German": 6
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 1036,
+      "design_prompt": "A woman of 31. Strange smooth voice, oddly placed stress, gliding pitch. Polite, curious, never blinking. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V028",
+      "listener": "model",
+      "sex": "female",
+      "age": 28,
+      "pitch_hz": 192,
+      "observed_traits": "Mid-range, clear, light, smooth and focused. Brisk, practical, friendly and understated",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1020,
+      "design_prompt": "A woman of 31. Husky, low, cool voice, clipped and fast. Focused, unshaken, dry. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V029",
+      "listener": "model",
+      "sex": "female",
+      "age": 29,
+      "pitch_hz": 218,
+      "observed_traits": "Clear, bright, brisk, confident, slightly brassy",
+      "languages": {
+        "English": 7,
+        "German": 10
+      },
+      "design_preset": "voicedesign-190",
+      "design_language": "German",
+      "design_seed": 6122,
+      "design_prompt": "A cheerful 27-year-old woman with a full-bodied middle-register speaking voice. Firm, clear vocal onset, rich rounded vowels and a bright ringing edge over substantial lower resonance. Brisk conversational rhythm, confident downward landings, playful emphasis and a knowing smile in her voice. Relaxed adult self-assurance. Close dry microphone, one speaker.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V030",
+      "listener": "model",
+      "sex": "female",
+      "age": 29,
+      "pitch_hz": 233,
+      "observed_traits": "Mid-high, bright, firm, forward, crisp. Upbeat, confident, emphatic, presenter-like",
+      "languages": {
+        "English": 6,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1004,
+      "design_prompt": "A woman of 55. Low, dry, hard voice with sharp consonants. Cold, exact, weighs every word, no warmth at all. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V031",
+      "listener": "model",
+      "sex": "female",
+      "age": 29,
+      "pitch_hz": 244,
+      "observed_traits": "Mid-high, clear, bright, lightly nasal. Brisk, friendly, matter-of-fact",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 2008,
+      "design_prompt": "A woman of 50. Strong Bavarian accent, rolled r. Broad, hearty, booming alto. Loud, warm, laughs at her own jokes. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V032",
+      "listener": "model",
+      "sex": "female",
+      "age": 30,
+      "pitch_hz": null,
+      "observed_traits": "Husky, energetic, breathless, forceful",
+      "languages": {
+        "English": 7,
+        "German": 10
+      },
+      "design_preset": "voicedesign-legacy",
+      "design_language": "German",
+      "design_seed": null,
+      "design_prompt": "Young male, bright, excited German fan",
+      "preset": "de-call",
+      "trial": "de-09"
+    },
+    {
+      "id": "V033",
+      "listener": "model",
+      "sex": "female",
+      "age": 31,
+      "pitch_hz": 189,
+      "observed_traits": "Low, soft, airy, intimate, slightly weary storyteller",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-190",
+      "design_language": "German",
+      "design_seed": 6101,
+      "design_prompt": "A 74-year-old grandmother speaking intimately. Thin, reedy female tone with dry little crackles at the start of vowels. A faint irregular tremor runs through longer syllables. Small breaths between thoughts, gently wavering pitch, leisurely rhythm. Warm amusement in her voice as she remembers something long ago. Close dry microphone, one speaker.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V034",
+      "listener": "model",
+      "sex": "female",
+      "age": 31,
+      "pitch_hz": 183,
+      "observed_traits": "Mid pitch, soft, airy, warm resonance. Gentle, intimate, mildly tired",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1009,
+      "design_prompt": "A woman of 44. Exceptionally deep, dark, round female voice. Broad resonance, slow, ceremonial, unshakable. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V035",
+      "listener": "model",
+      "sex": "female",
+      "age": 31,
+      "pitch_hz": 220,
+      "observed_traits": "Soft, warm, airy, gentle narrator",
+      "languages": {
+        "English": 7,
+        "German": 10
+      },
+      "design_preset": "voicedesign-190",
+      "design_language": "German",
+      "design_seed": 4105,
+      "design_prompt": "A woman of thirty-four. Soft, round, warm middle register. Inviting audiobook narrator, close to the listener, gentle melody. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V036",
+      "listener": "model",
+      "sex": "female",
+      "age": 32,
+      "pitch_hz": 263,
+      "observed_traits": "Mid pitch, firm, bright, slightly grainy. Practical, assertive, friendly afterthought",
+      "languages": {
+        "English": 7,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 2006,
+      "design_prompt": "A woman of 45. Trumpeting, metallic, loud mezzo with hard resonance. Proud, rolling, used to big squares. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V037",
+      "listener": "model",
+      "sex": "female",
+      "age": 32,
+      "pitch_hz": 210,
+      "observed_traits": "Mid-low pitch, smoky, airy, pronounced vocal fry. Relaxed, languid, slightly tired and questioning",
+      "languages": {
+        "English": 10,
+        "German": 4
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 1021,
+      "design_prompt": "A woman of 41. Very low, gravelly female voice, dust-dry, slow burn. Hard, amused, drops at the end. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V038",
+      "listener": "model",
+      "sex": "female",
+      "age": 32,
+      "pitch_hz": 186,
+      "observed_traits": "Smooth, warm, medium-low, composed, lightly airy",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-190",
+      "design_language": "German",
+      "design_seed": 7032,
+      "design_prompt": "A woman of forty-eight. Low, warm, smoky alto with a dry rasp. Relaxed, amused, unhurried, a little proud of her bad taste. Phrases end low. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V039",
+      "listener": "model",
+      "sex": "female",
+      "age": 34,
+      "pitch_hz": 190,
+      "observed_traits": "Lower middle pitch, breathy, slightly grainy. Subdued, weary, conversational",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1001,
+      "design_prompt": "A woman of 48. Very low female voice, heavy gravel, torn vocal cords, dry. Slow, hard, falling phrase endings. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V040",
+      "listener": "model",
+      "sex": "female",
+      "age": 34,
+      "pitch_hz": 269,
+      "observed_traits": "Medium pitch, smooth, rounded, warm resonance. Relaxed, friendly, lightly coaxing",
+      "languages": {
+        "English": 10,
+        "German": 6
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 2032,
+      "design_prompt": "A woman of 50. Croaking, gurgling, scraping voice, low and cracked. Cackles, smacks, rolls words in the mouth. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V041",
+      "listener": "model",
+      "sex": "female",
+      "age": 34,
+      "pitch_hz": 193,
+      "observed_traits": "Medium-low, warm, slightly husky, full-bodied. Practical, assertive, gently coaxing",
+      "languages": {
+        "English": 10,
+        "German": 4
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 1027,
+      "design_prompt": "A woman of 41. General American. Firm, low, clear voice with chest resonance. Calm under fire, short orders, steady. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V042",
+      "listener": "model",
+      "sex": "female",
+      "age": 35,
+      "pitch_hz": 183,
+      "observed_traits": "Husky, dark, low, quiet, tense, serious",
+      "languages": {
+        "English": 6,
+        "German": 10
+      },
+      "design_preset": "voicedesign-190",
+      "design_language": "German",
+      "design_seed": 4034,
+      "design_prompt": "A woman of forty-four. Deep, smoky, resonant alto, rough at the edges. Speaks quietly and low, firm and unimpressed. Short sentences, hard consonants, every phrase falls at the end. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V043",
+      "listener": "model",
+      "sex": "female",
+      "age": 35,
+      "pitch_hz": 183,
+      "observed_traits": "Lower female register, smooth, firm, dark and centered. Composed, practical, conversational, restrained",
+      "languages": {
+        "English": 10,
+        "German": 5
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 1040,
+      "design_prompt": "A woman of 42. Hard, steely, low-medium voice, rough on stressed words. Commanding, sharp, no melody. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V044",
+      "listener": "model",
+      "sex": "female",
+      "age": 35,
+      "pitch_hz": 188,
+      "observed_traits": "Lower middle pitch, velvety, airy, intimate. Relaxed, knowing, gently persuasive",
+      "languages": {
+        "English": 10,
+        "German": 4
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 2033,
+      "design_prompt": "A woman of 45. Indian English accent. Quick, melodic, precise mezzo. Delighted, teasing, intellectual. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V045",
+      "listener": "model",
+      "sex": "female",
+      "age": 35,
+      "pitch_hz": 175,
+      "observed_traits": "Medium-low pitch, clear, smooth, balanced, warm resonance. Composed, precise, restrained, mildly inquisitive",
+      "languages": {
+        "English": 8,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 2011,
+      "design_prompt": "A woman of 40. Hissing, breathy, drawn-out s sounds. Low, gliding, seductive and cold. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V046",
+      "listener": "model",
+      "sex": "female",
+      "age": 35,
+      "pitch_hz": 342,
+      "observed_traits": "Mid-high pitch, powerful, coarse-edged, projecting. Loud, animated, insistent, calling across a distance",
+      "languages": {
+        "English": 9,
+        "German": 9
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 2002,
+      "design_prompt": "A woman of 44. Shrill, warm, overflowing voice that keeps breaking into laughter. Breathless, loud, cannot finish a thought. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V047",
+      "listener": "model",
+      "sex": "female",
+      "age": 35,
+      "pitch_hz": 201,
+      "observed_traits": "Mid-low, full, clear, slightly husky with airy edges. Earnest, composed, mildly concerned, seeking agreement",
+      "languages": {
+        "English": 10,
+        "German": 6
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 2023,
+      "design_prompt": "A woman of 32. Sandpaper voice, low and tight, hardly any melody. Impatient, clipped, tired of fools. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V048",
+      "listener": "model",
+      "sex": "female",
+      "age": 35,
+      "pitch_hz": 188,
+      "observed_traits": "Mid-low, warm, slightly reedy, nasal edge. Casual, understated, mildly questioning",
+      "languages": {
+        "English": 10,
+        "German": 4
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 2034,
+      "design_prompt": "A woman of 39. American. Dark, smoky, velvety alto, slow and sultry, a little broken, late at night. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V049",
+      "listener": "model",
+      "sex": "female",
+      "age": 36,
+      "pitch_hz": 269,
+      "observed_traits": "Medium-high pitch, nasal edge, textured, bright, slightly raspy. Animated, cheeky, outgoing, strongly inflected",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1024,
+      "design_prompt": "A woman of 33. Long wailing, hollow, sliding voice. Mournful, echo-like, vowels stretched far too long. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V050",
+      "listener": "model",
+      "sex": "female",
+      "age": 36,
+      "pitch_hz": 206,
+      "observed_traits": "Mid-low pitch, smooth, warm, rounded resonance. Calm, mature, gently reassuring",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1007,
+      "design_prompt": "A woman of 30. Constant creaky voice, low and lazy, vocal fry on every vowel. Ironic, half awake. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V051",
+      "listener": "model",
+      "sex": "female",
+      "age": 36,
+      "pitch_hz": 169,
+      "observed_traits": "Smooth, warm, composed, polished, medium-low",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-190",
+      "design_language": "German",
+      "design_seed": 4108,
+      "design_prompt": "A woman of thirty-eight. Cool, smooth, elegant voice. Slow, controlled, superior, quietly threatening, perfectly articulated. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V052",
+      "listener": "model",
+      "sex": "female",
+      "age": 37,
+      "pitch_hz": 166,
+      "observed_traits": "Lower female register, smooth, subdued, lightly airy. Detached, measured, quietly conversational",
+      "languages": {
+        "English": 10,
+        "German": 4
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 1030,
+      "design_prompt": "A woman of 47. British. Rich, dark, cutting contralto. Grand, slow, savouring cruelty, soft laugh. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V053",
+      "listener": "model",
+      "sex": "female",
+      "age": 37,
+      "pitch_hz": 188,
+      "observed_traits": "Lower female register, velvety, breathy, intimate. Quiet, reflective, warm, almost confidential",
+      "languages": {
+        "English": 10,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 2017,
+      "design_prompt": "A woman of 25. Weightless, breathy, high, glassy voice. Floating, slow, strange melody, nearly singing. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V054",
+      "listener": "model",
+      "sex": "female",
+      "age": 37,
+      "pitch_hz": 175,
+      "observed_traits": "Mid-low female pitch, smooth, clear, warm, lightly airy. Composed, practical, friendly and understated",
+      "languages": {
+        "English": 7,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 2002,
+      "design_prompt": "A woman of 23. Creaky vocal fry at every phrase end, nasal, lazy, drawling. Spoiled, flat melody. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V055",
+      "listener": "model",
+      "sex": "female",
+      "age": 39,
+      "pitch_hz": 166,
+      "observed_traits": "Low, velvety, husky, slow, intimate",
+      "languages": {
+        "English": 8,
+        "German": 10
+      },
+      "design_preset": "voicedesign-190",
+      "design_language": "German",
+      "design_seed": 4103,
+      "design_prompt": "A woman of fifty-two. Low, smoky, rough alto of a lifelong smoker. Relaxed, slow, ironic, seen everything. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V056",
+      "listener": "model",
+      "sex": "female",
+      "age": 39,
+      "pitch_hz": 260,
+      "observed_traits": "Medium-low, firm, dense, slightly grainy. Brisk, commanding, impatient, matter-of-fact",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 2020,
+      "design_prompt": "A man of 38. Rattling, rhythmic, hard voice at incredible speed. Steady drive, sharp stops. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V057",
+      "listener": "model",
+      "sex": "female",
+      "age": 40,
+      "pitch_hz": 175,
+      "observed_traits": "Low, firm, dry, slightly husky, stern",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-190",
+      "design_language": "German",
+      "design_seed": 6102,
+      "design_prompt": "A commanding woman of 62. Firm, weighty middle register with a slightly weathered, dry edge. Compact vowels, exceptionally distinct consonants, hard final stops. Short measured groups of words, each ending in a decisive pitch drop. Absolute confidence, restrained impatience, accustomed to immediate obedience. Close dry microphone, one speaker.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V058",
+      "listener": "model",
+      "sex": "female",
+      "age": 40,
+      "pitch_hz": null,
+      "observed_traits": "Low, soft, smoky, airy chest resonance. Intimate, restrained, mildly concerned",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-135",
+      "design_language": "German",
+      "design_seed": 9308,
+      "design_prompt": "An elderly woman in her late sixties. Worn low female voice, a little breath leaking through a grainy creak. Firm but tender, no theatricality. Native German speaker. Close dry microphone, one speaker, clean studio sound, no music, no effects.",
+      "preset": "de-vox-continuation"
+    },
+    {
+      "id": "V059",
+      "listener": "model",
+      "sex": "male",
+      "age": 20,
+      "pitch_hz": null,
+      "observed_traits": "Youthful, bright, slightly pinched, urgent",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-legacy",
+      "design_language": "German",
+      "design_seed": null,
+      "design_prompt": "Young male, bright, excited German fan",
+      "preset": "de-call",
+      "trial": "de-09b"
+    },
+    {
+      "id": "V060",
+      "listener": "model",
+      "sex": "male",
+      "age": 23,
+      "pitch_hz": 185,
+      "observed_traits": "Higher tenor, clear, smooth, youthful, bright. Lively, friendly, casually encouraging",
+      "languages": {
+        "English": 8,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1008,
+      "design_prompt": "A man of 42. Thin, tense, scratchy voice, half whispering. Rushed, breathless, paranoid, stresses odd words. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V061",
+      "listener": "model",
+      "sex": "male",
+      "age": 25,
+      "pitch_hz": 220,
+      "observed_traits": "Bright, slightly grainy, nasal, eager, animated",
+      "languages": {
+        "English": 7,
+        "German": 10
+      },
+      "design_preset": "voicedesign-190",
+      "design_language": "German",
+      "design_seed": 6111,
+      "design_prompt": "A ten-year-old boy with an unmistakably prepubescent speaking voice. Very high natural pitch, tiny bright resonance, thin vowels with a faint husky rasp. Short excited bursts separated by quick gulps of air. Pitch leaps upward on proud boasts. He has just come running over to show off. Close dry microphone, one speaker.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V062",
+      "listener": "model",
+      "sex": "male",
+      "age": 26,
+      "pitch_hz": 282,
+      "observed_traits": "Mid-high, penetrating, nasal, slightly raspy. Excitable, loud, almost confrontational",
+      "languages": {
+        "English": 10,
+        "German": 5
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 1029,
+      "design_prompt": "A man of 34. Bright, pumped, grinning voice, pressed and loud. Bouncing rhythm, fake intimacy. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V063",
+      "listener": "model",
+      "sex": "male",
+      "age": 26,
+      "pitch_hz": null,
+      "observed_traits": "Youthful, bright, energetic, slightly rough",
+      "languages": {
+        "English": 10,
+        "German": 10
+      },
+      "design_preset": "voicedesign-legacy",
+      "design_language": "German",
+      "design_seed": null,
+      "design_prompt": "Adult male, 32, hoarse and out of breath, cornered and screaming for his life. Sharp pitch jump on ACH, explosive panicked finish. Breathless rapid delivery. Native German, real combat, urgent calls, no narration, clean dry mic, no effects.",
+      "preset": "de-call",
+      "trial": "de-04"
+    },
+    {
+      "id": "V064",
+      "listener": "model",
+      "sex": "male",
+      "age": 27,
+      "pitch_hz": 150,
+      "observed_traits": "Mid-pitched, clear, bright, lightly nasal. Brisk, upbeat, efficient, slightly rehearsed",
+      "languages": {
+        "English": 10,
+        "German": 5
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 1040,
+      "design_prompt": "A man of 19. Bright, clean, ringing young tenor without roughness. Brave, earnest, rushing forward. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V065",
+      "listener": "model",
+      "sex": "male",
+      "age": 28,
+      "pitch_hz": 179,
+      "observed_traits": "Bright, firm, energetic, slightly nasal, fast",
+      "languages": {
+        "English": 6,
+        "German": 10
+      },
+      "design_preset": "voicedesign-190",
+      "design_language": "German",
+      "design_seed": 4121,
+      "design_prompt": "A man of twenty-two. Youthful tenor, clearly male, bright and quick. Excited film fan who talks fast and can hardly contain himself. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V066",
+      "listener": "model",
+      "sex": "male",
+      "age": 28,
+      "pitch_hz": 228,
+      "observed_traits": "Upper-middle male pitch, bright, slightly nasal, crisp and projected. Brisk, upbeat, confident, promotional",
+      "languages": {
+        "English": 10,
+        "German": 3
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 2023,
+      "design_prompt": "A man of 43. American, 1930s showman. Brassy, nasal, ringing tenor. Rapid patter, big swoops, sly. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V067",
+      "listener": "model",
+      "sex": "male",
+      "age": 29,
+      "pitch_hz": 179,
+      "observed_traits": "Medium pitch, youthful, smooth, slightly airy, light resonance. Relaxed, conversational, understated",
+      "languages": {
+        "English": 7,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1015,
+      "design_prompt": "A man of 18. Thin, breaking, nervous young voice. Repeats beginnings, swallows, too fast, then stuck. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V068",
+      "listener": "model",
+      "sex": "male",
+      "age": 29,
+      "pitch_hz": 112,
+      "observed_traits": "Mid-low, rounded, smooth, breathy with a resonant buzz. Deliberately paced, intimate, mildly flirtatious",
+      "languages": {
+        "English": 10,
+        "German": 7
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 2028,
+      "design_prompt": "A man of 45. Dry, rasping, hissing low voice. Clicking consonants, slow contempt, sudden snap. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V069",
+      "listener": "model",
+      "sex": "male",
+      "age": 29,
+      "pitch_hz": 106,
+      "observed_traits": "Mid-pitched, smooth, clear, lightly nasal. Measured, polite, slightly tentative",
+      "languages": {
+        "English": 10,
+        "German": 6
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 1032,
+      "design_prompt": "A man of 29. Irish accent. Light, lilting tenor with a smile. Quick, musical, charming storyteller. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V070",
+      "listener": "model",
+      "sex": "male",
+      "age": 30,
+      "pitch_hz": 247,
+      "observed_traits": "Medium pitch, bright, lightly gritty, forward resonance. Energetic, eager, slightly breathless",
+      "languages": {
+        "English": 10,
+        "German": 5
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 1027,
+      "design_prompt": "A man of 36. High, strangled male voice, words tumbling. Gulps air, squeaks at the top. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V071",
+      "listener": "model",
+      "sex": "male",
+      "age": 30,
+      "pitch_hz": 109,
+      "observed_traits": "Medium pitch, smooth, clear, lightly nasal. Affable, conversational, inviting",
+      "languages": {
+        "English": 10,
+        "German": 4
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 2026,
+      "design_prompt": "A man of 50. American, slow southern drawl. Deep, dry, gravelly voice. Calm, patient, dangerous when quiet. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V072",
+      "listener": "model",
+      "sex": "male",
+      "age": 30,
+      "pitch_hz": 206,
+      "observed_traits": "Mid-high, bright, brassy, forward and slightly nasal. Animated, emphatic, projecting to an audience",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1021,
+      "design_prompt": "A man of 35. High, cracked, squeaky male voice. Excited, tumbling, trips over his own ideas, jumps in pitch. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V073",
+      "listener": "model",
+      "sex": "male",
+      "age": 31,
+      "pitch_hz": 176,
+      "observed_traits": "Medium-low, smooth, full, lightly grainy. Confident, relaxed, conversational",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 2014,
+      "design_prompt": "A boy of 17. Rough, snarling, throaty young voice. Suspicious, short, breath through the teeth. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V074",
+      "listener": "model",
+      "sex": "male",
+      "age": 31,
+      "pitch_hz": 226,
+      "observed_traits": "Mid-high, bright, ringing, slightly nasal and tense. Eager, animated, builds to exaggerated excitement",
+      "languages": {
+        "English": 10,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 2030,
+      "design_prompt": "A man of 44. Shrill, cracking, high male voice, pedantic and explosive. Spits consonants, squeals. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V075",
+      "listener": "model",
+      "sex": "male",
+      "age": 32,
+      "pitch_hz": 159,
+      "observed_traits": "Clean, relaxed, casual, understated, medium-low",
+      "languages": {
+        "English": 8,
+        "German": 10
+      },
+      "design_preset": "voicedesign-190",
+      "design_language": "German",
+      "design_seed": 8113,
+      "design_prompt": "A man of thirty-one. Velvety, warm baritone. Smiling, relaxed, flirtatious, sure of himself. Native German speaker. Close dry microphone, one speaker.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V076",
+      "listener": "model",
+      "sex": "male",
+      "age": 32,
+      "pitch_hz": 112,
+      "observed_traits": "Low pitch, weighty, dry, faintly creaky. Serious, subdued, slightly guarded",
+      "languages": {
+        "English": 10,
+        "German": 5
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 1033,
+      "design_prompt": "A man of 40. Pinched, strongly nasal tenor, drawling disdain. Overprecise, sighs, savoring insults. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V077",
+      "listener": "model",
+      "sex": "male",
+      "age": 32,
+      "pitch_hz": 285,
+      "observed_traits": "Mid-high pitch, brassy, clear, slightly nasal. Energetic, upbeat, projecting like a commercial presenter",
+      "languages": {
+        "English": 10,
+        "German": 4
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 1039,
+      "design_prompt": "A man of 26. Chirping, tiny, nasal high male cartoon voice. Busy, proud, rattling off facts. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V078",
+      "listener": "model",
+      "sex": "male",
+      "age": 32,
+      "pitch_hz": 320,
+      "observed_traits": "Mid-high, bright, brassy, slightly nasal edge. Excitable, emphatic, almost shouting the invitation",
+      "languages": {
+        "English": 10,
+        "German": 5
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 1031,
+      "design_prompt": "A man of 18. American teenager. Cracking, bright, fast voice. Yelling at a screen, laughing, no breath control. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V079",
+      "listener": "model",
+      "sex": "male",
+      "age": 32,
+      "pitch_hz": 107,
+      "observed_traits": "Mid-low pitch, dry, slightly grainy, compact resonance. Matter-of-fact, relaxed, understated invitation",
+      "languages": {
+        "English": 8,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1006,
+      "design_prompt": "A man of 20. Light, nasal, bored voice. Drawls vowels, arrogant, sighs through sentences, looks down on everyone. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V080",
+      "listener": "model",
+      "sex": "male",
+      "age": 32,
+      "pitch_hz": 160,
+      "observed_traits": "Mid-range, warm, lightly husky, compact throat resonance. Relaxed, friendly, conversational with a quick finish",
+      "languages": {
+        "English": 10,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 2001,
+      "design_prompt": "A man of 44. Slurred, thick, swaying voice. Consonants blur, pitch slides up and down, hiccups, far too cheerful. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V081",
+      "listener": "model",
+      "sex": "male",
+      "age": 33,
+      "pitch_hz": 93,
+      "observed_traits": "Low-mid, hushed, breathy, slightly gravelly, close-miked. Intimate, restrained, tired, almost whispered",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1022,
+      "design_prompt": "A man of 32. Soft, high, floating male voice. Amazed, slow, gets quieter when it matters. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V082",
+      "listener": "model",
+      "sex": "male",
+      "age": 33,
+      "pitch_hz": 94,
+      "observed_traits": "Mid-low pitch, clean, compact, lightly resonant. Matter-of-fact, efficient, conversationally restrained",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 2004,
+      "design_prompt": "A man of 36. Massive, dull, flat bass from the chest. Bored, minimal, barely opens the mouth. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V083",
+      "listener": "model",
+      "sex": "male",
+      "age": 33,
+      "pitch_hz": null,
+      "observed_traits": "Warm, soft, intimate, calm",
+      "languages": {
+        "English": 8,
+        "German": 10
+      },
+      "design_preset": "voicedesign-legacy",
+      "design_language": "German",
+      "design_seed": null,
+      "design_prompt": "Mature German woman with warm, smoky voice",
+      "preset": "de-call",
+      "trial": "de-10"
+    },
+    {
+      "id": "V084",
+      "listener": "model",
+      "sex": "male",
+      "age": 34,
+      "pitch_hz": 104,
+      "observed_traits": "Medium-low, firm, lightly grainy, forward resonance. Direct, casual, quietly confident",
+      "languages": {
+        "English": 10,
+        "German": 3
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 2028,
+      "design_prompt": "A man of 46. London working-class accent. Rough, nasal, chatty voice, quick rhythm, friendly grumbling. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V085",
+      "listener": "model",
+      "sex": "male",
+      "age": 34,
+      "pitch_hz": 263,
+      "observed_traits": "Mid pitch, bright, brassy, forward resonance. Energetic, emphatic, almost calling out",
+      "languages": {
+        "English": 8,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1020,
+      "design_prompt": "A man of 39. Greasy, sliding, nasal baritone. Smacking, overfriendly, stretched vowels, quick laugh. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V086",
+      "listener": "model",
+      "sex": "male",
+      "age": 34,
+      "pitch_hz": 101,
+      "observed_traits": "Mid-low, smooth, warm, balanced resonance. Calm, measured, professionally friendly",
+      "languages": {
+        "English": 10,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1010,
+      "design_prompt": "A man of 53. Hollow, soft, dark voice with a lot of air. Solemn, gliding, unsettlingly friendly. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V087",
+      "listener": "model",
+      "sex": "male",
+      "age": 34,
+      "pitch_hz": 94,
+      "observed_traits": "Mid-low, soft, airy, warm close resonance. Gentle, confidential, almost flirtatious",
+      "languages": {
+        "English": 10,
+        "German": 9
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 1039,
+      "design_prompt": "A man of 37. American. Enormous, deep, soft bass. Slow, shy, careful, kind, almost whispering. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V088",
+      "listener": "model",
+      "sex": "male",
+      "age": 35,
+      "pitch_hz": 106,
+      "observed_traits": "Low-mid pitch, husky, breathy, muted resonance. Casual, understated, slightly weary",
+      "languages": {
+        "English": 6,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1019,
+      "design_prompt": "A man of 56. Trembling, thin, cracked old man's voice, wheezing. Loyal, slow, shaky on long vowels. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V089",
+      "listener": "model",
+      "sex": "male",
+      "age": 35,
+      "pitch_hz": 141,
+      "observed_traits": "Medium-low, firm, clear, compact chest resonance. Decisive, energetic, slightly impatient",
+      "languages": {
+        "English": 10,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 2008,
+      "design_prompt": "A man of 30. Squeezed, high, bright, nasal male voice. Bouncing, mocking, sudden low growl. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V090",
+      "listener": "model",
+      "sex": "male",
+      "age": 35,
+      "pitch_hz": 161,
+      "observed_traits": "Mid pitch, firm, compact, clear forward resonance. Brisk, practical, conversational, slightly businesslike",
+      "languages": {
+        "English": 8,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 2011,
+      "design_prompt": "A man of 43. Grating, metallic, hard medium voice, scraping at every vowel. Bored cruelty, barked endings. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V091",
+      "listener": "model",
+      "sex": "male",
+      "age": 35,
+      "pitch_hz": 212,
+      "observed_traits": "Mid pitch, gritty, compressed, forward resonance. Forceful, impatient, almost breathless",
+      "languages": {
+        "English": 8,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1018,
+      "design_prompt": "A man of 38. Deep throat growl under every word, wet, monstrous, rough. Short sentences, held-back rage. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V092",
+      "listener": "model",
+      "sex": "male",
+      "age": 35,
+      "pitch_hz": 208,
+      "observed_traits": "Mid-range, ringing, robust, slightly brassy. Energetic, projecting, emphatically upbeat",
+      "languages": {
+        "English": 10,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 2002,
+      "design_prompt": "A man of 47. Hard, bright, penetrating voice worn hoarse from years of shouting. Fast, rhythmic, sing-song offers. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V093",
+      "listener": "model",
+      "sex": "male",
+      "age": 36,
+      "pitch_hz": 96,
+      "observed_traits": "Low pitch, soft-edged, velvety, deep resonance. Quiet, restrained, intimate, faintly melancholy",
+      "languages": {
+        "English": 8,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1017,
+      "design_prompt": "A man of 36. Soft, high, warm male voice with much air. Careful, tender, almost whispering. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V094",
+      "listener": "model",
+      "sex": "male",
+      "age": 36,
+      "pitch_hz": 108,
+      "observed_traits": "Low, dry, grainy, slightly creaky with chest resonance. Casual, weary, understated, faintly impatient",
+      "languages": {
+        "English": 10,
+        "German": 5
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 1037,
+      "design_prompt": "A man of 47. Massive low growl, thick and warm, rumbling under every word. Slow, proud, grave. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V095",
+      "listener": "model",
+      "sex": "male",
+      "age": 36,
+      "pitch_hz": 106,
+      "observed_traits": "Mid-low pitch, warm, husky, airy with slight vocal fry. Casual, tired, reflective, gently questioning",
+      "languages": {
+        "English": 10,
+        "German": 5
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 2026,
+      "design_prompt": "A man of 35. American. Clean, flat, calm radio voice. Even pace, exact, unshakable. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V096",
+      "listener": "model",
+      "sex": "male",
+      "age": 36,
+      "pitch_hz": 137,
+      "observed_traits": "Mid-low, textured, husky, resonant, slightly gritty. Direct, animated, casually insistent",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 2016,
+      "design_prompt": "A man of 45. Monstrous, wet, guttural, extremely rough low voice. Slow, stupid, hungry, growls between words. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V097",
+      "listener": "model",
+      "sex": "male",
+      "age": 36,
+      "pitch_hz": 282,
+      "observed_traits": "Rough, brassy, bright, loud, energetic, enthusiastic",
+      "languages": {
+        "English": 6,
+        "German": 10
+      },
+      "design_preset": "voicedesign-190",
+      "design_language": "German",
+      "design_seed": 5031,
+      "design_prompt": "A man of twenty-two. Clearly male, youthful tenor with a slightly rough edge. Quick, enthusiastic, talks like a film expert to a favourite customer, stresses single words, eager but not shouting. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V098",
+      "listener": "model",
+      "sex": "male",
+      "age": 37,
+      "pitch_hz": 108,
+      "observed_traits": "Low pitch, dark, compact, lightly grainy. Matter-of-fact, understated, mildly impatient",
+      "languages": {
+        "English": 8,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 2001,
+      "design_prompt": "A man of 58. Cracked, dry, brittle baritone of a man who rarely speaks. Halting, gruff, long silences between phrases. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V099",
+      "listener": "model",
+      "sex": "male",
+      "age": 37,
+      "pitch_hz": 103,
+      "observed_traits": "Mid-low, full, smooth, slightly dry, chest-resonant. Calm, straightforward, professionally measured",
+      "languages": {
+        "English": 8,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1018,
+      "design_prompt": "A man of 54. Broken, rattling, breathless voice. Every phrase costs strength, long gasps, fading. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V100",
+      "listener": "model",
+      "sex": "male",
+      "age": 38,
+      "pitch_hz": 92,
+      "observed_traits": "Low baritone, compact, dry, slightly gravelly. Businesslike, composed, understated",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1001,
+      "design_prompt": "A man of 52. Deep, weathered, salty voice with a dry rattle. Slow, sure, sparing with words, phrases drop heavily at the end. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V101",
+      "listener": "model",
+      "sex": "male",
+      "age": 38,
+      "pitch_hz": 78,
+      "observed_traits": "Low baritone, dark, slightly gravelly, chest resonant. Understated, weary, quietly persuasive",
+      "languages": {
+        "English": 10,
+        "German": 4
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 2036,
+      "design_prompt": "A man of 35. Mumbling, very low vocal fry, barely moving lips. Slow, shy, dusty. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V102",
+      "listener": "model",
+      "sex": "male",
+      "age": 38,
+      "pitch_hz": 91,
+      "observed_traits": "Low pitch, dark, soft-grained, airy bass resonance. Slow, subdued, intimate, almost resigned",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 2009,
+      "design_prompt": "A man of 45. Very low, creaking, dust-dry voice with almost no melody. Slow, dark humour. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V103",
+      "listener": "model",
+      "sex": "male",
+      "age": 38,
+      "pitch_hz": 203,
+      "observed_traits": "Mid-low pitch, brassy, full chest resonance, slightly grainy. Energetic, assertive, enthusiastically persuasive",
+      "languages": {
+        "English": 10,
+        "German": 4
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 2040,
+      "design_prompt": "A man of 39. Canadian. Solid, grainy, resonant voice raised over engine noise. Focused, dry humour. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V104",
+      "listener": "model",
+      "sex": "male",
+      "age": 38,
+      "pitch_hz": 280,
+      "observed_traits": "Mid-low pitch, broad, brassy, resonant. Booming, emphatic, cheerfully insistent",
+      "languages": {
+        "English": 7,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 2013,
+      "design_prompt": "A man of 37. Strongly nasal, pressed, medium-high male voice. Whining melody, endless sentence, self-satisfied. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V105",
+      "listener": "model",
+      "sex": "male",
+      "age": 38,
+      "pitch_hz": 127,
+      "observed_traits": "Mid-low pitch, clear, rounded, lightly grainy. Friendly, matter-of-fact, conversational announcer",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1006,
+      "design_prompt": "A man of 34. Dry rasp, tight throat, medium-high, constant scrape. Quick, greedy, whispering loudly. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V106",
+      "listener": "model",
+      "sex": "male",
+      "age": 38,
+      "pitch_hz": 143,
+      "observed_traits": "Mid-low, firm, clear, rounded chest resonance. Confident, matter-of-fact announcer with a friendly question",
+      "languages": {
+        "English": 7,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 2014,
+      "design_prompt": "A man of 49. Fat, round, rolling baritone with belly laughter. Cosy, slow, smacking his lips. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V107",
+      "listener": "model",
+      "sex": "male",
+      "age": 38,
+      "pitch_hz": 196,
+      "observed_traits": "Mid-low, robust, grainy, chest-resonant. Assertive, energetic, slightly theatrical",
+      "languages": {
+        "English": 6,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 2014,
+      "design_prompt": "A man of 49. Clear, cutting, elegant tenor. Precise, proud, quick attacks on words, exact pauses. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V108",
+      "listener": "model",
+      "sex": "male",
+      "age": 39,
+      "pitch_hz": 82,
+      "observed_traits": "Low, dark, dry, smooth, restrained, matter-of-fact",
+      "languages": {
+        "English": 6,
+        "German": 10
+      },
+      "design_preset": "voicedesign-190",
+      "design_language": "German",
+      "design_seed": 8114,
+      "design_prompt": "A man of forty-four. Low, dry, tired voice with little melody. Laconic, sober, slightly cynical, unhurried. Native German speaker. Close dry microphone, one speaker.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V109",
+      "listener": "model",
+      "sex": "male",
+      "age": 39,
+      "pitch_hz": 108,
+      "observed_traits": "Low, mellow, dark, gently gravelly chest resonance. Restrained, tired, quietly conversational",
+      "languages": {
+        "English": 10,
+        "German": 6
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 2038,
+      "design_prompt": "A man of 52. Enormous, soft, very slow, creaking bass. Long pauses, kind, half asleep. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V110",
+      "listener": "model",
+      "sex": "male",
+      "age": 39,
+      "pitch_hz": 93,
+      "observed_traits": "Low, soft, intimate, breathy chest resonance. Quiet, thoughtful, slightly weary",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1012,
+      "design_prompt": "A man of 40. Dry, creaking, thin male voice, constant vocal fry, medium pitch. Whispery, strict, fussy. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V111",
+      "listener": "model",
+      "sex": "male",
+      "age": 39,
+      "pitch_hz": 98,
+      "observed_traits": "Low, warm, breathy baritone with chest resonance. Intimate, measured, quietly reassuring",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1010,
+      "design_prompt": "A man of 56. Very low, hoarse, quiet voice, almost no breath behind it. Slow, polite, dangerous, long pauses. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V112",
+      "listener": "model",
+      "sex": "male",
+      "age": 39,
+      "pitch_hz": 200,
+      "observed_traits": "Mid-low, brassy, rough-edged, strongly projected. Forceful, urgent, energetic, almost barking the suggestion",
+      "languages": {
+        "English": 10,
+        "German": 4
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 1034,
+      "design_prompt": "A man of 42. Gigantic, brassy, roaring voice from the belly. Laughing, wild, hammering rhythm. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V113",
+      "listener": "model",
+      "sex": "male",
+      "age": 39,
+      "pitch_hz": 223,
+      "observed_traits": "Mid-low, rounded, soft-grained, hollow resonance. Warm, measured, mildly theatrical, hopeful",
+      "languages": {
+        "English": 9,
+        "German": 8
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 1035,
+      "design_prompt": "A man of 40. Round, warm, sing-song baritone. Far too friendly, humming, neat. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V114",
+      "listener": "model",
+      "sex": "male",
+      "age": 39,
+      "pitch_hz": 87,
+      "observed_traits": "Mid-low, smooth, warm, lightly airy. Relaxed, friendly, conversational",
+      "languages": {
+        "English": 10,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1012,
+      "design_prompt": "A man of 33. Broad, heavy, slow voice from the chest. Simple, honest, good-natured, a little sleepy. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V115",
+      "listener": "model",
+      "sex": "male",
+      "age": 40,
+      "pitch_hz": 100,
+      "observed_traits": "Low, rounded, clean, resonant baritone. Calm, authoritative, restrained, announcer-like",
+      "languages": {
+        "English": 7,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 2014,
+      "design_prompt": "A man of 41. Low velvety voice with rolling melody, dark vowels, close and smooth. Elegant, hungry, amused. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V116",
+      "listener": "model",
+      "sex": "male",
+      "age": 40,
+      "pitch_hz": 279,
+      "observed_traits": "Medium pitch, broad, resonant, coarse projecting edge. Booming, theatrical, impatient, demanding",
+      "languages": {
+        "English": 10,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 1031,
+      "design_prompt": "A man of 48. Explosive, trembling, theatrical tenor. Whispers, then shrieks, obsessive rhythm. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V117",
+      "listener": "model",
+      "sex": "male",
+      "age": 41,
+      "pitch_hz": 115,
+      "observed_traits": "Low, dark, smooth, full chest resonance. Calm, deliberate, reassuring, understated",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1018,
+      "design_prompt": "A man of 54. Thick, heavy, wet, rough voice with short breath. Jolly and coarse, chews the words. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V118",
+      "listener": "model",
+      "sex": "male",
+      "age": 41,
+      "pitch_hz": 137,
+      "observed_traits": "Low, rounded, warm, full, confident, amused",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-190",
+      "design_language": "German",
+      "design_seed": 6119,
+      "design_prompt": "A forty-year-old man with a high, pinched, strongly nasal tenor. Smooth, slippery vowels with a persistent smiling buzz. Quick connected speech, extravagant upward scoops and little downward glides. He sweetly stresses every supposed advantage, rushing through inconvenient details. Intimately familiar, insistently charming, transparently self-serving. Close dry microphone, one speaker.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V119",
+      "listener": "model",
+      "sex": "male",
+      "age": 41,
+      "pitch_hz": 201,
+      "observed_traits": "Mid-low pitch, rich, textured, resonant with audible air. Earnest, hopeful, slightly strained and theatrical",
+      "languages": {
+        "English": 10,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 1037,
+      "design_prompt": "A man of 55. American South. Huge, hoarse, swelling baritone. Starts low, rises to thunder, rhythmic. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V120",
+      "listener": "model",
+      "sex": "male",
+      "age": 42,
+      "pitch_hz": 81,
+      "observed_traits": "Low, soft-grained, dark, intimate chest resonance. Unhurried, thoughtful, quietly reassuring",
+      "languages": {
+        "English": 8,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 2017,
+      "design_prompt": "A man of 27. Soft, airy, fragile tenor. Dreamy, hesitant, lets words hang in the air, melancholic. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V121",
+      "listener": "model",
+      "sex": "male",
+      "age": 42,
+      "pitch_hz": 230,
+      "observed_traits": "Low-mid pitch, powerful, coarse, brassy, chest-resonant. Booming, impatient, exuberant, almost shouting",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1009,
+      "design_prompt": "A man of 41. 1940s radio tone, clipped, nasal, trumpet-like tenor. Stiff, grand, rising sentence by sentence. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V122",
+      "listener": "model",
+      "sex": "male",
+      "age": 42,
+      "pitch_hz": 173,
+      "observed_traits": "Mid-low pitch, rounded, full, slightly grainy chest resonance. Measured, genial, explanatory, inviting at the end",
+      "languages": {
+        "English": 10,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1013,
+      "design_prompt": "A man of 47. Wheezing, whistling, airy high male voice, chuckling. Scatterbrained, breath runs out. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V123",
+      "listener": "model",
+      "sex": "male",
+      "age": 43,
+      "pitch_hz": 119,
+      "observed_traits": "Low baritone, full, smooth, resonant, faint gravel. Easygoing, confident, polished announcer cadence",
+      "languages": {
+        "English": 10,
+        "German": 6
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 2032,
+      "design_prompt": "A man of 41. Jamaican accent. Deep, easy, sun-warmed voice. Rolling rhythm, relaxed, amused. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V124",
+      "listener": "model",
+      "sex": "male",
+      "age": 43,
+      "pitch_hz": 84,
+      "observed_traits": "Low pitch, dark, dry, grainy chest resonance. Weary, understated, almost deadpan",
+      "languages": {
+        "English": 10,
+        "German": 3
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 1039,
+      "design_prompt": "A man of 45. Sandy, smoky, mellow baritone, half sung. Lazy timing, sad smile. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V125",
+      "listener": "model",
+      "sex": "male",
+      "age": 43,
+      "pitch_hz": 84,
+      "observed_traits": "Low pitch, warm, velvety, faintly raspy. Quiet, reassuring, personal, slightly serious",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1009,
+      "design_prompt": "A man of 24. Loose, sunny, slightly hoarse tenor. Stretched vowels, lazy rhythm, always smiling. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V126",
+      "listener": "model",
+      "sex": "male",
+      "age": 43,
+      "pitch_hz": 101,
+      "observed_traits": "Low, dark, dry, slightly rough, chest-resonant. Understated, pragmatic, mildly weary",
+      "languages": {
+        "English": 7,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1021,
+      "design_prompt": "A man of 48. Viennese accent, nasal and drawling. Dry, offended, elegant baritone. Bored politeness, long vowels. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V127",
+      "listener": "model",
+      "sex": "male",
+      "age": 43,
+      "pitch_hz": 187,
+      "observed_traits": "Mid-register, raspy, nasal bite, compressed resonance. Fast, impatient, conversational and pushy",
+      "languages": {
+        "English": 10,
+        "German": 4
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 1033,
+      "design_prompt": "A man of 33. High, scratchy, unstable voice, cackling between words. Manic, whispery, then loud. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V128",
+      "listener": "model",
+      "sex": "male",
+      "age": 44,
+      "pitch_hz": 276,
+      "observed_traits": "Coarse, brassy, booming, shouting, commanding",
+      "languages": {
+        "English": 5,
+        "German": 10
+      },
+      "design_preset": "voicedesign-190",
+      "design_language": "German",
+      "design_seed": 4116,
+      "design_prompt": "A man of fifty-five. Harsh, gravelly, barking voice. Loud, clipped orders, impatient, no warmth. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V129",
+      "listener": "model",
+      "sex": "male",
+      "age": 44,
+      "pitch_hz": 144,
+      "observed_traits": "Low, broad, gravelly, slow, solemn, theatrical",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-190",
+      "design_language": "German",
+      "design_seed": 4120,
+      "design_prompt": "A huge man of forty-eight. Extremely deep, heavy, rumbling bass. Very slow, simple, good-natured. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V130",
+      "listener": "model",
+      "sex": "male",
+      "age": 44,
+      "pitch_hz": 149,
+      "observed_traits": "Low-mid pitch, full, firm, resonant, slightly grainy. Confident, emphatic, authoritative but sociable",
+      "languages": {
+        "English": 7,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 2023,
+      "design_prompt": "A man of 47. Short, barking, throaty, gravelly voice. Grumbling, rolled r, stamps every stressed syllable. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V131",
+      "listener": "model",
+      "sex": "male",
+      "age": 45,
+      "pitch_hz": 233,
+      "observed_traits": "Mid-low pitch, broad, grainy, strong chest resonance. Booming, jovial, emphatic, almost calling across a room",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1014,
+      "design_prompt": "A man of 40. Loud, elastic, hoarse voice that climbs until it cracks. Extremely fast, ecstatic. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V132",
+      "listener": "model",
+      "sex": "male",
+      "age": 45,
+      "pitch_hz": 151,
+      "observed_traits": "Rough, dense, gruff, forceful, dry",
+      "languages": {
+        "English": 8,
+        "German": 10
+      },
+      "design_preset": "voicedesign-190",
+      "design_language": "German",
+      "design_seed": 5115,
+      "design_prompt": "A big, heavyset man of fifty with a tremendous booming baritone. Broad chest resonance, thick ringing vowels, pleasantly gravelly lower notes. Loud generous delivery with laughter bubbling through the vowels. Great expansive pitch sweeps, hearty breaths and emphatic invitations. He is delighted to have a table full of guests. Close dry microphone, one speaker.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V133",
+      "listener": "model",
+      "sex": "male",
+      "age": 45,
+      "pitch_hz": 94,
+      "observed_traits": "Very low, smoky, breathy, deep chest resonance. Intimate, subdued, languid, faintly world-weary",
+      "languages": {
+        "English": 10,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 2038,
+      "design_prompt": "A man of 53. Creaking, woody, very slow deep voice, cracks between words. Patient, ancient, kind. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V134",
+      "listener": "model",
+      "sex": "male",
+      "age": 46,
+      "pitch_hz": 105,
+      "observed_traits": "Deep, rounded, resonant, lightly gravelly bass-baritone. Assured, relaxed, genial broadcaster cadence",
+      "languages": {
+        "English": 10,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 2033,
+      "design_prompt": "A man of 57. Refined British upper-class accent. Dry, thin, dignified baritone. Extremely polite, faintly contemptuous. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V135",
+      "listener": "model",
+      "sex": "male",
+      "age": 46,
+      "pitch_hz": 121,
+      "observed_traits": "Low, dark, faintly raspy, calm, tired",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-190",
+      "design_language": "German",
+      "design_seed": 6118,
+      "design_prompt": "A frail 84-year-old man. Thin, pale, reedy voice in the upper middle male register. Brittle vibrating vowels, pronounced irregular tremor, audible air leaking through each syllable. Very short breath groups. Long recovery pauses. The last words dwindle into breath. Tender, weary, making a small effort to speak. Close dry microphone, one speaker.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V136",
+      "listener": "model",
+      "sex": "male",
+      "age": 46,
+      "pitch_hz": 244,
+      "observed_traits": "Mid-low pitch, resonant, gravelly edge, rounded vowels. Commanding, theatrical, jovially insistent",
+      "languages": {
+        "English": 9,
+        "German": 9
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 1031,
+      "design_prompt": "A man of 43. Dry, rattling, creaking high male voice, clacking consonants. Jolly, hollow, theatrical. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V137",
+      "listener": "model",
+      "sex": "male",
+      "age": 47,
+      "pitch_hz": 196,
+      "observed_traits": "Mid-low, brassy, rough-edged, powerful projection. Emphatic, hearty, increasingly insistent",
+      "languages": {
+        "English": 9,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 2031,
+      "design_prompt": "A man of 39. Bubbling, gurgling, abyssal growl. Ancient, slow, wet, monstrous. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V138",
+      "listener": "model",
+      "sex": "male",
+      "age": 48,
+      "pitch_hz": 154,
+      "observed_traits": "Deep, broad, grainy, strong chest resonance. Booming, emphatic, jovial and assertive",
+      "languages": {
+        "English": 8,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 2016,
+      "design_prompt": "A man of 46. Enormous brassy low voice, metallic, loud, rolled r. Proud, slow, hammering. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V139",
+      "listener": "model",
+      "sex": "male",
+      "age": 48,
+      "pitch_hz": 104,
+      "observed_traits": "Deep, dark, breathy, slow, reflective, hollow",
+      "languages": {
+        "English": 6,
+        "German": 10
+      },
+      "design_preset": "voicedesign-190",
+      "design_language": "German",
+      "design_seed": 8117,
+      "design_prompt": null,
+      "preset": "de-base",
+      "design_summary": "Seventy-year-old man, slightly hoarse and high, gentle and thoughtful, speaking slowly."
+    },
+    {
+      "id": "V140",
+      "listener": "model",
+      "sex": "male",
+      "age": 48,
+      "pitch_hz": 247,
+      "observed_traits": "Low, booming, coarse, thick chest resonance. Boisterous, commanding, increasingly forceful",
+      "languages": {
+        "English": 9,
+        "German": 6
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 1038,
+      "design_prompt": "A man of 48. West Country English accent, strong r. Hoarse, booming, salty voice. Boisterous, greedy, theatrical. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    },
+    {
+      "id": "V141",
+      "listener": "model",
+      "sex": "male",
+      "age": 49,
+      "pitch_hz": 97,
+      "observed_traits": "Low, dark, velvety, slightly grainy, chest-heavy. Reserved, unhurried, quietly authoritative",
+      "languages": {
+        "English": 10,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 1012,
+      "design_prompt": "A man of 30. Flat, metallic, choppy machine voice. Even pitch, equal syllables, wrong pauses. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V142",
+      "listener": "model",
+      "sex": "male",
+      "age": 49,
+      "pitch_hz": 282,
+      "observed_traits": "Mid-low pitch, coarse, thick, throaty, resonant. Boisterous, hearty, commanding, theatrical",
+      "languages": {
+        "English": 8,
+        "German": 10
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "German",
+      "design_seed": 2007,
+      "design_prompt": "A man of 48. Foghorn voice, enormous, hollow, brassy. Long vowels, calls across water. Native German speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "de-base"
+    },
+    {
+      "id": "V143",
+      "listener": "model",
+      "sex": "male",
+      "age": 50,
+      "pitch_hz": null,
+      "observed_traits": "Deep, dry, rough, lightly gravelly",
+      "languages": {
+        "English": 7,
+        "German": 10
+      },
+      "design_preset": "voicedesign-legacy",
+      "design_language": "German",
+      "design_seed": null,
+      "design_prompt": null,
+      "preset": "de-long-call",
+      "trial": "de-11"
+    },
+    {
+      "id": "V144",
+      "listener": "model",
+      "sex": "male",
+      "age": 52,
+      "pitch_hz": 75,
+      "observed_traits": "Very low, rough, smoky, heavy chest resonance. Grim, deliberate, guarded, almost threatening",
+      "languages": {
+        "English": 10,
+        "German": 4
+      },
+      "design_preset": "voicedesign-220",
+      "design_language": "English",
+      "design_seed": 2031,
+      "design_prompt": "A man of 44. American movie trailer voice. Extremely deep, gravelly, huge resonance. Slow, ominous, dramatic pauses. Native English speaker. Close dry microphone, one speaker, no music, no effects.",
+      "preset": "en-base"
+    }
+  ],
   "trials": [
     {
       "id": "de-01",
