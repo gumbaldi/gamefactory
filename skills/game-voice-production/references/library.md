@@ -50,6 +50,8 @@ The Linux launcher expects `runtime/python/bin/python` under the private root. O
 
 ## Add a voice
 
+For an [important role](casting.md#choose-a-dialogue-model-for-an-important-role), use the same private `--db "$work/trial.sqlite3"` for both candidates. Pass it before the action in `library.py` and to each `scripts/speak` or `qwen_cast.py` command. Create or import the authorized reference once. Qualify each model on the same new line and use its own profile ID for the other two lines. Before clearing the trial directory, save the chosen profile as a private bundle from the trial listening page and verify it with `scripts/speak --bundle` and `--check` on a new line.
+
 1. Audition original candidates in a compatible VoiceDesign runtime. Set `TTS_PYTHON` to its Python executable and `DESIGN` to its VoiceDesign directory. The [example jobs](auditions.json) hold text and seed fixed. Inspect with `--check` first, then render. Keep the printed take IDs.
 
 ```sh

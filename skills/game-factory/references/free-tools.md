@@ -70,7 +70,7 @@ For new effects, ambience and original instrumental music, [check for generation
 |---|---|---|
 | Acting and timing | Own or approved recording, Audacity | Proposal. Constant microphone distance, a bit of room tone, two takes per line. |
 | Many placeholder lines | [Piper](https://github.com/OHF-Voice/piper1-gpl) (text-to-speech) on your computer, with a voice for the language | Proposal. Read the license of the specific voice in its description; check numbers and names. |
-| Designed character voice | [Qwen3-TTS VoiceDesign](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign), then its Base model with your own approved reference | Tested for short German samples, computed on the processor only and made in advance. Long dialogue and a stable voice are open. Judge by ear. |
+| Designed character voice | [Qwen3-TTS VoiceDesign](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign) for an original reference. Compare Qwen3-TTS Base and VoxCPM2 for dialogue with that voice. | Tested on short German lines rendered in advance on CPU. Listen for phrasing, emotional range and voice continuity. Long dialogue remains untested. |
 
 For casting and dialogue use [Voice direction](audio-production.md#voice-direction-and-qwen3-tts).
 

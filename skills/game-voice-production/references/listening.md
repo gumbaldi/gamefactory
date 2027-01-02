@@ -101,3 +101,9 @@ One synthetic speaker and six German lines were heard blind in the same comparis
 | VoxCPM2, original reference and a style instruction | 8.5 | 8.0 |
 
 Anger worked especially well with the style instruction, scoring 9 on both measures. Panic scored 10 and 8. A breathy whisper came through clearly, though speaker match fell to 7. A strong score can mean the wrong feeling. The sad line sounded indignant and the relaxed line sounded forceful. For this speaker the plain Qwen reading was closer to both.
+
+### Everyday dialogue
+
+In a German comparison on 2027-01-02, four synthetic voices each spoke a statement and a question with both models. Transcription matched all 16 readings and a speaker encoder matched each to the right reference among four. A human listener still heard one VoxCPM2 question as a statement and found the emphasis odd on another voice. The listener preferred Qwen for those two voices, leaned slightly toward Qwen on a third and clearly preferred VoxCPM2 on the fourth.
+
+Try Qwen first for conversational phrasing, questions and narration, and VoxCPM2 for anger, panic or a whisper. The preference can change with the speaker. A question can sound genuine without a rising final pitch. Listen for whether the other character would know to answer.
