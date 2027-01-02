@@ -67,5 +67,5 @@ Start [fresh specialists](references/studio.md#coordinate) for separable work an
 - Publish, delete or contact outsiders only with permission. Keep the user's work, saves and private data safe. Never commit secrets.
 - Respect licenses and record where outside material comes from.
 - Never claim a test, a look or a sound check that did not happen.
-- Use the configured place for [temporary files](references/documentation.md#manage-temporary-files) and remove your own afterwards. [Tidy the workspace](references/documentation.md#clean-up-the-workspace) when the user asks.
+- Use [assigned storage](references/documentation.md#manage-temporary-files) for all temporary files and work materials. Separate disposable jobs from work needed later. [Tidy the workspace](references/documentation.md#clean-up-the-workspace) when the user asks.
 - If this guidance causes a problem, [note it in the game project](references/documentation.md#skill-feedback).

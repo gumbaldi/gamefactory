@@ -41,11 +41,20 @@ Use the chosen storage for large files outside version control, including record
 
 ## Manage temporary files
 
-Before creating temporary files of any size, check the project's chosen location, then the general storage shown by `python3 tools/setup.py path` in Gamefactory. Verify access, space and privacy. Give each task and worker a fresh directory under `work/<game>/` there. Keep installed tools separate. Direct child processes, disposable caches, test copies, logs and intermediate renders there too. Check for hardcoded paths such as `/tmp` and verify actual output locations.
+Use assigned storage for working material of every size, including builds, logs, test copies, reports, comparisons and worker output. Keep only the project's small local records and pointers in its private notes. Choose the project override (`--storage ROOT` or `GAMEFACTORY_STORAGE`), then the general storage shown by `python3 tools/setup.py path` in Gamefactory. Check access, space and privacy. Keep tool installations separate.
 
-Use automatic cleanup for disposable foreground jobs. From the skill folder run [scratch.py](../scripts/scratch.py) as `python3 scripts/scratch.py GAME TASK -- COMMAND ARG...`. It sets `TMPDIR`, `TMP`, `TEMP` and `GAMEFACTORY_SCRATCH` for the command, leaves its working directory unchanged and removes the scratch directory on exit. Keep deliverables, live services and pending handoffs outside it.
+From the skill folder, [scratch.py](../scripts/scratch.py) gives each job a fresh directory under `work/GAME/`. Use short identifiers for the project and task. Run from the desired working directory with the path to the script adjusted as needed.
 
-Use `--storage ROOT` before `GAME` for a project override. Use a separate local temporary directory (`--local`) only if storage is unconfigured, unavailable or unsuitable for the job, such as a tool requiring native permissions. Before writing more than about 1 GB locally, tell the user the size and ask where to put it.
+```sh
+python3 -B scripts/scratch.py GAME test -- COMMAND ARG...
+python3 -B scripts/scratch.py --keep --until "review is complete" GAME comparison -- COMMAND ARG...
+work=$(python3 -B scripts/scratch.py --keep --until "the player chooses" GAME options)
+```
+
+- A foreground command gets `GAMEFACTORY_SCRATCH`, `TMPDIR`, `TMP`, `TEMP` and disposable caches for common Python and Node tools. Scratch disappears on exit, including failure and ordinary cancellation. The working directory stays the same. Point outputs, browser profiles and tools with their own cache settings there explicitly. Check for hardcoded paths.
+- With `--keep`, save the material needed later in `GAMEFACTORY_WORK`. Only its temporary subdirectory disappears. The first output line names the retained directory. Without a command this allocates a place for a service or several steps. The job marker records purpose, state and optional release condition. No command line is saved. Keep active services, pending handoffs and deliverables out of disposable directories.
+- For sensitive material choose trusted private storage. `--private` also checks owner-only access on POSIX. Direct helpers use the enclosing job or configured storage for temporary files. For private audio on an open mount they try an owner-only RAM directory on Linux. Keep original recordings and approved profiles under the project's retention rules.
+- If the drive is unavailable or incompatible with native permissions or sockets, prefer a suitable project override. For short disposable jobs only, `--local` uses the system temporary location. Set `TMPDIR` to a suitable private or RAM-backed location first where available. Before writing more than about 1 GB locally, tell the user the size and ask where to put it.
 
 - Remove your own disposable files after their last use, including failed attempts. Check again on return, cancellation, handoff and recovery. Verify removal. Report failed cleanup or retained working files privately with path, size, purpose, owner and release condition. The Director takes over abandoned jobs and removes leftovers after the last consumer finishes.
 - For inherited files, verify authority, exact paths, task ownership, live processes and outstanding references first. Delete only confirmed disposable material. Never sweep a shared folder by name or age, follow links into other work or remove uncertain files. Protect running services, required evidence, original inputs, unmerged changes and recovery copies.
@@ -54,11 +63,11 @@ Use `--storage ROOT` before `GAME` for a project override. Use a separate local 
 
 Drafts, builds, working copies and worker folders pile up. Clean them when the user asks. Offer it in one line after an accepted section or when space runs short. Never start it unasked.
 
-1. **List.** From the skill directory run `python3 scripts/cleanup.py list REPO --game GAME --plan PLAN.json`. Nothing is deleted. It covers files Git does not have, extra working copies and the folders under `work/GAME`. Add others with `--folder`.
-2. **Read the three groups.** `clear` is a cache or the same content as in Git. `ask` exists only here or cannot be judged. `keep` is in use, or the project names it although Git does not have it. Save or settle those named files first, since a fresh clone lacks them.
+1. **List.** From the skill directory run [cleanup.py](../scripts/cleanup.py) as `python3 -B scripts/cleanup.py list REPO --game GAME`. This prints sizes, dates and reasons without writing a plan. It covers untracked and ignored files, extra working copies and `work/GAME`. Use the same storage override. Add another work root with `--folder` or measure a private or legacy directory with `--inventory FOLDER` (always kept). To act on the list add `--plan PLAN.json` in private storage outside the folders under review.
+2. **Read the three groups.** `clear` is a cache or the same content as in Git. `ask` exists only here or cannot be judged. `keep` is in use, or the project names it although Git does not have it. Retained or interrupted work needs an explicit choice, even after a failure. Check the release condition and surviving workers. Resolve any references first.
 3. **Judge the open cases.** Match them to accepted and rejected work, handoffs, reports and running workers. Save what is still needed in its proper place. What the user has rejected or replaced can go. Files of unknown origin stay a question.
 4. **Delete.** The request to tidy up covers `clear`: `cleanup.py delete PLAN.json clear`. For everything that exists only here, name what would be lost and [let the user choose](decisions.md). `--page FILE.json` prepares that page. Shorten it to real questions and translate it. Then delete exactly the chosen ids.
-5. **Report** the freed space, what stayed and why. A changed or used item is refused. List again instead of forcing it.
+5. **Report** the freed space, what stayed and why. Deletion checks the current candidates, file metadata, references and visible processes again. A process check cannot see every service or other computer. Use a fresh local plan you created yourself. List again if a change is refused.
 
 Recordings of the user, source files of assets, recovery copies and private notes are never leftovers. Name them separately if they take much space.
 

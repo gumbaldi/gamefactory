@@ -9,7 +9,14 @@ import os
 import re
 from pathlib import Path
 import sqlite3
+import sys
 import wave
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "game-factory/scripts"))
+try:
+    from scratch import temporary_directory
+finally:
+    sys.path.pop(0)
 
 HOME = Path(os.environ.get("GAMEFACTORY_VOICES", Path.home()/".local/share/gamefactory/voices"))
 SCHEMA = """

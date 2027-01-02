@@ -47,9 +47,9 @@ import json
 import math
 from pathlib import Path
 import sys
-import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # Blender does not add it
+from scratch import temporary_directory
 from render_views import (BAD_INPUT, FORWARD, OK, Failure, blender_failure, check_model,
                           evaluated_meshes, find_blender, load_model, read_json, run_blender)
 
@@ -92,7 +92,7 @@ def main(argv):
         if forward not in FORWARD:
             raise Failure(BAD_INPUT, "forward axis must be +X, -X, +Y or -Y, got %r" % forward)
 
-    with tempfile.TemporaryDirectory() as folder:
+    with temporary_directory("check-parts") as folder:
         result = Path(folder) / "parts.json"
         run = run_blender(find_blender(args.blender), __file__,
                           {"model": str(model), "result": str(result), "gap": args.gap,

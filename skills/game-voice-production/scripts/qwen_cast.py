@@ -9,16 +9,17 @@ import os
 from pathlib import Path
 import platform
 import random
-import tempfile
+from time import perf_counter
 
-from library import HOME, connect, store, required, take
+import voice_run
+from library import HOME, connect, store, required, take, temporary_directory
 
 
 def configure_inference():
     os.environ["HF_HUB_OFFLINE"] = "1"
     if "NUMBA_CACHE_DIR" not in os.environ:
         # Audio resampling may otherwise try to write beside read-only packages.
-        cache = tempfile.TemporaryDirectory(prefix="voice-cache-")
+        cache = temporary_directory("voice-cache", private=True)
         atexit.register(cache.cleanup)
         os.environ["NUMBA_CACHE_DIR"] = cache.name
 
@@ -78,7 +79,7 @@ def run():
     cli.add_argument("--dtype", choices=("float32", "bfloat16"), default="bfloat16")
     cli.add_argument("--check", action="store_true", help="Validate and fingerprint without loading the model")
     cli.add_argument("--authorized-reference", action="store_true", help="Confirm permission for the chosen Base inputs")
-    args = cli.parse_args()
+    args = voice_run.parse_args(cli)
     os.umask(0o077)
     mode, model, revision = checkpoint(args.folder)
     jobs = json.loads(args.jobs.read_text(encoding="utf-8"))
@@ -102,9 +103,13 @@ def run():
                    torch=torch.__version__, transformers=version("transformers"),
                    qwen_tts=version("qwen-tts"), numpy=np.__version__, soundfile=sf.__version__,
                    threads=args.threads, device="cpu", dtype=args.dtype, attention="sdpa")
+    start = perf_counter()
     engine = Qwen3TTSModel.from_pretrained(str(args.folder.resolve()), device_map="cpu",
              dtype=getattr(torch, args.dtype), attn_implementation="sdpa")
+    if args.timing:
+        voice_run.report(start)
     for job in jobs:
+        start = perf_counter()
         seed = job["seed"]
         random.seed(seed)
         np.random.seed(seed)
@@ -126,6 +131,8 @@ def run():
         gain = min(1.0, 0.98 / peak)
         output = io.BytesIO()
         sf.write(output, samples * gain, rate, format="WAV", subtype="PCM_16")
+        if args.timing:
+            voice_run.report(start, output.getvalue())
         meta = dict(job, model=model, revision=revision, runtime=runtime, settings=opts,
                     original_peak=peak, gain=gain, status="Audition", synthetic=True)
         with db:

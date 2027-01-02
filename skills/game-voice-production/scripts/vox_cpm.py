@@ -5,8 +5,9 @@ from importlib.metadata import version
 import json
 from pathlib import Path
 import platform
-import tempfile
 from unittest.mock import patch
+
+from library import temporary_directory
 
 MODEL = "openbmb/VoxCPM2"
 METHOD = "voxcpm2-reference-v1"
@@ -68,7 +69,7 @@ def generate(engine, recipe, text, audio):
     style = settings.pop("style", None)
     if style:
         text = f"({style}){text}"
-    with tempfile.TemporaryDirectory(prefix="voice-reference-") as directory:
+    with temporary_directory("voice-reference", private=True) as directory:
         path = Path(directory) / "reference.wav"
         path.write_bytes(audio)
         if settings.pop("continuation"):

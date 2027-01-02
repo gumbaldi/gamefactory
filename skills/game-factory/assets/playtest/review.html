@@ -78,8 +78,9 @@ small { color: #b9c0cc }
     card.dataset.id = item.id;
     if (item.picture) card.append(Object.assign(new Image(), {src: at + item.picture, alt: item.id, loading: 'lazy'}));
     const place = document.createElement('small');
-    place.textContent = `${Math.floor(item.t / 60)}:${String(Math.floor(item.t % 60)).padStart(2, '0')}  ` +
-      item.pins.map(pin => `[${pin.n}] ${pin.hit?.label || pin.hit?.object || ''}`).join('  ');
+    place.textContent = [`${Math.floor(item.t / 60)}:${String(Math.floor(item.t % 60)).padStart(2, '0')}`,
+      item.build, item.variant, ...item.pins.map(pin => `[${pin.n}] ${pin.hit?.label || pin.hit?.object || ''}`)]
+      .filter(Boolean).join(' · ');
     const words = Object.assign(document.createElement('textarea'), {rows: 2, value: item.correction || [item.words, item.note].filter(Boolean).join(' · ')});
     words.setAttribute('aria-label', text.words);
     words.dataset.first = [item.words, item.note].filter(Boolean).join(' · ');
@@ -95,7 +96,8 @@ small { color: #b9c0cc }
     label.append(Object.assign(document.createElement('input'), {type: 'checkbox', className: 'pick-top', checked: !!item.top}), ' ' + text.top);
     const play = Object.assign(document.createElement('button'), {textContent: text.listen});
     play.onclick = () => listen(item).catch(() => { play.disabled = true });
-    row.append(label, play);
+    row.append(label);
+    if (item.audio !== false) row.append(play);
     card.append(row);
     $('list').append(card);
   }

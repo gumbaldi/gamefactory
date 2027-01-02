@@ -1,6 +1,8 @@
 # Let the user choose
 
-Decisions are easiest with the real thing in view. Show pictures, sounds, videos, texts or variants on a local page where the user clicks, comments and copies the answer into the terminal. Use it when there is something to see, hear or read, or for three or more open questions. Ask a single yes or no in the conversation.
+The Director [decides the details](player-feedback.md#what-reaches-the-user). When several remarks point to one choice, recommend a direction and explain the trade-off in play. For example, show how a quieter interface makes danger easier to spot. Choose the size, color and timing of individual notices yourself unless the user asked to decide them.
+
+For a choice that belongs to the user, show the real thing on a local page where they click, comment and copy the answer into the terminal. Ask a simple yes or no in the conversation.
 
 1. **Prepare real options.** Two to four that differ in what the player gets. Check them first and leave out broken ones. Show how each looks or sounds in the game where that matters. Add “none of these” if that is a possible answer.
 2. **Describe them** in a JSON file next to the media. Write everything in the user's language, one plain sentence per option on what it means for the player. Mark one as recommended if you have a reason. For a blind comparison leave out names, recommendation and origin.
@@ -10,15 +12,14 @@ Decisions are easiest with the real thing in view. Show pictures, sounds, videos
 
 ```json
 {
-  "title": "Tavern sign",
-  "intro": "The sign should be readable from the bridge.",
+  "title": "Warnings in combat",
+  "intro": "Watch the same fight in both versions. Which makes it easier to dodge?",
   "lang": "en",
   "questions": [
-    {"id": "sign", "title": "Which sign?", "options": [
-      {"id": "A", "label": "Carved wood", "text": "Fits the old town.", "media": ["sign-a.png"], "recommended": true},
-      {"id": "B", "label": "Painted tin", "media": ["sign-b.png", {"file": "creak.wav", "label": "Sound in the wind"}]}]},
-    {"id": "also", "kind": "many", "title": "What else gets this style?", "options": [{"id": "inn"}, {"id": "smithy"}]},
-    {"id": "line", "kind": "text", "title": "What does the landlord say?", "value": "We are closed."}
+    {"id": "focus", "title": "When should rewards appear?", "options": [
+      {"id": "A", "label": "After combat", "text": "Danger stands out, but you learn what you earned later.", "media": ["after.mp4"], "recommended": true},
+      {"id": "B", "label": "As you earn them", "text": "You see each reward while watching for attacks.", "media": ["during.mp4"]},
+      {"id": "neither", "label": "Neither works for me"}]}
   ]
 }
 ```

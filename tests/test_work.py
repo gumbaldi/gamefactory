@@ -122,6 +122,32 @@ class WorkTests(unittest.TestCase):
         self.run_step("pass", "listen", "listener", "heard", "--version", "t2", fail=True)
         self.run_step("pass", "listen", "listener", "heard", "--version", "t1")
 
+    def test_small_jobs_keep_reviews_and_versions_with_one_director(self):
+        for route in ("asset", "content", "line"):
+            with self.subTest(route=route):
+                self.run_step("start", route, "--small")
+                record = json.loads(self.path.read_text())
+                self.assertIs(record["small"], True)
+                version = None
+                for step in record["steps"]:
+                    if step in ("brief", "script", "produce", "integrate", "render"):
+                        version = step + "-1"
+                    if step in ("brief-review", "script-review", "listen", "result-review", "test"):
+                        self.run_step("pass", step, "director", "old", "--version", "old", fail=True)
+                    args = ["--version", version] if version and step != "handover" else []
+                    self.run_step("pass", step, "director", "observed", *args)
+                self.assertIn("Pending: none", self.run_step("status"))
+                self.path.unlink()
+
+    def test_small_is_explicit_and_only_at_start_for_supported_routes(self):
+        self.run_step("start", "assignment", "--small", fail=True)
+        self.run_step("start", "asset")
+        self.run_step("pass", "scope", "director", "goal", "--small", fail=True)
+        record = json.loads(self.path.read_text())
+        record["small"] = "false"
+        self.path.write_text(json.dumps(record))
+        self.run_step("status", fail=True)
+
     def test_asset_checks_export_without_claiming_integration(self):
         self.run_step("start", "asset")
         for step in ("scope", "quality"):

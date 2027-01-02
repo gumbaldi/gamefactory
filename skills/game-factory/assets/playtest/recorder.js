@@ -5,11 +5,15 @@
   const $ = id => document.getElementById(id);
   const config = await (await fetch('config')).json();
   const always = config.voice === 'always';
+  const typed = config.voice === 'off';
   const text = Object.assign({
     title: 'Play and talk',
     intro: always
-      ? 'Say out loud what you like, what bothers you and what you expected. Press {key} to stop the game and point at something. Press {key} again to go on. Your voice and pictures of the game are saved on this computer only.'
-      : 'Just play. When you want to say something, press {key}. The game stops and the microphone opens. Talk and point with the mouse. Press {key} again to go on. Your voice is only recorded in between. Everything is saved on this computer only.',
+      ? 'Say out loud what you like, what bothers you and what you expected. Press {key} to point at something. Press {key} again to go on. Your voice and pictures of the game are saved on this computer only.'
+      : 'Just play. When you want to say something, press {key}. Talk and point with the mouse. Press {key} again to go on. Your voice is only recorded in between. Everything is saved on this computer only.',
+    typedIntro: 'Press {key} to point and type a note. Press {key} again to go back. Pictures and notes stay on this computer. The microphone stays off.',
+    typedHint: 'Click or circle something and type your note', live: 'Picture only. The game may still be running.',
+    review: 'Review notes', noCanvas: 'No visible game canvas. Use tab capture for menus.',
     go: 'Start recording and play', point: 'Point ({key})', mute: 'Mute microphone', unmute: 'Microphone is off',
     finish: 'Finish', hint: 'Click or circle something and say what you mean', note: 'Or type a note',
     undo: 'Undo', back: 'Back to the game ({key})', silent: 'I cannot hear you. Check the microphone.',
@@ -19,6 +23,7 @@
   }, config.labels);
   const say = name => text[name].replaceAll('{key}', config.key);
   for (const id of ['again', 'title', 'intro', 'go', 'point', 'mute', 'finish', 'hint', 'undo', 'back']) $(id).textContent = say(id);
+  if (typed) $('intro').textContent = say('typedIntro');
   $('stop').textContent = say('finish');
   $('note').placeholder = say('note');
   $('note').setAttribute('aria-label', say('note'));
@@ -31,7 +36,7 @@
   let source, still, stroke = null, audioCount = 0, loudest = 0, quiet = 1, spoke = -Infinity, micProblem = '';
   const now = () => (performance.now() - zero) / 1000;
   const wait = ms => new Promise(done => setTimeout(done, ms));
-  const inner = () => { try { return frame.contentWindow } catch { return null } };
+  const inner = () => (source?.from?.ownerDocument || frame.contentDocument)?.defaultView;
   const game = () => (embedded && inner()?.playtest) || {};
 
   // ---- saving, strictly in order and repeated until it worked
@@ -59,19 +64,28 @@
 
   // ---- asking the game. A fault in the game's part must never stop the recording.
   async function ask(name, ...values) {
-    const part = game()[name];
+    const adapter = game(), part = adapter[name];
     if (typeof part !== 'function') return undefined;
     try {
-      return await Promise.race([part.apply(game(), values), wait(3000).then(() => { throw Error('no answer') })]);
+      return await Promise.race([part.apply(adapter, values), wait(3000).then(() => { throw Error('no answer') })]);
     } catch (error) {
       log('adapter_error', {part: name, message: String(error?.message || error)});
-      return undefined;
+      return name === 'freeze' ? false : undefined;
     }
   }
 
   // ---- pictures
+  // Only a same-origin frame exposes its document. Ignore hidden screens left behind by a menu.
+  function* canvases(page) {
+    if (!page) return;
+    for (const element of page.querySelectorAll('canvas,iframe')) {
+      if (!element.clientWidth || !element.clientHeight || page.defaultView.getComputedStyle(element).visibility === 'hidden') continue;
+      if (element.localName === 'iframe') yield* canvases(element.contentDocument);
+      else yield element;
+    }
+  }
   function largestCanvas() {
-    const all = [...(inner()?.document.querySelectorAll('canvas') || [])];
+    const all = [...canvases(frame.contentDocument)];
     return all.sort((a, b) => b.width * b.height - a.width * a.height)[0];
   }
   async function openSource() {
@@ -81,6 +95,7 @@
       for (let i = 0; i < 600 && !largestCanvas()?.width; i++) await wait(100);
       const canvas = largestCanvas();
       if (!canvas) throw Error('The game has no canvas. Use --capture tab.');
+      listen(canvas.ownerDocument.defaultView);
       video.srcObject = canvas.captureStream();
       video.from = canvas;
     } else {
@@ -129,21 +144,38 @@
   function keep() {
     for (const {t, picture, state} of recent) {
       if (picture) send(`frame?t=${Math.round(t * 1000)}`, picture);
-      if (state) log('state', {t: +t.toFixed(3), state});
+      // An unavailable adapter must not carry a previous screen's state into this picture.
+      log('state', {t: +t.toFixed(3), state});
       kept = t;
     }
     recent = [];
+  }
+  let switching;
+  async function refreshCanvas() {
+    if (!source.from) return true;
+    if (switching) return switching;
+    const canvas = largestCanvas();
+    show('noCanvas', !canvas);
+    if (!canvas) return false;
+    if (canvas === source.from) return true;
+    // The hotkey can arrive while the timeline is already attaching the new stream.
+    switching = openSource().then(next => {
+      const old = source;
+      if (running) source = next;
+      (running ? old : next).srcObject.getTracks().forEach(track => track.stop());
+      return running;
+    }).catch(() => { show('noCanvas', true); return false }).finally(() => { switching = null });
+    return switching;
   }
   async function timeline() {
     while (running) {
       const begun = performance.now();
       if (!moment && !busy) {
-        // A new canvas appears when the game loads another page.
-        if (source.from && !source.from.isConnected) source = await openSource();
-        if (source.videoWidth) {
+        if (await refreshCanvas() && !busy && source.videoWidth) {
           const t = now();
           draw(small, 640);
-          recent.push({t, picture: await jpeg(small, .7), state: await ask('state')});
+          const [picture, state] = await Promise.all([jpeg(small, .7), ask('state')]);
+          recent.push({t, picture, state});
         }
         recent = recent.filter(entry => now() - entry.t < 3);
         if (performance.now() - spoke < 1500) keep();
@@ -158,6 +190,7 @@
   async function open() {
     if (!running || moment || busy) return;
     busy = true;
+    if (!await refreshCanvas()) { busy = false; return }
     const page = embedded ? inner()?.document : null;
     lockedOn = page?.pointerLockElement || null;
     const begun = now();
@@ -172,10 +205,11 @@
     const state = await ask('state');
     page?.exitPointerLock?.();
     if (page?.fullscreenElement) await page.exitFullscreen().catch(() => {});
-    moment = {id: ++moments, pins: []};
+    moment = {id: ++moments, pins: [], frozen};
     log('moment', {id: moment.id, t: +begun.toFixed(3), frozen, state});
     send(`picture?name=moment-${String(moment.id).padStart(2, '0')}.jpg`, await jpeg(still, .92));
     $('note').value = '';
+    $('hint').textContent = say(!frozen ? 'live' : mic ? 'hint' : 'typedHint');
     $('pointing').hidden = false;
     paint();
     $('back').focus();
@@ -186,7 +220,7 @@
     busy = true;
     paint();
     voice(false);
-    const id = moment.id;
+    const {id, frozen} = moment;
     log('moment_end', {moment: id, note: $('note').value.trim()});
     send(`picture?name=moment-${String(id).padStart(2, '0')}-marked.jpg`, await jpeg(board, .92));
     $('pointing').hidden = true;
@@ -197,7 +231,7 @@
       inner()?.focus();
       await captureMouse();
     }
-    if (backToGame) await ask('resume');
+    if (backToGame && frozen) await ask('resume');
     busy = false;
   }
   // The browser may refuse to capture the mouse again. The game then waits for one more click,
@@ -279,7 +313,8 @@
     pin.n = Math.max(0, ...owner.pins.map(p => p.n)) + 1;
     owner.pins.push(pin);
     paint();
-    const hit = await lookAt(pin);
+    // Never name an object that moved under the pointer after the picture was taken.
+    const hit = owner.frozen ? await lookAt(pin) : undefined;
     pin.name = hit ? String(hit.label || hit.object || '') : '';
     log('pin', {moment: owner.id, n: pin.n, t: pin.t, x: +pin.x.toFixed(4), y: +pin.y.toFixed(4), points: pin.points, hit});
     if (moment === owner) paint();
@@ -316,7 +351,10 @@
     });
   }
   const toggle = () => moment ? close() : open();
+  const listening = new WeakSet();
   function listen(target) {
+    if (listening.has(target.document)) return;
+    listening.add(target.document);
     target.addEventListener('keydown', event => {
       held.add(event.code);
       if (event.code !== config.key && event.key !== config.key) return;
@@ -333,7 +371,7 @@
     target.addEventListener('blur', () => held.clear());
   }
   listen(window);
-  frame.addEventListener('load', () => { if (inner()?.document) listen(inner()) });
+  frame.addEventListener('load', () => { if (frame.contentDocument) listen(frame.contentWindow) });
   $('pointing').addEventListener('keydown', event => {
     if (event.key === 'z' && event.ctrlKey && event.target !== $('note')) undo();
   });
@@ -385,10 +423,13 @@
   $('go').onclick = async () => {
     $('go').disabled = true;
     try {
-      try {
-        mic = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true}});
-      } catch (error) { micProblem = String(error?.name || error) }
       source = await openSource();
+      if (!typed) {
+        try {
+          mic = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true}});
+          if (!always) mic.getAudioTracks().forEach(track => { track.enabled = false });
+        } catch (error) { micProblem = String(error?.name || error) }
+      }
       session = (await (await fetch('api/start', {method: 'POST'})).json()).session;
       zero = performance.now();
       if (mic) {
@@ -400,18 +441,20 @@
         zero = performance.now(); // all times count from the first recorded sound
         meter(mic);
         opened = zero;
-        if (!always) mic.getAudioTracks().forEach(track => { track.enabled = false });
       }
     } catch (error) {
+      mic?.getTracks().forEach(track => track.stop());
+      mic = null;
+      source?.srcObject?.getTracks().forEach(track => track.stop());
       show(String(error.message || error), true);
       $('go').disabled = false;
       return;
     }
     running = true;
     window.playtestSession = session;
-    log('start', {question: config.question, build: config.build, capture: config.capture, voice: config.voice, key: config.key,
-      parts: Object.keys(game()), microphone: mic ? 'on' : micProblem, screen: [innerWidth, innerHeight], agent: navigator.userAgent});
-    show('noMic', !mic);
+    log('start', {question: config.question, build: config.build, variant: config.variant, capture: config.capture, voice: config.voice, key: config.key,
+      parts: Object.keys(game()), microphone: mic ? 'on' : typed ? 'off' : micProblem, screen: [innerWidth, innerHeight], agent: navigator.userAgent});
+    show('noMic', !mic && !typed);
     $('start').hidden = true;
     for (const id of ['point', 'finish']) $(id).disabled = false;
     $('mute').disabled = !mic;
@@ -432,10 +475,13 @@
     }
     source?.srcObject?.getTracks().forEach(track => track.stop());
     await ask('freeze');
-    await log('end');
+    await log('end', {reviewReady: !mic});
     $('title').textContent = say('done');
     $('question').textContent = session;
     $('intro').textContent = '';
+    if (!mic) $('intro').append(Object.assign(document.createElement('a'), {
+      href: `review.html?session=${session}`, textContent: say('review'), style: 'color: #ffd34d'
+    }));
     $('go').hidden = true;
     $('start').hidden = false;
     window.playtestSaved = true;
@@ -447,7 +493,8 @@
   window.playtestSelfCheck = async () => {
     const own = game(), parts = ['freeze', 'resume', 'state', 'pick', 'targets'].filter(name => typeof own[name] === 'function');
     const result = {parts, targets: []};
-    await own.freeze?.();
+    result.frozen = typeof own.freeze === 'function' && await own.freeze() !== false;
+    if (!result.frozen) return result;
     const before = JSON.stringify(await own.state?.());
     for (const target of await own.targets?.() || []) {
       const hit = await own.pick?.(target.x, target.y);

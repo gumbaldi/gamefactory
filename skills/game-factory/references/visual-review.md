@@ -2,6 +2,8 @@
 
 Open an approved reference and the matching in-game view. Compare at the same target size, camera position and lighting. If no reference exists, use recurring features across several views as a provisional standard. Account for intentional exceptions such as a rival faction or an alarm state.
 
+For a playable comparison, switch between **Before** and **After** without moving the camera or resetting play. Keep the active label and switch key clearly visible. For a blind comparison use **A** and **B**. Walk the same path in both versions on the [target GPU](budgets.md#carry-the-budget-into-the-work). A remark about one view tells you nothing about a version the player never saw.
+
 | Question | Follow-up test |
 |---|---|
 | What catches the eye first? | Show a short clip in motion. Can players distinguish danger, available actions and decoration in time? Temporarily tone down only the competing element. |

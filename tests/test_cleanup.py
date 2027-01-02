@@ -108,6 +108,58 @@ class CleanupTests(unittest.TestCase):
         self.assertFalse((self.home / "clean").exists())
         self.assertTrue((self.home / "dirty" / "new.txt").exists())
 
+    def test_retained_work_and_running_jobs(self):
+        import json
+        for state in ("running", "finished", "failed", "kept"):
+            self.put(self.work / state / cleanup.MARKER, json.dumps(
+                dict(task="vehicle", state=state, until="reviewed")))
+        plan, items = self.survey()
+        self.assertEqual(items["running"]["verdict"], "keep")
+        for state in ("finished", "failed", "kept"):
+            self.assertEqual(items[state]["verdict"], "ask")
+            self.assertIn("reviewed", items[state]["why"][0])
+        self.assertEqual(self.remove(plan, items["running"]["id"], items["finished"]["id"]), 1)
+        self.assertTrue((self.work / "running").exists())
+        self.assertFalse((self.work / "finished").exists())
+
+    def test_job_children_cannot_be_listed_as_independent_work(self):
+        job = self.work / "batch"
+        self.put(job / cleanup.MARKER, '{"task": "bake", "state": "running"}')
+        self.put(job / "images" / "frame", "saved level")
+        with self.assertRaises(ValueError):
+            cleanup.survey(self.repo, [job / "images"])
+        plan = cleanup.survey(self.repo, [self.work], [job / "images"])
+        self.assertEqual([item["verdict"] for item in plan["items"]], ["keep"])
+
+    def test_inventory_is_read_only_even_for_a_cache_or_link(self):
+        notes = self.repo / ".gamefactory"
+        keep = self.put(notes / "__pycache__" / "proof", "saved level")
+        (notes / "external").symlink_to(self.work)
+        plan = cleanup.survey(self.repo, [self.work], [notes])
+        self.assertEqual(len(plan["items"]), 2)
+        self.assertTrue(all(item["verdict"] == "keep" for item in plan["items"]))
+        self.assertEqual(self.remove(plan, plan["items"][0]["id"]), 1)
+        self.assertTrue(keep.exists())
+        with self.assertRaises(ValueError):
+            cleanup.survey(self.repo, [notes])
+
+    def test_same_size_and_time_or_new_reference_prevents_removal(self):
+        draft = self.put(self.work / "draft" / "one", "first")
+        self.put(self.work / "handoff-copy" / "asset", "only here")
+        plan, items = self.survey()
+        before = draft.stat()
+        draft.write_text("later")
+        os.utime(draft, ns=(before.st_atime_ns, before.st_mtime_ns))
+        self.put(self.repo / ".gamefactory" / "notes.md", "Keep handoff-copy")
+        self.assertEqual(self.remove(plan, items["draft"]["id"], items["handoff-copy"]["id"]), 2)
+
+    def test_list_without_plan_does_not_create_workspace(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            cleanup.main(["list", str(self.repo), "--game", "new", "--storage", str(self.home)])
+        self.assertFalse((self.work / "new").exists())
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            cleanup.main(["list", str(self.repo), "--game", "../escape"])
+
 
 if __name__ == "__main__":
     unittest.main()

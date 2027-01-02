@@ -88,6 +88,15 @@ def sentences(words, gap=0.8):
 
 def build_items(events, words, frames, pause=2.5):
     """Return one item per pointed moment and one per remark made while playing."""
+    session = next((event for event in events if event["type"] == "start"), {})
+
+    def identity(event):
+        # A running game can switch variants or load a different package between remarks.
+        event = event or {}
+        state = event.get("state")
+        state = state if isinstance(state, dict) else {}
+        return {key: state.get(key) or event.get(key) or session.get(key, "") for key in ("build", "variant")}
+
     states = [event for event in events if event["type"] == "state"]
     moments = {}
     for event in events:
@@ -130,7 +139,7 @@ def build_items(events, words, frames, pause=2.5):
         start = min([moment["t"]] + [word["start"] for word in spoken[:1]])
         earlier = [s for s in spoken_all if moment["t"] - 6 <= s[-1]["end"] <= start]
         items.append({
-            "id": f"P{key}", "t": moment["t"], "start": start,
+            "id": f"P{key}", "t": moment["t"], "start": start, **identity(moment),
             "end": max([moment["end"]] + [word["end"] for word in spoken[-1:]]),
             "words": say(spoken, pins), "said_before": say([word for s in earlier for word in s]),
             "unclear": unclear(spoken), "note": moment["note"], "state": moment.get("state"),
@@ -144,7 +153,7 @@ def build_items(events, words, frames, pause=2.5):
         near = [name for t, name in frames if t <= end]
         items.append({
             "id": f"S{number}", "t": start, "start": start, "end": end, "words": say(spoken), "said_before": "",
-            "unclear": unclear(spoken), "note": "", "state": state and state.get("state"), "frozen": False,
+            "unclear": unclear(spoken), "note": "", "state": state and state.get("state"), "frozen": False, **identity(state),
             "pins": [], "picture": near[-1] if near else None,
             "before": [name for t, name in frames if start - 2.5 <= t < end][:-1][-4:],
         })
@@ -180,9 +189,13 @@ def details(value):
 
 def item_lines(item):
     lines = [f"### {item['id']} · {clock(item['t'])}", ""]
+    for key in ("build", "variant"):
+        if item.get(key):
+            lines.append(f"**{key.title()}:** {one_line(item[key])}  ")
     if item.get("correction"):
         lines.append(f"**Corrected by the player:** {one_line(item['correction'])}  ")
-    lines.append(f"**Words:** {one_line(item['words']) or '(nothing recognized)'}  ")
+    if item["words"] or item.get("audio", True):
+        lines.append(f"**Words:** {one_line(item['words']) or '(nothing recognized)'}  ")
     if item["unclear"]:
         lines.append("**Unclear recognition.** Ask before acting on it.  ")
     if item["said_before"]:
@@ -193,10 +206,13 @@ def item_lines(item):
         shape = "circled" if pin.get("points") else "pointed at"
         lines.append(f"**[{pin['n']}]** {shape} {pin['x']:.3f}, {pin['y']:.3f} · "
                      f"{details(pin.get('hit')) or 'object unknown, use the picture'}  ")
-    if item["state"]:
-        lines.append(f"**Situation:** {details(item['state'])}  ")
-    if item["pins"] and not item["frozen"]:
-        lines.append("**The game kept running.** The picture is exact, the object may have moved.  ")
+    state = item["state"]
+    if isinstance(state, dict):
+        state = {key: value for key, value in state.items() if key not in ("build", "variant")}
+    if state:
+        lines.append(f"**Situation:** {details(state)}  ")
+    if item["id"].startswith("P") and not item["frozen"]:
+        lines.append("**Picture only.** The game may have continued while the player pointed.  ")
     if item["picture"]:
         lines += ["", f"![{item['id']}]({item['picture']})"]
     if item["before"]:
@@ -207,22 +223,27 @@ def item_lines(item):
 def write_report(folder):
     folder = Path(folder)
     events = read_events(folder)
+    start = next((event for event in events if event["type"] == "start"), {})
+    audio = start.get("voice") != "off" and start.get("microphone", "on") == "on"
     words = read_words(folder)
+    if not audio and words is None:
+        words = []
     items = build_items(events, words, frame_list(folder))
     review = {}
     if (folder / "review.json").exists():
         review = json.loads((folder / "review.json").read_text(encoding="utf-8"))
     for item in items:
+        item["audio"] = audio
         verdict = review.get(item["id"], {})
         item["kind"] = verdict.get("kind") if review else None
         item["top"] = bool(verdict.get("top"))
         item["correction"] = verdict.get("text", "")
-    start = next((event for event in events if event["type"] == "start"), {})
     lines = [f"# Playtest {folder.name}", ""]
     if start.get("question"):
         lines += [f"**Question:** {one_line(start['question'])}", ""]
-    if start.get("build"):
-        lines += [f"**Build:** {one_line(start['build'])}", ""]
+    for key in ("build", "variant"):
+        if start.get(key):
+            lines += [f"**Session {key} (fallback):** {one_line(start[key])}", ""]
     lines += ["Exact words and pointed places. No causes or solutions are inferred here.", ""]
     if words is None:
         lines += ["**Speech is not transcribed yet.** Words are missing.", ""]
@@ -387,6 +408,8 @@ def save(folder, what, query, body):
             raise ValueError("An event needs a type and a time")
         with open(folder / "events.jsonl", "a", encoding="utf-8") as file:
             file.write(json.dumps(event, ensure_ascii=False) + "\n")
+        if event["type"] == "end" and event.get("reviewReady"):
+            write_report(folder)
     elif what == "audio":
         # A retry after a lost answer must not append the same piece twice.
         done = folder / "audio.next"
@@ -426,7 +449,8 @@ def make_server(args):
     out = Path(args.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     config = {"entry": entry, "key": args.key, "padButton": args.pad_button, "capture": args.capture, "voice": args.voice,
-              "frameMs": args.frame_ms, "question": args.question, "build": args.build, "labels": labels}
+              "frameMs": args.frame_ms, "question": args.question, "build": args.build,
+              "variant": args.variant, "labels": labels}
     handler = partial(Handler, config=config, out=out, isolated=args.isolated,
                       directory=str(game or PAGES))
     server = ThreadingHTTPServer(("127.0.0.1", args.port), handler)
@@ -448,12 +472,13 @@ def main(argv=None):
     serve.add_argument("--capture", choices=("canvas", "tab", "window"), default="canvas",
                        help="canvas: one drawing surface. tab: interface made of page elements. "
                             "window: any program")
-    serve.add_argument("--voice", choices=("pointing", "always"), default="pointing",
-                       help="pointing: the microphone is only open while the game is stopped for pointing. "
-                            "always: thinking aloud during play")
+    serve.add_argument("--voice", choices=("pointing", "always", "off"), default="pointing",
+                       help="pointing: record during feedback. always: think aloud during play. "
+                            "off: point and type without microphone access")
     serve.add_argument("--frame-ms", type=int, default=500, help="time between small pictures")
     serve.add_argument("--question", default="", help="what this session should answer")
-    serve.add_argument("--build", default="", help="revision of the game being played")
+    serve.add_argument("--build", default="", help="package ID if the running game supplies none")
+    serve.add_argument("--variant", default="", help="variant if the running game supplies none")
     serve.add_argument("--labels", help="JSON file with interface texts in the player's language")
     serve.add_argument("--isolated", action="store_true", help="send the headers that threaded builds need")
     report = commands.add_parser("report", help="write report.md and report.json")

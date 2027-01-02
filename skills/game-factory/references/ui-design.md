@@ -15,7 +15,9 @@ For a new direction or major redesign, [show a visual preview](visual.md) in the
 | Little space | Combine the smallest target screen, large numbers, a long translation and an enlarged font. Check that values and units stay together. |
 | Motion and color | Stop the animation and remove the color. Can warning, progress and availability still be told apart by text or shape? |
 
-Example: a healing potion with a stock of zero. The symbol stays visible for orientation, the number stays readable, and the focus frame is independent of the lock mark. When a potion is picked up, its availability changes without the layout jumping. Also check the way back after use.
+A shield takes time to turn. If the solid arc jumps straight to the requested direction, a player may trust it and take a hit there. Draw the solid arc where the shield actually blocks and use a separate marker for the target. Try a hit from that side during the turn and again as protection arrives. What would the player predict each time?
+
+For a healing potion with a stock of zero, the symbol stays visible for orientation, the number stays readable, and the focus frame is independent of the lock mark. When a potion is picked up, its availability changes without the layout jumping. Also check the way back after use.
 
 List the graphics you need only after these states are known.
 
