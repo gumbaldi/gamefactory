@@ -1,5 +1,11 @@
 # Blender workshop for the 3D specialist
 
+Use **Blender 5.2 LTS** by default. The model checks and surface helpers also work with 5.3 and 4.5 LTS. Keep the project's chosen version when it has one.
+
+`render_views.py`, `check_parts.py` and `check_scene.py` look for `blender-5.2` first and then `blender` on PATH. Pass `--blender /path/to/blender` to select a specific executable. For scripts you run directly, replace `blender-5.2` in the examples with the name or path of your installation.
+
+If a silent background job hangs with a PulseAudio error, set `ALSOFT_DRIVERS=null` for that process. The two checks above already do this when no driver is set.
+
 Choose the sections that match the asset and its destination. For a character, test deformation early. For a machine, establish its moving parts before detailing the shell. For a repeated prop, budget the cost of the whole visible set. Use the project's visual skill and approved references for style. Record the Blender version and target importer.
 
 ## Make the shape work at playing distance
@@ -45,7 +51,7 @@ python3 path/to/game-factory/scripts/render_views.py car.glb --job car.json --ou
 python3 path/to/game-factory/scripts/compare_views.py car.json --renders renders --out compare
 ```
 
-Blender must be on PATH (the folders searched for programs); otherwise add `--blender /path/to/blender`. The renders are orthographic (no perspective) with a transparent background. Front points left in the left and top view and right in the right view. If the sheet draws it the other way, set `front_points` for that view.
+The renders are orthographic (no perspective) with a transparent background. Front points left in the left and top view and right in the right view. If the sheet draws it the other way, set `front_points` for that view.
 
 `compare/compare.json` and the `compare_*.png` pictures show:
 
@@ -91,7 +97,7 @@ Some parts stand apart on purpose, such as a hovering light or a separate projec
 
 Exit codes: `0` passed; `2` bad input or unknown name; `3` Blender missing; `4` Blender failed or the model has no mesh; `6` floating parts or wrong size.
 
-Fix a finding in the build script and run it again: edit the build script, never regenerate it from scratch, because that loses earlier corrections. Limits: an open shell does not count as closed, so a part inside it is reported. Touching says nothing about whether the joint looks right. Every rendered mesh counts for the size, also separate parts.
+Fix a finding in the build script and run it again: edit the build script, never regenerate it from scratch, because that loses earlier corrections. Limits: an open shell does not count as closed, so a part inside it is reported. Touching says nothing about whether the joint looks right or [would work](world.md#would-it-work-if-it-were-real). Every rendered mesh counts for the size, also separate parts.
 
 ## Build editable geometry
 
@@ -135,7 +141,7 @@ For marks with a cause, comparison with photos, baking faults and an optional sc
 For scripted work prefer explicit data ownership, named collections and a separate export selection. Avoid relying on the active editor, selection or mode. Update the view layer before reading transforms. Run trusted scripts in an isolated output directory. Example invocation for a project-provided script that reads arguments after the separator.
 
 ```sh
-blender --background --factory-startup --python-exit-code 1 --python build_prop.py -- ./output
+blender-5.2 --background --factory-startup --python-exit-code 1 --python build_prop.py -- ./output
 ```
 
 Keep a layered .blend source with modifiers intact. Export only the intended mesh, armature, animations and necessary parents. Reopen the GLB in a clean scene and then use the target engine. Check orientation and dimensions in the destination axes, material slots, missing textures, negative scale, names, pivot behavior, animation events, collision and repeated reimport. Compare reference views from the game. A Blender render alone leaves engine acceptance open.

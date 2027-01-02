@@ -4,11 +4,15 @@ from pathlib import Path
 import shutil
 import struct
 import subprocess
+import sys
 import tempfile
 import unittest
 
 SKILL = Path(__file__).resolve().parents[1] / "skills/game-factory"
-BLENDER = shutil.which("blender")
+sys.path.insert(0, str(SKILL / "scripts"))
+from render_views import background_env, default_blender  # noqa: E402
+
+BLENDER = default_blender()
 
 # Shared by the scripts that run inside Blender. sys.argv: kit folder, work folder.
 COMMON = r"""
@@ -122,7 +126,8 @@ def scene_state():
         "cycles": [scene.cycles.samples, scene.cycles.use_denoising, scene.cycles.film_exposure,
                    scene.cycles.device, scene.cycles.sample_clamp_direct,
                    scene.cycles.sample_clamp_indirect],
-        "multires": scene.render.use_bake_multires,
+        "multires": (scene.render.bake.use_multires if bpy.app.version >= (5, 0, 0)
+                     else scene.render.use_bake_multires),
         "simplify": [scene.render.use_simplify, scene.render.simplify_subdivision_render],
         "world": [scene.world.name, scene.world.light_settings.distance] if scene.world else None,
         "bake": [scene.render.bake.target, scene.render.bake.normal_space,
@@ -164,7 +169,11 @@ other = plane("bystander", z=-1)
 other.hide_render = True
 scene.render.bake.normal_space, scene.render.bake.normal_g = "OBJECT", "NEG_Y"
 scene.render.bake.use_cage, scene.render.bake.margin = True, 0
-scene.render.use_bake_multires, scene.cycles.film_exposure = True, 3.0
+if bpy.app.version >= (5, 0, 0):
+    scene.render.bake.use_multires = True
+else:
+    scene.render.use_bake_multires = True
+scene.cycles.film_exposure = 3.0
 scene.cycles.samples, scene.cycles.use_denoising = 77, True
 scene.cycles.sample_clamp_direct = scene.cycles.sample_clamp_indirect = 0.05
 bpy.context.view_layer.material_override = bpy.data.materials.new("override")
@@ -273,7 +282,9 @@ RESULT["faces"] = {place: read(images, *where) for place, where in PLACES.items(
 RESULT["sky"] = {place: float(face_of(images["orm"], low, face)[..., 1].mean())
                  for place, (face, _) in PLACES.items()}
 RESULT["ground"] = [read(images, 0, (0.5, 0, z))[2] for z in (0.1, 0.9)]
-RESULT["edge"] = [read(images, 4, (x, 0, 1))[4] for x in (0.47, 0.0)]
+# Sample along the edge and the middle. Individual bevel samples vary between Cycles versions.
+RESULT["edge"] = [[read(images, 4, (x, y / 10, 1))[4] for y in range(-3, 4)]
+                  for x in (0.47, 0.0)]
 
 images = masks_of("points", lambda s: (
     s.near((0.5, 0, 0.9), 0.1, 0.4), s.runs_down([(0.5, 0, 0.8)], width=0.15, length=0.5),
@@ -434,7 +445,8 @@ finish()
 def run_blender(script, root, *args):
     result = subprocess.run([BLENDER, "--background", "--factory-startup", "--threads", "8",
                              "--python-exit-code", "1", "--python", str(script), "--", *args],
-                            cwd=root, capture_output=True, text=True, timeout=300)
+                            cwd=root, capture_output=True, text=True, timeout=300,
+                            env=background_env())
     if result.returncode:
         raise AssertionError(result.stdout[-4000:] + result.stderr[-4000:])
     return result
@@ -509,8 +521,8 @@ class BakeTests(unittest.TestCase):
         self.assertGreater(low, 0.85)
         self.assertLess(high, 0.05)
         edge, middle = self.result["edge"]
-        self.assertGreater(edge, 0.5)
-        self.assertLess(middle, 0.05)
+        self.assertGreater(sum(edge) / len(edge), 0.5)
+        self.assertLess(max(middle), 0.05)
 
     def test_near_and_runs_down_start_at_their_points(self):
         close, far = self.result["near"]
@@ -588,6 +600,23 @@ class BakeTests(unittest.TestCase):
         self.assertEqual(len({color, packed, normal}), 3)
         self.assertIn("TANGENT", document["meshes"][0]["primitives"][0]["attributes"])
 
+    def test_godot_probe_reads_the_glb_without_extracting_textures(self):
+        godot = shutil.which("godot")
+        if not godot or not subprocess.check_output([godot, "--version"], timeout=15).startswith(b"4."):
+            self.skipTest("Godot 4 is required for the GLB probe")
+        folder = self.root / "probe"
+        folder.mkdir()
+        model = folder / "crate.glb"
+        shutil.copyfile(self.root / model.name, model)
+        probe = SKILL / "scripts/glb_probe.gd"
+        result = subprocess.run([godot, "--headless", "--script", str(probe), "--", str(model)],
+                                cwd=folder, capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        report = json.loads(next(line for line in result.stdout.splitlines() if line.startswith("{")))
+        self.assertEqual(report["mesh_instances"], 1)
+        self.assertEqual(report["surfaces_without_uv0"], 0)
+        self.assertEqual(list(folder.glob("*.png")), [])
+
     def test_faces_with_more_than_four_corners_are_warned_about(self):
         self.assertEqual(self.result["quad_warning"], "")
         self.assertIn("WARNING", self.result["ngon_warning"])
@@ -602,7 +631,7 @@ class BakeTests(unittest.TestCase):
         folder.mkdir()
         script = folder / "example.py"
         keep_clean = "import sys\nsys.dont_write_bytecode = True  # no cache files in the skill\n"
-        script.write_text(keep_clean + example.replace(placeholder, str(SKILL / "scripts")),
+        script.write_text(keep_clean + example.replace(placeholder, (SKILL / "scripts").as_posix()),
                           encoding="utf-8")
         run_blender(script, folder)
         self.assertGreater((folder / "post.glb").stat().st_size, 1000)

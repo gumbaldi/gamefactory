@@ -1,7 +1,6 @@
 """Check render_views.py: real renders with Blender, and the Blender call with stand-ins."""
 import json
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -17,7 +16,7 @@ SCRIPTS = Path(__file__).resolve().parents[1] / "skills/game-factory/scripts"
 sys.path.insert(0, str(SCRIPTS))
 import render_views  # noqa: E402
 
-BLENDER = shutil.which("blender")
+BLENDER = render_views.default_blender()
 PICTURES = ["%s.png" % view for view in render_views.VIEWS]
 RESULTS = ["render_info.json"] + PICTURES
 
@@ -85,7 +84,7 @@ class RenderTests(unittest.TestCase):
         build.write_text(BUILD, encoding="utf-8")
         subprocess.run([BLENDER, "--background", "--factory-startup", "--python-exit-code", "1",
                         "--python", str(build), "--", str(cls.root)], check=True,
-                       capture_output=True)
+                       capture_output=True, env=render_views.background_env())
         cls.out = cls.root / "all"
         result = render(cls.root / "model.blend", cls.out)
         if result.returncode:
@@ -159,6 +158,16 @@ class CallTests(unittest.TestCase):
                                    "--blender", sys.executable])
         self.assertEqual(raised.exception.code, render_views.BLENDER_FAILED)
         return run.call_args.args[0]
+
+    def test_lts_is_preferred_unless_an_executable_is_requested(self):
+        programs = {"blender-5.2": "/lts", "blender": "/other"}
+        with mock.patch.object(render_views.shutil, "which", side_effect=programs.get):
+            self.assertEqual(render_views.find_blender(None), "/lts")
+            self.assertEqual(render_views.find_blender("blender"), "/other")
+            with self.assertRaises(render_views.Failure):
+                render_views.find_blender("missing")
+            del programs["blender-5.2"]
+            self.assertEqual(render_views.find_blender(None), "/other")
 
     def test_blender_starts_without_user_settings_and_file_scripts(self):
         command = self.fail_render(1, [])

@@ -8,7 +8,7 @@ bake(...)      bakes such materials from detailed copies onto the UV map of a ga
 put_on(...)    puts the three baked pictures on the game mesh, ready for glTF export.
 
 Positions are world positions and lengths are metres. The bake writes base color, roughness,
-metallic, normals and occlusion (the shade in gaps), nothing else. Tested with Blender 4.5.
+metallic, normals and occlusion (the shade in gaps), nothing else. Target: Blender 5.2 LTS.
 """
 import os
 import sys
@@ -443,9 +443,13 @@ def bake_scene(low, highs, materials, resolution, reach, samples):
     hidden = [(obj, obj.hide_render) for obj in scene.objects]
     selected = [obj for obj in layer.objects if obj.select_get()]
     active = layer.objects.active
+    # Blender 5 moved the multires switch into the bake settings.
+    multires = ((scene.render.bake, "use_multires", False)
+                if hasattr(scene.render.bake, "use_multires")
+                else (scene.render, "use_bake_multires", False))
     # What would change the pictures, with the value it has during the bake.
     settings = [(scene.render, "engine", "CYCLES"),
-                (scene.render, "use_bake_multires", False),
+                multires,
                 (scene.render, "use_simplify", False),  # it can drop subdivision of the detail
                 (scene.cycles, "use_denoising", False),
                 (scene.cycles, "film_exposure", 1.0),

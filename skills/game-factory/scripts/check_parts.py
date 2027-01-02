@@ -66,7 +66,7 @@ def main(argv):
     parser.add_argument("--forward", help="+X, -X, +Y or -Y; overrides the job file; write --forward=-Y")
     parser.add_argument("--gap", type=float, default=0.001, help="largest gap that still touches, metres")
     parser.add_argument("--tolerance", type=float, default=2, help="allowed size deviation, percent")
-    parser.add_argument("--blender", default="blender")
+    parser.add_argument("--blender", help="executable (default: blender-5.2, then blender)")
     args = parser.parse_args(argv)
 
     model = check_model(args.model)

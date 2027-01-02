@@ -175,6 +175,7 @@ Checks by someone who did not build it, measurements, player studies.
 | A person who can play a build | [Play, talk, point](player-feedback.md) |
 | A person who has to choose between options | [Let the user choose](decisions.md) |
 | Routes, bots, long sessions | [Playtesting](playtesting.md), including [interpreting runs](playtesting.md#stress-and-interpret) |
+| Motion, sound and pace of a recorded scene | [Let a model watch a scene](playtesting.md#let-a-model-watch-a-scene) |
 | Auditing whether tests catch known faults | [Mutation testing](testing.md#mutation-testing) |
 | A symptom without a known cause | [Playtests by symptom](symptoms.md) |
 | A story to be read blind | [Story check](story-check.md) |

@@ -60,7 +60,7 @@ Calls for Claude Code. In Codex, write `$` instead of `/`.
 | compare a later build | `/game-critic Repeat the benchmark from .gamefactory/reviews/start.json. Explain gains and regressions.` |
 | give a character a voice | `/game-voice-production Design and compare original voices for this scene.` |
 
-Voices need a local speech model you set up yourself: [voice library](skills/game-voice-production/references/library.md).
+Set up the speech models locally. Qwen3-TTS VoiceDesign creates new voices. Qwen3-TTS Base or VoxCPM2 speaks the dialogue. For an important role, [compare both on three lines](skills/game-voice-production/references/casting.md#choose-a-dialogue-model-for-an-important-role). The [private voice library](skills/game-voice-production/references/library.md) records which model made the reference and which speaks the lines. Keep recordings, exported profiles and listening pages out of Git.
 
 ## View project status offline
 
@@ -79,6 +79,8 @@ To generate the same report directly from this repository, run `python3 skills/g
 ## Install
 
 You need Git, Python 3, Claude Code or Codex, and Linux (also WSL, Windows Subsystem for Linux). Other systems are not tried.
+
+For 3D work, use **Blender 5.2 LTS**. The [Blender workshop](skills/game-factory/references/blender.md) explains how to select a version when several are installed.
 
 **Image generation is optional.** New pictures, such as concept art or model templates, come from an image tool of your agent, from another program you agree to use, or from you. No particular subscription is required. Without any picture source the agent says what is missing and asks you for pictures or for your go to work without them; results are then usually weaker in look and proportions.
 

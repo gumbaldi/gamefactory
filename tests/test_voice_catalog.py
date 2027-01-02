@@ -16,7 +16,7 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual(set(trial), {
                     "id", "preset", "target", "reference_model", "design_prompt",
                     "design_revision", "design_seed", "design_settings",
-                    "successful_renders", "observed_traits", "rating", "lessons",
+                    "successful_renders", "observed_traits", "languages", "rating", "lessons",
                 })
                 preset = catalog["presets"][trial["preset"]]
                 generator = catalog["generators"][preset["generator"]]
