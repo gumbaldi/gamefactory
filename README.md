@@ -5,10 +5,10 @@ Three skills that let an AI (artificial intelligence) coding agent make, improve
 **The problem:** an agent can write code that runs, while the game still plays, looks or sounds wrong.
 
 - **Checked in the game.** The Director [judges the scene in play](skills/game-factory/references/acceptance.md#judge-the-scene), including what happens when someone acts on the first visible cue.
-- **Playable previews.** Before sharing a build the Game Director [compares planned content, actual uses and individual reviews](skills/game-factory/references/acceptance.md#verify-playable-coverage), including reused elements. The [optional checker](skills/game-factory/RECORDS.md#playable-coverage) flags gaps in supplied records.
-- **Independent review.** The handover says who inspected each new piece and how. The lead can check small corrections and labels them accordingly. Missing checks stay visible and hold the affected result.
-- **Described before made.** Before a picture, sound or voice is generated or ordered, the agent [writes down what it must be](skills/game-factory/references/descriptions.md), and someone else checks that text for sense.
-- **Good enough for this game.** Before new content the agent writes a short page that says what counts as good enough, and you confirm it once. A piece below that level goes back to be corrected before you see it. After two failed corrections the agent asks you. What stays open is named at the piece.
+- **Playable previews.** A [rough build](skills/game-factory/references/player-feedback.md#rough-or-final) starts, lets you finish the route without crashing and keeps progress safe. For a release or complete review the Director [compares planned content with actual play](skills/game-factory/references/acceptance.md#verify-playable-coverage). The [optional checker](skills/game-factory/RECORDS.md#playable-coverage) flags gaps in supplied records.
+- **Independent review.** The Director checks small changes in play. [Someone else looks](skills/game-factory/references/independent-check.md#who-and-when) where a mistake would be expensive. You hear what remains unchecked.
+- **Described before made.** Before generating or ordering a picture, sound or voice, the agent [writes down what it must be](skills/game-factory/references/descriptions.md). A second reader checks the description before costly production or a long series.
+- **Good enough for this game.** Before final assets you confirm a short [quality page](skills/game-factory/references/quality-page.md) once. The Director uses it to decide what needs fixing before a section counts as finished.
 - **You decide.** A review lists findings. You adopt, discuss or reject each one.
 - **Knowledge at hand.** Guides and check scripts, read only when a task needs them.
 - **Model choice.** [The strongest class handles direction and creative judgment](skills/game-factory/references/team.md#choose-model-and-effort). Routine programming and mechanical work use less expensive settings. Your explicit choices take priority.
@@ -26,13 +26,17 @@ flowchart TD
 
 [game-critic](skills/game-critic/SKILL.md) only judges. [game-factory](skills/game-factory/SKILL.md) leads the work as "Game Director". [game-voice-production](skills/game-voice-production/SKILL.md) designs voices and speaks new lines.
 
+## Working files
+
+Choose a storage folder once with `python3 tools/setup.py path FOLDER`. [Run disposable jobs or keep material for review](skills/game-factory/references/documentation.md#manage-temporary-files) under `work/GAME/`. See what takes space and why it stays with `python3 -B skills/game-factory/scripts/cleanup.py list REPO --game GAME`. Listing deletes nothing.
+
 ## Keeping track of work
 
 Keep the three folders together. The [Game Director](skills/game-factory/SKILL.md) decides how to work, brings in the [specialist knowledge](skills/game-factory/references/roles.md) this game needs and starts [fresh specialists](skills/game-factory/references/studio.md#coordinate) for separable tasks, more of them for independent series. The guides are knowledge to draw on. Few limits are fixed, such as usage, spending, licenses, technical tests and your data.
 
 **You steer by playing.** [Play a build, press one key, talk and point with the mouse](skills/game-factory/references/player-feedback.md). The game stops meanwhile. The agent gets your words with the exact picture, place and object, and fixes the points you confirm. For choices it [shows you pictures, sounds and texts on a local page](skills/game-factory/references/decisions.md). You click, comment and paste the copied answer into the terminal. Say “tidy up” to [clean leftover files](skills/game-factory/references/documentation.md#clean-up-the-workspace).
 
-What is built first [depends on the game](skills/game-factory/references/production.md#plan-the-game-in-play-order): one round worth repeating for a puzzle or racing game, the connected way from start to end for a campaign. [Cosmetic flaws wait](skills/game-factory/WORKFLOW.md#production-priorities) until the whole game is playable. Every version you get starts, can be finished and keeps its saves. Beyond that you hear what was not tested. [Someone else looks](skills/game-factory/references/independent-check.md#who-and-when) only where a mistake would be expensive.
+What is built first [depends on the game](skills/game-factory/references/production.md#plan-the-game-in-play-order): one round worth repeating for a puzzle or racing game, the connected way from start to end for a campaign. [Cosmetic flaws wait](skills/game-factory/WORKFLOW.md#production-priorities) until the whole game is playable.
 
 The Director [keeps working](skills/game-factory/WORKFLOW.md#keep-working) between your sessions and asks only about direction, taste, spending and approvals. Open work stands in [one short list](skills/game-factory/QUEUE.md) in the game. With the game's permission each package is [saved](skills/game-factory/references/documentation.md#save-a-recovery-point) in version control.
 

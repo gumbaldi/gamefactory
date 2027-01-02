@@ -6,7 +6,7 @@ Let a person play a build, say what they think and point at what they mean. Buil
 
 1. **One question.** Name what this session should answer, such as “Is it clear where to go after the bridge?” Build only what the question needs.
 2. **Check that the session can happen.** The build starts, the route can be finished, progress is safe and nothing crashes. Fix what fails. Leave out verdicts on fun or taste.
-3. **Play for 10 to 15 minutes.** The player presses one key whenever something comes to mind. The game stops, the microphone opens and the mouse becomes a pointer. The same key goes on with the game. Do not explain or defend anything before or during play.
+3. **Play for 10 to 15 minutes.** The player presses one key whenever something comes to mind, then talks and points at the picture. Pause the game if possible. In shared play the other players carry on. The same key returns to play. Do not explain or defend anything before or during play.
 4. **Confirm.** The player sees each remark with its picture, corrects misheard words and may mark what matters most. That is all they have to do.
 5. **Take the direction from it.** [Work out what the remarks mean for the whole game](#from-remarks-to-direction).
 6. **Keep the result.** Preserve what the player praised or accepted and their confirmed remarks in their words, with the object, place and any recording location. Link the result and [current decisions](documentation.md#use-one-set-of-facts) from the [handoff](../WORKFLOW.md#handoff-and-recovery) with the next step. Save a [recovery point](documentation.md#save-a-recovery-point).
@@ -68,12 +68,21 @@ It becomes **final work** when the user has played it and accepts its route, or 
 | Browser game made of page elements | the same with `--capture tab` | the same |
 | Any other program | `serve --out SESSIONS --capture window`, then share its window | Picture and place in it. The game keeps running. Pause it by hand, switch to the recorder and press the key there |
 
-From the skill directory run `python3 scripts/playtest.py serve --help` for all options. It serves the game and the recorder on this computer only. Give the player the printed link. Keep `SESSIONS` outside version control.
+From the skill directory run `python3 scripts/playtest.py serve --help` for all options. It serves the game and the recorder on this computer only. Give the player the printed link. Use a retained directory on [private storage](documentation.md#manage-temporary-files) for `SESSIONS`. Keep recordings out of version control and disposable jobs.
 
 - Translate the interface with `--labels`. The keys stand at the top of `assets/playtest/recorder.js` and `assets/playtest/review.html`.
 - Choose a `--key` the game does not use. Add `--pad-button` for games played with a gamepad.
 - By default the microphone is only open while pointing. Use `--voice always` where stopping would destroy what is tested, such as rhythm, racing or online play. Ask the player for headphones then, or the game's own voices end up in the text.
+- For pointing and typing without microphone access use `--voice off`. When there is no microphone recording, **Finish** offers a direct link to review the notes. Skip transcription.
 - Use `--isolated` if the build needs threads.
+
+Canvas capture follows the largest visible canvas, including one inside a frame from the same origin. Put the adapter in the page that owns it. For menus outside that canvas, several views at once or a mix of HTML and game graphics, capture the tab and put the adapter in the outer game page. Share only the game tab or window.
+
+### Identify what the player saw
+
+Give each export a distinct package ID, for example a digest of its packaged code and assets. Embed it during export. A checkout can move on while a browser still runs yesterday's build. Have `state()` return the loaded ID as `build` and the current option as `variant`, for example `{build: "export-42", variant: "wide-bridge", place: "crossing"}`. Keep both labels short and free of private data. A full URL can contain access tokens.
+
+The report and review show these labels per remark. Speech during play uses the latest recorded state at the end of the remark. For a fixed build without this information, supply `--build` and `--variant` when starting the recorder. These session defaults cannot detect a change during play.
 
 ## Adapter
 
@@ -81,7 +90,7 @@ Without an adapter the picture still shows exactly what was meant. With one the 
 
 | Part | Does |
 |---|---|
-| `freeze()` | Stops time, sound and input. Returns `false` if the game has to run on |
+| `freeze()` | Stops time, sound and input. Returns `false` without changing the game if it has to run on |
 | `resume()` | Goes on where it stopped |
 | `state()` | Returns what is needed to come back here: place, position, view, score, tools, opponents, last lines and sounds |
 | `pick(x, y)` | Returns `{object, label?, …}` for a place counted from 0 to 1 across the game. Changes nothing |
@@ -105,7 +114,7 @@ Name things the way the project's files name them. Think of the smallest thing a
 
 ## Check before the first session
 
-Run `await playtestSelfCheck()` in the recorder page, or drive it with a browser tool. It stops the game, picks every target and compares the state.
+Run `await playtestSelfCheck()` in the recorder page, or drive it with a browser tool. If the game pauses, it picks every target and compares the state.
 
 - Every target in plain view gives its own name. Something hidden behind another thing is a fair miss. Look at the picture to decide. Try about 20 targets across several scenes, including a moving one, the interface and an empty spot.
 - `stateUnchanged` is true. Clicks while pointing move, fire and select nothing.
@@ -113,6 +122,8 @@ Run `await playtestSelfCheck()` in the recorder page, or drive it with a browser
 - Speak one sentence and point during one word. The report puts the mark next to that word.
 
 Repeat this after a change to rendering, input or pause.
+
+For a live session try a moving target. The recorder says **Picture only** if the adapter cannot pause, fails or is absent. It keeps coordinates on the still image and skips object lookup and resume. Looking up the object later could identify a different player. Check that the session continues and controls return.
 
 ## From voice to work
 

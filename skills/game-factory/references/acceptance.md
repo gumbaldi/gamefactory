@@ -7,6 +7,7 @@ The Director decides whether something is good enough, by playing it.
 Play at normal speed from an ordinary start, with sound, before reading reports. Then ask:
 
 - Do I know what I want here and what I can do? Does something happen because of what I did?
+- What would I trust the first cue to mean? Act on it at once. Does the game [honor that expectation](ui-design.md#design-hud-and-menus) even halfway through a change?
 - Does it feel right and look like one place? Turn around, go close, wait a moment.
 - What would annoy me? What would I show a friend?
 - At a payoff: what could a player know by now who skipped everything optional?
@@ -24,7 +25,7 @@ Then [save it](documentation.md#save-a-recovery-point), stop looking for more an
 
 ## Integrate and report
 
-Integrate one return at a time. Compare its base with the current version, run the tests it affects, start the game and try the new action and its neighbor. Run the full suite before a version goes to the user or is saved as good. For new content look at the [heaviest scene](budgets.md#carry-the-budget-into-the-work). A server release needs the [operations review](operations.md#review-before-release).
+Integrate one return at a time. Compare its base with the current version, run the tests it affects, start the game and try the new action and its neighbor. For a [rough preview](player-feedback.md#rough-or-final) use the play session checks. Run the full suite before sharing a finished version or saving it as good. For new content look at the [heaviest scene](budgets.md#carry-the-budget-into-the-work). A server release needs the [operations review](operations.md#review-before-release).
 
 Tell the user in a few sentences what is new in play, how to try it, what is rough and what was not tested. Update instructions that have become wrong.
 

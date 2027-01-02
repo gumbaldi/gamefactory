@@ -53,7 +53,7 @@ At every five points of weekly usage compare what was spent with what players ca
 
 ## Handoff and recovery
 
-Keep one short status for someone without your memory. Give the goal, playable state, work in progress with its place and owner, open faults and next step. Link to the [current decisions](references/documentation.md#use-one-set-of-facts). Update it with each saved package and before every pause.
+Keep one short status in the existing plan. Give the goal, playable state, work in progress with its place and owner, open faults, holds and next step. Link to [current decisions](references/documentation.md#use-one-set-of-facts). At each save or pause replace stale details. Leave earlier snapshots in history.
 
 After a [session with the player](references/player-feedback.md#the-loop), a fresh session can help when old ideas crowd out recent decisions. Start it from the status and its links. The same applies to long-running specialists. Never require a manual restart for routine work.
 

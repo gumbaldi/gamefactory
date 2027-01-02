@@ -103,6 +103,8 @@ Choose the style with the budget, then test it: one representative scene, in the
 - The modeler's [fact sheet](reference-art.md#fact-sheet-template) holds them for an object.
 - Acceptance runs check_budget.py where it applies, then compares the heaviest scene before and after the change, on the target device. Measure the first appearance (loading, shader compilation, upload) apart from steady load.
 
+For a graphics change, replay the same camera movement at the same resolution and settings on the target GPU. Check the [picture in motion](visual-review.md) there too. A material that works in software can turn grey on the card. For [timing](performance.md#define-the-experiment), alternate warmed runs without recording, for example A/B/B/A. Compare median and slow frames (95th percentile) without a frame cap where possible, then try the normal cap for smoothness. If another program took a large share of the GPU during one run, repeat under comparable load before attributing the difference to the change.
+
 ## Godot
 
 Checked with 4.7.2 on small test scenes. Draw calls were counted with a software renderer and say nothing about frame time. Facts partly adapted from [GodotPrompter](https://github.com/jame581/GodotPrompter) (MIT license).

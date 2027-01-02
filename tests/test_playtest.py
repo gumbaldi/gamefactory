@@ -66,6 +66,33 @@ class ReportTests(SessionCase):
         items = playtest.build_items(events, [word("Nice.", 4)], [(3.5, "frames/00003500.jpg"), (9, "frames/00009000.jpg")])
         self.assertEqual((items[0]["state"], items[0]["picture"]), ({"place": "roof"}, "frames/00003500.jpg"))
 
+    def test_running_package_and_variant_follow_each_picture(self):
+        events = [{"type": "start", "t": 0, "build": "old", "variant": "default"},
+                  {"type": "state", "t": 2, "state": {"build": "loaded", "variant": "night"}},
+                  {"type": "moment", "id": 1, "t": 10, "state": {"build": "preview-7", "variant": "day"}},
+                  *self.MOMENT[1:], {"type": "moment", "id": 2, "t": 20}]
+        folder = self.session(events, [word("Good.", 3)])
+        items = playtest.write_report(folder)
+        self.assertEqual([(i["id"], i["build"], i["variant"]) for i in items],
+                         [("S1", "loaded", "night"), ("P1", "preview-7", "day"), ("P2", "old", "default")])
+        report = (folder / "report.md").read_text()
+        self.assertIn("Session build (fallback)", report)
+        self.assertIn("**Build:** preview-7", report)
+        self.assertIn("**Variant:** day", report)
+
+    def test_typed_session_is_ready_to_review_without_transcription(self):
+        events = [{"type": "start", "t": 0, "voice": "off"},
+                  {"type": "moment", "id": 1, "t": 1, "frozen": False},
+                  {"type": "moment_end", "moment": 1, "t": 2, "note": "Faster here"}]
+        folder = self.session(events)
+        playtest.save(folder, "event", {}, b'{"type":"end","t":3,"reviewReady":true}')
+        self.assertFalse(json.loads((folder / "report.json").read_text())[0]["audio"])
+        report = (folder / "report.md").read_text()
+        self.assertIn("Faster here", report)
+        self.assertIn("Picture only", report)
+        self.assertNotIn("not transcribed", report)
+        self.assertNotIn("nothing recognized", report)
+
     def test_empty_moment_is_skipped_but_an_interrupted_one_is_kept(self):
         opened = {"type": "moment", "id": 1, "t": 1}
         self.assertEqual(playtest.build_items([opened, {"type": "moment_end", "moment": 1, "t": 2}], [], []), [])
@@ -193,11 +220,17 @@ class ServerTests(SessionCase):
 @unittest.skipUnless(os.environ.get("PLAYWRIGHT_MODULE"), "needs PLAYWRIGHT_MODULE for a real browser")
 class BrowserTests(SessionCase):
     def test_pointing_in_a_moving_game(self):
+        self.run_recorder("action")
+
+    def test_nested_live_game_without_microphone(self):
+        self.run_recorder("live", "--voice", "off", "--build", "old", "--variant", "default")
+
+    def run_recorder(self, kind, *options):
         server = subprocess.Popen([sys.executable, str(SCRIPTS / "playtest.py"), "serve", "--game", str(ROOT / "tests/playtest/action"),
-                                   "--out", str(self.root), "--port", "0"], stdout=subprocess.PIPE, text=True)
+                                   "--out", str(self.root), "--port", "0", *options], stdout=subprocess.PIPE, text=True)
         try:
             url = server.stdout.readline().split()[-1]
-            result = subprocess.run(["node", str(ROOT / "tests/playtest/check.cjs"), url, "action"],
+            result = subprocess.run(["node", str(ROOT / "tests/playtest/check.cjs"), url, kind],
                                     capture_output=True, text=True, timeout=90)
         finally:
             server.terminate()

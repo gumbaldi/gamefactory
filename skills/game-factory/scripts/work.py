@@ -36,6 +36,9 @@ def validate(record):
     steps = ROUTES[record["route"]].split()
     if record["steps"] != steps:
         raise ValueError("Route changed. Reassess the work in a new record.")
+    small = record.get("small", False)
+    if not isinstance(small, bool) or (small and record["route"] not in ("asset", "content", "line")):
+        raise ValueError("Use --small only for asset, content or line work")
     required = record["required"]
     done = record["done"]
     if not isinstance(required, dict) or not isinstance(done, list) or len(done) > len(steps):
@@ -64,7 +67,7 @@ def validate(record):
             if failures:
                 raise ValueError(", ".join(failures))
         actors[step] = actor.strip().casefold()
-        if any(actors[step] == actors.get(other) for other in EXCLUDED_ACTORS.get(step, ())):
+        if not small and any(actors[step] == actors.get(other) for other in EXCLUDED_ACTORS.get(step, ())):
             raise ValueError(f"Reviewer is not independent for {step}")
         if step in VERSION_STARTS or (step == "implement" and "version" in entry):
             version = entry.get("version")
@@ -120,6 +123,8 @@ def main():
         command.add_argument("task")
         if action == "start":
             command.add_argument("route", choices=ROUTES)
+            command.add_argument("--small", action="store_true",
+                                 help="Allow the Director to check small jobs where no independent review is due")
         elif action != "status":
             command.add_argument("step")
         if action == "require":
@@ -155,6 +160,9 @@ def main():
         parser.error("Use a local record without symbolic links")
     if args.action == "start":
         record = dict(route=args.route, steps=ROUTES[args.route].split(), required={}, done=[])
+        if args.small:
+            record["small"] = True
+        validate(record)
         folder.mkdir(parents=True, exist_ok=True)
         with path.open("x", encoding="utf-8") as file:
             json.dump(record, file)

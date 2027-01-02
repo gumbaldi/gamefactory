@@ -1,5 +1,49 @@
 // Drives the recorder with real keys and clicks. Usage: node check.cjs URL action|cards
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const assert = require('node:assert/strict');
+
+async function checkLive(page, url) {
+  await page.route('**/index.html', route => route.fulfill({contentType: 'text/html',
+    body: '<canvas hidden width="4096" height="4096"></canvas><iframe src="/index.html?nested"></iframe>'}));
+  await page.goto(url);
+  await page.waitForFunction(() => document.querySelector('#game').contentDocument
+    ?.querySelector('iframe')?.contentWindow.playtest);
+  const game = page.frames().find(frame => frame.url().endsWith('?nested'));
+  await game.evaluate(() => {
+    window.unwanted = [];
+    window.variant = 'training';
+    window.playtest = {
+      state: () => ({build: 'loaded-42', variant}),
+      freeze() { if (variant === 'training') return false; throw Error('cannot pause') },
+      pick() { unwanted.push('pick') },
+      resume() { unwanted.push('resume') },
+    };
+  });
+  await page.click('#go');
+  await page.waitForFunction(() => window.playtestSession, null, {timeout: 8000});
+  assert.equal(await page.evaluate(() => !!window.beep), false, 'microphone requested');
+  for (const variant of ['training', 'race']) {
+    await game.evaluate(value => { window.variant = value; window.focus() }, variant);
+    await page.keyboard.press('F8');
+    await page.waitForSelector('#pointing:not([hidden])', {timeout: 5000});
+    assert.match(await page.textContent('#hint'), /Picture only/);
+    await page.click('#picture');
+    await page.fill('#note', 'Keep this');
+    await page.click('#back');
+    await page.waitForSelector('#pointing', {state: 'hidden'});
+  }
+  await page.click('#finish');
+  await page.waitForFunction(() => window.playtestSaved);
+  assert.deepEqual(await game.evaluate(() => window.unwanted), []);
+  await page.click('#intro a');
+  await page.waitForSelector('article');
+  const labels = await page.locator('article small').allTextContents();
+  assert.equal(labels.length, 2);
+  assert.match(labels[0], /loaded-42 · training/);
+  assert.match(labels[1], /loaded-42 · race/);
+  assert.equal(await page.locator('article button').count(), 0);
+}
+
 (async () => {
   const [url, kind] = process.argv.slice(2);
   const browser = await chromium.launch({headless: !process.env.HEADED, channel: process.env.PLAYWRIGHT_CHANNEL || undefined, args: [
@@ -24,6 +68,11 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
         return target.stream;
       };
     });
+    if (kind === 'live') {
+      await checkLive(page, url);
+      assert.deepEqual(out.errors, []);
+      return;
+    }
     await page.goto(url);
     await page.click('#go');
     await page.waitForFunction(() => window.playtestSession, null, {timeout: 8000});

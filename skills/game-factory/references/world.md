@@ -21,7 +21,7 @@ When asked to implement, develop one representative area first. Compare before a
 ## Visual walkthrough
 
 1. **Capture a reference.** Match camera, resolution, field of view, renderer, quality, time of day and, where possible, animation phase. Include an overview, normal gameplay distance and a close-up. Inspect the actual images. Headless runs and pixel differences alone cannot establish visual quality.
-2. **Check motion.** Pan slowly, turn quickly, approach objects, back away, follow walls and cross area boundaries. Record issues with a short image sequence or video and a reproducible camera position.
+2. **Check motion.** Pan slowly, turn quickly, approach objects, back away, follow walls and cross area boundaries. Record issues with a short image sequence or video and a reproducible camera position for a [before and after comparison](visual-review.md).
 3. **Choose edge cases.** Compare bright and dark areas, backlighting, other aspect ratios and available quality levels. For 2D, include camera scrolling and zoom. For 3D, include visibility limits and levels of detail.
 
 | Symptom | Isolate the cause and apply a targeted fix |
